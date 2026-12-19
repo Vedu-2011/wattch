@@ -26,6 +26,11 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]">
       <div aria-live="polite">
+        <p className="mb-3 text-sm font-semibold">
+          <a href="https://stem2connect-online-hackathon.devpost.com/project-gallery" className="underline decoration-2 underline-offset-4 hover:text-ink-2">
+            {w.award}
+          </a>
+        </p>
         <p className="inline-flex items-center gap-2 rounded-full bg-volt-2 px-3 py-1 text-sm font-semibold">
           <span className="h-2 w-2 rounded-full bg-good" /> {w.badge(h.total, h.date)}
         </p>

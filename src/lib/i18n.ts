@@ -29,6 +29,7 @@ export const TRAP_LABELS: Record<Lang, Record<string, string>> = {
 const en = {
   // home
   badge: (total: number, date: string) => `${total} Houston plans · fine print read ${date}`,
+  award: "Honorable Mention, STEM2Connect AI Hackathon 2026",
   heroTitle: "Your power plan's real price is in the fine print.",
   heroBody: "Texas lets you pick your electricity plan, then hides the real price in a PDF. Wattch reads every Houston plan's fine print, checks its own work against the label, and does the honest math at your usage.",
   statRead: "Houston plans read",
@@ -105,6 +106,7 @@ export type Words = typeof en;
 
 const es: Words = {
   badge: (total, date) => `${total} planes de Houston · letra pequeña leída el ${date}`,
+  award: "Mención honorífica, STEM2Connect AI Hackathon 2026",
   heroTitle: "El precio real de tu plan de luz está en la letra pequeña.",
   heroBody: "Texas te deja escoger tu plan de electricidad, pero esconde el precio real en un PDF. Wattch lee la letra pequeña de cada plan de Houston, revisa su propio trabajo contra la etiqueta y hace las cuentas honestas con tu consumo.",
   statRead: "planes de Houston leídos",
