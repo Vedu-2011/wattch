@@ -46,7 +46,7 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
       <div lang={lang} className="mx-auto max-w-3xl px-5 pt-10">
         <h1 className="display text-3xl font-extrabold">{t.pickTitle}</h1>
         <p className="mt-2 text-ink-2">{t.pickBody}</p>
-        <Link href={`/wall?${qs}`} className="mt-5 inline-block rounded-full bg-ink px-5 py-2.5 font-bold text-paper">{t.back}</Link>
+        <Link href={`/wall?${qs}`} className="mt-5 inline-block rounded-sm bg-ink px-5 py-2.5 font-bold text-paper">{t.back}</Link>
       </div>
     );
   }
@@ -60,7 +60,7 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
         <p className="mt-2 text-ink-2">{t.areasBody(a.meta.planName, where(area), b.meta.planName, where(areaB))}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {[area, areaB].map((x) => (
-            <Link key={x} href={`/wall?${billQs({ kwh, seasons, months: mine, withConditional, area: x, filters, lang })}`} className="rounded-full bg-ink px-5 py-2.5 font-bold text-paper">
+            <Link key={x} href={`/wall?${billQs({ kwh, seasons, months: mine, withConditional, area: x, filters, lang })}`} className="rounded-sm bg-ink px-5 py-2.5 font-bold text-paper">
               {t.areaPlans(AREAS[x].city)}
             </Link>
           ))}
@@ -95,7 +95,7 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
       </section>
 
       <section className="mt-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
-        <h2 className="text-lg font-bold">{t.monthly}</h2>
+        <h2 className="display text-xl sm:text-2xl">{t.monthly}</h2>
         <p className="text-sm text-ink-2"><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-ink align-middle" />{a.meta.planName} <span className="ml-3 mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-marker align-middle" />{b.meta.planName}</p>
         <div className="mt-4 flex h-44 items-end gap-1.5 max-[359px]:gap-0.5 sm:gap-3" role="img" aria-label={t.chart(c.rows.map((r, i) => `${M[i]} ${money(r.a)} ${t.vs} ${money(r.b)}`).join("; "))}>
           {c.rows.map((r, i) => (

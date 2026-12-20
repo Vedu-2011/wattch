@@ -36,7 +36,7 @@ function PageByQuery({ path }: { path: string }) {
 function SwitchLink({ href, es }: { href: string; es: boolean }) {
   return (
     <Link href={href} hrefLang={es ? "en" : "es"} lang={es ? "en" : "es"}
-      className="shrink-0 rounded-full bg-tint px-2.5 py-1.5 text-sm font-semibold hover:bg-marker-2 sm:px-3">
+      className="shrink-0 rounded-sm bg-tint px-2.5 py-1.5 text-sm font-semibold hover:bg-marker-2 sm:px-3">
       {/* short on phones so the header still fits at 320px; screen readers always hear the full word */}
       <span aria-hidden className="sm:hidden">{es ? "EN" : "ES"}</span>
       <span className="sr-only sm:not-sr-only">{es ? "English" : "Español"}</span>

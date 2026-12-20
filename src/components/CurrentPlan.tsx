@@ -84,7 +84,7 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
                 {t.bestPlan} <Link className="underline" href={`/plan/${best.plan.id}?${qs}`}>{best.plan.planName}</Link>.
               </p>
               {m.verdict === "wait" && (
-                <Link href={`/remind?plan=${encodeURIComponent(cur!.planName)}${lang === "es" ? "&lang=es" : ""}`} className="mt-3 inline-block rounded-full bg-ink px-4 py-2 text-sm font-bold text-paper">
+                <Link href={`/remind?plan=${encodeURIComponent(cur!.planName)}${lang === "es" ? "&lang=es" : ""}`} className="mt-3 inline-block rounded-sm bg-ink px-4 py-2 text-sm font-bold text-paper">
                   {t.remind}
                 </Link>
               )}

@@ -55,7 +55,7 @@ export default async function Remind({ searchParams }: PageProps<"/remind">) {
           <p className="text-sm font-semibold text-marker">{t.ends(plan, dayText(end, lang))}</p>
           <p className="display mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">{t.when(dayText(reminderDay(end, new Date()), lang, false))}</p>
           <p className="mt-2 text-paper/80">{t.how}</p>
-          <a href={file} download className="mt-4 inline-block rounded-full bg-marker px-5 py-2.5 font-bold text-ink">{t.add}</a>
+          <a href={file} download className="mt-4 inline-block rounded-sm bg-marker px-5 py-2.5 font-bold text-ink">{t.add}</a>
         </section>
       )}
 

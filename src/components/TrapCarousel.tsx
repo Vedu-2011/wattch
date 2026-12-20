@@ -39,7 +39,7 @@ export function TrapCarousel({ cards, lang = "en", area = "houston" }: { cards: 
             // 24px tap area around a small dot
             <button key={x.id} type="button" onClick={() => setI(j)} aria-label={w.exampleOf(j + 1, cards.length)} aria-current={j === i}
               className="flex h-6 min-w-6 items-center justify-center px-0.5">
-              <span className={`block h-2.5 rounded-full transition-all ${j === i ? "w-6 bg-loss" : "w-2.5 bg-ink/20"}`} />
+              <span className={`block h-2.5 rounded-sm transition-all ${j === i ? "w-6 bg-loss" : "w-2.5 bg-ink/20"}`} />
             </button>
           ))}
         </div>

@@ -23,7 +23,7 @@ export const ERROR_WORDS = {
   },
 } as const;
 
-const btn = "rounded-full px-5 py-2.5 font-bold";
+const btn = "rounded-sm px-5 py-2.5 font-bold";
 
 export function NotFoundView({ lang, area = "houston" }: { lang: "en" | "es"; area?: "houston" | "dallas" }) {
   const t = ERROR_WORDS[lang];

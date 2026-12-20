@@ -48,7 +48,7 @@ export function LiveCheck({ id, lang = "en" }: { id: string; lang?: Lang }) {
         type="button"
         onClick={run}
         disabled={state === "busy"}
-        className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marker disabled:opacity-60"
+        className="rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marker disabled:opacity-60"
       >
         {state === "busy" ? t.busy : t.go}
       </button>

@@ -17,7 +17,7 @@ export const NAV = {
   es: { skip: "Saltar al contenido", traps: "Trampas", howShort: "Cómo", how: "Cómo funciona", sources: "Fuentes" },
 } as const;
 
-const item = "rounded-full px-1.5 py-1.5 hover:bg-tint sm:px-3";
+const item = "rounded-sm px-1.5 py-1.5 hover:bg-tint sm:px-3";
 
 /** Header links in one language (also the English fallback while the page streams). */
 export function NavView({ lang }: { lang: L }) {
@@ -54,7 +54,7 @@ export function HtmlLang() {
 
 /** First thing a keyboard reaches: jumps past the header to the page itself (hidden until focused). */
 export const SkipView = ({ lang }: { lang: L }) => (
-  <a href="#main" lang={lang} className="no-print sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-paper">
+  <a href="#main" lang={lang} className="no-print sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-paper">
     {NAV[lang].skip}
   </a>
 );

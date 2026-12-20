@@ -115,7 +115,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
         <div className="flex items-center gap-2 sm:gap-3">
           <Counter label={w.counterRead} value={readIds.size} of={plans.length} />
           <Counter label={w.counterChecked} value={verifiedRead} tone="good" />
-          {!done && <button onClick={skip} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">{w.skip}</button>}
+          {!done && <button onClick={skip} className="rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-paper">{w.skip}</button>}
         </div>
       </div>
 
@@ -178,7 +178,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
                     </span>
                   </Link>
                   {i > 0 && (
-                    <Link href={`/compare?a=${ranked[0].plan.id}&b=${r.plan.id}&${qs}`} className="ml-11 mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold text-ink-2 hover:bg-tint hover:text-ink">
+                    <Link href={`/compare?a=${ranked[0].plan.id}&b=${r.plan.id}&${qs}`} className="ml-11 mt-1 inline-block rounded-sm px-2 py-0.5 text-xs font-semibold text-ink-2 hover:bg-tint hover:text-ink">
                       {w.compareWith1}<span className="sr-only">: {r.plan.planName}</span>
                     </Link>
                   )}
@@ -200,9 +200,9 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
 function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => void; label: string; hint?: string }) {
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)}
-      className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${on ? "bg-ink text-paper" : "bg-tint text-ink"}`}>
-      <span className={`relative h-4 w-7 rounded-full ${on ? "bg-marker" : "bg-ink/20"}`}>
-        <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-paper transition-all ${on ? "left-3.5" : "left-0.5"}`} />
+      className={`flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition ${on ? "bg-ink text-paper" : "bg-tint text-ink"}`}>
+      <span className={`relative h-4 w-7 rounded-sm ${on ? "bg-marker" : "bg-ink/20"}`}>
+        <span className={`absolute top-0.5 h-3 w-3 rounded-sm bg-paper transition-all ${on ? "left-3.5" : "left-0.5"}`} />
       </span>
       {label}{hint && <span className={`hidden sm:inline ${on ? "text-paper/60" : "text-ink-2"}`}>· {hint}</span>}
     </button>
@@ -223,8 +223,8 @@ function Walker({ progress, done, label, valueText }: { progress: number; done: 
   const pct = Math.min(1, progress) * 100;
   return (
     <div className="relative mt-5 h-12" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-valuetext={valueText}>
-      <div className="absolute inset-x-0 bottom-1 h-2 overflow-hidden rounded-full bg-tint">
-        <div className="h-full rounded-full bg-marker transition-[width] duration-150 ease-linear" style={{ width: `${pct}%` }} />
+      <div className="absolute inset-x-0 bottom-1 h-2 overflow-hidden rounded-sm bg-tint">
+        <div className="h-full rounded-sm bg-marker transition-[width] duration-150 ease-linear" style={{ width: `${pct}%` }} />
       </div>
       <div className="absolute bottom-2 transition-[left] duration-150 ease-linear" style={{ left: `calc(${pct}% - ${pct / 100} * 2.5rem)` }}>
         <Kapi reading className={`h-10 w-10 ${done ? "" : "walk"}`} />
@@ -269,7 +269,7 @@ function Tile({ p, read, w }: { p: ClientPlan; read: boolean; w: Words }) {
 
 function Chip({ tone, children }: { tone: string; children: React.ReactNode }) {
   const c = tone === "over" ? "bg-loss-2 text-loss" : tone === "sky" ? "bg-tint text-ink" : "bg-marker-2 text-ink";
-  return <span className={`inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold ${c}`}>{children}</span>;
+  return <span className={`inline-block rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold ${c}`}>{children}</span>;
 }
 
 function creditLine(r: Ranked): number | undefined {
@@ -325,9 +325,9 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
           </>
         )}
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link href={`/plan/${best.plan.id}?${qs}`} className="rounded-full bg-marker px-5 py-2.5 font-bold text-ink">{w.seeMath}</Link>
-          {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-full bg-tint/15 px-5 py-2.5 font-bold">{w.openFirst}</Link>}
-          {pickRow && gap >= 1 && <Link href={`/compare?a=${best.plan.id}&b=${pickRow.plan.id}&${qs}`} className="rounded-full bg-tint/15 px-5 py-2.5 font-bold">{w.sideBySide}</Link>}
+          <Link href={`/plan/${best.plan.id}?${qs}`} className="rounded-sm bg-marker px-5 py-2.5 font-bold text-ink">{w.seeMath}</Link>
+          {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.openFirst}</Link>}
+          {pickRow && gap >= 1 && <Link href={`/compare?a=${best.plan.id}&b=${pickRow.plan.id}&${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.sideBySide}</Link>}
           <ShareButton text={shareText} lang={lang} area={area} />
         </div>
       </div>
@@ -340,7 +340,7 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
             {sb[0]}<b className="num">{sb[1]}</b>{sb[2]}<b className="num text-loss">{sb[3]}</b>{sb[4]}<b className="num">{sb[5]}</b>{sb[6]}
           </p>
           {surpriseWhy && <p className="mt-2 font-medium">{surpriseWhy}</p>}
-          <Link href={`/plan/${surprise.r.plan.id}?${qs}`} className="mt-4 inline-block rounded-full bg-ink px-4 py-2 font-bold text-paper">{w.showWhy}</Link>
+          <Link href={`/plan/${surprise.r.plan.id}?${qs}`} className="mt-4 inline-block rounded-sm bg-ink px-4 py-2 font-bold text-paper">{w.showWhy}</Link>
         </div>
       )}
     </div>

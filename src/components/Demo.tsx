@@ -100,15 +100,15 @@ export function Demo({ d, speed = "normal" }: { d: DemoData; speed?: keyof typeo
           {scenes.map((_, j) => (
             <button key={j} type="button" onClick={() => go(j)} aria-label={`Scene ${j + 1} of ${n}`} aria-current={j === i}
               className="flex h-6 min-w-6 items-center justify-center px-0.5">
-              <span className={`block h-2.5 rounded-full transition-all ${j === i ? "w-8 bg-ink" : "w-2.5 bg-ink/20"}`} />
+              <span className={`block h-2.5 rounded-sm transition-all ${j === i ? "w-8 bg-ink" : "w-2.5 bg-ink/20"}`} />
             </button>
           ))}
         </div>
         <div className="flex flex-wrap gap-2 whitespace-nowrap text-sm sm:text-base">
-          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="rounded-full bg-paper px-4 py-2 font-semibold shadow-[var(--shadow-rule)] disabled:opacity-40">Back</button>
-          <button type="button" onClick={() => setPlaying((p) => !p)} className="rounded-full bg-paper px-4 py-2 font-semibold shadow-[var(--shadow-rule)]">{playing ? "Pause" : "Play"}</button>
-          <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1} className="rounded-full bg-ink px-4 py-2 font-semibold text-paper disabled:opacity-40">Next</button>
-          <Link href={`/wall?kwh=${d.kwh}`} className="rounded-full bg-marker px-4 py-2 font-bold text-ink">Open the real thing</Link>
+          <button type="button" onClick={() => go(i - 1)} disabled={i === 0} className="rounded-sm bg-paper px-4 py-2 font-semibold shadow-[var(--shadow-rule)] disabled:opacity-40">Back</button>
+          <button type="button" onClick={() => setPlaying((p) => !p)} className="rounded-sm bg-paper px-4 py-2 font-semibold shadow-[var(--shadow-rule)]">{playing ? "Pause" : "Play"}</button>
+          <button type="button" onClick={() => go(i + 1)} disabled={i === n - 1} className="rounded-sm bg-ink px-4 py-2 font-semibold text-paper disabled:opacity-40">Next</button>
+          <Link href={`/wall?kwh=${d.kwh}`} className="rounded-sm bg-marker px-4 py-2 font-bold text-ink">Open the real thing</Link>
         </div>
       </div>
     </div>

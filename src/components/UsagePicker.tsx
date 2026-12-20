@@ -27,7 +27,7 @@ export function UsagePicker({ initial = 1100, lang = "en", area: areaProp, onAre
         <div role="radiogroup" aria-label={w.areaQ} className="mt-2 flex flex-wrap gap-2">
           {(["houston", "dallas"] as const).map((a) => (
             <button key={a} type="button" role="radio" aria-checked={area === a} onClick={() => setArea(a)}
-              className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition ${area === a ? "bg-ink text-paper" : "bg-tint hover:bg-marker-2"}`}>
+              className={`rounded-sm px-3.5 py-1.5 text-sm font-medium transition ${area === a ? "bg-ink text-paper" : "bg-tint hover:bg-marker-2"}`}>
               {a === "houston" ? w.areaHouston : w.areaDallas}
             </button>
           ))}
@@ -38,7 +38,7 @@ export function UsagePicker({ initial = 1100, lang = "en", area: areaProp, onAre
       <div className="mt-4 flex flex-wrap gap-2">
         {PRESET_KWH.map((p, i) => (
           <button type="button" key={p} onClick={() => setKwh(String(p))}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition ${n === p ? "bg-ink text-paper" : "bg-tint hover:bg-marker-2"}`}>
+            className={`rounded-sm px-4 py-2 text-sm font-medium transition ${n === p ? "bg-ink text-paper" : "bg-tint hover:bg-marker-2"}`}>
             {w.presets[i]} <span className="num opacity-70">· {p.toLocaleString("en-US")}</span>
           </button>
         ))}

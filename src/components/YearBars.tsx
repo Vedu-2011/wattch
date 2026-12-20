@@ -15,7 +15,7 @@ export function YearBars({ months, line, lineLabel, dark = false, lang = "en" }:
         {line !== undefined && (
           <div className="absolute inset-x-0 z-10 flex translate-y-1/2 items-center gap-2" style={{ bottom: `${(line / max) * 100}%` }}>
             <div className={`h-0 flex-1 border-t-2 border-dashed ${dark ? "border-marker" : "border-ink"}`} />
-            {lineLabel && <span className={`num shrink-0 rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold ${dark ? "bg-marker text-ink" : "bg-ink text-paper"}`}>{lineLabel}</span>}
+            {lineLabel && <span className={`num shrink-0 rounded-sm px-2 py-0.5 text-[0.6875rem] font-semibold ${dark ? "bg-marker text-ink" : "bg-ink text-paper"}`}>{lineLabel}</span>}
           </div>
         )}
         <div className="flex h-full items-end gap-1 sm:gap-1.5">

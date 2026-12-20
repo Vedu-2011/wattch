@@ -35,7 +35,7 @@ export default async function How({ searchParams }: PageProps<"/how">) {
       <ol className="mt-8 space-y-4">
         {t.steps.map((s, i) => (
           <li key={s.t} className="flex gap-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
-            <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marker text-lg font-extrabold">{i + 1}</span>
+            <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-marker text-lg font-extrabold">{i + 1}</span>
             <div><h2 className="text-lg font-bold">{s.t}</h2><p className="mt-1 text-ink-2">{s.d}</p></div>
           </li>
         ))}

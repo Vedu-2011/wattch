@@ -65,7 +65,7 @@ export function LabelText({ segments }: { segments: Segment[] }) {
           <mark
             key={i}
             data-key={s.key}
-            className={`rounded px-0.5 text-ink transition-all ${avg ? "bg-ok-2" : "bg-marker-2"} ${on ? "!bg-marker font-bold shadow-[0_0_0_3px_var(--color-marker)]" : ""}`}
+            className={`px-0.5 text-ink transition-all ${avg ? "bg-ok-2" : "bg-marker"} ${on ? "!bg-marker font-bold shadow-[0_0_0_2px_var(--ink)]" : ""}`}
           >
             {s.text}
           </mark>
