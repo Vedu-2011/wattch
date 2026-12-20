@@ -8,7 +8,6 @@ export const METER_WORDS = {
   en: {
     use: "Use my real meter data",
     change: "Use a different file",
-    back: "Back to an average",
     title: "Use your real meter data",
     intro: "Smart Meter Texas keeps your home's usage in 15-minute pieces. Load that file and Wattch prices night-time and weekend plans with when you really use power, not a guess.",
     stepsTitle: "How to get your file (about 2 minutes)",
@@ -45,7 +44,6 @@ export const METER_WORDS = {
   es: {
     use: "Usar los datos reales de mi medidor",
     change: "Usar otro archivo",
-    back: "Volver a un promedio",
     title: "Usa los datos reales de tu medidor",
     intro: "Smart Meter Texas guarda el consumo de tu casa en tramos de 15 minutos. Carga ese archivo y Wattch calcula los planes de noche y de fin de semana con cuándo usas luz de verdad, no con una suposición.",
     stepsTitle: "Cómo conseguir tu archivo (unos 2 minutos)",

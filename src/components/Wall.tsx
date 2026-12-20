@@ -164,7 +164,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
               <MyMonths start={mine ?? yearFor(kwh, seasons, area)} active={!!mine}
                 onUse={(m) => { setMeter(null); setMine(m); setKwh(Math.max(200, Math.min(3000, average(m)))); }} onClear={() => { setMeter(null); setMine(null); }} lang={lang} />
               <MeterImport meter={meter} lang={lang}
-                onUse={(p) => { setMeter(p); setMine(p.months); setKwh(Math.max(200, Math.min(3000, average(p.months)))); }} onClear={() => { setMeter(null); setMine(null); }} />
+                onUse={(p) => { setMeter(p); setMine(p.months); setKwh(Math.max(200, Math.min(3000, average(p.months)))); }} />
             </div>
             <ol className="mt-4 space-y-2">
               {ranked.slice(0, 8).map((r, i) => (

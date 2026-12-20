@@ -17,7 +17,7 @@ function monthLabel(key: string | undefined, names: readonly string[]): string {
  * The file is never sent anywhere: it's read with the File API, turned into 12 monthly totals plus a few time-of-day
  * percentages, and the text is dropped.
  */
-export function MeterImport({ meter, onUse, onClear, lang = "en" }: { meter: MeterProfile | null; onUse: (p: MeterProfile) => void; onClear: () => void; lang?: "en" | "es" }) {
+export function MeterImport({ meter, onUse, lang = "en" }: { meter: MeterProfile | null; onUse: (p: MeterProfile) => void; lang?: "en" | "es" }) {
   const t = METER_WORDS[lang];
   const names = MONTHS_BY_LANG[lang];
   const [open, setOpen] = useState(false);
@@ -59,7 +59,6 @@ export function MeterImport({ meter, onUse, onClear, lang = "en" }: { meter: Met
           className="rounded-sm bg-tint px-4 py-2 text-sm font-semibold hover:bg-marker-2 focus-visible:outline-2 focus-visible:outline-marker">
           {meter ? t.change : t.use}
         </button>
-        {meter && <button type="button" onClick={onClear} className="text-sm font-medium underline underline-offset-4">{t.back}</button>}
         {summary}
       </>
     );
