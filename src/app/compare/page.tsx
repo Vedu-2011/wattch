@@ -78,13 +78,13 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
       <p className="mt-1 text-ink-2">
         {mine ? t.mine : t.avg(kwh.toLocaleString("en-US"), AREAS[area].city, seasons)}. {t.today}
       </p>
-      {[a, b].map((r) => { const why = notFirm(r); return why && <p key={r.meta.id} role="note" className="mt-3 rounded-2xl bg-volt-2 px-4 py-3 text-sm font-medium">{t.notFirm(r.meta.planName, why)}</p>; })}
-      {[a, b].filter((r, i, all) => !isListed(r.meta.id) && all.findIndex((x) => x.meta.id === r.meta.id) === i).map((r) => <p key={`gone-${r.meta.id}`} role="note" className="mt-3 rounded-2xl bg-volt-2 px-4 py-3 text-sm font-medium">{t.delisted(r.meta.planName)}</p>)}
+      {[a, b].map((r) => { const why = notFirm(r); return why && <p key={r.meta.id} role="note" className="mt-3 rounded-2xl bg-marker-2 px-4 py-3 text-sm font-medium">{t.notFirm(r.meta.planName, why)}</p>; })}
+      {[a, b].filter((r, i, all) => !isListed(r.meta.id) && all.findIndex((x) => x.meta.id === r.meta.id) === i).map((r) => <p key={`gone-${r.meta.id}`} role="note" className="mt-3 rounded-2xl bg-marker-2 px-4 py-3 text-sm font-medium">{t.delisted(r.meta.planName)}</p>)}
 
-      <section className="mt-5 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-lift)] sm:p-6">
+      <section className="mt-5 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-label)] sm:p-6">
         <p className="display text-2xl font-extrabold leading-tight sm:text-3xl">
           {a.meta.id === b.meta.id ? t.samePlan : cheaper
-            ? <><span className="text-volt">{cheaper.meta.planName}</span> {t.saves} <span className="num text-volt">{money(Math.abs(c.diff))}</span> {t.aYear}</>
+            ? <><span className="text-marker">{cheaper.meta.planName}</span> {t.saves} <span className="num text-marker">{money(Math.abs(c.diff))}</span> {t.aYear}</>
             : t.same}
         </p>
         {a.meta.id !== b.meta.id && <p className="mt-2 text-paper/80">{t.wins(a.meta.planName, c.winsA, b.meta.planName, c.winsB)}</p>}
@@ -94,15 +94,15 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
         </div>
       </section>
 
-      <section className="mt-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+      <section className="mt-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
         <h2 className="text-lg font-bold">{t.monthly}</h2>
-        <p className="text-sm text-ink-2"><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-ink align-middle" />{a.meta.planName} <span className="ml-3 mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-volt align-middle" />{b.meta.planName}</p>
+        <p className="text-sm text-ink-2"><span className="mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-ink align-middle" />{a.meta.planName} <span className="ml-3 mr-1 inline-block h-2.5 w-2.5 rounded-sm bg-marker align-middle" />{b.meta.planName}</p>
         <div className="mt-4 flex h-44 items-end gap-1.5 max-[359px]:gap-0.5 sm:gap-3" role="img" aria-label={t.chart(c.rows.map((r, i) => `${M[i]} ${money(r.a)} ${t.vs} ${money(r.b)}`).join("; "))}>
           {c.rows.map((r, i) => (
             <div key={i} className="flex h-full min-w-0 flex-1 flex-col justify-end">
               <div className="flex h-full items-end gap-px sm:gap-0.5">
                 <div className="flex-1 rounded-t bg-ink" style={{ height: `${(r.a / max) * 100}%` }} title={`${M[i]}: ${money(r.a)}`} />
-                <div className="flex-1 rounded-t bg-volt" style={{ height: `${(r.b / max) * 100}%` }} title={`${M[i]}: ${money(r.b)}`} />
+                <div className="flex-1 rounded-t bg-marker" style={{ height: `${(r.b / max) * 100}%` }} title={`${M[i]}: ${money(r.b)}`} />
               </div>
               <p className="mt-1 text-center text-[0.625rem] tracking-tight text-ink-2 max-[359px]:text-[0.5625rem] sm:text-xs sm:tracking-normal">{M[i]}</p>
             </div>
@@ -113,10 +113,10 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
             <thead className="font-sans text-ink-2"><tr><th className="py-1 pl-2 text-left align-bottom font-medium">{t.month}</th><th className="py-1 pl-2 text-right align-bottom font-medium">kWh</th><th className="py-1 pl-2 text-right align-bottom font-medium leading-tight">{a.meta.planName}</th><th className="py-1 pl-2 pr-2 text-right align-bottom font-medium leading-tight">{b.meta.planName}</th></tr></thead>
             <tbody>
               {c.rows.map((r, i) => (
-                <tr key={i} className={i % 2 ? "" : "bg-paper"}>
+                <tr key={i} className={i % 2 ? "" : "bg-tint"}>
                   <td className="py-1 pl-2 font-sans">{M[i]}</td><td className="pl-2 text-right">{r.kwh.toLocaleString("en-US")}</td>
-                  <td className={`pl-2 text-right ${r.cheaper === "a" ? "font-bold text-good" : ""}`}>${r.a.toFixed(2)}</td>
-                  <td className={`pl-2 pr-2 text-right ${r.cheaper === "b" ? "font-bold text-good" : ""}`}>${r.b.toFixed(2)}</td>
+                  <td className={`pl-2 text-right ${r.cheaper === "a" ? "font-bold text-ok" : ""}`}>${r.a.toFixed(2)}</td>
+                  <td className={`pl-2 pr-2 text-right ${r.cheaper === "b" ? "font-bold text-ok" : ""}`}>${r.b.toFixed(2)}</td>
                 </tr>
               ))}
             </tbody>
@@ -132,7 +132,7 @@ function Side({ rec, total, tone, months, qs, cliffs, lang }: { rec: PlanRecord;
   const p = rec.pricing!;
   const why = whyLine(p, months, lang);
   return (
-    <div className={`rounded-3xl p-4 sm:p-5 ${tone === "a" ? "bg-paper/10" : "bg-volt text-ink"}`}>
+    <div className={`rounded-3xl p-4 sm:p-5 ${tone === "a" ? "bg-tint/10" : "bg-marker text-ink"}`}>
       <p className="text-lg font-bold leading-tight">{rec.meta.planName}</p>
       <p className="text-sm opacity-75">{tidy(rec.meta.provider)} · {t.months(p.termMonths)} · {rec.check.status === "verified" ? t.checks : t.notVerified}</p>
       <p className="num mt-3 text-3xl font-semibold">{money(total)}<span className="text-sm opacity-70">{t.perYr}</span></p>

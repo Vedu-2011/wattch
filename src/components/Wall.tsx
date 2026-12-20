@@ -109,7 +109,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
           <div>
             <h1 className="display text-3xl font-extrabold sm:text-4xl">{done ? w.wallDone : w.wallReading}</h1>
             <p className="mt-1 max-w-2xl text-sm text-ink-2">{w.wallIntro(when)}</p>
-            {kwhNote && <p role="status" className="mt-2 max-w-2xl rounded-2xl bg-volt-2 px-3 py-2 text-sm font-medium">{w.kwhNote(kwhNote, initialKwh)}</p>}
+            {kwhNote && <p role="status" className="mt-2 max-w-2xl rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium">{w.kwhNote(kwhNote, initialKwh)}</p>}
           </div>
         </div>
         <div className="flex items-center gap-2 sm:gap-3">
@@ -130,7 +130,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
           {ranked.length > 0 ? (
             <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} locked={filtered} mine={!!mine} qs={qs} lang={lang} area={area} />
           ) : (
-            <div className="flex items-center gap-4 rounded-3xl bg-over-2 p-5 shadow-[var(--shadow-soft)]">
+            <div className="flex items-center gap-4 rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)]">
               <Kapi pose="thinking" className="h-16 w-16 shrink-0" />
               <div>
                 <p className="text-lg font-bold">{w.noneTitle}</p>
@@ -139,7 +139,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
             </div>
           )}
 
-          <div className="rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+          <div className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
             <label htmlFor="slide" className="block text-base font-semibold">
               {w.youAverage(kwh, !!mine)}
             </label>
@@ -159,7 +159,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
             <ol className="mt-4 space-y-2">
               {ranked.slice(0, 8).map((r, i) => (
                 <li key={r.plan.id}>
-                  <Link href={`/plan/${r.plan.id}?${qs}`} className="flex items-center gap-3 rounded-2xl bg-paper px-3 py-3 transition hover:bg-volt-2 sm:px-4">
+                  <Link href={`/plan/${r.plan.id}?${qs}`} className="flex items-center gap-3 rounded-2xl bg-tint px-3 py-3 transition hover:bg-marker-2 sm:px-4">
                     <span className="num w-5 text-right text-ink-2">{i + 1}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold">{r.plan.planName}</span>
@@ -178,7 +178,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
                     </span>
                   </Link>
                   {i > 0 && (
-                    <Link href={`/compare?a=${ranked[0].plan.id}&b=${r.plan.id}&${qs}`} className="ml-11 mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold text-ink-2 hover:bg-paper hover:text-ink">
+                    <Link href={`/compare?a=${ranked[0].plan.id}&b=${r.plan.id}&${qs}`} className="ml-11 mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold text-ink-2 hover:bg-tint hover:text-ink">
                       {w.compareWith1}<span className="sr-only">: {r.plan.planName}</span>
                     </Link>
                   )}
@@ -200,9 +200,9 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
 function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => void; label: string; hint?: string }) {
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => set(!on)}
-      className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${on ? "bg-ink text-paper" : "bg-paper-2 text-ink"}`}>
-      <span className={`relative h-4 w-7 rounded-full ${on ? "bg-volt" : "bg-ink/20"}`}>
-        <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-card transition-all ${on ? "left-3.5" : "left-0.5"}`} />
+      className={`flex items-center gap-2 rounded-full px-3 py-2 text-sm font-medium transition ${on ? "bg-ink text-paper" : "bg-tint text-ink"}`}>
+      <span className={`relative h-4 w-7 rounded-full ${on ? "bg-marker" : "bg-ink/20"}`}>
+        <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-paper transition-all ${on ? "left-3.5" : "left-0.5"}`} />
       </span>
       {label}{hint && <span className={`hidden sm:inline ${on ? "text-paper/60" : "text-ink-2"}`}>· {hint}</span>}
     </button>
@@ -211,7 +211,7 @@ function Toggle({ on, set, label, hint }: { on: boolean; set: (v: boolean) => vo
 
 function Counter({ label, value, of, tone }: { label: string; value: number; of?: number; tone?: "good" }) {
   return (
-    <div className={`rounded-2xl px-3 py-1.5 text-right ${tone === "good" ? "bg-good-2" : "bg-card shadow-[var(--shadow-soft)]"}`}>
+    <div className={`rounded-2xl px-3 py-1.5 text-right ${tone === "good" ? "bg-ok-2" : "bg-paper shadow-[var(--shadow-rule)]"}`}>
       <span className="num text-xl font-semibold">{value}{of ? <span className="text-ink-2">/{of}</span> : null}</span>
       <span className="ml-1 text-xs text-ink-2">{label}</span>
     </div>
@@ -223,8 +223,8 @@ function Walker({ progress, done, label, valueText }: { progress: number; done: 
   const pct = Math.min(1, progress) * 100;
   return (
     <div className="relative mt-5 h-12" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-valuetext={valueText}>
-      <div className="absolute inset-x-0 bottom-1 h-2 overflow-hidden rounded-full bg-paper-2">
-        <div className="h-full rounded-full bg-volt transition-[width] duration-150 ease-linear" style={{ width: `${pct}%` }} />
+      <div className="absolute inset-x-0 bottom-1 h-2 overflow-hidden rounded-full bg-tint">
+        <div className="h-full rounded-full bg-marker transition-[width] duration-150 ease-linear" style={{ width: `${pct}%` }} />
       </div>
       <div className="absolute bottom-2 transition-[left] duration-150 ease-linear" style={{ left: `calc(${pct}% - ${pct / 100} * 2.5rem)` }}>
         <Kapi reading className={`h-10 w-10 ${done ? "" : "walk"}`} />
@@ -237,18 +237,18 @@ function Tile({ p, read, w }: { p: ClientPlan; read: boolean; w: Words }) {
   const ok = p.status === "verified";
   // read and checked, but no longer on Power to Choose: shown like the other unranked tiles at every size
   const gone = ok && p.listed === false;
-  const back = gone ? "bg-paper-2" : ok ? "bg-good-2" : p.status === "mismatch" ? "bg-volt-2" : "bg-paper-2";
+  const back = gone ? "bg-tint" : ok ? "bg-ok-2" : p.status === "mismatch" ? "bg-marker-2" : "bg-tint";
   return (
     <div className={`flip ${read ? "is-read" : ""} h-8 sm:h-20`} title={`${p.provider} — ${p.planName}${p.listed === false ? ` (${w.tileGone})` : ""}`}>
       <div className="flip-inner h-full">
-        <div className="flip-face relative flex h-full items-center justify-center overflow-hidden rounded-md bg-card shadow-[var(--shadow-soft)] sm:block sm:rounded-xl sm:p-2">
-          <div className="scanline pointer-events-none absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-volt-2 to-transparent opacity-70" />
+        <div className="flip-face relative flex h-full items-center justify-center overflow-hidden rounded-md bg-paper shadow-[var(--shadow-rule)] sm:block sm:rounded-xl sm:p-2">
+          <div className="scanline pointer-events-none absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-marker-2 to-transparent opacity-70" />
           <Kapi reading className="relative h-5 w-5 sm:h-6 sm:w-6" />
           <p className="relative mt-1 hidden text-[0.6875rem] leading-tight text-ink-2 [overflow-wrap:anywhere] sm:line-clamp-2">{title(p.provider)}</p>
         </div>
-        <div className={`flip-face flip-back flex h-full items-center justify-center rounded-md shadow-[var(--shadow-soft)] sm:block sm:rounded-xl sm:p-2 sm:pr-7 ${back}`}>
-          <span aria-hidden className={`text-sm font-bold sm:hidden ${ok && !gone ? "text-good" : "text-ink-2"}`}>{gone ? "–" : ok ? "✓" : p.status === "mismatch" ? "?" : "–"}</span>
-          {ok && !gone && read && <span aria-hidden className="stamp absolute right-1.5 top-1.5 hidden h-5 w-5 items-center justify-center rounded-full bg-good text-[0.6875rem] font-bold text-paper sm:flex">✓</span>}
+        <div className={`flip-face flip-back flex h-full items-center justify-center rounded-md shadow-[var(--shadow-rule)] sm:block sm:rounded-xl sm:p-2 sm:pr-7 ${back}`}>
+          <span aria-hidden className={`text-sm font-bold sm:hidden ${ok && !gone ? "text-ok" : "text-ink-2"}`}>{gone ? "–" : ok ? "✓" : p.status === "mismatch" ? "?" : "–"}</span>
+          {ok && !gone && read && <span aria-hidden className="stamp absolute right-1.5 top-1.5 hidden h-5 w-5 items-center justify-center rounded-full bg-ok text-[0.6875rem] font-bold text-paper sm:flex">✓</span>}
           <p className="hidden text-[0.6875rem] font-semibold leading-tight [overflow-wrap:anywhere] sm:line-clamp-2">{p.planName}</p>
           {gone ? (
             // read and checked, but no longer on Power to Choose (data/delisted.json): not ranked, so no price here
@@ -256,7 +256,7 @@ function Tile({ p, read, w }: { p: ClientPlan; read: boolean; w: Words }) {
           ) : ok && p.pricing ? (
             <p className="num mt-1 hidden text-[0.6875rem] leading-tight sm:block">
               {p.pricing.touPeriods.length ? w.tileTou : `${p.pricing.energyTiers[p.pricing.energyTiers.length - 1].cents.toFixed(1)}¢/kWh`}
-              {p.pricing.credits.some((c) => !c.conditional && c.minKwh > 0) ? <span className="text-over"> · {w.tileCliff}</span> : <span className="text-good"> · ✓</span>}
+              {p.pricing.credits.some((c) => !c.conditional && c.minKwh > 0) ? <span className="text-loss"> · {w.tileCliff}</span> : <span className="text-ok"> · ✓</span>}
             </p>
           ) : (
             <p className="mt-1 hidden text-[0.6875rem] leading-tight text-ink-2 sm:block">{p.status === "mismatch" ? w.tileMismatch : w.tileUnread}</p>
@@ -268,7 +268,7 @@ function Tile({ p, read, w }: { p: ClientPlan; read: boolean; w: Words }) {
 }
 
 function Chip({ tone, children }: { tone: string; children: React.ReactNode }) {
-  const c = tone === "over" ? "bg-over-2 text-over" : tone === "sky" ? "bg-[#e1e9fb] text-sky" : "bg-volt-2 text-ink";
+  const c = tone === "over" ? "bg-loss-2 text-loss" : tone === "sky" ? "bg-tint text-ink" : "bg-marker-2 text-ink";
   return <span className={`inline-block rounded-full px-2 py-0.5 text-[0.6875rem] font-semibold ${c}`}>{children}</span>;
 }
 
@@ -294,14 +294,14 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-[2rem] bg-ink p-5 text-paper shadow-[var(--shadow-lift)] sm:p-8">
+      <div className="relative overflow-hidden rounded-[2rem] bg-ink p-5 text-paper shadow-[var(--shadow-label)] sm:p-8">
         <Kapi pose={pickRow && gap >= 1 ? "surprised" : "celebrating"} className="absolute right-4 top-4 h-14 w-14 sm:right-6 sm:top-6 sm:h-24 sm:w-24" />
-        <p className="pr-16 text-sm font-semibold text-volt sm:pr-28">
+        <p className="pr-16 text-sm font-semibold text-marker sm:pr-28">
           {w.atUsage(kwh, seasons, mine)}
         </p>
         {pickRow && gap >= 1 ? (
           <>
-            <p className="display mt-3 text-[4.5rem] font-extrabold leading-[0.85] text-volt sm:text-[7rem] lg:text-[8.5rem]">
+            <p className="display mt-3 text-[4.5rem] font-extrabold leading-[0.85] text-marker sm:text-[7rem] lg:text-[8.5rem]">
               <span className="num tracking-tight"><CountUp value={gap} format={money} /></span>
             </p>
             <h2 className="display mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">
@@ -312,32 +312,32 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
               <PlanCard tone="good" eyebrow={w.yourFirst} r={best} sticker={best.plan.ptc.k1000} w={w} />
             </div>
             {why && (
-              <div className="mt-6 rounded-3xl bg-paper/10 p-4 sm:p-5">
-                <p className="text-lg font-semibold leading-snug sm:text-xl"><span className="text-volt">{w.why}</span> {why}</p>
+              <div className="mt-6 rounded-3xl bg-tint/10 p-4 sm:p-5">
+                <p className="text-lg font-semibold leading-snug sm:text-xl"><span className="text-marker">{w.why}</span> {why}</p>
                 {(seasons || mine) && <div className="mt-4"><YearBars months={pickRow.months} line={line} lineLabel={line ? w.creditNeeds(line) : undefined} dark lang={lang} /></div>}
               </div>
             )}
           </>
         ) : (
           <>
-            <h2 className="display mt-3 text-4xl font-extrabold leading-tight sm:text-6xl">{w.bestTitle}<span className="text-volt">{best.plan.planName}</span></h2>
+            <h2 className="display mt-3 text-4xl font-extrabold leading-tight sm:text-6xl">{w.bestTitle}<span className="text-marker">{best.plan.planName}</span></h2>
             <p className="mt-3 text-lg text-paper/80">{w.bestBody(title(best.plan.provider), money(best.annual))}</p>
           </>
         )}
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link href={`/plan/${best.plan.id}?${qs}`} className="rounded-full bg-volt px-5 py-2.5 font-bold text-ink">{w.seeMath}</Link>
-          {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-full bg-paper/15 px-5 py-2.5 font-bold">{w.openFirst}</Link>}
-          {pickRow && gap >= 1 && <Link href={`/compare?a=${best.plan.id}&b=${pickRow.plan.id}&${qs}`} className="rounded-full bg-paper/15 px-5 py-2.5 font-bold">{w.sideBySide}</Link>}
+          <Link href={`/plan/${best.plan.id}?${qs}`} className="rounded-full bg-marker px-5 py-2.5 font-bold text-ink">{w.seeMath}</Link>
+          {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-full bg-tint/15 px-5 py-2.5 font-bold">{w.openFirst}</Link>}
+          {pickRow && gap >= 1 && <Link href={`/compare?a=${best.plan.id}&b=${pickRow.plan.id}&${qs}`} className="rounded-full bg-tint/15 px-5 py-2.5 font-bold">{w.sideBySide}</Link>}
           <ShareButton text={shareText} lang={lang} area={area} />
         </div>
       </div>
 
       {surprise && sb && surprise.over >= 25 && surprise.r.plan.id !== pickRow?.plan.id && (
-        <div className="rounded-3xl bg-over-2 p-5 shadow-[var(--shadow-soft)] sm:p-6">
-          <p className="text-sm font-semibold text-over">{w.surpriseEyebrow}</p>
+        <div className="rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)] sm:p-6">
+          <p className="text-sm font-semibold text-loss">{w.surpriseEyebrow}</p>
           <h3 className="display mt-2 text-2xl font-extrabold leading-tight">{surprise.r.plan.planName} <span className="text-base font-semibold text-ink-2">· {title(surprise.r.plan.provider)}</span></h3>
           <p className="mt-2">
-            {sb[0]}<b className="num">{sb[1]}</b>{sb[2]}<b className="num text-over">{sb[3]}</b>{sb[4]}<b className="num">{sb[5]}</b>{sb[6]}
+            {sb[0]}<b className="num">{sb[1]}</b>{sb[2]}<b className="num text-loss">{sb[3]}</b>{sb[4]}<b className="num">{sb[5]}</b>{sb[6]}
           </p>
           {surpriseWhy && <p className="mt-2 font-medium">{surpriseWhy}</p>}
           <Link href={`/plan/${surprise.r.plan.id}?${qs}`} className="mt-4 inline-block rounded-full bg-ink px-4 py-2 font-bold text-paper">{w.showWhy}</Link>
@@ -349,8 +349,8 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
 
 function PlanCard({ tone, eyebrow, r, sticker, w }: { tone: "good" | "bad"; eyebrow: string; r: Ranked; sticker: number; w: Words }) {
   return (
-    <div className={`rounded-3xl p-4 sm:p-5 ${tone === "good" ? "bg-good-2 text-ink" : "bg-paper/10"}`}>
-      <p className={`text-xs font-bold uppercase tracking-wide ${tone === "good" ? "text-good" : "text-volt"}`}>{eyebrow}</p>
+    <div className={`rounded-3xl p-4 sm:p-5 ${tone === "good" ? "bg-ok-2 text-ink" : "bg-tint/10"}`}>
+      <p className={`text-xs font-bold uppercase tracking-wide ${tone === "good" ? "text-ok" : "text-marker"}`}>{eyebrow}</p>
       <p className="mt-1 text-lg font-bold leading-tight">{r.plan.planName}</p>
       <p className={`text-sm ${tone === "good" ? "text-ink-2" : "text-paper/70"}`}>{title(r.plan.provider)}</p>
       <div className="num mt-3 flex items-end justify-between gap-2">

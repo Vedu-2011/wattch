@@ -44,7 +44,7 @@ export default async function Traps({ searchParams }: PageProps<"/traps">) {
       <div role="group" aria-label={t.area} className="mt-4 flex flex-wrap gap-2">
         {(["houston", "dallas"] as const).map((a) => (
           <Link key={a} href={switchHref(a)} aria-current={a === area ? "page" : undefined}
-            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${a === area ? "bg-ink text-paper" : "bg-paper-2 hover:bg-volt-2"}`}>
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ${a === area ? "bg-ink text-paper" : "bg-tint hover:bg-marker-2"}`}>
             {AREAS[a].city} ({AREAS[a].utility})
           </Link>
         ))}
@@ -52,7 +52,7 @@ export default async function Traps({ searchParams }: PageProps<"/traps">) {
       <p className="mt-3 max-w-2xl text-ink-2">{t.intro(city)}</p>
       <nav aria-label={t.kinds} className="mt-5 flex flex-wrap gap-2">
         {guide.map((e) => (
-          <a key={e.key} href={`#${e.key}`} className="rounded-full bg-card px-3 py-1.5 text-sm font-semibold shadow-[var(--shadow-soft)] hover:bg-volt-2">
+          <a key={e.key} href={`#${e.key}`} className="rounded-full bg-paper px-3 py-1.5 text-sm font-semibold shadow-[var(--shadow-rule)] hover:bg-marker-2">
             {e.name} <span className="num text-ink-2">· {e.count}</span>
           </a>
         ))}
@@ -60,28 +60,28 @@ export default async function Traps({ searchParams }: PageProps<"/traps">) {
 
       <div className="mt-8 space-y-5">
         {guide.map((e) => (
-          <section key={e.key} id={e.key} className="scroll-mt-6 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)] sm:p-6">
+          <section key={e.key} id={e.key} className="scroll-mt-6 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)] sm:p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="display text-2xl font-extrabold">{e.name}</h2>
               <p className="num text-sm font-semibold text-ink-2">{t.count(e.count)}</p>
             </div>
             <p className="mt-2">{e.what}</p>
-            <p className="mt-1 font-medium text-over">{e.bite}</p>
+            <p className="mt-1 font-medium text-loss">{e.bite}</p>
             {e.example ? (
-              <div className="mt-4 rounded-2xl bg-paper p-4">
+              <div className="mt-4 rounded-2xl bg-tint p-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-ink-2">{t.example}</p>
                 <p className="mt-1 text-lg font-bold leading-tight">
                   {e.example.planName} <span className="text-sm font-semibold text-ink-2">· {tidy(e.example.provider)} · {t.sticker(`${e.example.sticker.toFixed(1)}¢`)}</span>
                 </p>
                 <div className="mt-3 grid gap-2 sm:grid-cols-3">
                   {e.example.at.map((a) => (
-                    <Link key={a.kwh} href={`/plan/${e.example!.id}?kwh=${a.kwh}${q}`} className="rounded-xl bg-card px-3 py-2.5 hover:bg-volt-2">
+                    <Link key={a.kwh} href={`/plan/${e.example!.id}?kwh=${a.kwh}${q}`} className="rounded-xl bg-paper px-3 py-2.5 hover:bg-marker-2">
                       <p className="num text-xs text-ink-2">{t.perMonth(a.kwh.toLocaleString("en-US"))}</p>
                       <p className="num text-xl font-semibold">{money(a.annual)}<span className="text-xs text-ink-2">{t.perYr}</span></p>
                       <p className="text-xs">
                         {a.extra >= 1
-                          ? <><b className="num text-over">{money(a.extra)}</b> {t.more} · {t.rank(a.rank, a.of)}</>
-                          : <><b className="text-good">{t.best}</b> {t.forHome}</>}
+                          ? <><b className="num text-loss">{money(a.extra)}</b> {t.more} · {t.rank(a.rank, a.of)}</>
+                          : <><b className="text-ok">{t.best}</b> {t.forHome}</>}
                       </p>
                     </Link>
                   ))}

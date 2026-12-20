@@ -31,8 +31,8 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
             {w.award}
           </a>
         </p>
-        <p className="inline-flex items-center gap-2 rounded-full bg-volt-2 px-3 py-1 text-sm font-semibold">
-          <span className="h-2 w-2 rounded-full bg-good" /> {w.badge(h.total, h.date)}
+        <p className="inline-flex items-center gap-2 rounded-full bg-marker-2 px-3 py-1 text-sm font-semibold">
+          <span className="h-2 w-2 rounded-full bg-ok" /> {w.badge(h.total, h.date)}
         </p>
         <h1 className="display mt-5 text-[2.6rem] font-extrabold leading-[0.95] sm:text-7xl">{w.heroTitle}</h1>
         <p className="mt-5 max-w-xl text-base text-ink-2 sm:text-lg">{w.heroBody}</p>
@@ -59,9 +59,9 @@ export function HomeHeroFromUrl(props: { lang: Lang; heroes: Record<Area, AreaHe
 
 function Stat({ n, label, hot = false }: { n: number; label: string; hot?: boolean }) {
   return (
-    <div className={`rounded-2xl px-3 py-3 sm:px-4 ${hot ? "bg-ink text-paper" : "bg-card shadow-[var(--shadow-soft)]"}`}>
+    <div className={`rounded-2xl px-3 py-3 sm:px-4 ${hot ? "bg-ink text-paper" : "bg-paper shadow-[var(--shadow-rule)]"}`}>
       <dt className="sr-only">{label}</dt>
-      <dd className={`num text-2xl font-semibold sm:text-3xl leading-none ${hot ? "text-volt" : ""}`}>{n}</dd>
+      <dd className={`num text-2xl font-semibold sm:text-3xl leading-none ${hot ? "text-marker" : ""}`}>{n}</dd>
       <dd className={`mt-1 text-xs font-medium ${hot ? "text-paper/70" : "text-ink-2"}`}>{label}</dd>
     </div>
   );

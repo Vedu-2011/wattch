@@ -17,7 +17,7 @@ export const NAV = {
   es: { skip: "Saltar al contenido", traps: "Trampas", howShort: "Cómo", how: "Cómo funciona", sources: "Fuentes" },
 } as const;
 
-const item = "rounded-full px-1.5 py-1.5 hover:bg-paper-2 sm:px-3";
+const item = "rounded-full px-1.5 py-1.5 hover:bg-tint sm:px-3";
 
 /** Header links in one language (also the English fallback while the page streams). */
 export function NavView({ lang }: { lang: L }) {

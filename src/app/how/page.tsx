@@ -34,13 +34,13 @@ export default async function How({ searchParams }: PageProps<"/how">) {
       </div>
       <ol className="mt-8 space-y-4">
         {t.steps.map((s, i) => (
-          <li key={s.t} className="flex gap-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
-            <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-volt text-lg font-extrabold">{i + 1}</span>
+          <li key={s.t} className="flex gap-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
+            <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-marker text-lg font-extrabold">{i + 1}</span>
             <div><h2 className="text-lg font-bold">{s.t}</h2><p className="mt-1 text-ink-2">{s.d}</p></div>
           </li>
         ))}
       </ol>
-      <div className="mt-8 flex items-center gap-4 rounded-3xl bg-good-2 p-5">
+      <div className="mt-8 flex items-center gap-4 rounded-3xl bg-ok-2 p-5">
         <Kapi reading className="h-14 w-14 shrink-0" />
         <div className="space-y-1">
           {areas.map((a) => {

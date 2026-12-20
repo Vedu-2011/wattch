@@ -19,7 +19,7 @@ export function StickyCta({ label = "Find my best plan" }: { label?: string }) {
   }
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:hidden">
-      <button type="button" onClick={go} className="pop w-full rounded-full bg-volt py-3.5 text-lg font-bold text-ink shadow-[var(--shadow-lift)]">
+      <button type="button" onClick={go} className="pop w-full rounded-full bg-marker py-3.5 text-lg font-bold text-ink shadow-[var(--shadow-label)]">
         {label}
       </button>
     </div>

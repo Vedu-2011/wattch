@@ -29,7 +29,7 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
   const f = cur?.pricing!.earlyTerminationFee;
 
   return (
-    <div lang={lang} className="rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+    <div lang={lang} className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
       <h2 className="text-lg font-bold">{t.title}</h2>
       <p className="text-sm text-ink-2">{t.intro}</p>
       {!cur ? (
@@ -38,13 +38,13 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
           <input
             id="cur-q" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off"
             placeholder={t.placeholder}
-            className="mt-3 w-full rounded-2xl bg-paper px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-volt"
+            className="mt-3 w-full rounded-2xl bg-tint px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-marker"
           />
           {matches.length > 0 && (
             <ul className="mt-2 space-y-1">
               {matches.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => setId(p.id)} className="w-full rounded-xl px-3 py-2 text-left hover:bg-volt-2 focus-visible:bg-volt-2 focus-visible:outline-none">
+                  <button type="button" onClick={() => setId(p.id)} className="w-full rounded-xl px-3 py-2 text-left hover:bg-marker-2 focus-visible:bg-marker-2 focus-visible:outline-none">
                     <span className="font-semibold">{p.planName}</span> <span className="text-sm text-ink-2">· {tidy(p.provider)}</span>
                   </button>
                 </li>
@@ -55,23 +55,23 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
         </>
       ) : (
         <div className="mt-3 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-paper px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-tint px-4 py-3">
             <span><span className="font-semibold">{cur.planName}</span> <span className="text-sm text-ink-2">· {tidy(cur.provider)}</span></span>
             <button type="button" onClick={() => { setId(null); setQ(""); }} className="text-sm font-medium underline underline-offset-4">{t.change}</button>
           </div>
           <label className="flex flex-wrap items-center gap-3 text-sm">
             <span>{t.left}</span>
             <input type="number" min={0} max={36} value={left} onChange={(e) => setLeft(Math.max(0, Math.min(36, Math.round(Number(e.target.value) || 0))))}
-              className="num w-20 rounded-xl bg-paper px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-volt" />
+              className="num w-20 rounded-xl bg-tint px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-marker" />
           </label>
           {unsure && (
-            <p className="rounded-2xl bg-volt-2 p-4 text-sm">
+            <p className="rounded-2xl bg-marker-2 p-4 text-sm">
               {cur.prepaid ? t.prepaid : t.variable}{t.unsure}{" "}
               <Link className="font-semibold underline" href={`/plan/${best.plan.id}?${qs}`}>{best.plan.planName}</Link>, {money(best.annual)}{t.perYr}.
             </p>
           )}
           {m && (
-            <div className={`rounded-2xl p-4 ${m.verdict === "wait" ? "bg-volt-2" : m.verdict === "switch" ? "bg-good-2" : "bg-paper"}`}>
+            <div className={`rounded-2xl p-4 ${m.verdict === "wait" ? "bg-marker-2" : m.verdict === "switch" ? "bg-ok-2" : "bg-tint"}`}>
               <p className="text-lg font-semibold">{switchLine(m, left, lang)}</p>
               <dl className="num mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-4">
                 <div><dt className="font-sans text-ink-2">{t.yours}</dt><dd>{money(annual)}{t.perYr}</dd></div>

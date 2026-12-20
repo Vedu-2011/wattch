@@ -32,7 +32,7 @@ export function HoverKey({ k, as = "li", className = "", children, found = true 
         setSticky(!same);
         set(same ? null : k);
       }}
-      className={`${found ? "cursor-pointer" : ""} rounded-lg transition-colors outline-none focus-visible:ring-2 focus-visible:ring-volt data-[on]:bg-volt/40 ${className}`}
+      className={`${found ? "cursor-pointer" : ""} rounded-lg transition-colors outline-none focus-visible:ring-2 focus-visible:ring-marker data-[on]:bg-marker/40 ${className}`}
     >
       {children}
     </Tag>
@@ -56,7 +56,7 @@ export function LabelText({ segments }: { segments: Segment[] }) {
     if (sticky && (r.top > window.innerHeight - 120 || r.bottom < 120)) b.scrollIntoView({ block: "center", behavior });
   }, [active, sticky]);
   return (
-    <div ref={box} className="relative max-h-[28rem] overflow-auto rounded-2xl bg-paper p-4 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap break-words" tabIndex={0} aria-label={es ? "El texto de la etiqueta del plan (en inglés)" : "The plan's fine-print label text"} lang="en">
+    <div ref={box} className="relative max-h-[28rem] overflow-auto rounded-2xl bg-tint p-4 font-mono text-[0.8125rem] leading-relaxed whitespace-pre-wrap break-words" tabIndex={0} aria-label={es ? "El texto de la etiqueta del plan (en inglés)" : "The plan's fine-print label text"} lang="en">
       {segments.map((s, i) => {
         if (!s.key) return <span key={i}>{s.text}</span>;
         const on = active !== null && belongs(s.key, active);
@@ -65,7 +65,7 @@ export function LabelText({ segments }: { segments: Segment[] }) {
           <mark
             key={i}
             data-key={s.key}
-            className={`rounded px-0.5 text-ink transition-all ${avg ? "bg-good-2" : "bg-volt-2"} ${on ? "!bg-volt font-bold shadow-[0_0_0_3px_var(--color-volt)]" : ""}`}
+            className={`rounded px-0.5 text-ink transition-all ${avg ? "bg-ok-2" : "bg-marker-2"} ${on ? "!bg-marker font-bold shadow-[0_0_0_3px_var(--color-marker)]" : ""}`}
           >
             {s.text}
           </mark>

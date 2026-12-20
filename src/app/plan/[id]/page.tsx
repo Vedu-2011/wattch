@@ -106,10 +106,10 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
       <div className="no-print flex flex-wrap items-center justify-between gap-3"><Link href={`/wall?${back}`} className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink">{t.all}</Link><span className="flex items-center gap-2"><ShareLink title={`${rec.meta.planName} · Wattch`} lang={lang} /><PrintButton lang={lang} /></span></div>
       <h1 className="display mt-3 text-4xl font-extrabold leading-tight">{rec.meta.planName}</h1>
       <p className="mt-1 text-ink-2">{rec.meta.provider} · {es ? ({ Fixed: "Precio fijo", Variable: "Precio variable" } as Record<string, string>)[rec.meta.rateType] ?? rec.meta.rateType : rec.meta.rateType} {p ? `· ${t.months(p.termMonths)} ` : ""}· {t.renewable(rec.meta.renewablePct)}</p>
-      {!isListed(rec.meta.id) && <p role="note" className="mt-3 rounded-2xl bg-volt-2 px-4 py-3 text-sm font-medium">{t.delisted(delistedDate(lang))}</p>}
+      {!isListed(rec.meta.id) && <p role="note" className="mt-3 rounded-2xl bg-marker-2 px-4 py-3 text-sm font-medium">{t.delisted(delistedDate(lang))}</p>}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-[1.2fr_1fr]">
-        <section className="rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+        <section className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
           <h2 className="text-lg font-bold">{t.checkTitle}</h2>
           {rec.check.rows.length ? (
             <table className="mt-3 w-full text-left">
@@ -118,13 +118,13 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
                 {rec.check.rows.map((r) => (
                   <HoverKey as="tr" k={`avg-${r.kwh}`} found={found(`avg-${r.kwh}`)} key={r.kwh}>
                     <td className="py-1 pl-1">{k(r.kwh)} kWh</td><td>{r.printed.toFixed(1)}¢</td><td>{r.ours.toFixed(1)}¢</td>
-                    <td className={r.ok ? "text-good" : "text-over"}>{r.ok ? "✓" : "✕"}</td>
+                    <td className={r.ok ? "text-ok" : "text-loss"}>{r.ok ? "✓" : "✕"}</td>
                   </HoverKey>
                 ))}
               </tbody>
             </table>
           ) : null}
-          <p className={`mt-3 rounded-2xl px-3 py-2 text-sm font-medium ${rec.check.status === "verified" ? "bg-good-2" : "bg-volt-2"}`}>
+          <p className={`mt-3 rounded-2xl px-3 py-2 text-sm font-medium ${rec.check.status === "verified" ? "bg-ok-2" : "bg-marker-2"}`}>
             {rec.check.status === "verified" ? t.verified : rec.check.status === "unread" ? t.unread : t.notVerified(rec.check.message)}
           </p>
           {rec.check.status === "verified" && (rec.check.tduFilled || !rec.read.parsedBy.startsWith("claude")) && (
@@ -140,34 +140,34 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
           </p>
         </section>
         {p && (
-          <section className="rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+          <section className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
             <h2 className="text-lg font-bold">{t.billAt} <span className="num">{k(kwh)}</span> kWh</h2>
             <ul className="num mt-3 space-y-1 text-sm">
               {billLines(p, kwh, opts).map((l, i) => (
                 <HoverKey key={i} k={l.key} found={found(l.key)} className="-mx-1.5 block px-1.5 py-0.5">
                   <span className="flex justify-between gap-3">
-                    <span className="font-sans" lang={es && lineLabel(l, lang) === l.label && !/^(energy|base|tdu)/.test(l.key) ? "en" : undefined}>{lineLabel(l, lang)}{found(l.key) ? <span aria-hidden className="ml-1.5 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-volt" /> : null}</span>
-                    <span className={`whitespace-nowrap ${l.dollars < 0 ? "text-good" : ""}`}>{l.dollars < 0 ? "−" : ""}${Math.abs(l.dollars).toFixed(2)}</span>
+                    <span className="font-sans" lang={es && lineLabel(l, lang) === l.label && !/^(energy|base|tdu)/.test(l.key) ? "en" : undefined}>{lineLabel(l, lang)}{found(l.key) ? <span aria-hidden className="ml-1.5 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-marker" /> : null}</span>
+                    <span className={`whitespace-nowrap ${l.dollars < 0 ? "text-ok" : ""}`}>{l.dollars < 0 ? "−" : ""}${Math.abs(l.dollars).toFixed(2)}</span>
                   </span>
                   {lineWhy.get(l.key) && <span className="mt-0.5 block font-sans text-xs leading-snug text-ink-2">{lineWhy.get(l.key)}</span>}
                 </HoverKey>
               ))}
-              <li className="mt-2 flex justify-between rounded-xl bg-paper px-2 py-1.5 text-base font-semibold"><span className="font-sans">{t.total}</span><span>${monthlyBill(p, kwh, opts).toFixed(2)}</span></li>
+              <li className="mt-2 flex justify-between rounded-xl bg-tint px-2 py-1.5 text-base font-semibold"><span className="font-sans">{t.total}</span><span>${monthlyBill(p, kwh, opts).toFixed(2)}</span></li>
             </ul>
-            {missed.map((m) => <p key={m.key} className="mt-2 rounded-xl bg-over-2 px-3 py-2 text-sm font-medium">{m.text}</p>)}
+            {missed.map((m) => <p key={m.key} className="mt-2 rounded-xl bg-loss-2 px-3 py-2 text-sm font-medium">{m.text}</p>)}
           </section>
         )}
       </div>
 
       {fp && text && (
-        <section className="no-print mt-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+        <section className="no-print mt-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-lg font-bold">{t.fpTitle}</h2>
             <p className="text-sm text-ink-2"><span className="num">{marks}</span> {t.fpFound}</p>
           </div>
           <p className="mt-1 text-sm text-ink-2">
-            <mark className="rounded bg-volt-2 px-1 text-ink">{t.yellow}</mark> {t.yellowIs}{" "}
-            <mark className="rounded bg-good-2 px-1 text-ink">{t.green}</mark> {t.greenIs}{" "}
+            <mark className="rounded bg-marker-2 px-1 text-ink">{t.yellow}</mark> {t.yellowIs}{" "}
+            <mark className="rounded bg-ok-2 px-1 text-ink">{t.green}</mark> {t.greenIs}{" "}
             {t.hoverHint}
           </p>
           {t.langNote && <p className="mt-1 text-sm text-ink-2">{t.langNote}</p>}
@@ -179,28 +179,28 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
       )}
 
       {p && (
-        <section className="print-plain mt-4 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-lift)] sm:p-6">
+        <section className="print-plain mt-4 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-label)] sm:p-6">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <h2 className="text-lg font-bold">{t.yearTitle}</h2>
-            <p className="num text-3xl font-semibold text-volt">${Math.round(year).toLocaleString("en-US")}<span className="text-sm text-paper/70">{t.perYr}</span></p>
+            <p className="num text-3xl font-semibold text-marker">${Math.round(year).toLocaleString("en-US")}<span className="text-sm text-paper/70">{t.perYr}</span></p>
           </div>
-          {loose && <p role="note" className="mt-2 rounded-2xl bg-volt-2 px-3 py-2 text-sm font-medium text-ink">{t.notFirm(loose)}</p>}
+          {loose && <p role="note" className="mt-2 rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium text-ink">{t.notFirm(loose)}</p>}
           <p className="mt-1 text-sm text-paper/70">
             {mine ? t.mine : seasons ? t.shaped(k(kwh), city, area === "dallas") : t.flat(k(kwh))}{" "}
             <Link className="no-print underline underline-offset-4" href={`/plan/${id}?${billQs({ kwh, seasons: !seasons, withConditional, area, filters, lang })}`}>{seasons ? t.toFlat : t.toSeasons(city)}</Link>
           </p>
-          {why && <p className="mt-3 text-lg font-semibold"><span className="text-volt">{t.why}</span> {why}</p>}
+          {why && <p className="mt-3 text-lg font-semibold"><span className="text-marker">{t.why}</span> {why}</p>}
           <div className="no-print mt-4"><YearBars months={months} line={line} lineLabel={line ? t.creditNeeds(k(line)) : undefined} dark lang={lang} /></div>
         </section>
       )}
 
       {asks.length > 0 && (
-        <section className="mt-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+        <section className="mt-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
           <h2 className="text-lg font-bold">{t.askTitle}</h2>
           <ol className="mt-3 space-y-3">
             {asks.map((a, i) => (
               <li key={a.key} className="flex gap-3">
-                <span className="num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-volt-2 text-sm font-bold">{i + 1}</span>
+                <span className="num flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marker-2 text-sm font-bold">{i + 1}</span>
                 <div>
                   <p className="font-semibold">{a.q}</p>
                   <p className="text-sm text-ink-2">{a.why}{a.key === "short" && <> <Link href={`/remind?plan=${encodeURIComponent(rec.meta.planName)}${es ? "&lang=es" : ""}`} className="no-print font-medium underline underline-offset-4">{t.remind}</Link></>}</p>
@@ -213,7 +213,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
       )}
 
       {p && (
-        <section className="no-print mt-4 rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
+        <section className="no-print mt-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
           <h2 className="text-lg font-bold">{t.curveTitle}</h2>
           <p className="text-sm text-ink-2">{t.curveHint}</p>
           <div className="mt-3"><CliffChart pricing={p} kwh={kwh} lang={lang} /></div>
@@ -221,7 +221,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
       )}
 
       {p && p.notes.length > 0 && (
-        <section className="no-print mt-4 rounded-3xl bg-volt-2 p-5">
+        <section className="no-print mt-4 rounded-3xl bg-marker-2 p-5">
           <h2 className="text-lg font-bold">{t.notesTitle}</h2>
           <ul lang="en" className="mt-2 list-disc space-y-1 pl-5">{p.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>
           <p className="mt-2 text-xs text-ink-2">{t.notesBy}</p>

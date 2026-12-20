@@ -22,8 +22,8 @@ export default async function Sources({ searchParams }: PageProps<"/sources">) {
       <p className="mt-2 text-ink-2">{t.intro}</p>
       <ul className="mt-6 space-y-3">
         {SOURCE_LINKS.map((s, i) => (
-          <li key={s.name} className="rounded-3xl bg-card p-5 shadow-[var(--shadow-soft)]">
-            <h2 lang="en" className="font-bold">{s.url ? <a className="underline decoration-volt decoration-2 underline-offset-4" href={s.url} target="_blank" rel="noreferrer">{s.name}</a> : s.name}</h2>
+          <li key={s.name} className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
+            <h2 lang="en" className="font-bold">{s.url ? <a className="underline decoration-marker decoration-2 underline-offset-4" href={s.url} target="_blank" rel="noreferrer">{s.name}</a> : s.name}</h2>
             <p className="text-sm text-ink-2">{t.items[i].by}</p>
             <p className="mt-1">{t.items[i].use}</p>
           </li>

@@ -39,12 +39,12 @@ export function CliffChart({ pricing, kwh, lang = "en" }: { pricing: PlanPricing
         onMouseLeave={() => setHover(null)}>
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
           <g key={f}>
-            <rect x={pad.l} y={y(maxB * f) - 0.5} width={W - pad.l - pad.r} height={1} fill="#1b1611" opacity={0.05} />
-            <text x={pad.l - 8} y={y(maxB * f) + 4} textAnchor="end" className="num" fontSize="11" fill="#5b5145">${Math.round(maxB * f)}</text>
+            <rect x={pad.l} y={y(maxB * f) - 0.5} width={W - pad.l - pad.r} height={1} fill="#111110" opacity={0.05} />
+            <text x={pad.l - 8} y={y(maxB * f) + 4} textAnchor="end" className="num" fontSize="11" fill="#4a4a45">${Math.round(maxB * f)}</text>
           </g>
         ))}
         {[500, 1000, 1500, 2000, 2500].map((k) => (
-          <text key={k} x={x(k)} y={H - 12} textAnchor="middle" className="num" fontSize="11" fill="#5b5145">{k.toLocaleString("en-US")}</text>
+          <text key={k} x={x(k)} y={H - 12} textAnchor="middle" className="num" fontSize="11" fill="#4a4a45">{k.toLocaleString("en-US")}</text>
         ))}
         {cliffs.map((c) => (
           <g key={c.kwh}>
@@ -52,16 +52,16 @@ export function CliffChart({ pricing, kwh, lang = "en" }: { pricing: PlanPricing
             <text x={x(c.kwh)} y={pad.t + 12} textAnchor="middle" fontSize="11" fontWeight="700" fill="#d6402b">{es ? "salto" : "cliff"}</text>
           </g>
         ))}
-        <path d={d} fill="none" stroke="#1b1611" strokeWidth={2.5} strokeLinejoin="round" />
-        <line x1={x(h)} x2={x(h)} y1={pad.t} y2={H - pad.b} stroke="#2f5fd0" strokeWidth={1.5} strokeDasharray="4 4" />
-        <circle cx={x(h)} cy={y(hb)} r={5} fill="#ffcf2e" stroke="#1b1611" strokeWidth={2} />
+        <path d={d} fill="none" stroke="#111110" strokeWidth={2.5} strokeLinejoin="round" />
+        <line x1={x(h)} x2={x(h)} y1={pad.t} y2={H - pad.b} stroke="#111110" strokeWidth={1.5} strokeDasharray="4 4" />
+        <circle cx={x(h)} cy={y(hb)} r={5} fill="#ffe500" stroke="#111110" strokeWidth={2} />
       </svg>
       <figcaption className="mt-2 text-sm text-ink-2">
         {es
           ? <>Con <b className="num text-ink">{h.toLocaleString("en-US")} kWh</b> este plan cobra <b className="num text-ink">${hb.toFixed(2)}</b> antes de impuestos.</>
           : <>At <b className="num text-ink">{h.toLocaleString("en-US")} kWh</b> this plan bills <b className="num text-ink">${hb.toFixed(2)}</b> before taxes.</>}
         {cliffs.map((c) => (
-          <span key={c.kwh} className="block text-over">
+          <span key={c.kwh} className="block text-loss">
             {es
               ? <>Usa {(c.kwh - 1).toLocaleString("en-US")} kWh en vez de {c.kwh.toLocaleString("en-US")} y la factura {c.below > c.at ? "sube" : "baja"} de</>
               : <>Use {(c.kwh - 1).toLocaleString("en-US")} kWh instead of {c.kwh.toLocaleString("en-US")} and the bill goes {c.below > c.at ? "up" : "down"} from</>}

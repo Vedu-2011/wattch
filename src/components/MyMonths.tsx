@@ -27,7 +27,7 @@ export function MyMonths({ start, active, onUse, onClear, lang = "en" }: { start
     return (
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => { setVals(start.map(String)); setOpen(true); }}
-          className="rounded-full bg-paper px-4 py-2 text-sm font-semibold hover:bg-volt-2 focus-visible:outline-2 focus-visible:outline-volt">
+          className="rounded-full bg-tint px-4 py-2 text-sm font-semibold hover:bg-marker-2 focus-visible:outline-2 focus-visible:outline-marker">
           {active ? t.edit : t.use}
         </button>
         {active && <button type="button" onClick={onClear} className="text-sm font-medium underline underline-offset-4">{t.back}</button>}
@@ -35,7 +35,7 @@ export function MyMonths({ start, active, onUse, onClear, lang = "en" }: { start
     );
   }
   return (
-    <div className="rounded-2xl bg-paper p-4">
+    <div className="rounded-2xl bg-tint p-4">
       <p className="text-sm font-semibold">{t.title}</p>
       <p className="text-xs text-ink-2">{t.hint}</p>
       <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">
@@ -44,16 +44,16 @@ export function MyMonths({ start, active, onUse, onClear, lang = "en" }: { start
             {m}
             <input inputMode="numeric" value={vals[i]} aria-label={t.kwh(m)}
               onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? e.target.value.replace(/[^\d]/g, "") : x)))}
-              className="num mt-1 block w-full rounded-lg bg-card px-2 py-1.5 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-volt" />
+              className="num mt-1 block w-full rounded-lg bg-paper px-2 py-1.5 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-marker" />
           </label>
         ))}
       </div>
       <label className="mt-3 block text-xs font-medium text-ink-2">
         {t.paste}
         <textarea value={paste} onChange={(e) => setPaste(e.target.value)} rows={2} placeholder="820 700 760 880 1250 1560 1700 1850 1400 1100 780 760"
-          className="num mt-1 block w-full rounded-lg bg-card px-2 py-1.5 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-volt" />
+          className="num mt-1 block w-full rounded-lg bg-paper px-2 py-1.5 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-marker" />
       </label>
-      {err && <p role="alert" className="mt-2 rounded-xl bg-over-2 px-3 py-2 text-sm text-over">{err}</p>}
+      {err && <p role="alert" className="mt-2 rounded-xl bg-loss-2 px-3 py-2 text-sm text-loss">{err}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" onClick={() => use(paste.trim() ? paste : vals.join(" "))} className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper">{t.go}</button>
         <button type="button" onClick={() => setOpen(false)} className="rounded-full px-4 py-2 text-sm font-medium">{t.close}</button>

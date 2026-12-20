@@ -22,13 +22,13 @@ export function TrapCarousel({ cards, lang = "en", area = "houston" }: { cards: 
   const c = cards[i];
   const body = w.carousel(`${c.sticker.toFixed(1)}¢`, `${c.real.toFixed(1)}¢`, `$${c.over.toLocaleString("en-US")}`);
   return (
-    <div className="mt-6 max-w-xl rounded-3xl bg-over-2 p-5 shadow-[var(--shadow-soft)]"
+    <div className="mt-6 max-w-xl rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)]"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-      <p className="text-xs font-bold uppercase tracking-wide text-over">{w.foundInFine} · {c.trap}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-loss">{w.foundInFine} · {c.trap}</p>
       <div key={c.id} className="fade-in" aria-live="polite">
         <p className="mt-2 text-lg font-bold leading-tight">{c.planName} <span className="text-sm font-semibold text-ink-2">· {tidy(c.provider)}</span></p>
         <p className="mt-1">
-          {body[0]}<b className="num">{body[1]}</b>{body[2]}<b className="num text-over">{body[3]}</b>{body[4]}<b className="num">{body[5]}</b>{body[6]}
+          {body[0]}<b className="num">{body[1]}</b>{body[2]}<b className="num text-loss">{body[3]}</b>{body[4]}<b className="num">{body[5]}</b>{body[6]}
         </p>
         {c.why && <p className="mt-1 text-sm text-ink-2">{c.why}</p>}
       </div>
@@ -39,7 +39,7 @@ export function TrapCarousel({ cards, lang = "en", area = "houston" }: { cards: 
             // 24px tap area around a small dot
             <button key={x.id} type="button" onClick={() => setI(j)} aria-label={w.exampleOf(j + 1, cards.length)} aria-current={j === i}
               className="flex h-6 min-w-6 items-center justify-center px-0.5">
-              <span className={`block h-2.5 rounded-full transition-all ${j === i ? "w-6 bg-over" : "w-2.5 bg-ink/20"}`} />
+              <span className={`block h-2.5 rounded-full transition-all ${j === i ? "w-6 bg-loss" : "w-2.5 bg-ink/20"}`} />
             </button>
           ))}
         </div>

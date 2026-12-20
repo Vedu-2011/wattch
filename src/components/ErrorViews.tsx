@@ -39,7 +39,7 @@ export function NotFoundView({ lang, area = "houston" }: { lang: "en" | "es"; ar
       <p className="mt-3 text-lg text-ink-2">{t.nfBody}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Link href={wall} className={`${btn} bg-ink text-paper`}>{t.every}</Link>
-        <Link href={home} className={`${btn} bg-card shadow-[var(--shadow-soft)]`}>{t.home}</Link>
+        <Link href={home} className={`${btn} bg-paper shadow-[var(--shadow-rule)]`}>{t.home}</Link>
       </div>
     </div>
   );
@@ -57,7 +57,7 @@ export function ErrorView({ reset }: { reset: () => void }) {
       <p className="mt-3 text-lg text-ink-2">{t.errBody}</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <button type="button" onClick={reset} className={`${btn} bg-ink text-paper`}>{t.retry}</button>
-        <Link href={lang === "es" ? "/es" : "/"} className={`${btn} bg-card shadow-[var(--shadow-soft)]`}>{t.home}</Link>
+        <Link href={lang === "es" ? "/es" : "/"} className={`${btn} bg-paper shadow-[var(--shadow-rule)]`}>{t.home}</Link>
       </div>
     </div>
   );

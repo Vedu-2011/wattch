@@ -37,25 +37,25 @@ export default async function Remind({ searchParams }: PageProps<"/remind">) {
       </div>
       <p className="mt-4 text-lg text-ink-2">{t.intro}</p>
 
-      <form action="/remind" method="get" className="mt-6 rounded-3xl bg-card p-5 shadow-[var(--shadow-lift)] sm:p-6">
+      <form action="/remind" method="get" className="mt-6 rounded-3xl bg-paper p-5 shadow-[var(--shadow-label)] sm:p-6">
         <label htmlFor="end" className="block text-base font-semibold">{t.q}</label>
         <p className="mt-1 text-sm text-ink-2">{t.hint}</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <input id="end" name="end" type="date" required defaultValue={raw ?? ""}
-            className="num min-w-0 flex-1 rounded-2xl bg-paper px-4 py-3 text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ink" />
+            className="num min-w-0 flex-1 rounded-2xl bg-tint px-4 py-3 text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ink" />
           {plan && <input type="hidden" name="plan" value={plan} />}
           {lang === "es" && <input type="hidden" name="lang" value="es" />}
-          <button className="rounded-2xl bg-volt px-5 py-3 text-base font-bold text-ink shadow-[var(--shadow-soft)] hover:brightness-95">{t.go}</button>
+          <button className="rounded-2xl bg-marker px-5 py-3 text-base font-bold text-ink shadow-[var(--shadow-rule)] hover:brightness-95">{t.go}</button>
         </div>
-        {problem && <p role="alert" className="mt-3 text-sm font-medium text-over">{problem}</p>}
+        {problem && <p role="alert" className="mt-3 text-sm font-medium text-loss">{problem}</p>}
       </form>
 
       {ok && (
-        <section className="pop mt-6 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-lift)] sm:p-6">
-          <p className="text-sm font-semibold text-volt">{t.ends(plan, dayText(end, lang))}</p>
+        <section className="pop mt-6 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-label)] sm:p-6">
+          <p className="text-sm font-semibold text-marker">{t.ends(plan, dayText(end, lang))}</p>
           <p className="display mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">{t.when(dayText(reminderDay(end, new Date()), lang, false))}</p>
           <p className="mt-2 text-paper/80">{t.how}</p>
-          <a href={file} download className="mt-4 inline-block rounded-full bg-volt px-5 py-2.5 font-bold text-ink">{t.add}</a>
+          <a href={file} download className="mt-4 inline-block rounded-full bg-marker px-5 py-2.5 font-bold text-ink">{t.add}</a>
         </section>
       )}
 

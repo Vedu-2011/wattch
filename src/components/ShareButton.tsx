@@ -29,12 +29,12 @@ export function ShareButton({ text, lang = "en", area = "houston" }: { text: str
   }
   return (
     <span className="inline-flex flex-wrap items-center gap-2">
-      <button type="button" onClick={share} className="rounded-full bg-paper px-5 py-2.5 font-bold text-ink">{w.shareMine}</button>
+      <button type="button" onClick={share} className="rounded-full bg-tint px-5 py-2.5 font-bold text-ink">{w.shareMine}</button>
       <button type="button" onClick={() => window.open(`/api/card?${resultQuery()}`, "_blank", "noopener")}
         className="rounded-full px-3 py-2.5 text-sm font-semibold text-paper/80 underline-offset-4 hover:underline">
         {w.shareCard}
       </button>
-      {msg && <span role="status" className="text-sm text-volt">{msg}</span>}
+      {msg && <span role="status" className="text-sm text-marker">{msg}</span>}
     </span>
   );
 }

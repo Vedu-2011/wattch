@@ -18,7 +18,7 @@ export function SkeletonView({ label, blocks, lang = "en" }: { label: string; bl
         <p className="display text-3xl font-extrabold sm:text-4xl">{label}</p>
       </div>
       <div className="mt-6 space-y-4">
-        {blocks.map((h, i) => <div key={i} className={`skeleton rounded-3xl bg-paper-2 ${h}`} />)}
+        {blocks.map((h, i) => <div key={i} className={`skeleton rounded-3xl bg-tint ${h}`} />)}
       </div>
     </div>
   );

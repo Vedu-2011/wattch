@@ -7,7 +7,7 @@ export type KapiPose = "default" | "reading" | "thinking" | "surprised" | "celeb
 
 export function Kapi({ className = "", reading = false, pose }: { className?: string; reading?: boolean; pose?: KapiPose }) {
   const p: KapiPose = pose ?? (reading ? "reading" : "default");
-  const ink = "#1b1611", brown = "#3b2614";
+  const ink = "#111110", brown = "#3b2614";
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
       <ellipse cx="32" cy="40" rx="22" ry="17" fill="#a8774a" />
@@ -56,24 +56,24 @@ export function Kapi({ className = "", reading = false, pose }: { className?: st
       {/* extras */}
       {p === "reading" && (
         <g>
-          <circle cx="48" cy="44" r="7" fill="#fff1b8" fillOpacity=".75" stroke={ink} strokeWidth="2.4" />
+          <circle cx="48" cy="44" r="7" fill="#fff3a0" fillOpacity=".75" stroke={ink} strokeWidth="2.4" />
           <path d="M53 49 l6 6" stroke={ink} strokeWidth="3" strokeLinecap="round" />
         </g>
       )}
       {p === "default" && (
-        <path d="M30 6 l-3 7 h4 l-2 6 l6 -9 h-4 l2 -4 z" fill="#ffcf2e" stroke={ink} strokeWidth="1.2" strokeLinejoin="round" />
+        <path d="M30 6 l-3 7 h4 l-2 6 l6 -9 h-4 l2 -4 z" fill="#ffe500" stroke={ink} strokeWidth="1.2" strokeLinejoin="round" />
       )}
       {p === "thinking" && (
         <g>
-          <circle cx="48" cy="14" r="1.3" fill="#fff1b8" stroke={ink} strokeWidth="0.9" />
-          <circle cx="51.5" cy="10.5" r="1.9" fill="#fff1b8" stroke={ink} strokeWidth="0.9" />
-          <circle cx="57" cy="6" r="5" fill="#fff1b8" stroke={ink} strokeWidth="1" />
+          <circle cx="48" cy="14" r="1.3" fill="#fff3a0" stroke={ink} strokeWidth="0.9" />
+          <circle cx="51.5" cy="10.5" r="1.9" fill="#fff3a0" stroke={ink} strokeWidth="0.9" />
+          <circle cx="57" cy="6" r="5" fill="#fff3a0" stroke={ink} strokeWidth="1" />
           <path d="M55.2 4.6 q1.8 -2 3.6 0 q0 1.4 -1.8 2 v1" stroke={ink} strokeWidth="1.2" fill="none" strokeLinecap="round" />
           <circle cx="57" cy="9.4" r="0.7" fill={ink} />
         </g>
       )}
       {p === "surprised" && (
-        <g stroke="#ffcf2e" strokeWidth="2.2" strokeLinecap="round">
+        <g stroke="#ffe500" strokeWidth="2.2" strokeLinecap="round">
           <path d="M11 9 l3 4" />
           <path d="M32 3 v5" />
           <path d="M53 9 l-3 4" />
@@ -81,10 +81,10 @@ export function Kapi({ className = "", reading = false, pose }: { className?: st
       )}
       {p === "celebrating" && (
         <g>
-          <path d="M9 12 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#ffcf2e" stroke={ink} strokeWidth=".8" strokeLinejoin="round" />
-          <path d="M55 8 l1.2 2.6 2.8 .4 -2 1.9 .5 2.8 -2.5 -1.3 -2.5 1.3 .5 -2.8 -2 -1.9 2.8 -.4 z" fill="#ffcf2e" stroke={ink} strokeWidth=".8" strokeLinejoin="round" />
-          <circle cx="32" cy="6" r="1.6" fill="#136b44" />
-          <rect x="46" y="20" width="3" height="3" rx=".6" transform="rotate(20 47.5 21.5)" fill="#b3301d" />
+          <path d="M9 12 l1.6 3.4 3.6 .5 -2.6 2.5 .6 3.6 -3.2 -1.7 -3.2 1.7 .6 -3.6 -2.6 -2.5 3.6 -.5 z" fill="#ffe500" stroke={ink} strokeWidth=".8" strokeLinejoin="round" />
+          <path d="M55 8 l1.2 2.6 2.8 .4 -2 1.9 .5 2.8 -2.5 -1.3 -2.5 1.3 .5 -2.8 -2 -1.9 2.8 -.4 z" fill="#ffe500" stroke={ink} strokeWidth=".8" strokeLinejoin="round" />
+          <circle cx="32" cy="6" r="1.6" fill="#0d6e45" />
+          <rect x="46" y="20" width="3" height="3" rx=".6" transform="rotate(20 47.5 21.5)" fill="#c42612" />
           <rect x="13" y="24" width="3" height="3" rx=".6" transform="rotate(-20 14.5 25.5)" fill="#2f5fd0" />
         </g>
       )}

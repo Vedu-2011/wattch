@@ -48,15 +48,15 @@ export function LiveCheck({ id, lang = "en" }: { id: string; lang?: Lang }) {
         type="button"
         onClick={run}
         disabled={state === "busy"}
-        className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-volt disabled:opacity-60"
+        className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marker disabled:opacity-60"
       >
         {state === "busy" ? t.busy : t.go}
       </button>
       <div aria-live="polite" className="mt-2 text-sm [&>span]:block [&>span]:rounded-2xl [&>span]:px-3 [&>span]:py-2">
-        {res && res.ok && res.same && <span className="rounded-xl bg-good-2 px-2 py-1">{t.same(timeAgo(res.readAt, undefined, lang), (res.ms / 1000).toFixed(1))}</span>}
-        {res && res.ok && !res.same && res.pricesSame && <span className="rounded-xl bg-good-2 px-2 py-1">{res.fileKnown === false ? t.samePrices : t.newFile}</span>}
-        {res && res.ok && !res.same && !res.pricesSame && <span className="rounded-xl bg-volt-2 px-2 py-1">{t.changed(timeAgo(res.readAt, undefined, lang))}</span>}
-        {res && !res.ok && <span className="rounded-xl bg-volt-2 px-2 py-1">{t.failed(res.message)}</span>}
+        {res && res.ok && res.same && <span className="rounded-xl bg-ok-2 px-2 py-1">{t.same(timeAgo(res.readAt, undefined, lang), (res.ms / 1000).toFixed(1))}</span>}
+        {res && res.ok && !res.same && res.pricesSame && <span className="rounded-xl bg-ok-2 px-2 py-1">{res.fileKnown === false ? t.samePrices : t.newFile}</span>}
+        {res && res.ok && !res.same && !res.pricesSame && <span className="rounded-xl bg-marker-2 px-2 py-1">{t.changed(timeAgo(res.readAt, undefined, lang))}</span>}
+        {res && !res.ok && <span className="rounded-xl bg-marker-2 px-2 py-1">{t.failed(res.message)}</span>}
       </div>
     </div>
   );

@@ -21,7 +21,7 @@ export function ShareLink({ title, lang = "en" }: { title: string; lang?: Lang }
   return (
     <>
       {/* the button itself says "Link copied" for a moment, so nothing new squeezes the row on small phones */}
-      <button type="button" onClick={share} className="whitespace-nowrap rounded-full bg-paper-2 px-3 py-1.5 text-sm font-medium hover:bg-volt-2">
+      <button type="button" onClick={share} className="whitespace-nowrap rounded-full bg-tint px-3 py-1.5 text-sm font-medium hover:bg-marker-2">
         {msg ?? (lang === "es" ? "Compartir" : "Share")}
       </button>
       <span role="status" className="sr-only">{msg ?? ""}</span>
