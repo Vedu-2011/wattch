@@ -29,3 +29,16 @@ npx tsx scripts/delisted.ts      # rebuild delisted.json after the new snapshot
 npx tsx scripts/headline.ts
 ```
 Then steps 3–7 of the job (headline, docs, gate, push).
+
+---
+## Dec 19 2026 ~9 PM PT — full refresh attempt (step 2): BLOCKED, $0 spent
+Ran `npx tsx --env-file=.env.local scripts/refresh.ts --area all --apply` and stopped it after ~30 labels.
+- Claude reader: every call returned `401 authentication_error: invalid x-api-key` (15 of the first ~31 labels). The key in
+  this worktree's .env.local (only line: ANTHROPIC_API_KEY) is rejected by Anthropic: wrong, revoked or expired.
+- Anakin.io fetcher: "Out of Anakin.io reads for now" (12) and HTTP 429 (4). No ANAKIN key is in .env.local either;
+  the Anakin credits look used up or rate-limited.
+- Nothing was written: data/plans.json, plans-dallas.json and delisted.json are unchanged (verified with git status).
+  The few data/text/*.txt files the run touched were restored with `git restore`.
+- Nov 16 snapshot copied (not moved) to data/archive/2026-11-16/ (plans.json, plans-dallas.json, delisted.json; 680 KB), untracked.
+- Paid spend: $0.00 (no successful Claude call).
+To unblock: a working ANTHROPIC_API_KEY in .env.local AND Anakin credits/key (ask Vedhanth to check both dashboards), then re-queue job 010 from step 2.
