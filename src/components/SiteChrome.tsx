@@ -13,8 +13,8 @@ export function useUiLang(): L {
 }
 
 export const NAV = {
-  en: { skip: "Skip to the content", traps: "Traps", howShort: "How", how: "How it works", sources: "Sources" },
-  es: { skip: "Saltar al contenido", traps: "Trampas", howShort: "Cómo", how: "Cómo funciona", sources: "Fuentes" },
+  en: { skip: "Skip to the content", traps: "Traps", howShort: "How", how: "How it works", sources: "Sources", ext: "Chrome" },
+  es: { skip: "Saltar al contenido", traps: "Trampas", howShort: "Cómo", how: "Cómo funciona", sources: "Fuentes", ext: "Chrome" },
 } as const;
 
 const item = "rounded-sm px-1.5 py-1.5 hover:bg-tint sm:px-3";
@@ -27,6 +27,7 @@ export function NavView({ lang }: { lang: L }) {
       <Link className={item} href={lang === "es" ? "/traps?lang=es" : "/traps"}>{t.traps}</Link>
       <Link className={item} href={lang === "es" ? "/how?lang=es" : "/how"}><span className="sm:hidden">{t.howShort}</span><span className="hidden sm:inline">{t.how}</span></Link>
       <Link className={item} href={lang === "es" ? "/sources?lang=es" : "/sources"}>{t.sources}</Link>
+      <Link className={item} href={lang === "es" ? "/extension?lang=es" : "/extension"}>{t.ext}</Link>
     </nav>
   );
 }

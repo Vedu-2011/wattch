@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     entry("/", built, 1), entry("/wall?kwh=1100", built, 0.9), entry("/wall?kwh=1100&area=dallas", areaInfo("dallas").builtAt, 0.9),
     entry("/traps", built, 0.7), entry("/traps?area=dallas", built, 0.6), entry("/how", built, 0.6),
-    entry("/sources", built, 0.4), entry("/remind", built, 0.5),
+    entry("/sources", built, 0.4), entry("/remind", built, 0.5), entry("/extension", built, 0.6),
   ];
   const plans = (["houston", "dallas"] as const).flatMap((area) =>
     clientPlans(area).map((p) => entry(area === "dallas" ? `/plan/${p.id}?area=dallas` : `/plan/${p.id}`, areaInfo(area).builtAt, 0.5)),

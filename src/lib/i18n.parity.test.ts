@@ -22,6 +22,7 @@ import { QUESTION_WORDS } from "@/lib/questions";
 import { REMIND_WORDS } from "@/lib/remindWords";
 import { SWITCH_WORDS } from "@/lib/switchWords";
 import { KIT_ICS_WORDS } from "@/lib/switchKit";
+import { EXT_WORDS } from "@/lib/extWords";
 
 /** Each table's shape: key → "fn/<arity>" or "text" — so a missing key or a function with different arguments shows up. */
 const shape = (o: object) =>
@@ -29,7 +30,7 @@ const shape = (o: object) =>
 
 const TABLES: [string, { en: object; es: object }][] = [
   ["words()", WORDS], ["plan page", PLAN_WORDS], ["bill sentences", EXPLAIN_WORDS],
-  ["questions", QUESTION_WORDS], ["calendar file", ICS_WORDS], ["date errors", PROBLEMS], ["reminder page", REMIND_WORDS], ["switch kit", SWITCH_WORDS], ["switch kit calendar", KIT_ICS_WORDS],
+  ["questions", QUESTION_WORDS], ["calendar file", ICS_WORDS], ["date errors", PROBLEMS], ["reminder page", REMIND_WORDS], ["switch kit", SWITCH_WORDS], ["switch kit calendar", KIT_ICS_WORDS], ["extension page", EXT_WORDS],
   ["live re-check", LIVE_WORDS], ["share cards", CARD_WORDS], ["compare page", COMPARE_WORDS], ["trap guide page", TRAPS_WORDS], ["already on a plan", CURRENT_WORDS], ["my 12 months", MYMONTHS_WORDS], ["month errors", MONTHS_ERRORS], ["how it works", HOW_WORDS], ["sources", SOURCES_WORDS], ["404 + error", ERROR_WORDS], ["loading", LOADING_WORDS], ["header", NAV], ["footer", { en: { t: FOOT.en }, es: { t: FOOT.es } }],
 ];
 

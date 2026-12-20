@@ -1,0 +1,68 @@
+/** Words for /extension (install page for the Chrome extension). The extension itself is English only for now. */
+/** Size of public/wattch-extension.zip in KB (rounded). A test fails when it drifts after `node scripts/ext-zip.mjs`. */
+export const EXT_ZIP_KB = 26;
+
+export const EXT_WORDS = {
+  en: {
+    title: "Wattch for Chrome: true costs on Power to Choose",
+    desc: "A free Chrome extension that puts each plan's true monthly cost at your usage next to the sticker price on powertochoose.org, and flags usage traps.",
+    kicker: "Chrome extension",
+    h1: "Wattch on Power to Choose",
+    sub: "Shop where you already shop. On powertochoose.org, every plan gets its true monthly cost at your usage right under the sticker price, and plans with a usage trap get a red badge.",
+    download: "Download the extension (.zip)",
+    size: (kb: number) => `${kb} KB · works in Chrome, Edge and Brave`,
+    shot1: "Power to Choose with Wattch on: the plan with the lowest true cost is marked, and every plan shows what it really costs at 1,100 kWh.",
+    shot1Cap: "The lowest true cost on the page, marked for you.",
+    shot2: "A plan on Power to Choose with a red Usage trap badge: a minimum-use fee.",
+    shot2Cap: "A plan that charges a fee in low-use months gets a badge.",
+    stepsTitle: "Install it in a minute",
+    steps: [
+      "Download the zip above and unzip it. You get a folder called wattch-extension.",
+      "In Chrome, go to chrome://extensions and turn on Developer mode (top right).",
+      "Click Load unpacked and pick the wattch-extension folder.",
+      "Open powertochoose.org and enter your ZIP code. The Wattch boxes show up under each price.",
+      "Click the Wattch icon in the toolbar to set your own monthly kWh (it starts at 1,100).",
+    ],
+    storeNote: "It isn't in the Chrome Web Store yet, so Chrome installs it the developer way. The code is small and plain: no build step, nothing minified.",
+    honestTitle: "What it does and doesn't do",
+    honest: [
+      "Runs only on powertochoose.org. It asks for one permission: saving your kWh number.",
+      "Sends nothing anywhere. No tracking, no accounts, no code loaded from the internet. The plan data is inside the extension.",
+      "Uses the same bill math as this site, checked by a test on every plan.",
+    ],
+    stale: (date: string, enDate: string) => `Prices move. Wattch read the labels on ${date}. When the price on the page isn't the one Wattch read, the box says "New price since ${enDate}" and shows no old number.`,
+    noData: "Plans Wattch hasn't read yet say so too, instead of guessing.",
+    back: "See the true-cost ranking on this site",
+  },
+  es: {
+    title: "Wattch para Chrome: costos reales en Power to Choose",
+    desc: "Una extensión gratis de Chrome que pone el costo mensual real de cada plan, según tu consumo, junto al precio anunciado en powertochoose.org, y marca las trampas de consumo.",
+    kicker: "Extensión de Chrome",
+    h1: "Wattch en Power to Choose",
+    sub: "Compara donde ya comparas. En powertochoose.org, cada plan muestra su costo mensual real según tu consumo justo debajo del precio anunciado, y los planes con trampa de consumo llevan una etiqueta roja.",
+    download: "Descargar la extensión (.zip)",
+    size: (kb: number) => `${kb} KB · funciona en Chrome, Edge y Brave`,
+    shot1: "Power to Choose con Wattch: el plan con el costo real más bajo está marcado y cada plan muestra lo que de verdad cuesta con 1,100 kWh.",
+    shot1Cap: "El costo real más bajo de la página, marcado.",
+    shot2: "Un plan en Power to Choose con la etiqueta roja Usage trap: un cargo por consumo mínimo.",
+    shot2Cap: "Un plan que cobra un cargo en los meses de poco consumo lleva etiqueta.",
+    stepsTitle: "Instálala en un minuto",
+    steps: [
+      "Descarga el zip de arriba y descomprímelo. Te queda una carpeta llamada wattch-extension.",
+      "En Chrome, ve a chrome://extensions y activa el Modo de desarrollador (arriba a la derecha).",
+      "Haz clic en Cargar descomprimida y elige la carpeta wattch-extension.",
+      "Abre powertochoose.org y escribe tu código postal. Los recuadros de Wattch aparecen debajo de cada precio.",
+      "Haz clic en el ícono de Wattch para poner tus kWh al mes (empieza en 1,100).",
+    ],
+    storeNote: "Todavía no está en la Chrome Web Store, así que Chrome la instala como desarrollador. El código es corto y legible: sin compilar ni minificar.",
+    honestTitle: "Lo que hace y lo que no",
+    honest: [
+      "Solo funciona en powertochoose.org. Pide un solo permiso: guardar tu número de kWh.",
+      "No envía nada a ningún lado. Sin rastreo, sin cuentas, sin código cargado de internet. Los datos de los planes vienen dentro.",
+      "Usa las mismas cuentas que este sitio, revisadas por una prueba en cada plan.",
+    ],
+    stale: (date: string, enDate: string) => `Los precios cambian. Wattch leyó las etiquetas el ${date}. Si el precio de la página no es el que Wattch leyó, el recuadro dice "New price since ${enDate}" y no muestra el número viejo.`,
+    noData: "Los planes que Wattch aún no ha leído también lo dicen, en vez de adivinar.",
+    back: "Ver la clasificación por costo real en este sitio",
+  },
+} as const;
