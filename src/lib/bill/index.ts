@@ -6,10 +6,18 @@ const cents = (d: number) => Math.round(d * 100) / 100;
 /** key ties a bill line to the label numbers it was built from (see src/lib/finePrint.ts). */
 export type BillLine = { label: string; dollars: number; key: string };
 
-/** Energy charge in dollars for one month, using blocks or the time-of-use mix the EFL assumes. */
-export function energyDollars(p: PlanPricing, kwh: number): number {
+/**
+ * Optional bill settings. touShares: the real share of this month's kWh in each time-of-use period (same order as
+ * p.touPeriods), from the visitor's own meter file; without it the label's assumed split is used.
+ * touSharesByMonth: the same, for all 12 months of annualCost.
+ */
+export type BillOpts = { includeConditional?: boolean; touShares?: readonly number[] | null; touSharesByMonth?: readonly (readonly number[])[] | null };
+
+/** Energy charge in dollars for one month, using blocks or the time-of-use mix the EFL assumes (or the real mix, when given). */
+export function energyDollars(p: PlanPricing, kwh: number, touShares?: readonly number[] | null): number {
   if (p.touPeriods.length > 0) {
-    return p.touPeriods.reduce((s, t) => s + (kwh * t.share * t.cents) / 100, 0);
+    const real = touShares && touShares.length === p.touPeriods.length ? touShares : null;
+    return p.touPeriods.reduce((s, t, i) => s + (kwh * (real ? real[i] : t.share) * t.cents) / 100, 0);
   }
   const tiers = [...p.energyTiers].sort((a, b) => a.fromKwh - b.fromKwh);
   let total = 0;
@@ -23,10 +31,10 @@ export function energyDollars(p: PlanPricing, kwh: number): number {
 }
 
 /** Every line of one month's bill (before taxes), in the order a bill shows them. */
-export function billLines(p: PlanPricing, kwh: number, opts: { includeConditional?: boolean } = {}): BillLine[] {
+export function billLines(p: PlanPricing, kwh: number, opts: BillOpts = {}): BillLine[] {
   const includeConditional = opts.includeConditional ?? true;
   const lines: BillLine[] = [
-    { label: "Energy charge", dollars: energyDollars(p, kwh), key: "energy" },
+    { label: "Energy charge", dollars: energyDollars(p, kwh, opts.touShares), key: "energy" },
     { label: "Base charge", dollars: p.baseChargeDollars, key: "base" },
     { label: "Delivery per kWh", dollars: (kwh * p.tduCentsPerKwh) / 100, key: "tduKwh" },
     { label: "Delivery monthly fee", dollars: p.tduMonthlyDollars, key: "tduMonthly" },
@@ -40,7 +48,7 @@ export function billLines(p: PlanPricing, kwh: number, opts: { includeConditiona
   return lines;
 }
 
-export function monthlyBill(p: PlanPricing, kwh: number, opts: { includeConditional?: boolean } = {}): number {
+export function monthlyBill(p: PlanPricing, kwh: number, opts: BillOpts = {}): number {
   return cents(billLines(p, kwh, opts).reduce((s, l) => s + l.dollars, 0));
 }
 
@@ -65,8 +73,9 @@ export function labelCheck(p: PlanPricing): { ok: boolean; rows: CheckRow[] } {
   return { ok: rows.every((r) => r.ok), rows };
 }
 
-export function annualCost(p: PlanPricing, months: number[], opts: { includeConditional?: boolean } = {}): number {
-  return cents(months.reduce((s, kwh) => s + monthlyBill(p, kwh, opts), 0));
+export function annualCost(p: PlanPricing, months: number[], opts: BillOpts = {}): number {
+  const { touSharesByMonth, ...rest } = opts;
+  return cents(months.reduce((s, kwh, i) => s + monthlyBill(p, kwh, { ...rest, touShares: touSharesByMonth?.[i] ?? rest.touShares }), 0));
 }
 
 /** Places where using ONE less kWh makes the bill jump up by more than `minJump` dollars (bill-credit and minimum-usage traps). */
