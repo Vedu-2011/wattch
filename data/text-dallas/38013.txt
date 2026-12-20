@@ -1,11 +1,11 @@
 Electricity Price
 Average Price per kWh
 Average Monthly Use 500 kWh 1000 kWh 2000 kWh
-Average Price per kWh 13.5¢ 13.1¢ 12.9¢
+Average Price per kWh 13.2¢ 12.8¢ 12.6¢
 The average price shown is an example based on the average monthly kWh usage levels indicated. Your average
 price per kWh will depend on your usage and the following price components:
 Base Usage Charge $0 per billing cycle
-Usage Charge 5.8¢ per kWh
+Usage Charge 5.5¢ per kWh
 Oncor Delivery Charge $4.06 per billing cycle
 Oncor Delivery Charge 6.8673¢ per kWh
 The average price shown includes generation costs and an estimate of recurring regulated charges from the
@@ -44,9 +44,9 @@ Hours: Monday – Friday, 8:00 A.M. to 5:00 P.M. CST; closed Saturdays, Sundays 
 PUCT Certificate # 10271
 Ver. #:
 24_FIXED_TOUCHDOWN_ONCTXE_0MSF_150ETF-
-20261016
+20261214
 Electricity Facts Label
 Varsity Energy
 Oncor Service Area
 TOUCHDOWN 24
-October 16, 2026
+December 14, 2026

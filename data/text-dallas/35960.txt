@@ -2,21 +2,21 @@ Electricity Facts Label (EFL)
 Texans Choice Power, LLC
 Oncor Service Area
 Choose 12
-ISSUE DATE: 11/16/2026
+ISSUE DATE: 12/19/2026
 Electricity
 Price
 Average Monthly Use (Residential) 500 kWh 1000 kWh 2000 kWh
-Average Price per Kilowatt-hour (¢ per kWh) 13.4¢ 13.0¢ 12.8¢
+Average Price per Kilowatt-hour (¢ per kWh) 13.5¢ 13.1¢ 12.9¢
 Average Monthly Use (Small Commercial) 1500 kWh 2500 kWh 3500 kWh
 Non-Demand Meter Average Price per
-Kilowatt-hour (¢ per kWh) 11.5¢ 11.3¢ 11.3¢
+Kilowatt-hour (¢ per kWh) 11.6¢ 11.4¢ 11.4¢
 Demand Meter Average Price per Kilowatt-
-hour (¢ per kWh) 15.1¢ 13.5¢ 13.3¢
+hour (¢ per kWh) 15.2¢ 13.6¢ 13.4¢
 The average price examples shown above include your Transmission and Distribution Utility (TDU) delivery costs,
 which will be passed through to you in accordance with the rates charged by your TDU. The average price per kWh
 examples are based on the specified monthly kWh consumption amounts using a 30% load factor, if applicable. The price
 disclosure is an estimate. This estimated average price per kWh disclosure is an example and is calculated using:
-Energy Charge 5.69¢ ¢ per kWh
+Energy Charge 5.79¢ ¢ per kWh
 Base Charge $0.00 $ per bill month
 Minimum Usage Fee $0.00 $ per bill month if usage < 1000 kWh
 TDU Delivery Charge 6.86730¢ ¢ per kWh

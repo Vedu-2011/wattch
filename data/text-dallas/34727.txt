@@ -2,7 +2,7 @@ Electricity Facts Label
 Chariot Energy
 Oncor Service Area
 Bright Nights 12
-November 10, 2026
+December 15, 2026
 Electricity Price
 Average Price per kWh
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
@@ -48,12 +48,12 @@ CustomerCare@MyChariotEnergy.com
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
 PUCT Certificate # 10260 Ver. #: Bright Nights
-12_ONC_U_0625_995_15_11102026
+12_ONC_U_0625_995_15_12152026
 Electricity Facts Label
 Chariot Energy
 Oncor Service Area
 Bright Nights 12
-November 10, 2026
+December 15, 2026
 Disclosure Chart
 If the price can change, how will it change and
 by how much?
@@ -82,4 +82,4 @@ CustomerCare@MyChariotEnergy.com
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
 PUCT Certificate # 10260 Ver. #: Bright Nights
-12_ONC_U_0625_995_15_11102026
+12_ONC_U_0625_995_15_12152026

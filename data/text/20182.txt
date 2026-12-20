@@ -1,14 +1,14 @@
 ELECTRICITY FACTS LABEL (EFL)
 PTC 6 MONTH - PREPAID
-Centerpoint Energy Service Area effective as of October 04, 2026
+Centerpoint Energy Service Area effective as of December 01, 2026
 ELECTRICITY
 PRICE
 Average Monthly Use 500 Kwh 1000 Kwh 2000 Kwh
-Average Price per KWh 17.4 ¢ 16.9 ¢ 16.7 ¢
+Average Price per KWh 17.2 ¢ 16.8 ¢ 16.5 ¢
 This price disclosure is based on the following:
 Daily Charge $0.00 per day
-Energy Charge 9.9000¢ per kWh
-TDSP Delivery Charge 6.5333¢ per kWh; passed through based on daily usage.
+Energy Charge 9.7000¢ per kWh
+TDSP Delivery Charge 6.5611¢ per kWh; passed through based on daily usage.
 TDSP Monthly Charge $4.90 per month; prorated and passed through daily.
 OTHER KEY
 TERMS
@@ -24,7 +24,7 @@ Type of Product Fixed Price Product
 Contract Term 6
 Do I have a termination fee or any fees
 associated with terminating service?
-Yes - $49.00
+Yes - $
 Can my price change during contract Yes
 If my price can change, how will it
 change, and by how much?

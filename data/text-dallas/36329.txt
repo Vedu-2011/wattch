@@ -1,23 +1,25 @@
-Renewable Content for this product: 20.0%
-The statewide average for renewable content: 25.0%
 Electricity Facts Label - EFL
 Summer Energy LLC dba Pronto Power
 Electricity
 Price
 Terms
-Price Disclosure Average price per kWH (Based on 30 days usage) includes {Calc}
+Price Disclosure Average price per kWH (Based on 30 days usage) includes
 Utility Rate 500 1000 2000
-Daily Customer Fee (DCF) $0.39 cents per day
+Daily Customer Fee (DCF)
 Except for price changes allowed by law or regulatory action, this price is the price that will be applied on your
 first purchase. This Price may change without notice on subsequent purchases. Please review the historical
 price of this product available at www.powermepronto.com or by calling 1-888-234-1373
-Other Key
-(non-
-recurring)
-terms
-A $0.50 fee will be assessed for any billing period in which usage is less than 26 kWh. Account balances that
-fallbelow $0.00 at the time of billing, will be billed $0.01 higher per kWh until the account acquires a positive
-balance. See Terms of Service for complete explanation of fees.
+Oncor
+Bundle
+Recurring TDSP delivery charges are included in the bundled price. Non-recurring TDSP charges may apply when applicable.
+The average price for electric service above includes a bundle rate, daily customer fee , and all existing recurring charges
+for the first billing cycle. The average price does not include non-recurring utility charges, non- recurring fees as referenced
+below (Other Key Terms), or applicable taxes. Your actual price for a certain period will be shown on each Account Update and
+will be used to calculate your daily invoice amount based on your electric usage during the preceding day(s).
+Pronto Saver One
+($11.70 per 30 days)$0.39 per day
+$0.3920.0%
+The statewide average for renewable content: 25.0%
 Disclosure
 Chart
 Type of Product
@@ -44,18 +46,8 @@ Statewide average for Renewable Content
 Summer Energy LLC dba Pronto Power www.powermepronto.com
 PO Box 460485, Houston, TX 77056 Hours: M - F 8am to 7pm; Sat 8am - 5pm
 Toll Free 1-888-234-1373 service@powermepronto.com
-PUCT License # 10205 {Version}
-Oncor
-Bundle
-Recurring TDSP delivery charges are included in the bundled price. Non-recurring TDSP charges may apply when applicable.
-The average price for electric service above includes a bundle rate, daily customer fee $0.39¢, and all existing recurring charges
-for the first billing cycle. The average price does not include non-recurring utility charges, non- recurring fees as referenced
-below (Other Key Terms), or applicable taxes. Your actual price for a certain period will be shown on each Account Update and
-will be used to calculate your daily invoice amount based on your electric usage during the preceding day(s).
-16.75¢ 19.1¢ 17.9¢ 17.3¢
-Pronto Saver One
-Oncor 10/1/2026
 20%
 25%
 Variable Price Product
-($11.70 per 30 days)
+Renewable Content for this product:18.63¢ 21.0¢ 19.8¢ 19.2¢
+Oncor 11/16/2026

@@ -2,18 +2,18 @@ Electricity Facts Label
 Chariot Energy
 Centerpoint Service Area
 GridPlus 12
-November 13, 2026
+December 8, 2026
 Electricity Price
 Average Price per kWh
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
 Average price per kWh 19.9¢ 6.9¢ 12.9¢
 The above price disclosure is based on the following price components:
-Chariot Energy Energy Charge 12.42¢ per kWh
+Chariot Energy Energy Charge 12.39¢ per kWh
 Chariot Energy Base Monthly Charge $0 per billing cycle
 Chariot Energy Minimum Usage Charge N/A per billing cycle
 Chariot Energy Residential Usage Credit $125 per billing cycle when usage >=1000 kWh
 Centerpoint Delivery Charges $4.9 per billing cycle
-Centerpoint Delivery Charges 6.5333¢ per kWh
+Centerpoint Delivery Charges 6.5611¢ per kWh
 The average prices disclosure is an example based on average monthly kWh usages indicated above. The actual price you pay
 will vary based on your actual usage and is calculated based on the amounts defined in the table above. The average prices
 shown above reflect all recurrings charges, excluding state and local sales taxes. Some areas subject to a Centerpoint
@@ -47,12 +47,12 @@ www.chariotenergy.com, CustomerCare@MyChariotEnergy.com
 1-855-524-2746
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
-PUCT Certificate # 10260 Ver. #: GridPlus 12_CNP_Fixed _UC_1242_0_15_11132026
+PUCT Certificate # 10260 Ver. #: GridPlus 12_CNP_Fixed _UC_1239_0_15_12082026
 Electricity Facts Label
 Chariot Energy
 Centerpoint Service Area
 GridPlus 12
-November 13, 2026
+December 8, 2026
 Disclosure Chart
 Is this a pre-pay or pay in advance product? No
 Does Chariot Energy purchase excess
@@ -65,4 +65,4 @@ www.chariotenergy.com, CustomerCare@MyChariotEnergy.com
 1-855-524-2746
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
-PUCT Certificate # 10260 Ver. #: GridPlus 12_CNP_Fixed _UC_1242_0_15_11132026
+PUCT Certificate # 10260 Ver. #: GridPlus 12_CNP_Fixed _UC_1239_0_15_12082026

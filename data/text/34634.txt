@@ -1,7 +1,7 @@
 lectricit Fact Lael (FL)
 A TXA – FIXD PRIC - MARTR CUR
 CNTRPOINT NRGY
-11/16/2026
+12/19/2026
 lectricit
 Price
 Average Monthl Ue 500 kWh 1000 kWh 2000 kWh
@@ -10,7 +10,7 @@ Thi price dicloure for electric ervice i an example that i cal
 component:
 ae Charge $0.00 per illing ccle
 nerg Charge $0.0729 per kWh
-TDU Deliver Charge $0.065333 per kWh
+TDU Deliver Charge $0.065611 per kWh
 TDU Deliver Charge $4.90 per illing ccle
 Thi price dicloure i an example aed on average price. Your actual average price for electric ervice ill
 var according to our uage. The price ou pa each month ill conit of the ae Charge, nerg
@@ -55,4 +55,4 @@ A Texa (PUC Certification Numer 10335)
 PO ox 7780, pring, TX 77387-7780
 Toll-free (844) 335-1713 8 AM - 7 PM Central Monda - Frida
 mail: care@aetexaco.com http://.aetexaco.com/
-FL Verion 2802789-2835453-1281548-1898899-R-3747
+FL Verion 2802789-3443464-1281548-1898899-R-3747

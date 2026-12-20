@@ -1,17 +1,17 @@
-D1F00204182410A
+D1F00200275943A
 Electricity Facts Label (EFL)
 Direct Energy®
 Auto Pay Texas 13
 Oncor Electric Delivery service area
-Date: 10/04/2026
+Date: 11/13/2026
 Electricity
 price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 16.0¢ 15.1¢ 14.6¢
+Average price per kWh: 14.5¢ 13.6¢ 13.1¢
 Your actual average price for electricity may vary according to your exact monthly usage. This price
 disclosure is an example of the total average price for electric service reflecting all Oncor Electric
 Delivery's recurring charges and is based on the following:
-Energy Charge: 7.3321¢ per kWh
+Energy Charge: 5.8321¢ per kWh
 Base Charge: $4.95 per month
 Oncor Electric Delivery Delivery Charges: $4.06 per month and 6.8673¢ per kWh
 Oncor Electric Delivery Charges include all recurring charges from Oncor Electric Delivery passed
@@ -55,7 +55,7 @@ Other fees include Autopay Breakage Fee: $5.00 per billing
 cycle if automatic payment is not successful or customer
 opts out of autopayment.
 Is this a pre-pay or pay in advance product? No
-D1F00204182410A
+D1F00200275943A
 Does REP purchase excess distributed
 renewable generation?
 Yes; customers enrolled on a renewable energy sell back

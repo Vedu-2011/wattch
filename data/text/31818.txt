@@ -1,14 +1,14 @@
 ELECTRICITY FACTS LABEL (EFL)
 PTC 12 MONTH - POSTPAID
-Centerpoint Energy Service Area effective as of October 04, 2026
+Centerpoint Energy Service Area effective as of December 01, 2026
 ELECTRICITY
 PRICE
 Average Monthly Use 500 Kwh 1000 Kwh 2000 Kwh
-Average Price per KWh 15.2 ¢ 14.7 ¢ 14.5 ¢
+Average Price per KWh 15.2 ¢ 14.8 ¢ 14.5 ¢
 This price disclosure is based on the following:
 Monthly Charge $0.00 per month
 Energy Charge 7.7000¢ per kWh
-TDSP Delivery Charge 6.5333¢ per kWh
+TDSP Delivery Charge 6.5611¢ per kWh
 TDSP Monthly Charge $4.90 per month
 OTHER KEY
 TERMS

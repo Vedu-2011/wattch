@@ -54,6 +54,6 @@ Electricity Facts Label (EFL)
 Ranchero Power
 P: 1.888.204.3202 8am-6pm (CST)
 E: Hello@RancheroPower.com
-O: RancheroPower.comRanchero Fixed Prime 4801-Oct-202601-Oct-202615.314.313.9Centerpoint0.0683124.9548 Months.NoSome customers may be subject to other non-recurring charges that are not included in the total average
+O: RancheroPower.comRanchero Fixed Prime - 4817-Nov-202617-Nov-202616.615.615.1Centerpoint0.0805614.9548 Months.No. $0Some customers may be subject to other non-recurring charges that are not included in the total average
 price for electric service. The customer can determine the price and applicability of all non-recurring
-charges by visiting our full Terms of Service (TOS).1001202677Fixed Rate - Unbundled
+charges by visiting our full Terms of Service (TOS).1117202613Fixed Rate - Unbundled

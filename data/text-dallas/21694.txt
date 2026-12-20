@@ -2,13 +2,13 @@ Electricity Facts Label
 Chariot Energy
 Oncor Service Area
 Chariot Choice 24
-November 2, 2026
+December 11, 2026
 Electricity Price
 Average Price per kWh
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average price per kWh 13.4¢ 13.0¢ 12.8¢
+Average price per kWh 13.5¢ 13.1¢ 12.9¢
 The above price disclosure is based on the following price components:
-Chariot Energy Energy Charge 5.77¢ per kWh
+Chariot Energy Energy Charge 5.87¢ per kWh
 Chariot Energy Base Monthly Charge N/A per billing cycle
 Chariot Energy Minimum Usage Charge N/A per billing cycle
 Chariot Energy Residential Usage Credit N/A per billing cycle
@@ -49,12 +49,12 @@ www.chariotenergy.com, CustomerCare@MyChariotEnergy.com
 1-855-524-2746
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
-PUCT Certificate # 10260 Ver. #: Chariot Choice 24_ONC_Fixed_UB_0577_0_99_11022026
+PUCT Certificate # 10260 Ver. #: Chariot Choice 24_ONC_Fixed_UB_0587_0_99_12112026
 Electricity Facts Label
 Chariot Energy
 Oncor Service Area
 Chariot Choice 24
-November 2, 2026
+December 11, 2026
 Disclosure Chart
 Is this a pre-pay or pay in advance product? No
 Does Chariot Energy purchase excess
@@ -67,4 +67,4 @@ www.chariotenergy.com, CustomerCare@MyChariotEnergy.com
 1-855-524-2746
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
-PUCT Certificate # 10260 Ver. #: Chariot Choice 24_ONC_Fixed_UB_0577_0_99_11022026
+PUCT Certificate # 10260 Ver. #: Chariot Choice 24_ONC_Fixed_UB_0587_0_99_12112026

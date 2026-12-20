@@ -1,10 +1,10 @@
-ONCOR NEC CE RES-11012026
+ONCOR NEC CE RES-12012026
 Average Monthly Use 500kWh 1,000kWh 2,000kWh
-Average price per kWh 17¢ 15.8¢ 15.2¢
+Average price per kWh 16.4¢ 15.2¢ 14.6¢
 For POLR use: Minimum
 price per kilowatt-hour. Same as above Same as above Same as above
 Charge details Base Charge Per kWh Charge
-NEC Co-op Energy $7.50 7.78¢
+NEC Co-op Energy $7.50 7.18¢
 Delivery Costs - Oncor $4.06 6.8673¢
 Except for price changes allowed by law or regulatory action, this price is the price that will be applied during your first
 billing cycle; this price may change in subsequent months at the sole discretion of NEC Co-op Energy.
@@ -29,7 +29,7 @@ generation?
 Renewable Content
 The statewide average for
 renewable content is
-NEC Co-op Energy (REP# 10166X):ONCOR NEC CE RES-11012026
+NEC Co-op Energy (REP# 10166X):ONCOR NEC CE RES-12012026
 Physical address: 5017 Saratoga Blvd, Unit 135, Corpus Christi, TX 78413 Business Hours (M-F 8am-5pm CST)
 Mailing Address: 14353 Cooperative Avenue, Robstown, TX 78380-4600
 Phone: (855) 632-7348 Fax: (361) 387-2919 E-mail: help@neccoopenergy.com
@@ -63,22 +63,22 @@ Electricity Facts Label (EFL)
 NEC Co-op Energy (REP # 10166X)
 For Residential Service in the Oncor Delivery Area
 No Demand Meter
-11/01/26
+12/01/26
 Yes, please contact NEC Co-op Energy for full details regarding buyback parameters.
 A contract must be executed for us to buy your generation.
 As a not-for-profit provider, we adjust our rates periodically to directly reflect our cost of
 service. We are also committed to keep our rates reasonable and affordable for our
 customers.
 https://neccoopenergy.com/terms-of-service-residential/
-ONCOR NEC CE RES-11012026
+ONCOR NEC CE RES-12012026
 Promedie el Uso Mensual 500kWh 1,000kWh 2,000kWh
 El precio medio por kilovatio-
-hora 17¢ 15.8¢ 15.2¢
+hora 16.4¢ 15.2¢ 14.6¢
 Para usar de POLR:
 El precio mínimo por kilovatio-
 hora Mismo que arriba Mismo que arriba Mismo que arriba
 Detalles del cargo Cargo básico Carga por kWh
-NEC Co-op Energy $7.50 7.78¢
+NEC Co-op Energy $7.50 7.18¢
 Gastos de envío - Oncor $4.06 6.8673¢
 Menos cambios de precio permitidos por la ley o acción regulativa, este precio es el precio que será aplicado durante su
 primer ciclo que factura; este precio puede cambiar en meses subsiguientes en la única discreción de Nueces División
@@ -104,7 +104,7 @@ energía
 El promedio a todo el estado
 para el contenido renovable
 de energía es:
-NEC Co-op Energy (REP# 10166X):ONCOR NEC CE RES-11012026
+NEC Co-op Energy (REP# 10166X):ONCOR NEC CE RES-12012026
 Physical address: 5017 Saratoga Blvd, Unit 135, Corpus Christi, TX 78413 Horario comercial (L-V 8 a. m.-5 p. m. CST)
 Mailing Address: 14353 Cooperative Avenue, Robstown, TX 78380-4600
 Teléfono: (855) 632-7348 Fax: (361) 387-2919 Correo electrónico: help@neccoopenergy.com
@@ -121,7 +121,7 @@ NEC Co-op Energy (REP # 10166X)
 37.2%
 Para el Servicio Residencial en el Area de Entrega de Oncor
 No Demand Meter
-11/01/26
+12/01/26
 Precio de
 electricidad
 Gráfico de

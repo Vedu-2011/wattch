@@ -2,7 +2,7 @@ Type of Product Fixed Rate Product
 Contract Term 6 month(s)
 Do I have a termination fee or any fee
 associated with terminating service?
-$50.00 One time - Fee does not apply if you move to another location
+$50.00 Flat Fee - Fee does not apply if you move to another location
 and provide a forwarding address and, if required, reasonable evidence
 that you no longer occupy the location.
 Can my price change during the contract
@@ -28,10 +28,10 @@ Issue Date: November 3, 2026
 Oncor Service Area
 Electricity Price
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average Price ¢ per kWh 13.9 13.5 13.3
+Average Price ¢ per kWh 13.4 13.0 12.8
 This average price per kWh is an example of the total average price for electricity reflecting all Oncor's recurring
 charges at the usage levels indicated above and is based on the following price components:
-Energy Charge 6.2¢ per kWh
+Energy Charge 5.7¢ per kWh
 Base Fee $0 per bill month
 Oncor Charges $4.06 per bill month and 6.8673¢ per kWh
 The actual price you will pay will vary based on your actual usage. The average price per kWh above does not include
