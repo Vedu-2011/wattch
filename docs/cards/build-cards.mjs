@@ -46,7 +46,9 @@ const cards = {
   "card-09-phone": std(9, "The whole answer fits on a phone.", "Built at 375 px first. Every page also works in Spanish.", `<div class="shot" style="left:1010px;top:70px;width:410px;height:860px;border-radius:58px;border:12px solid #1b1611"><img src="${raw("phone")}" style="width:386px;left:0;top:0"></div>`),
   "card-10-action": wide(10, "Already on a plan? Wattch says switch or wait.", shot("current", [184, 505, 1072, 307], 1432, 84, 350)),
 };
-// card-07-switch-kit and card-08-extension are reserved: build them after branch act lands (no placeholder PNGs, so nothing unfinished can be uploaded).
+// Cards 07 + 08 come from the LIVE site (docs/gallery/live-dec20, shot Dec 20 after the release merge).
+cards["card-07-switch-kit"] = std(7, "Wattch ends with a switch, not just a number.", "\"Switch for me\" opens the provider's sign-up page and gives you a checklist, so you sign up for the plan you saw.", shot("switch-live", [354, 120, 734, 780], 640, 900, 90));
+cards["card-08-extension"] = std(8, "Wattch lives on the state's site too.", "A free Chrome extension puts each plan's true monthly cost under the sticker price on Power to Choose.", shot("extension-live", [290, 370, 860, 530], 860, 690));
 const only = process.argv[2]?.split(",");
 const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 const pg = await b.newPage({ viewport: { width: 1600, height: 1000 } });

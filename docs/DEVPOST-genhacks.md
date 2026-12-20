@@ -18,7 +18,7 @@ Wattch
 
 Recommended: option 1 (the 14-word version) — it has the number the judge feels.
 
-**New action (lands with branch act):** "Switch for me" builds your switch kit and the Power to Choose extension, so the answer ends with a switch, not just a number.
+**New action (live Dec 20):** "Switch for me" opens the provider's sign-up page with a checklist and a reminder file (the switch kit), and a free Chrome extension puts each plan's true monthly cost under the sticker price on powertochoose.org. The answer ends with a switch, not just a number.
 
 ## Opener (first paragraph of the write-up; options in docs/OPENER-OPTIONS.md)
 In February 2021, Akilah Scott-Amos of Spring, Texas, saw her daily Griddy statement go from $1.64 to $1,089.72 in nine days. I built Wattch because the real price of a Texas power plan is in the fine print, and today a typical Houston home pays about $381 ⟲ more a year on the plan the state site lists first.
@@ -34,6 +34,9 @@ In February 2021, Akilah Scott-Amos of Spring, Texas, saw her daily Griddy state
 3. Look at the big number: the plan the state site lists first (read Dec 19) costs **$381 ⟲ more a year** than the best plan.
 4. Click **Open the state site's #1 fine print**, hover the **$125 credit** line, and watch the number light up in the label text.
 5. Tap **Español** in the header to see the same page in Spanish.
+6. On the result, press **Switch for me** to see the switch kit: the provider's sign-up link and a check-before-you-submit list (https://getwattch.vercel.app/switch/37797 shows one).
+7. Open **https://getwattch.vercel.app/extension**, download the zip and load it in Chrome (Extensions → Developer mode → Load unpacked) to see Wattch's cost under each plan on powertochoose.org.
+8. On the home page, open **Using your real meter file** and drop in a Smart Meter Texas 15-minute CSV. It is read in your browser and nothing is uploaded. (I only tested it with synthetic files so far; no real Smart Meter Texas file yet.)
 Code: https://github.com/Vedu-2011/wattch
 
 ## The one result (first screen)
@@ -118,7 +121,7 @@ Wattch lee la letra pequeña de todos los planes de luz de Houston y calcula lo 
 - Live: https://getwattch.vercel.app · Code: https://github.com/Vedu-2011/wattch · Video: (add the YouTube link)
 
 ## Pictures inside this write-up (P4)
-After the opener: docs/gallery-cards/card-01-hook.png (the $381 hook). After "What it does": card-04-proof.png (hover the $125). After "How I built it": card-06-how.png (how it works). Before "Try it": card-09-phone.png. Slots card-07-switch-kit and card-08-extension are reserved until branch act lands. Details: docs/gallery-cards/README.md.
+After the opener: docs/gallery-cards/card-01-hook.png (the $381 hook). After "What it does": card-04-proof.png (hover the $125). After "How I built it": card-06-how.png (how it works). Before "Try it": card-09-phone.png. After "Try it": card-07-switch-kit.png (Switch for me) and card-08-extension.png (the Chrome extension), built Dec 20 from the live site. Details: docs/gallery-cards/README.md.
 
 ## Sources for the opener
 - FOX 7 Austin, Feb 22, 2021: https://www.fox7austin.com/news/i-need-help-texans-grapple-with-thousand-dollar-electric-bills ("Her daily statements started as $1.64 on February 10 and jumped to $1,089.72 by February 19, according to screenshots provided by Scott-Amos.") The story says nothing about Wattch; she has not endorsed it.

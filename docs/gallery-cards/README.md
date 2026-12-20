@@ -10,8 +10,8 @@ Built by `node docs/cards/build-cards.mjs [filter]` from live-look screenshots (
 | 4 | card-04-proof.png | hover a bill line, the fine print lights up | $125 credit |
 | 5 | card-05-check.png | the math check | from the app |
 | 6 | card-06-how.png | how it works | 141 of 172 passed, 4 did not add up, 27 would not open |
-| 7 | card-07-switch-kit | RESERVED, build after branch act lands | |
-| 8 | card-08-extension | RESERVED, build after branch act lands | |
+| 7 | card-07-switch-kit.png | Switch for me: sign-up link + checklist | plan 37797, $1,334 a year |
+| 8 | card-08-extension.png | Chrome extension on powertochoose.org | $111/mo vs $112/mo (Nov 16 read) |
 | 9 | card-09-phone.png | the whole answer fits on a phone | $1,712 vs $1,331 |
 | 10 | card-10-action.png | already on a plan? switch or wait | $150 exit fee, pays back in 5 months |
 | extra | card-extra-bars.png | bonus | |
