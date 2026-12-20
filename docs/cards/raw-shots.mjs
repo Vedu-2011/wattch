@@ -1,0 +1,35 @@
+// Takes the raw screens the cards are built from. App on :3012 (npx next dev -p 3012). node docs/cards/raw-shots.mjs
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright-core";
+const out = fileURLToPath(new URL("./raw", import.meta.url));
+const B = "http://localhost:3012";
+const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const init = () => { document.addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = "nextjs-portal{display:none!important}"; document.head.appendChild(s); }); };
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }); await ctx.addInitScript(init);
+const pg = await ctx.newPage();
+const shot = (n) => pg.screenshot({ path: `${out}/${n}.png` });
+await pg.goto(B + "/"); await pg.waitForTimeout(2500); await shot("home");
+await pg.goto(B + "/wall?kwh=1100"); await pg.waitForTimeout(6000); await shot("wall");
+await pg.waitForTimeout(9000);
+const reveal = pg.locator("text=more a year").first();
+if (await reveal.count()) await reveal.scrollIntoViewIfNeeded();
+await pg.waitForTimeout(2500); await pg.evaluate(() => window.scrollBy(0, -120)); await pg.waitForTimeout(600); await shot("reveal");
+await pg.evaluate(() => window.scrollBy(0, 700)); await pg.waitForTimeout(800); await shot("reveal-2");
+await pg.evaluate(() => window.scrollBy(0, 700)); await pg.waitForTimeout(800); await shot("reveal-3");
+await pg.goto(B + "/plan/33633?kwh=1100"); await pg.waitForTimeout(2500);
+const credit = pg.locator("li", { hasText: "credit" }).first();
+const label = pg.locator("text=The fine print").first();
+if (await label.count()) { await label.scrollIntoViewIfNeeded(); await pg.evaluate(() => window.scrollBy(0, -380)); }
+if (await credit.count()) await credit.hover();
+await pg.waitForTimeout(700); await shot("proof");
+await pg.evaluate(() => window.scrollTo(0, 0)); await pg.waitForTimeout(500); await shot("plan-top");
+await pg.goto(B + "/how"); await pg.waitForTimeout(2500); await shot("how");
+await pg.goto(B + "/plan/33633?kwh=1100&lang=es"); await pg.waitForTimeout(2500); await shot("es");
+const ctx2 = await b.newContext({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2 }); await ctx2.addInitScript(init);
+const ph = await ctx2.newPage();
+await ph.goto(B + "/wall?kwh=1100"); await ph.waitForTimeout(16000);
+const r2 = ph.locator("text=more a year").first();
+if (await r2.count()) await r2.scrollIntoViewIfNeeded();
+await ph.waitForTimeout(2500); await ph.evaluate(() => window.scrollBy(0, -100)); await ph.waitForTimeout(600);
+await ph.screenshot({ path: `${out}/phone.png` });
+await b.close();

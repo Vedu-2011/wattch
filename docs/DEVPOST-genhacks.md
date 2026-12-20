@@ -118,7 +118,7 @@ Wattch lee la letra pequeña de todos los planes de luz de Houston y calcula lo 
 - Live: https://getwattch.vercel.app · Code: https://github.com/Vedu-2011/wattch · Video: (add the YouTube link)
 
 ## Pictures inside this write-up (P4)
-After the opener: card 1 (the $381 hook). After "What it does": card 3 (proof, hover the $125). After "How I built it": card 6 (how-it-works). Before "Try it": card 8 (phone). Files come from docs/GALLERY-genhacks.md.
+After the opener: docs/gallery-cards/card-01-hook.png (the $381 hook). After "What it does": card-04-proof.png (hover the $125). After "How I built it": card-06-how.png (how it works). Before "Try it": card-09-phone.png. Slots card-07-switch-kit and card-08-extension are reserved until branch act lands. Details: docs/gallery-cards/README.md.
 
 ## Sources for the opener
 - FOX 7 Austin, Feb 22, 2021: https://www.fox7austin.com/news/i-need-help-texans-grapple-with-thousand-dollar-electric-bills ("Her daily statements started as $1.64 on February 10 and jumped to $1,089.72 by February 19, according to screenshots provided by Scott-Amos.") The story says nothing about Wattch; she has not endorsed it.
