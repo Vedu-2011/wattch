@@ -1,0 +1,12 @@
+body { margin: 0; width: 300px; background: #e8e9e5; color: #111110; font: 14px/1.45 "Libre Franklin", "Helvetica Neue", Arial, sans-serif; }
+main { margin: 10px; padding: 14px; background: #ffffff; box-shadow: 0 1px 3px rgba(17, 17, 16, 0.12); }
+.brand { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+h1 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.sub, .hint, .fine { margin: 0 0 10px; color: #4a4a45; font-size: 13px; }
+.fine { font-size: 12px; margin: 10px 0 0; }
+label { display: block; font-weight: 700; margin-bottom: 4px; }
+.row { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; padding: 8px; font: inherit; font-size: 16px; border: 0; background: #f2f3ef; box-shadow: inset 0 -2px 0 #111110; color: #111110; }
+input:focus-visible, button:focus-visible { outline: 3px solid #111110; outline-offset: 2px; }
+button { padding: 8px 14px; font: inherit; font-weight: 800; border: 0; background: #ffe500; color: #111110; cursor: pointer; }
+.status { min-height: 1.2em; margin: 6px 0 0; font-size: 13px; }
