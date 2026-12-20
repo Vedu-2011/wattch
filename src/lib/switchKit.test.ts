@@ -42,6 +42,8 @@ describe("contractEnd", () => {
     expect(contractEnd(new Date("2026-12-20T18:00:00Z"), 12).toISOString().slice(0, 10)).toBe("2027-12-20");
     expect(contractEnd(new Date("2027-01-31T18:00:00Z"), 1).toISOString().slice(0, 10)).toBe("2027-02-28");
     expect(contractEnd(new Date("2026-12-20T18:00:00Z"), 0).toISOString().slice(0, 10)).toBe("2027-01-20");
+    // 9 PM in Texas on Dec 20 is already Dec 21 in UTC; the contract still starts on the Texas day
+    expect(contractEnd(new Date("2026-12-21T03:00:00Z"), 12).toISOString().slice(0, 10)).toBe("2027-12-20");
   });
 });
 

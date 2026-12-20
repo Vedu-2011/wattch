@@ -92,6 +92,12 @@
       cost.appendChild(el("span", "wattch-note", "true cost at " + kwh.toLocaleString("en-US") + " kWh · " + t.avgCents.toFixed(1) + "¢ real"));
       box.appendChild(cost);
       box.setAttribute("data-wattch-monthly", String(t.monthly));
+      // the site counts credits that need autopay or an add-on; say so, so the number isn't a surprise
+      var cond = plan.pricing.credits.filter(function (c) { return c.conditional; });
+      if (cond.length) {
+        var off = cond.reduce(function (s, c) { return s + c.dollars; }, 0);
+        box.appendChild(el("span", "wattch-note wattch-cond", "Counts a " + usd(off) + " credit that needs autopay or an add-on."));
+      }
     } else {
       box.classList.add("wattch-quiet");
       box.appendChild(el("span", "wattch-note", REASONS[plan.why] || REASONS.unchecked));

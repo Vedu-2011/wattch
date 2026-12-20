@@ -62,7 +62,7 @@ async function readBoxes(page) {
     const tr = i.closest("tr");
     const box = tr.querySelector(".wattch-box");
     return {
-      id: i.value, has: !!box, monthly: box?.getAttribute("data-wattch-monthly") ?? null, trap: !!box?.querySelector(".wattch-trap"),
+      id: i.value, has: !!box, monthly: box?.getAttribute("data-wattch-monthly") ?? null, trap: !!box?.querySelector(".wattch-trap"), cond: !!box?.querySelector(".wattch-cond"),
       text: box?.textContent ?? "", best: tr.classList.contains("wattch-best-row"),
     };
   }));
@@ -82,6 +82,9 @@ function compare(boxes, kwh) {
   const unknown = boxes.filter((b) => !w[b.id].known);
   check(unknown.every((b) => b.text.includes("Not read by Wattch yet")), `${kwh} kWh: the ${unknown.length} plans Wattch hasn't read say so, no made-up price`);
   const priced = boxes.filter((b) => b.monthly);
+  const needsCond = (b) => !!b.monthly && DATA.plans[b.id].pricing.credits.some((c) => c.conditional);
+  const condBad = boxes.filter((b) => b.cond !== needsCond(b));
+  check(condBad.length === 0, `${kwh} kWh: autopay/add-on credit note on exactly the ${boxes.filter(needsCond).length} priced plans that count one${condBad.length ? ` (bad: ${condBad.slice(0, 3).map((b) => b.id).join(",")})` : ""}`);
   const min = Math.min(...priced.map((b) => Number(b.monthly)));
   const best = boxes.filter((b) => b.best);
   check(best.length === 1 && Number(best[0].monthly) === min, `${kwh} kWh: one row marked lowest true cost ($${min}/mo, plan ${best[0]?.id})`);

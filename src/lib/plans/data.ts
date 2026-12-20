@@ -36,11 +36,11 @@ export function clientPlans(area: Area = "houston"): ClientPlan[] {
 
 /**
  * Each ranked plan's sign-up page (the provider's own enroll link from Power to Choose, always https), for the
- * result page's "Switch for me" button. Only rankable plans, so the wall's HTML stays small.
+ * result page's "Switch for me" button, plus its fine-print (EFL) link for the reminder file. Only rankable plans, so the wall's HTML stays small.
  */
-export function signupLinks(area: Area = "houston"): Record<string, string> {
+export function signupLinks(area: Area = "houston"): Record<string, { signup: string; efl: string }> {
   const ranked = new Set(rankable(clientPlans(area)).map((p) => p.id));
-  return Object.fromEntries(snaps[area].plans.filter((p) => ranked.has(p.meta.id)).map((p) => [p.meta.id, signupUrl(p.meta)]));
+  return Object.fromEntries(snaps[area].plans.filter((p) => ranked.has(p.meta.id)).map((p) => [p.meta.id, { signup: signupUrl(p.meta), efl: p.meta.eflUrl }]));
 }
 
 /** Which area a plan id belongs to (ids are Power to Choose's, unique across areas). */

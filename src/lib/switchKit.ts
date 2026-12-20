@@ -33,9 +33,17 @@ export const clipText = (p: KitPlan, lang: Lang = "en") =>
     ? `${p.planName} — ${p.provider} — ID del plan en Power to Choose: ${p.id}`
     : `${p.planName} — ${p.provider} — Power to Choose plan ID: ${p.id}`;
 
-/** The day a contract signed `now` would end: `months` calendar months later (clamped to the month's last day). */
+/** Today's calendar date in Texas (Central time), whatever the server's or browser's own time zone. */
+function texasDay(now: Date): { y: number; m: number; d: number } {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
+  const get = (t: string) => Number(parts.find((x) => x.type === t)?.value);
+  return { y: get("year"), m: get("month") - 1, d: get("day") };
+}
+
+/** The day a contract signed `now` (in Texas) would end: `months` calendar months later (clamped to the month's last day). */
 export function contractEnd(now: Date, months: number): Date {
-  const y = now.getUTCFullYear(), m = now.getUTCMonth() + Math.max(1, Math.round(months)), d = now.getUTCDate();
+  const t = texasDay(now);
+  const y = t.y, m = t.m + Math.max(1, Math.round(months)), d = t.d;
   const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
   return new Date(Date.UTC(y, m, Math.min(d, last)));
 }

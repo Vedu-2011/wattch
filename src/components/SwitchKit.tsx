@@ -33,14 +33,14 @@ async function copy(text: string): Promise<boolean> {
  * copies the plan name + ID, saves a "shop again" reminder, then shows the printable checklist.
  * Nothing is sent or signed: the person presses submit on the provider's page.
  */
-export function SwitchButton({ plan, pricing, signup, qs, lang = "en", className = "" }: { plan: KitPlan; pricing: PlanPricing; signup: string; qs: string; lang?: Lang; className?: string }) {
+export function SwitchButton({ plan, pricing, signup, eflUrl, qs, lang = "en", className = "" }: { plan: KitPlan; pricing: PlanPricing; signup: string; eflUrl?: string; qs: string; lang?: Lang; className?: string }) {
   const router = useRouter();
   const t = SWITCH_WORDS[lang];
   const go = () => {
-    // window.open must run first, inside the click, or the browser blocks the new tab
-    window.open(signup, "_blank", "noopener,noreferrer");
+    // start the copy while this tab still has focus, then open the tab (still inside the click, so it isn't blocked)
     const copying = copy(clipText(plan, lang));
-    saveIcs({ plan, pricing, lang });
+    window.open(signup, "_blank", "noopener,noreferrer");
+    saveIcs({ plan, pricing, lang, eflUrl });
     void copying.then((ok) => router.push(`/switch/${encodeURIComponent(plan.id)}?${qs}&kit=1&copied=${ok ? 1 : 0}`));
   };
   return (

@@ -1,7 +1,7 @@
 /*
  * Wattch bill math, plain JavaScript (no build step, no remote code).
  * A line-for-line copy of src/lib/bill (monthlyBill, annualCost) and src/lib/seasons (seasonalYear).
- * src/lib/extensionBill.test.ts checks it gives the same yearly cost as the site for every plan.
+ * src/lib/extensionData.test.ts checks it gives the same yearly cost as the site for every plan.
  */
 (function (root) {
   "use strict";
