@@ -42,12 +42,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-dvh flex flex-col bg-page text-ink">
         <Suspense fallback={<SkipView lang="en" />}><SkipLink /></Suspense>
-        <header className="no-print mx-auto w-full max-w-6xl px-4 pt-5 flex items-center justify-between gap-2 sm:px-5">
+        <header className="no-print mx-auto w-full max-w-6xl px-4 pt-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:px-5">
           <Link href="/" className="flex items-center gap-2" aria-label="Wattch">
             <Kapi className="h-8 w-8 max-[359px]:hidden sm:h-9 sm:w-9" />
             <span className="display text-xl font-extrabold sm:text-2xl">Wattch</span>
           </Link>
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1 max-[359px]:w-full max-[359px]:justify-between sm:gap-2">
             <span className="hidden md:block"><FreshBadge /></span>
             <Suspense fallback={null}><LangSwitch /></Suspense>
             <Suspense fallback={<NavView lang="en" />}><Nav /></Suspense>
