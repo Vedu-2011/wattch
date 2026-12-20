@@ -1,6 +1,6 @@
 "use client";
 import { texasTime } from "@/lib/when";
-import { PRICE_DRIFT } from "@/lib/priceDrift";
+import { priceDrift } from "@/lib/priceDrift";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Kapi } from "@/components/Kapi";
@@ -118,7 +118,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
           <div>
             <h1 className="display text-3xl font-extrabold sm:text-4xl">{done ? w.wallDone : w.wallReading}</h1>
             <p className="mt-1 max-w-2xl text-sm text-ink-2">{w.wallIntro(when)}</p>
-            <p className="mt-1 max-w-2xl text-xs text-ink-2">{PRICE_DRIFT[lang]}</p>
+            <p className="mt-1 max-w-2xl text-xs text-ink-2">{priceDrift(lang, area)}</p>
             {kwhNote && <p role="status" className="mt-2 max-w-2xl rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium">{w.kwhNote(kwhNote, initialKwh)}</p>}
           </div>
         </div>
