@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
+import { ExpertNotes } from "@/components/ExpertNotes";
 import { Kapi } from "@/components/Kapi";
+import { EXPERTS } from "@/lib/experts";
 import { Pipeline } from "@/components/Pipeline";
 import { HOW_WORDS } from "@/lib/howWords";
 import { asLang } from "@/lib/i18n";
@@ -25,18 +27,18 @@ export default async function How({ searchParams }: PageProps<"/how">) {
   const areas = ["houston", "dallas"] as const;
   return (
     <div lang={lang} className="mx-auto max-w-3xl px-5 pt-8">
-      <h1 className="display text-4xl font-extrabold">{t.h1}</h1>
+      <h1 className="display text-4xl sm:text-6xl">{t.h1}</h1>
       <p className="mt-2 text-lg text-ink-2">{t.motto}</p>
       <div className="mt-6 space-y-4">
         {areas.map((a) => (
           <Pipeline key={a} c={pipelineCounts(a)} city={AREAS[a].city} model={niceModel(areaInfo(a).model)} lang={lang} />
         ))}
       </div>
-      <ol className="mt-8 space-y-4">
+      <ol className="efl-bar-10 mt-10">
         {t.steps.map((s, i) => (
-          <li key={s.t} className="flex gap-4 rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
+          <li key={s.t} className={`flex gap-4 py-5 ${i ? "efl-rule" : ""}`}>
             <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-marker text-lg font-extrabold">{i + 1}</span>
-            <div><h2 className="text-lg font-bold">{s.t}</h2><p className="mt-1 text-ink-2">{s.d}</p></div>
+            <div><h2 className="display text-xl">{s.t}</h2><p className="mt-1 max-w-prose text-ink-2">{s.d}</p></div>
           </li>
         ))}
       </ol>
@@ -51,6 +53,7 @@ export default async function How({ searchParams }: PageProps<"/how">) {
           <p>{t.reader(areaInfo("houston").model)}</p>
         </div>
       </div>
+      <ExpertNotes experts={EXPERTS} lang={lang} />
     </div>
   );
 }
