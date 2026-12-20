@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CliffChart } from "@/components/CliffChart";
 import { Fresh } from "@/components/Fresh";
+import { PRICE_DRIFT } from "@/lib/priceDrift";
 import { HighlightScope, HoverKey, LabelText } from "@/components/Highlight";
 import { LiveCheck } from "@/components/LiveCheck";
 import { canRecheck } from "@/lib/plans/recheck";
@@ -141,6 +142,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
             </>}
             <a className="underline" href={rec.meta.eflUrl} target="_blank" rel="noreferrer">{t.original}</a>
           </p>
+          <p className="mt-2 text-xs text-ink-2">{PRICE_DRIFT[lang]}</p>
         </section>
         {p && (
           <section className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
