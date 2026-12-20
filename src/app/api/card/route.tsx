@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { CARD_WORDS as W } from "@/lib/cardWords";
 import { compareYear, notFirm } from "@/lib/compare";
 import { areaOf, clientPlans, planById } from "@/lib/plans/data";
+import { realTouShares } from "@/lib/meter";
 import { anyFilter, filterOpts, parseWallParams } from "@/lib/params";
 import { AREAS } from "@/lib/plans/ptc";
 import { reveal, standing, whyLine, yearFor } from "@/lib/rank";
@@ -13,9 +14,9 @@ const money = (n: number) => n.toLocaleString("en-US", { style: "currency", curr
 /** Share card for one result (1200×630). Every number is computed here by the same code as the page. */
 export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams;
-  const { kwh, seasons, months, filters, withConditional, area, lang } = parseWallParams((k) => sp.get(k));
+  const { kwh, seasons, months, meter, filters, withConditional, area, lang } = parseWallParams((k) => sp.get(k));
   const t = W[lang];
-  const opts = { seasons, months, area, includeConditional: withConditional, ...filterOpts(filters) };
+  const opts = { seasons, months, meter, area, includeConditional: withConditional, ...filterOpts(filters) };
   // ?plan=<id> (plan pages): that plan's real cost and rank, when it's ranked; otherwise the general card below
   const planId = sp.get("plan");
   const st = planId ? standing(clientPlans(area), planId, kwh, opts) : null;
@@ -24,7 +25,7 @@ export async function GET(req: Request) {
   const pa = planById(sp.get("a") ?? ""), pb = planById(sp.get("b") ?? "");
   if (!planId && pa?.pricing && pb?.pricing && !notFirm(pa) && !notFirm(pb) && areaOf(pa.meta.id) === areaOf(pb.meta.id)) {
     const ar = areaOf(pa.meta.id) ?? "houston";
-    const c = compareYear(pa.pricing, pb.pricing, months ?? yearFor(kwh, seasons, ar), { includeConditional: withConditional });
+    const c = compareYear(pa.pricing, pb.pricing, months ?? yearFor(kwh, seasons, ar), { includeConditional: withConditional, sharesA: realTouShares(pa.meta.id, pa.pricing, meter), sharesB: realTouShares(pb.meta.id, pb.pricing, meter) });
     return compareCard(c, pa.meta.planName, pb.meta.planName, t, `${months ? t.mine : t.perMonth(kwh.toLocaleString("en-US"))} · ${AREAS[ar].city}`);
   }
   if (st) return planCard(st, t, `${months ? t.mine : t.perMonth(kwh.toLocaleString("en-US"))} · ${AREAS[area].city}${anyFilter(filters) ? t.filtered : ""}`);

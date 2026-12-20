@@ -63,7 +63,7 @@ describe("priced on your real time of day (synthetic homes)", () => {
 
   it("Free Weekends: a home with little weekend use pays more than the 30% label split", () => {
     const fw = plan("10615").pricing!;
-    const home = profile((dow, h) => (dow === 0 || dow === 6 ? 0.3 : 1));
+    const home = profile((dow) => (dow === 0 || dow === 6 ? 0.3 : 1));
     const shares = realTouShares("10615", fw, home)!;
     expect(shares[0][1]).toBeLessThan(0.3);
     expect(annualCost(fw, home.months, { touSharesByMonth: shares })).toBeGreaterThan(annualCost(fw, home.months));

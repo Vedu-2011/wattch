@@ -35,7 +35,7 @@ export function MyMonths({ start, active, onUse, onClear, lang = "en" }: { start
     );
   }
   return (
-    <div className="rounded-2xl bg-tint p-4">
+    <div className="w-full rounded-2xl bg-tint p-4">
       <p className="text-sm font-semibold">{t.title}</p>
       <p className="text-xs text-ink-2">{t.hint}</p>
       <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-12">

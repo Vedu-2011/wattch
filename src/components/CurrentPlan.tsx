@@ -3,6 +3,7 @@ import { searchPlans } from "@/lib/search";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { annualCost } from "@/lib/bill";
+import { type MeterProfile, realTouShares } from "@/lib/meter";
 import type { ClientPlan, Ranked } from "@/lib/rank";
 import { switchLine, switchMath } from "@/lib/switching";
 import { CURRENT_WORDS } from "@/lib/wallToolsWords";
@@ -11,8 +12,8 @@ const money = (n: number) => n.toLocaleString("en-US", { style: "currency", curr
 const tidy = (s: string) => s.replace(/\b(LLC|INC|LP|L\.P\.|CO)\b\.?/gi, "").replace(/\(TX\)/gi, "").replace(/\s+/g, " ").trim();
 
 /** "Already on a plan?" Find yours, say how many months are left, and get a plain switch / wait answer. */
-export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs, mine = false, city = "Houston", lang = "en" }: {
-  plans: ClientPlan[]; best: Ranked; includeConditional: boolean; kwh: number; seasons: boolean; qs: string; mine?: boolean; city?: string; lang?: "en" | "es";
+export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs, mine = false, meter = null, city = "Houston", lang = "en" }: {
+  plans: ClientPlan[]; best: Ranked; includeConditional: boolean; kwh: number; seasons: boolean; qs: string; mine?: boolean; meter?: MeterProfile | null; city?: string; lang?: "en" | "es";
 }) {
   const t = CURRENT_WORDS[lang];
   const choices = useMemo(() => plans.filter((p) => p.status === "verified" && p.pricing), [plans]);
@@ -24,7 +25,7 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
   const cur = choices.find((p) => p.id === id) ?? null;
   // variable-rate and prepaid plans aren't ranked: their price can change, so a yearly number would be a guess
   const unsure = cur ? cur.prepaid || cur.rateType.toLowerCase() === "variable" : false;
-  const annual = cur && !unsure ? annualCost(cur.pricing!, best.months, { includeConditional }) : 0;
+  const annual = cur && !unsure ? annualCost(cur.pricing!, best.months, { includeConditional, touSharesByMonth: realTouShares(cur.id, cur.pricing!, meter) }) : 0;
   const m = cur && !unsure ? switchMath(annual, best.annual, cur.pricing!, left) : null;
   const f = cur?.pricing!.earlyTerminationFee;
 

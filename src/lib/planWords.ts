@@ -33,6 +33,9 @@ export const PLAN_WORDS = {
     perYr: "/yr",
     notFirm: (why: "variable" | "prepaid" | "unverified") => ({ variable: "This plan's price can change every month, so this yearly number uses the price on its label and is only a rough guide. That's why it isn't in the ranking.", prepaid: "Prepaid plans work differently, so this yearly number is only a rough guide. That's why it isn't in the ranking.", unverified: "This label didn't pass the price check, so this yearly number is only a rough guide. That's why it isn't in the ranking." })[why],
     mine: "Your own 12 months, as you typed them.",
+    meterMine: "Your own 12 months, from your meter file.",
+    meterReal: (what: string, real: number, label: number) => `Priced with your real meter data. Your ${what}: ${real}% (the label assumes ${label}%).`,
+    meterCant: "Priced with the label's own split. Your meter file is loaded, but this plan's fine print doesn't give hours Wattch can check, so it can't tell for this plan.",
     shaped: (k: string, city: string, dallas: boolean) =>
       `Averaging ${k} kWh, shaped like a real ${city} year (${dallas ? "most in summer, more in winter too, least in spring and fall" : "more in summer, less in winter and spring"}).`,
     flat: (k: string) => `${k} kWh every month.`,
@@ -89,6 +92,9 @@ export const PLAN_WORDS = {
     perYr: "/año",
     notFirm: (why: "variable" | "prepaid" | "unverified") => ({ variable: "El precio de este plan puede cambiar cada mes, así que este número anual usa el precio de su etiqueta y es solo una guía aproximada. Por eso no está en la lista.", prepaid: "Los planes prepagados funcionan distinto, así que este número anual es solo una guía aproximada. Por eso no está en la lista.", unverified: "Esta etiqueta no pasó la revisión de precios, así que este número anual es solo una guía aproximada. Por eso no está en la lista." })[why],
     mine: "Tus propios 12 meses, como los escribiste.",
+    meterMine: "Tus propios 12 meses, de tu archivo del medidor.",
+    meterReal: (what: string, real: number, label: number) => `Precio con los datos reales de tu medidor. Tu ${what}: ${real}% (la etiqueta supone ${label}%).`,
+    meterCant: "Precio con el reparto de la propia etiqueta. Tu archivo del medidor está cargado, pero la letra pequeña de este plan no da horas que Wattch pueda comprobar, así que no se puede saber para este plan.",
     shaped: (k: string, city: string, dallas: boolean) =>
       `Un promedio de ${k} kWh, repartido como un año real en ${city} (${dallas ? "más en verano, también más en invierno, menos en primavera y otoño" : "más en verano, menos en invierno y primavera"}).`,
     flat: (k: string) => `${k} kWh todos los meses.`,

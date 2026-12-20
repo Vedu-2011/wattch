@@ -108,3 +108,25 @@ agreed (7:05 and 9:04 AM PT), so they're ranked again → 12 Houston, 13 Dallas,
 move day to day. Gone plans: data/delisted.json. On that list Houston's
 lowest 1,000 kWh price is SimpleSaver 12 at 6.1¢ (Wattch read it at 6.5¢ on Nov 16), then Simple Saver 3 at 6.2¢;
 Dallas's lowest is still Simple Saver 3 at 6.2¢.
+
+## "Use my real meter data" — Smart Meter Texas (job 030, Dec 20 2026, Claude Code)
+Idea from Prof. Ross Baldick (UT Austin): import a home's real interval usage, so time-of-use and free-nights plans are
+priced with when the home really uses power.
+- How the file is downloaded (steps shown in the app): the official *Smart Meter Texas Residential User Guide* (32 pages),
+  https://www.smartmetertexas.com/commonapi/gethelpguide/help-guides/Smart_Meter_Texas_Residential_User_Guide.pdf — log in at
+  SmartMeterTexas.com; on the Dashboard pick a Report Type ("Energy Data 15 Min Interval", "Daily Meter Reads" or "Monthly
+  Billing Information"), set Start Date and End Date, click "Submit Update", then "Export My Report" for a CSV. Up to two
+  years of data are available. Read Dec 20 2026.
+- **What I could NOT confirm:** the exact column headers of that CSV. The portal is a JavaScript app that automated fetches
+  can't open, and neither the User Guide nor the 185-page Interface Guide prints the CSV's column names (the Interface Guide
+  covers only the API/JSON). So the parser does not claim SMT's layout. It reads a generic CSV: a column with "kWh" in its
+  name, plus either a date column and a start-time column, or one timestamp column. It refuses (with a plain message)
+  anything it can't be sure of: no kWh column (it never guesses units), a file with only an interval END time, times with a
+  time zone, negative or generation rows, more than 1% unreadable rows, fewer than 12 complete calendar months.
+  A real file from Vedhanth's or a teacher's home would settle this (see NEEDS-VEDHANTH.md).
+- Time-of-use hours: stored label data has no hours, so they live in `src/lib/meter/touHours.ts`, one entry per plan id with
+  the exact label sentence quoted; a test checks every quote appears in that plan's own label text in `data/text*`. A TOU
+  plan without a verified entry (e.g. Dallas TXU Free Nights 36601, whose check is "mismatch" and is never ranked) is priced
+  with the label's own split and shown as "can't tell for this plan".
+- Tests use small SYNTHETIC meter files (made-up homes, clearly named; `src/lib/meter/synthetic.ts`,
+  `scripts/make-synthetic-meter.ts`), never real customer data.

@@ -10,9 +10,10 @@ export function notFirm(r: PlanRecord): "variable" | "prepaid" | "unverified" | 
 }
 
 /** Two plans over the same 12 months: each month's bill, the yearly totals, and who wins which months. Code only. */
-export function compareYear(a: PlanPricing, b: PlanPricing, months: number[], opts: { includeConditional?: boolean } = {}) {
-  const rows = months.map((kwh) => {
-    const ba = monthlyBill(a, kwh, opts), bb = monthlyBill(b, kwh, opts);
+export function compareYear(a: PlanPricing, b: PlanPricing, months: number[], opts: { includeConditional?: boolean; sharesA?: readonly (readonly number[])[] | null; sharesB?: readonly (readonly number[])[] | null } = {}) {
+  const { sharesA, sharesB, ...bill } = opts;
+  const rows = months.map((kwh, i) => {
+    const ba = monthlyBill(a, kwh, { ...bill, touShares: sharesA?.[i] }), bb = monthlyBill(b, kwh, { ...bill, touShares: sharesB?.[i] });
     return { kwh, a: ba, b: bb, cheaper: ba < bb ? "a" : bb < ba ? "b" : "tie" } as const;
   });
   const total = (k: "a" | "b") => Math.round(rows.reduce((s, r) => s + r[k], 0) * 100) / 100;

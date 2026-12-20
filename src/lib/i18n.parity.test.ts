@@ -18,6 +18,7 @@ import { CURRENT_WORDS, MYMONTHS_WORDS } from "@/lib/wallToolsWords";
 import { TRAP_KINDS } from "@/lib/trapGuide";
 import { TRAPS_WORDS, TRAP_KINDS_ES } from "@/lib/trapsWords";
 import { PLAN_WORDS } from "@/lib/planWords";
+import { METER_WORDS } from "@/lib/meterWords";
 import { QUESTION_WORDS } from "@/lib/questions";
 import { REMIND_WORDS } from "@/lib/remindWords";
 import { SWITCH_WORDS } from "@/lib/switchWords";
@@ -31,7 +32,7 @@ const shape = (o: object) =>
 const TABLES: [string, { en: object; es: object }][] = [
   ["words()", WORDS], ["plan page", PLAN_WORDS], ["bill sentences", EXPLAIN_WORDS],
   ["questions", QUESTION_WORDS], ["calendar file", ICS_WORDS], ["date errors", PROBLEMS], ["reminder page", REMIND_WORDS], ["switch kit", SWITCH_WORDS], ["switch kit calendar", KIT_ICS_WORDS], ["extension page", EXT_WORDS],
-  ["live re-check", LIVE_WORDS], ["share cards", CARD_WORDS], ["compare page", COMPARE_WORDS], ["trap guide page", TRAPS_WORDS], ["already on a plan", CURRENT_WORDS], ["my 12 months", MYMONTHS_WORDS], ["month errors", MONTHS_ERRORS], ["how it works", HOW_WORDS], ["sources", SOURCES_WORDS], ["404 + error", ERROR_WORDS], ["loading", LOADING_WORDS], ["header", NAV], ["footer", { en: { t: FOOT.en }, es: { t: FOOT.es } }],
+  ["live re-check", LIVE_WORDS], ["share cards", CARD_WORDS], ["compare page", COMPARE_WORDS], ["trap guide page", TRAPS_WORDS], ["already on a plan", CURRENT_WORDS], ["my 12 months", MYMONTHS_WORDS], ["meter import", METER_WORDS], ["month errors", MONTHS_ERRORS], ["how it works", HOW_WORDS], ["sources", SOURCES_WORDS], ["404 + error", ERROR_WORDS], ["loading", LOADING_WORDS], ["header", NAV], ["footer", { en: { t: FOOT.en }, es: { t: FOOT.es } }],
 ];
 
 /** names that are the same in both languages */

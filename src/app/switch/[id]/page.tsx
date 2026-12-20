@@ -8,6 +8,7 @@ import { notFirm } from "@/lib/compare";
 import { asLang } from "@/lib/i18n";
 import { monthsFromParam } from "@/lib/months";
 import { providerTitle } from "@/lib/names";
+import { realTouShares } from "@/lib/meter";
 import { billQs, parseWallParams, readKwh } from "@/lib/params";
 import { areaOf, planById } from "@/lib/plans/data";
 import { yearFor } from "@/lib/rank";
@@ -36,7 +37,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
   const rec = planById(id);
   if (!rec?.pricing) notFound();
   const p = rec.pricing;
-  const { filters, lang } = parseWallParams((k) => one(sp[k]));
+  const { filters, lang, meter } = parseWallParams((k) => one(sp[k]));
   const t = SWITCH_WORDS[lang];
   const area = areaOf(id) ?? "houston";
   const { kwh } = readKwh(one(sp.kwh));
@@ -44,7 +45,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
   const mine = monthsFromParam(one(sp.m));
   const withConditional = one(sp.noauto) !== "1";
   const months = mine ?? yearFor(kwh, seasons, area);
-  const year = annualCost(p, months, { includeConditional: withConditional });
+  const year = annualCost(p, months, { includeConditional: withConditional, touSharesByMonth: realTouShares(id, p, meter) });
   const used = months.reduce((s, m) => s + m, 0);
   const real = used > 0 ? `${((year / used) * 100).toFixed(1)}¢` : "–";
   const who = providerTitle(rec.meta.provider);
@@ -53,7 +54,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
   const end = endText(contractEnd(new Date(), p.termMonths), lang);
   const kit = one(sp.kit) === "1";
   const copied = one(sp.copied) === "1";
-  const back = billQs({ kwh, seasons, months: mine, withConditional, area, filters, lang });
+  const back = billQs({ kwh, seasons, months: mine, meter, withConditional, area, filters, lang });
   const box = "inline-block h-4 w-4 shrink-0 translate-y-1 bg-paper shadow-[inset_0_0_0_2px_var(--ink)]";
 
   return (

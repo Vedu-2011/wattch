@@ -1,4 +1,4 @@
-import { type MeterErrorCode, MAX_FILE_BYTES, parseMeterCsv } from "./parse";
+import { type MeterErrorCode, parseMeterCsv } from "./parse";
 import { type MeterProfile, buildProfile } from "./profile";
 
 export type { MeterProfile } from "./profile";

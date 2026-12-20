@@ -6,6 +6,8 @@ import { Kapi } from "@/components/Kapi";
 import { CurrentPlan } from "@/components/CurrentPlan";
 import { JudgeQr } from "@/components/JudgeQr";
 import { MyMonths } from "@/components/MyMonths";
+import { MeterImport } from "@/components/MeterImport";
+import { type MeterProfile, profileToParam } from "@/lib/meter";
 import { average, monthsToParam } from "@/lib/months";
 import { FILTER_KEYS, NO_FILTERS, type WallFilters, anyFilter, billQs, filterOpts as toOpts } from "@/lib/params";
 import { CountUp } from "@/components/CountUp";
@@ -63,17 +65,19 @@ function useReveal(plans: ClientPlan[], seenKey: string, totalMs = 9000) {
 }
 
 
-export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: initialSeasons, months: initialMonths = null, filters: initialFilters = NO_FILTERS, withConditional: initialConditional = true, lang = "en", area = "houston", kwhNote = null }: { plans: ClientPlan[]; signup?: Record<string, { signup: string; efl: string }>; kwh: number; kwhNote?: "low" | "high" | "bad" | null; builtAt: string; seasons: boolean; months?: number[] | null; filters?: WallFilters; withConditional?: boolean; lang?: Lang; area?: Area }) {
+export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: initialSeasons, months: initialMonths = null, meter: initialMeter = null, filters: initialFilters = NO_FILTERS, withConditional: initialConditional = true, lang = "en", area = "houston", kwhNote = null }: { plans: ClientPlan[]; signup?: Record<string, { signup: string; efl: string }>; kwh: number; kwhNote?: "low" | "high" | "bad" | null; builtAt: string; seasons: boolean; months?: number[] | null; meter?: MeterProfile | null; filters?: WallFilters; withConditional?: boolean; lang?: Lang; area?: Area }) {
   const w = words(lang, area);
   const { readIds, done, skip } = useReveal(plans, `${SEEN_KEY}-${area}`);
   const [kwh, setKwh] = useState(initialKwh);
   const [seasons, setSeasons] = useState(initialSeasons);
   // your own 12 months, when you've typed them in; otherwise an average spread by Houston seasons
   const [mine, setMine] = useState<number[] | null>(initialMonths);
+  // the real meter file, when one is loaded; typing months or moving the slider drops it, because they no longer match it
+  const [meter, setMeter] = useState<MeterProfile | null>(initialMeter);
   const [withConditional, setWithConditional] = useState(initialConditional);
   const [f, setF] = useState<WallFilters>(initialFilters);
   // carried into every plan / compare link so those pages price bills the same way as this ranking (and keep the filters)
-  const qs = billQs({ kwh, seasons, months: mine, withConditional, area, filters: f, lang });
+  const qs = billQs({ kwh, seasons, months: mine, meter, withConditional, area, filters: f, lang });
   const filterOpts = useMemo(() => toOpts(f), [f]);
   const filtered = anyFilter(f);
   // keep the address bar shareable: usage, your months, and every filter
@@ -81,15 +85,17 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
     const u = new URL(window.location.href);
     u.searchParams.set("kwh", String(kwh));
     if (mine) u.searchParams.set("m", monthsToParam(mine)); else u.searchParams.delete("m");
+    const t = profileToParam(meter);
+    if (mine && t) u.searchParams.set("t", t); else u.searchParams.delete("t");
     if (seasons) u.searchParams.delete("flat"); else u.searchParams.set("flat", "1");
     if (withConditional) u.searchParams.delete("noauto"); else u.searchParams.set("noauto", "1");
     for (const key of Object.keys(FILTER_KEYS) as (keyof WallFilters)[]) {
       if (f[key]) u.searchParams.set(FILTER_KEYS[key], "1"); else u.searchParams.delete(FILTER_KEYS[key]);
     }
     window.history.replaceState(null, "", u);
-  }, [kwh, mine, seasons, f, withConditional]);
+  }, [kwh, mine, meter, seasons, f, withConditional]);
   const verifiedRead = plans.filter((p) => readIds.has(p.id) && p.status === "verified").length;
-  const ranked = useMemo(() => rank(plans, kwh, { includeConditional: withConditional, seasons, months: mine, area, ...filterOpts }), [plans, kwh, withConditional, seasons, mine, filterOpts, area]);
+  const ranked = useMemo(() => rank(plans, kwh, { includeConditional: withConditional, seasons, months: mine, meter, area, ...filterOpts }), [plans, kwh, withConditional, seasons, mine, meter, filterOpts, area]);
   // with the 12-month filter on, compare against the state site's #1 among those same plans
   const pick = useMemo(() => ptcTopPick(plans.filter((p) => p.pricing && passesFilters(p, filterOpts))), [plans, filterOpts]);
   const notRanked = plans.filter((p) => p.status === "verified" && !p.prepaid && p.rateType.toLowerCase() === "variable").length;
@@ -145,7 +151,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
             <label htmlFor="slide" className="block text-base font-semibold">
               {w.youAverage(kwh, !!mine)}
             </label>
-            <input id="slide" type="range" min={200} max={3000} step={10} value={kwh} aria-valuetext={`${kwh.toLocaleString("en-US")} kWh ${lang === "es" ? "al mes" : "a month"}`} onChange={(e) => { setMine(null); setKwh(Number(e.target.value)); }} className="mt-3 w-full" />
+            <input id="slide" type="range" min={200} max={3000} step={10} value={kwh} aria-valuetext={`${kwh.toLocaleString("en-US")} kWh ${lang === "es" ? "al mes" : "a month"}`} onChange={(e) => { setMine(null); setMeter(null); setKwh(Number(e.target.value)); }} className="mt-3 w-full" />
             <div className="mt-3 flex flex-wrap gap-2">
               {!mine && <Toggle on={seasons} set={setSeasons} label={w.tSeasons} hint={w.tSeasonsHint} />}
               <Toggle on={f.locked} set={(v) => setF({ ...f, locked: v })} label={w.tLocked} />
@@ -154,9 +160,11 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
               <Toggle on={f.rated} set={(v) => setF({ ...f, rated: v })} label={w.tRated} hint={w.tRatedHint} />
               <Toggle on={withConditional} set={setWithConditional} label={w.tAutopay} />
             </div>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <MyMonths start={mine ?? yearFor(kwh, seasons, area)} active={!!mine}
-                onUse={(m) => { setMine(m); setKwh(Math.max(200, Math.min(3000, average(m)))); }} onClear={() => setMine(null)} lang={lang} />
+                onUse={(m) => { setMeter(null); setMine(m); setKwh(Math.max(200, Math.min(3000, average(m)))); }} onClear={() => { setMeter(null); setMine(null); }} lang={lang} />
+              <MeterImport meter={meter} lang={lang}
+                onUse={(p) => { setMeter(p); setMine(p.months); setKwh(Math.max(200, Math.min(3000, average(p.months)))); }} onClear={() => { setMeter(null); setMine(null); }} />
             </div>
             <ol className="mt-4 space-y-2">
               {ranked.slice(0, 8).map((r, i) => (
@@ -190,7 +198,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
             <p className="mt-3 text-xs text-ink-2">{w.rankNote(notRanked)}</p>
           </div>
 
-          {ranked.length > 0 && <CurrentPlan plans={plans} best={ranked[0]} includeConditional={withConditional} kwh={kwh} seasons={seasons} qs={qs} mine={!!mine} city={AREAS[area].city} lang={lang} />}
+          {ranked.length > 0 && <CurrentPlan plans={plans} best={ranked[0]} includeConditional={withConditional} kwh={kwh} seasons={seasons} qs={qs} mine={!!mine} meter={meter} city={AREAS[area].city} lang={lang} />}
 
           <JudgeQr />
         </section>

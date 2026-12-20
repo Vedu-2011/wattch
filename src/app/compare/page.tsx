@@ -8,6 +8,7 @@ import { ShareLink } from "@/components/ShareLink";
 import { COMPARE_WORDS } from "@/lib/compareWords";
 import { type Lang, MONTHS_BY_LANG, asLang } from "@/lib/i18n";
 import { monthsFromParam } from "@/lib/months";
+import { realTouShares } from "@/lib/meter";
 import { billQs, parseWallParams, readKwh } from "@/lib/params";
 import { areaOf, planById } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
@@ -36,10 +37,10 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
   const area = areaOf(a?.meta.id ?? "") ?? "houston";
   const months = mine ?? yearFor(kwh, seasons, area);
   const withConditional = one(sp.noauto) !== "1";
-  const { filters, lang } = parseWallParams((k) => one(sp[k]));
+  const { filters, lang, meter } = parseWallParams((k) => one(sp[k]));
   const t = COMPARE_WORDS[lang];
   const M = MONTHS_BY_LANG[lang];
-  const qs = billQs({ kwh, seasons, months: mine, withConditional, area, filters, lang });
+  const qs = billQs({ kwh, seasons, months: mine, meter, withConditional, area, filters, lang });
 
   if (!a?.pricing || !b?.pricing) {
     return (
@@ -60,7 +61,7 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
         <p className="mt-2 text-ink-2">{t.areasBody(a.meta.planName, where(area), b.meta.planName, where(areaB))}</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {[area, areaB].map((x) => (
-            <Link key={x} href={`/wall?${billQs({ kwh, seasons, months: mine, withConditional, area: x, filters, lang })}`} className="rounded-sm bg-ink px-5 py-2.5 font-bold text-paper">
+            <Link key={x} href={`/wall?${billQs({ kwh, seasons, months: mine, meter, withConditional, area: x, filters, lang })}`} className="rounded-sm bg-ink px-5 py-2.5 font-bold text-paper">
               {t.areaPlans(AREAS[x].city)}
             </Link>
           ))}
@@ -68,7 +69,7 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
       </div>
     );
   }
-  const c = compareYear(a.pricing, b.pricing, months, { includeConditional: withConditional });
+  const c = compareYear(a.pricing, b.pricing, months, { includeConditional: withConditional, sharesA: realTouShares(a.meta.id, a.pricing, meter), sharesB: realTouShares(b.meta.id, b.pricing, meter) });
   const max = Math.max(...c.rows.flatMap((r) => [r.a, r.b]), 1);
   const cheaper = c.diff > 0 ? a : c.diff < 0 ? b : null;
   return (

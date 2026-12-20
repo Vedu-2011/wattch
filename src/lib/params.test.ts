@@ -5,7 +5,7 @@ const from = (q: string) => { const u = new URLSearchParams(q); return parseWall
 
 describe("reading a shared result from the URL", () => {
   it("defaults: 1,100 kWh, Houston seasons, no months, no filters", () => {
-    expect(from("")).toEqual({ kwh: 1100, kwhNote: null, seasons: true, months: null, filters: { locked: false, noCliffs: false, green: false, rated: false }, withConditional: true, lang: "en", area: "houston" });
+    expect(from("")).toEqual({ kwh: 1100, kwhNote: null, seasons: true, months: null, meter: null, filters: { locked: false, noCliffs: false, green: false, rated: false }, withConditional: true, lang: "en", area: "houston" });
     expect(from("kwh=1100&lang=es").lang).toBe("es");
     expect(from("kwh=1100&area=dallas").area).toBe("dallas");
     expect(from("kwh=1100&area=austin").area).toBe("houston");
@@ -17,6 +17,19 @@ describe("reading a shared result from the URL", () => {
     expect(p.months).toHaveLength(12);
     expect(p.filters).toEqual({ locked: true, noCliffs: true, green: true, rated: true });
     expect(filterOpts(p.filters)).toEqual({ minTermMonths: 12, noCliffs: true, minRenewable: 50, minRating: 4 });
+  });
+  it("the real meter split rides in ?t= next to ?m=, and is ignored without the months or when malformed", () => {
+    const months = "820.700.760.880.1250.1560.1700.1850.1400.1100.780.760";
+    const win = (v: number) => Array(12).fill(v).join(".");
+    const t = [win(110), win(150), win(220), win(280)].join("-");
+    const p = from(`kwh=1100&m=${months}&t=${t}`);
+    expect(p.meter?.shares?.["night23-6"]).toEqual(Array(12).fill(0.15));
+    expect(p.meter?.months).toEqual(p.months);
+    expect(billQs({ kwh: 1100, seasons: true, months: p.months, meter: p.meter })).toContain(`&t=${t}`);
+    expect(from(`kwh=1100&t=${t}`).meter).toBeNull(); // no months to go with it
+    expect(from(`kwh=1100&m=${months}&t=1-2-3`).meter).toBeNull();
+    expect(billQs({ kwh: 1100, seasons: true, months: null, meter: p.meter })).not.toContain("&t=");
+    expect(RESULT_KEYS).toContain("t");
   });
   it("autopay discounts count unless ?noauto=1, and noauto is a shared key", () => {
     expect(from("").withConditional).toBe(true);

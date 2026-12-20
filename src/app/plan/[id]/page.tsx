@@ -21,6 +21,7 @@ import { questions } from "@/lib/questions";
 import { whyLine, yearFor } from "@/lib/rank";
 import { belongs, labelSegments } from "@/lib/finePrint";
 import { monthsFromParam } from "@/lib/months";
+import { realHeadlineShare, realTouShares } from "@/lib/meter";
 import { billQs, parseWallParams, readKwh } from "@/lib/params";
 import { areaOf, labelText, planById } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
@@ -79,7 +80,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
     redirect(`/plan/${id}?${q.toString()}`);
   }
   const { city, utility } = AREAS[area];
-  const { filters, lang } = parseWallParams((k) => one(sp[k]));
+  const { filters, lang, meter } = parseWallParams((k) => one(sp[k]));
   const es = lang === "es";
   const t = PLAN_WORDS[lang];
   const months = mine ?? yearFor(kwh, seasons, area);
@@ -89,11 +90,13 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
   const whyAll = p ? explainBill(p, kwh, { ...opts, utility, lang }) : [];
   const lineWhy = new Map(whyAll.map((w) => [w.key, w.text]));
   const missed = whyAll.filter((w) => w.key.startsWith("missed-"));
-  const year = p ? annualCost(p, months, opts) : 0;
+  const real = p ? realHeadlineShare(id, p, meter, months) : null;
+  const year = p ? annualCost(p, months, { ...opts, touSharesByMonth: realTouShares(id, p, meter) }) : 0;
+  const meterNote = !p || !meter || !p.touPeriods.length ? null : real ? t.meterReal(es ? real.es : real.en, Math.round(real.real * 100), Math.round(real.label * 100)) : t.meterCant;
   const loose = notFirm(rec); // variable / prepaid / not verified: the yearly number is only a rough guide
   const why = p ? whyLine(p, months, lang) : null;
   const line = p?.credits.filter((c) => !c.conditional && c.minKwh > 0).sort((a, b) => b.dollars - a.dollars)[0]?.minKwh;
-  const back = billQs({ kwh, seasons, months: mine, withConditional, area, filters, lang });
+  const back = billQs({ kwh, seasons, months: mine, meter, withConditional, area, filters, lang });
   const text = p ? labelText(id) : null;
   const fp = p && text ? labelSegments(text, p, { tduFilled: rec.check.tduFilled }) : null;
   const marks = fp ? fp.segments.filter((x) => x.key).length : 0;
@@ -186,9 +189,10 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
           </div>
           {loose && <p role="note" className="mt-2 rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium text-ink">{t.notFirm(loose)}</p>}
           <p className="mt-1 text-sm text-paper/70">
-            {mine ? t.mine : seasons ? t.shaped(k(kwh), city, area === "dallas") : t.flat(k(kwh))}{" "}
+            {mine ? (meter ? t.meterMine : t.mine) : seasons ? t.shaped(k(kwh), city, area === "dallas") : t.flat(k(kwh))}{" "}
             <Link className="no-print underline underline-offset-4" href={`/plan/${id}?${billQs({ kwh, seasons: !seasons, withConditional, area, filters, lang })}`}>{seasons ? t.toFlat : t.toSeasons(city)}</Link>
           </p>
+          {meterNote && <p role="note" className="mt-3 rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium text-ink">{meterNote}</p>}
           {why && <p className="mt-3 text-lg font-semibold"><span className="text-marker">{t.why}</span> {why}</p>}
           <div className="no-print mt-4"><YearBars months={months} line={line} lineLabel={line ? t.creditNeeds(k(line)) : undefined} dark lang={lang} /></div>
         </section>

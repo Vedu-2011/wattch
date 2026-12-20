@@ -30,10 +30,10 @@ export async function generateMetadata({ searchParams }: PageProps<"/wall">): Pr
 }
 
 export default async function WallPage({ searchParams }: PageProps<"/wall">) {
-  const { kwh, kwhNote, seasons, months, filters, withConditional, lang, area } = parse(await searchParams);
+  const { kwh, kwhNote, seasons, months, meter, filters, withConditional, lang, area } = parse(await searchParams);
   return (
     <div lang={lang}>
-      <Wall plans={clientPlans(area)} signup={signupLinks(area)} kwh={kwh} seasons={seasons} months={months} filters={filters} withConditional={withConditional} builtAt={areaInfo(area).builtAt} lang={lang} area={area} kwhNote={kwhNote} />
+      <Wall plans={clientPlans(area)} signup={signupLinks(area)} kwh={kwh} seasons={seasons} months={months} meter={meter} filters={filters} withConditional={withConditional} builtAt={areaInfo(area).builtAt} lang={lang} area={area} kwhNote={kwhNote} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { type Lang, asLang } from "@/lib/i18n";
 import { type Area, asArea } from "@/lib/plans/ptc";
+import { type MeterProfile, profileFromParam, profileToParam } from "@/lib/meter";
 import { monthsFromParam, monthsToParam } from "@/lib/months";
 import type { RankOpts } from "@/lib/rank";
 
@@ -29,12 +30,15 @@ export function parseWallParams(get: (key: string) => string | null | undefined)
   const filters = Object.fromEntries(
     (Object.keys(FILTER_KEYS) as (keyof WallFilters)[]).map((f) => [f, get(FILTER_KEYS[f]) === "1"]),
   ) as WallFilters;
+  const months = monthsFromParam(get("m") ?? undefined);
   return {
     kwh: usage.kwh,
     /** set when the URL's usage couldn't be used as-is (see readKwh) */
     kwhNote: usage.note,
     seasons: get("flat") !== "1",
-    months: monthsFromParam(get("m") ?? undefined),
+    months,
+    /** ?t= is the real meter file's time-of-day split; it only counts together with the ?m= months it was made from */
+    meter: profileFromParam(get("t"), months),
     filters,
     /** "Count autopay discounts" — on unless ?noauto=1 */
     withConditional: get("noauto") !== "1",
@@ -49,14 +53,15 @@ export function parseWallParams(get: (key: string) => string | null | undefined)
  * The query string that carries a result's bill settings to the plan, compare and wall pages
  * (usage, seasons, your own months, autopay discounts). One builder so no page drops a setting.
  */
-export function billQs(o: { kwh: number; seasons: boolean; months?: number[] | null; withConditional?: boolean; area?: Area; filters?: WallFilters; lang?: Lang }): string {
+export function billQs(o: { kwh: number; seasons: boolean; months?: number[] | null; meter?: MeterProfile | null; withConditional?: boolean; area?: Area; filters?: WallFilters; lang?: Lang }): string {
   // filters and language don't change a bill, but they ride along so "All plans" returns to the same list
   const f = o.filters ? (Object.keys(FILTER_KEYS) as (keyof WallFilters)[]).filter((k) => o.filters![k]).map((k) => `&${FILTER_KEYS[k]}=1`).join("") : "";
-  return `kwh=${o.kwh}${o.seasons ? "" : "&flat=1"}${o.months ? `&m=${monthsToParam(o.months)}` : ""}${o.withConditional === false ? "&noauto=1" : ""}${o.area && o.area !== "houston" ? `&area=${o.area}` : ""}${f}${o.lang === "es" ? "&lang=es" : ""}`;
+  const t = o.months ? profileToParam(o.meter) : null;
+  return `kwh=${o.kwh}${o.seasons ? "" : "&flat=1"}${o.months ? `&m=${monthsToParam(o.months)}` : ""}${t ? `&t=${t}` : ""}${o.withConditional === false ? "&noauto=1" : ""}${o.area && o.area !== "houston" ? `&area=${o.area}` : ""}${f}${o.lang === "es" ? "&lang=es" : ""}`;
 }
 
 /** Every URL key a shared result depends on (share link, share card, og:image). */
-export const RESULT_KEYS = ["kwh", "flat", "m", "noauto", "lang", "area", ...Object.values(FILTER_KEYS)] as const;
+export const RESULT_KEYS = ["kwh", "flat", "m", "t", "noauto", "lang", "area", ...Object.values(FILTER_KEYS)] as const;
 
 export const filterOpts = (f: WallFilters): RankOpts => ({
   minTermMonths: f.locked ? 12 : 0, noCliffs: f.noCliffs, minRenewable: f.green ? 50 : 0, minRating: f.rated ? 4 : 0,

@@ -1,5 +1,6 @@
 import { annualCost, findCliffs, flatYear } from "@/lib/bill";
 import type { Lang } from "@/lib/i18n";
+import { type MeterProfile, realTouShares } from "@/lib/meter";
 import type { PlanPricing } from "@/lib/plans/schema";
 import type { Area } from "@/lib/plans/ptc";
 import { seasonalYear, shapeFor } from "@/lib/seasons";
@@ -37,6 +38,8 @@ export type RankOpts = {
   noCliffs?: boolean; minRenewable?: number; minRating?: number;
   /** which area's seasons shape the year (Houston by default) */
   area?: Area;
+  /** the real meter file, when the visitor loaded one: prices time-of-use plans with their own split */
+  meter?: MeterProfile | null;
 };
 
 /** A plan with a bill credit that needs a usage level, or a fee under a usage level — the "cliff" plans. */
@@ -85,7 +88,7 @@ export function rank(plans: ClientPlan[], kwh: number, opts: RankOpts = {}): Ran
   return rankable(plans)
     .filter((plan) => passesFilters(plan, opts))
     .map((plan) => {
-      const annual = annualCost(plan.pricing!, months, { includeConditional });
+      const annual = annualCost(plan.pricing!, months, { includeConditional, touSharesByMonth: realTouShares(plan.id, plan.pricing!, opts.meter) });
       return { plan, months, annual, monthly: Math.round((annual / 12) * 100) / 100, avgCents: used > 0 ? Math.round((annual / used) * 1000) / 10 : 0 };
     })
     .sort((a, b) => a.annual - b.annual || a.plan.provider.localeCompare(b.plan.provider) || a.plan.id.localeCompare(b.plan.id));
