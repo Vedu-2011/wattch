@@ -12,6 +12,8 @@ import { CountUp } from "@/components/CountUp";
 import { type Lang, TRAP_LABELS, type Words, words } from "@/lib/i18n";
 import { AREAS, type Area } from "@/lib/plans/ptc";
 import { ShareButton } from "@/components/ShareButton";
+import { SwitchButton } from "@/components/SwitchKit";
+import { SWITCH_WORDS } from "@/lib/switchWords";
 import { YearBars } from "@/components/YearBars";
 import { type ClientPlan, type Ranked, passesFilters, ptcTopPick, rank, traps, whyLine, yearFor } from "@/lib/rank";
 import { providerTitle as title } from "@/lib/names";
@@ -61,7 +63,7 @@ function useReveal(plans: ClientPlan[], seenKey: string, totalMs = 9000) {
 }
 
 
-export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons, months: initialMonths = null, filters: initialFilters = NO_FILTERS, withConditional: initialConditional = true, lang = "en", area = "houston", kwhNote = null }: { plans: ClientPlan[]; kwh: number; kwhNote?: "low" | "high" | "bad" | null; builtAt: string; seasons: boolean; months?: number[] | null; filters?: WallFilters; withConditional?: boolean; lang?: Lang; area?: Area }) {
+export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: initialSeasons, months: initialMonths = null, filters: initialFilters = NO_FILTERS, withConditional: initialConditional = true, lang = "en", area = "houston", kwhNote = null }: { plans: ClientPlan[]; signup?: Record<string, string>; kwh: number; kwhNote?: "low" | "high" | "bad" | null; builtAt: string; seasons: boolean; months?: number[] | null; filters?: WallFilters; withConditional?: boolean; lang?: Lang; area?: Area }) {
   const w = words(lang, area);
   const { readIds, done, skip } = useReveal(plans, `${SEEN_KEY}-${area}`);
   const [kwh, setKwh] = useState(initialKwh);
@@ -128,7 +130,7 @@ export function Wall({ plans, kwh: initialKwh, builtAt, seasons: initialSeasons,
       {done && (
         <section id="answer" className="pop mt-8 scroll-mt-4 space-y-6">
           {ranked.length > 0 ? (
-            <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} locked={filtered} mine={!!mine} qs={qs} lang={lang} area={area} />
+            <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} locked={filtered} mine={!!mine} qs={qs} lang={lang} area={area} signup={signup[ranked[0].plan.id]} />
           ) : (
             <div className="flex items-center gap-4 rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)]">
               <Kapi pose="thinking" className="h-16 w-16 shrink-0" />
@@ -277,7 +279,7 @@ function creditLine(r: Ranked): number | undefined {
   return c?.minKwh;
 }
 
-function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { kwh: number; seasons: boolean; ranked: Ranked[]; pick: ClientPlan | null; locked: boolean; mine: boolean; qs: string; lang: Lang; area: Area }) {
+function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area, signup }: { kwh: number; seasons: boolean; ranked: Ranked[]; pick: ClientPlan | null; locked: boolean; mine: boolean; qs: string; lang: Lang; area: Area; signup?: string }) {
   const w = words(lang, area);
   const best = ranked[0];
   const pickRow = pick ? ranked.find((r) => r.plan.id === pick.id) : undefined;
@@ -325,11 +327,13 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
           </>
         )}
         <div className="mt-6 flex flex-wrap gap-2">
-          <Link href={`/plan/${best.plan.id}?${qs}`} className="rounded-sm bg-marker px-5 py-2.5 font-bold text-ink">{w.seeMath}</Link>
+          {signup && <SwitchButton plan={{ id: best.plan.id, provider: title(best.plan.provider), planName: best.plan.planName }} pricing={best.plan.pricing!} signup={signup} qs={qs} lang={lang} className="rounded-sm bg-marker px-5 py-2.5 font-bold text-ink" />}
+          <Link href={`/plan/${best.plan.id}?${qs}`} className={`rounded-sm px-5 py-2.5 font-bold ${signup ? "bg-tint/15" : "bg-marker text-ink"}`}>{w.seeMath}</Link>
           {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.openFirst}</Link>}
           {pickRow && gap >= 1 && <Link href={`/compare?a=${best.plan.id}&b=${pickRow.plan.id}&${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.sideBySide}</Link>}
           <ShareButton text={shareText} lang={lang} area={area} />
         </div>
+        {signup && <p className="mt-3 max-w-2xl text-sm text-paper/80">{SWITCH_WORDS[lang].buttonNote(title(best.plan.provider))}</p>}
       </div>
 
       {surprise && sb && surprise.over >= 25 && surprise.r.plan.id !== pickRow?.plan.id && (

@@ -8,6 +8,7 @@ import type { PlanRecord } from "./schema";
 import { parseSnapshot } from "./snapshot";
 import { toClientPlan } from "@/lib/headline";
 import { type ClientPlan, rankable } from "@/lib/rank";
+import { signupUrl } from "@/lib/switchKit";
 
 // zod-checked once per server start; a broken file throws here and the visitor sees app/global-error.tsx
 const snaps: Record<Area, ReturnType<typeof parseSnapshot>> = { houston: parseSnapshot(raw), dallas: parseSnapshot(rawDallas) };
@@ -31,6 +32,15 @@ export function pipelineCounts(area: Area) {
  */
 export function clientPlans(area: Area = "houston"): ClientPlan[] {
   return snaps[area].plans.map(toClientPlan);
+}
+
+/**
+ * Each ranked plan's sign-up page (the provider's own enroll link from Power to Choose, always https), for the
+ * result page's "Switch for me" button. Only rankable plans, so the wall's HTML stays small.
+ */
+export function signupLinks(area: Area = "houston"): Record<string, string> {
+  const ranked = new Set(rankable(clientPlans(area)).map((p) => p.id));
+  return Object.fromEntries(snaps[area].plans.filter((p) => ranked.has(p.meta.id)).map((p) => [p.meta.id, signupUrl(p.meta)]));
 }
 
 /** Which area a plan id belongs to (ids are Power to Choose's, unique across areas). */

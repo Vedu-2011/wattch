@@ -77,14 +77,15 @@ export const ICS_WORDS = {
 export const dayText = (d: Date, lang: "en" | "es" = "en", year = true) =>
   d.toLocaleDateString(lang === "es" ? "es-US" : "en-US", { month: "long", day: "numeric", ...(year ? { year: "numeric" } : {}), timeZone: "UTC" });
 
-export function reminderIcs(o: { end: Date; now: Date; planName?: string; url?: string; lang?: "en" | "es" }): string {
+/** summary / extra: the switch kit's own title and checklist lines (added to the description, one per line). */
+export function reminderIcs(o: { end: Date; now: Date; planName?: string; url?: string; lang?: "en" | "es"; summary?: string; extra?: string[] }): string {
   const lang = o.lang ?? "en";
   const W = ICS_WORDS[lang];
   const day = reminderDay(o.end, o.now);
   const endText = dayText(o.end, lang);
   const plan = o.planName ? ` (${o.planName})` : "";
   const url = o.url ?? "https://getwattch.vercel.app";
-  const desc = W.desc(plan, endText, url);
+  const desc = [W.desc(plan, endText, url), ...(o.extra ?? [])].join("\n");
   const uid = `wattch-${ymd(o.end)}-${ymd(day)}@getwattch.vercel.app`;
   const lines = [
     "BEGIN:VCALENDAR",
@@ -97,7 +98,7 @@ export function reminderIcs(o: { end: Date; now: Date; planName?: string; url?: 
     `DTSTAMP:${stamp(o.now)}`,
     `DTSTART;VALUE=DATE:${ymd(day)}`,
     `DTEND;VALUE=DATE:${ymd(addDays(day, 1))}`,
-    `SUMMARY:${esc(W.summary(endText))}`,
+    `SUMMARY:${esc(o.summary ?? W.summary(endText))}`,
     `DESCRIPTION:${esc(desc)}`,
     `URL:${url}`,
     "BEGIN:VALARM",

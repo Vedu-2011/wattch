@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { langPair, shareMeta } from "@/lib/alternates";
 import { Wall } from "@/components/Wall";
 import { RESULT_KEYS, parseWallParams } from "@/lib/params";
-import { areaInfo, clientPlans } from "@/lib/plans/data";
+import { areaInfo, clientPlans, signupLinks } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
 
 /** Reads ?kwh= from the URL, so it renders per request. */
@@ -33,7 +33,7 @@ export default async function WallPage({ searchParams }: PageProps<"/wall">) {
   const { kwh, kwhNote, seasons, months, filters, withConditional, lang, area } = parse(await searchParams);
   return (
     <div lang={lang}>
-      <Wall plans={clientPlans(area)} kwh={kwh} seasons={seasons} months={months} filters={filters} withConditional={withConditional} builtAt={areaInfo(area).builtAt} lang={lang} area={area} kwhNote={kwhNote} />
+      <Wall plans={clientPlans(area)} signup={signupLinks(area)} kwh={kwh} seasons={seasons} months={months} filters={filters} withConditional={withConditional} builtAt={areaInfo(area).builtAt} lang={lang} area={area} kwhNote={kwhNote} />
     </div>
   );
 }
