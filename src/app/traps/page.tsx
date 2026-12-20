@@ -69,7 +69,7 @@ export default async function Traps({ searchParams }: PageProps<"/traps">) {
             <p className="serif mt-2 max-w-2xl text-lg text-loss">{e.bite}</p>
             {e.example ? (
               <div className="mt-5 bg-paper p-4 shadow-[var(--shadow-rule)] sm:p-5">
-                <p className="text-xs font-bold uppercase tracking-wide text-ink-2">{t.example}</p>
+                <p className="text-sm font-bold text-ink-2">{t.example}</p>
                 <p className="mt-1 text-lg font-bold leading-tight">
                   {e.example.planName} <span className="text-sm font-semibold text-ink-2">· {tidy(e.example.provider)} · {t.sticker(`${e.example.sticker.toFixed(1)}¢`)}</span>
                 </p>

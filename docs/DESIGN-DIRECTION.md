@@ -66,4 +66,16 @@ on the plan page's label text, the traps guide and the share card.
 Every caveat stays: long ones live on /how (method) and the plan pages.
 
 ## Slop check (DESIGN-GUIDE section 5)
-Filled in at step 7, below.
+Checked Dec 19, 2026 on the redesign-ui branch, item by item.
+
+| # | Check | Result | What I saw / did |
+|---|---|---|---|
+| 1 | Squint test | PASS | Blurred, the home page is a white box with thick black bars and one yellow stripe on a cool gray page, next to a huge black headline. It reads as a printed facts label, not "cream page with a number". |
+| 2 | Swap test | PASS | The hero is a Texas Electricity Facts Label for GridPlus 12 with CenterPoint delivery lines and a bill-credit line under the marker. Put By the Book, Second Look or Owed on it and it makes no sense. |
+| 3 | Zero section-2 tells | PASS (after fixes) | Grep of the diff and of all of src/ for `indigo\|violet\|purple\|Inter\|border-gray-200\|gray-N00\|hairline`: no hits in code (the only hits are two lines in this doc that describe what was removed). Fixed on the way: pills (rounded-full chips, the green freshness pill) made square or plain text; tiny ALL-CAPS eyebrows (traps "Real example", Pipeline, Wall, Demo) now normal case; the numbered "1, 2, 3" yellow circles on /how removed, steps are ruled rows; the trap guide's white-tiles-in-a-tint-box-in-a-card (nested cards) is now one ruled panel; the stat cards and auto-playing pink carousel on home are gone (stats are a ruled list, other traps are a ruled link list). Cards stay only where the box is clickable or holds a form (usage picker, plan-page panels that hold the check button and the bill). |
+| 4 | Hero = real data + one action | PASS | The label is built from the app's own data (`heroLabel()` in src/lib/heroLabel.ts, unit-tested against heroStats card 0), and the marked line is the verbatim line from the plan's own label text. One action: "See what your plan really costs". The "See the fine print" text link is secondary. |
+| 5 | Under 25 words of small text on the first screen | PASS | Small text on home first screen: award link (6) + label caption (6, "The plan's own Electricity Facts Label") + header freshness line (9) = 21. The usage line moved up to body size. The label itself is the artifact, not caption text. |
+| 6 | Before/after shots 375 + 1440 | see handoff | Before: _coord/design/before/wattch-{375,1440}.jpg. After: _coord/design/after/wattch-{375,1440}.jpg (step 9). |
+| 7 | Tests, typecheck, lint, Playwright + axe | see handoff | Gate results with the real output lines are in the handoff (step 8). |
+
+Home caveats: the old home had no long caveat block of its own (the "Prices before taxes / open the fine print" line is in the footer on every page and stays there). Nothing was cut from /how; the expert section was added to it.

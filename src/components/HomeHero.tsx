@@ -62,7 +62,7 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
               label={h.label}
               noteTitle={w.theCatch}
               note={top?.why}
-              caption={`${w.labelCaption} · ${w.badge(h.total, h.date)}`}
+              caption={w.labelCaption}
             />
           </div>
         )}
@@ -70,7 +70,7 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
         {top && (
           <div className="rise lg:col-start-2 lg:row-start-2" style={rise(2)}>
             <div aria-live="polite">
-              <p className="text-sm font-semibold text-ink-2">{w.heroAt(h.kwh)}</p>
+              <p className="font-semibold text-ink-2">{w.heroAt(h.kwh)}</p>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-3 text-2xl font-bold sm:text-3xl">
                 <span>{w.advertised} <span className="num">{top.sticker.toFixed(1)}¢</span></span>
                 <span aria-hidden="true">→</span>

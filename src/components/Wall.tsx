@@ -350,7 +350,7 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area }: { 
 function PlanCard({ tone, eyebrow, r, sticker, w }: { tone: "good" | "bad"; eyebrow: string; r: Ranked; sticker: number; w: Words }) {
   return (
     <div className={`rounded-3xl p-4 sm:p-5 ${tone === "good" ? "bg-ok-2 text-ink" : "bg-tint/10"}`}>
-      <p className={`text-xs font-bold uppercase tracking-wide ${tone === "good" ? "text-ok" : "text-marker"}`}>{eyebrow}</p>
+      <p className={`text-sm font-bold ${tone === "good" ? "text-ok" : "text-marker"}`}>{eyebrow}</p>
       <p className="mt-1 text-lg font-bold leading-tight">{r.plan.planName}</p>
       <p className={`text-sm ${tone === "good" ? "text-ink-2" : "text-paper/70"}`}>{title(r.plan.provider)}</p>
       <div className="num mt-3 flex items-end justify-between gap-2">

@@ -118,7 +118,7 @@ export function Demo({ d, speed = "normal" }: { d: DemoData; speed?: keyof typeo
 function Scene({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
   return (
     <div className="fade-in">
-      <p className="mb-4 text-sm font-bold uppercase tracking-wide text-marker sm:text-base">{eyebrow}</p>
+      <p className="mb-4 text-base font-bold text-marker sm:text-base">{eyebrow}</p>
       {children}
     </div>
   );

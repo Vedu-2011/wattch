@@ -25,7 +25,7 @@ export function Pipeline({ c, city, model, lang = "en" }: { c: PipelineCounts; c
           <li key={s.who} className="flex flex-col gap-2 lg:flex-1 lg:flex-row lg:items-stretch">
             {i > 0 && <span className="lg:self-center"><Arrow /></span>}
             <div className={`flex-1 rounded-2xl p-4 shadow-[var(--shadow-rule)] ${s.tone}`}>
-              <p className={`text-xs font-bold uppercase tracking-wide ${s.tone.includes("bg-ink") ? "text-marker" : "text-ink-2"}`}>{s.who}</p>
+              <p className={`text-sm font-bold ${s.tone.includes("bg-ink") ? "text-marker" : "text-ink-2"}`}>{s.who}</p>
               <p className="num display mt-1 text-4xl font-extrabold leading-none">{s.n}</p>
               <p className="mt-1 font-semibold leading-snug">{s.t}</p>
               <p className={`mt-1 text-sm ${s.tone.includes("bg-ink") ? "text-paper/80" : "text-ink-2"}`}>{s.d}</p>

@@ -37,8 +37,7 @@ export default async function How({ searchParams }: PageProps<"/how">) {
       <ol className="efl-bar-10 mt-10">
         {t.steps.map((s, i) => (
           <li key={s.t} className={`flex gap-4 py-5 ${i ? "efl-rule" : ""}`}>
-            <span className="display flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-marker text-lg font-extrabold">{i + 1}</span>
-            <div><h2 className="display text-xl">{s.t}</h2><p className="mt-1 max-w-prose text-ink-2">{s.d}</p></div>
+                        <div><h2 className="display text-xl">{s.t}</h2><p className="mt-1 max-w-prose text-ink-2">{s.d}</p></div>
           </li>
         ))}
       </ol>
