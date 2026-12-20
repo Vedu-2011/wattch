@@ -105,6 +105,20 @@ body { font-family: var(--font-franklin), system-ui, sans-serif; }
   .scanline, .pop, .fade-in, .walk, .stamp, .skeleton, .rise, .marker-swipe { animation: none; }
 }
 
+@layer base {
+/* one focus ring everywhere: thick ink with a yellow halo, readable on white, gray, black and yellow */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--marker);
+}
+/* buttons press down a little; links and chips get a quick color change */
+:where(button, a[class*="bg-"]) { transition: transform 120ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out; }
+:where(button:not(:disabled), a[class*="bg-"]):active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a[class*="bg-"]) { transition: none; }
+  :where(button:not(:disabled), a[class*="bg-"]):active { transform: none; }
+}
+}
+
 input[type="range"] { accent-color: var(--ink); }
 
 /* Printing a plan page: label proof + bill on one Letter page. Hide anything marked .no-print; flatten colors. */

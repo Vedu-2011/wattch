@@ -84,7 +84,7 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
             )}
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a href="#picker"
-                className="inline-flex min-h-12 items-center bg-marker px-5 py-3 text-lg font-extrabold text-ink shadow-[var(--shadow-label)] transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-[0_0_0_2px_var(--ink),8px_8px_0_0_var(--ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[0_0_0_2px_var(--ink),2px_2px_0_0_var(--ink)]">
+                className="inline-flex min-h-12 items-center bg-marker px-5 py-3 text-lg font-extrabold text-ink shadow-[var(--shadow-label)] transition-[transform,box-shadow] duration-150 motion-reduce:transition-none hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:shadow-[0_0_0_2px_var(--ink),8px_8px_0_0_var(--ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[0_0_0_2px_var(--ink),2px_2px_0_0_var(--ink)]">
                 {w.stickyCta} ↓
               </a>
               <Link href={planHref(top.id, area, lang)} className="font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">
