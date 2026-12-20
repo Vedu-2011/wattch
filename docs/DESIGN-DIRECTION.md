@@ -1,0 +1,69 @@
+# Wattch: design direction (redesign-ui, Dec 19 2026)
+
+Source: `~/Hackathons/_coord/design/DESIGN-GUIDE.md` (section 6, row "Wattch"). This file refines it; it does not replace it.
+
+## The artifact
+**The Electricity Facts Label under a yellow highlighter.**
+Every Texas power plan must publish an Electricity Facts Label (EFL). It looks like a Nutrition Facts panel: black type,
+thick black bars between sections, a small table of "Average price per kWh" at 500 / 1,000 / 2,000 kWh, and a list of
+price components. The catch is always one line of that list (a bill credit that only kicks in at 1,000 kWh, a minimum
+usage fee). Wattch is a person who read the label with a highlighter in hand. So the site is built from:
+
+- the label box itself: white stock, black type, thick black rules (2 to 10 px, never thin gray hairlines),
+- one fluorescent yellow marker stroke over the line that costs you money,
+- monospaced figures for every ¢ and kWh, like the label's table.
+
+## Palette (CSS variables in `src/app/globals.css`; each color has ONE job)
+| Token | Hex | Its one job |
+|---|---|---|
+| `--ink` | `#111110` | Label black: all type and every rule/bar of a label box. |
+| `--paper` | `#ffffff` | Label stock: the surface of a label, a form or a panel. |
+| `--page` | `#e8e9e5` | The counter the labels lie on (page background). Neutral concrete, not cream. |
+| `--tint` | `#f2f3ef` | Quiet fill inside a label: inputs, chips, table stripes. |
+| `--ink-2` | `#4a4a45` | Secondary text (about 9:1 on white). |
+| `--marker` | `#ffe500` | The highlighter: "read this line" (the costly fine print) and the one main action. |
+| `--marker-2` | `#fff3a0` | A lighter highlighter pass: other numbers found in the label, hover. |
+| `--loss` | `#c42612` | Money you lose: the real price, months that miss a credit, ✕. |
+| `--loss-2` | `#fbe2dc` | Background of a "you lose money here" note. |
+| `--ok` | `#0d6e45` | Only ✓: the math rebuilt the label's own prices / money saved. |
+| `--ok-2` | `#dcefe3` | Background of a "this checks out" note. |
+
+Old tokens removed: `--volt`, `--volt-2`, `--over`, `--over-2`, `--good`, `--good-2`, `--card`, `--paper-2`, `--sky`
+(and the cream `#f5efe3` page).
+
+## Type (next/font/google)
+- **Libre Franklin**: label heads and UI. Display at 900 with tight tracking (the EFL / Nutrition Facts title face family);
+  body UI at 400 to 500. Huge jumps: hero 4.5 to 6rem vs 1rem body.
+- **Source Serif 4**: fine print and long reading text (method page, explanations, the label's small print).
+- **DM Mono**: every kWh, ¢ and $ (with `tabular-nums`).
+Not used by any other of his projects (guide section 6).
+
+## Signature move
+**The marker swipe.** A fluorescent yellow stroke with a slightly ragged, tilted edge lands on the exact line of a real
+label that costs money (on home: "Residential Usage Credit $125 per billing cycle when usage >= 1000 kWh"), and a margin
+note in plain words explains it. It swipes left to right once on load (instant with reduced motion). Same mark is used
+on the plan page's label text, the traps guide and the share card.
+
+## Home first screen
+- Hero = the real EFL of the plan with the biggest sticker-vs-real gap in the app's own data (Houston today: Chariot
+  Energy GridPlus 12; Dallas: its Oncor twin), drawn from `data/plans*.json` through `heroStats` + the plan's pricing.
+  Nothing typed by hand.
+- Next to it, one result line: "Advertised 6.9¢ → really 13.7¢" and the 12 months as a meter strip (months under the
+  credit line in red).
+- ONE action: "See what your plan really costs" → the usage form.
+- Nav: Traps, How it works, Sources + language (3 links + language).
+
+## What I remove from today's home page
+1. The green pill "171 of 172 labels check out · read 33 days ago" in the header on phones (still on desktop as plain text; full counts on /how).
+2. The yellow pill "172 Houston plans · fine print read Nov 16" (becomes the label's own caption).
+3. The 3 rounded stat cards (172 / 171 / 17): now one plain ruled facts row below the first screen.
+4. The pink rounded carousel card: now a ruled list "More fine print I caught" below the first screen.
+5. The capybara with a magnifier floating over the form (Kapi stays as the small logo mark only).
+6. The 4-line gray paragraph under the headline: moves below the first screen, set in serif.
+7. Rounded white cards with soft shadows everywhere: panels become label boxes (black rule, square corners); cards stay only on clickable things and forms.
+8. Pills (rounded-full chips): square-cornered chips.
+9. Cream background + Bricolage Grotesque + Inter + JetBrains Mono.
+Every caveat stays: long ones live on /how (method) and the plan pages.
+
+## Slop check (DESIGN-GUIDE section 5)
+Filled in at step 7, below.
