@@ -101,7 +101,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
           <li className="flex gap-3"><span aria-hidden className={box} /><span><b>{t.c3}</b> {feeLine(p, lang)}</span></li>
           <li className="flex gap-3"><span aria-hidden className={box} /><span><b>{t.c4}</b>
             <ul className="mt-1 list-disc space-y-1 pl-5">{trapLines(p, lang).map((x) => <li key={x}>{x}</li>)}</ul></span></li>
-          <li className="flex gap-3"><span aria-hidden className={box} />{t.c5(p.termMonths, end)}</li>
+          <li className="flex gap-3"><span aria-hidden className={box} /><span>{t.c5(p.termMonths, end)}{p.termMonths <= 3 && <> <b>{t.short(p.termMonths)}</b></>}</span></li>
           <li className="flex gap-3"><span aria-hidden className={box} /><span><b>{t.c6}</b>{" "}
             <a href={rec.meta.eflUrl} target="_blank" rel="noopener noreferrer" className="break-all underline decoration-2 underline-offset-2">{rec.meta.eflUrl}</a></span></li>
         </ul>
