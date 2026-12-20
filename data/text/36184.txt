@@ -1,15 +1,15 @@
 lectrici Fact Lael (FL)
 ATLANTX POWR – FIXD PRIC - LUMINOU
 CNTRPOINT NRGY
-11/16/2026
+12/19/2026
 lectricit
 Price
 Average Monthl Ue 500 kWh 1000 kWh 2000 kWh
-Average Price per kWh 16.6¢ 16.1¢ 15.9¢
+Average Price per kWh 16.8¢ 16.3¢ 16.1¢
 Thi price dicloure for electric ervice i an example that i calculated utilizing the folloing price component:
 ae Charge $0.00 per illing ccle
-nerg Charge $0.0909 per kWh
-TDU Deliver Charge $0.065333 per kWh
+nerg Charge $0.0929 per kWh
+TDU Deliver Charge $0.065611 per kWh
 TDU Deliver Charge $4.90 per illing ccle
 Thi price dicloure i an example aed on average price. Your actual average price for electric ervice ill var
 according to our uage. The price ou pa each month ill conit of the ae Charge, nerg Charge, and TDU Deliver
@@ -51,4 +51,4 @@ Atlantex Poer (PUC Certification Numer 10335)
 PO ox 7780, pring, TX 77387-7780
 Toll-free (844) 335-6170 8 AM - 7 PM Central Monda - Frida
 mail: care@atlantexpoer.com http://.atlantexpoer.com/
-FL Verion 2802790-2835453-1281548-1899362-R-3344
+FL Verion 2802790-3443464-1281548-1899362-R-3344

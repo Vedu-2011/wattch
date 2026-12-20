@@ -1,13 +1,13 @@
 Electricity Facts Label • Energy Texas
 No Bull 6 - 6 month plan
 CenterPoint
-DATE 11/13/2026
+DATE 12/18/2026
 Electricity Price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 10.8¢ 10.8¢ 10.8¢
+Average price per kWh: 10.6¢ 10.6¢ 10.7¢
 This price disclosure is based on the following components:
 Base Charge: $0 per month
-Energy Charge: 4.226¢ per kWh
+Energy Charge: 4.098¢ per kWh
 Auto Pay & Paperless Credit: $5.00 per month
 CenterPoint Delivery Charge: 6.5611¢ per kWh and $4.90 per month
 The Auto Pay and Paperless Communication Credit will not be applied to any billing cycle in which any of the following occur: (1) you opt out of (or otherwise

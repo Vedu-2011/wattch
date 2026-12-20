@@ -1,13 +1,13 @@
-November 10, 2026
+December 18, 2026
 Electricity Facts Label | BKV Energy
 Daisy 12 - Fixed Rate Product 12 Month Plan
 Oncor Energy
 ELECTRICITY PRICE Average monthly use 500 kWh 1,000 kWh 2,000 kWh
-Average price (per kWh) 14.3¢ 13.9¢ 13.7¢
+Average price (per kWh) 14.0¢ 13.6¢ 13.4¢
 The price disclosure is based on the following components:
 Base Charge: $0 per month
-Energy Charge: 6.61¢ per kWh
-Oncor Delivery Charge: 6.8673¢ per kWh
+Energy Charge: 6.251¢ per kWh
+Oncor Delivery Charge: 6.97¢ per kWh
 $4.06 per month
 The price you pay each month will consist of the Base Charge, Energy Charge, and Oncor Delivery Charges. Oncor Delivery Charges
 include all recurring charges passed through without mark-up, and any non-recurring fees from the TDSP will be passed through, also

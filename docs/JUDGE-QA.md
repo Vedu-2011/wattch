@@ -9,7 +9,7 @@ Say "I" (solo build).
 **1. How do you know the AI read the label right?**
 I don't trust it. Texas makes every label print its own average price at 500, 1,000 and 2,000 kWh. Plain code rebuilds all
 three from the numbers the AI read. If all three match to about a tenth of a cent (±0.11¢), the plan is "verified". If not, it's
-shown as not verified and never ranked. Houston: 171 of 172 labels verified ⟲. You can watch the check on any plan page.
+shown as not verified and never ranked. Houston: 141 of 172 labels verified ⟲ on the Dec 19 re-read (4 didn't add up, 27 couldn't be opened that night and aren't ranked; it was 171 of 172 on Nov 16). You can watch the check on any plan page.
 
 **2. Then what does the AI actually decide?**
 Nothing. It copies numbers off a messy PDF. The bill, the yearly cost, the ranking, the "why" sentence and the questions on each
@@ -27,9 +27,9 @@ re-runs the check.
 
 **5. What's the headline, exactly?**
 An average home (1,100 kWh a month), with Houston's real seasons from ERCOT grid data: the plan Power to Choose listed first when Wattch
-read it (Nov 16), Simple Saver 3 at "6.2¢", ranks #69 of 143 ⟲ and costs $378 a year more ⟲ than the best plan. Its $125 credit only applies in
-months at 1,000 kWh or more, so a normal home misses it 6 months a year. Dallas–Fort Worth: the same plan ranks #82 of 125 ⟲ and costs
-$530 more ⟲.
+read it (Nov 16), Simple Saver 3 at "6.2¢", ranks #61 of 126 ⟲ and costs $381 a year more ⟲ than the best plan (Dec 19 re-read; Nov 16 read: rank 69 among 143, $378). Its $125 credit only applies in
+months at 1,000 kWh or more, so a normal home misses it 6 months a year. Dallas–Fort Worth: the same plan ranks #99 of 127 ⟲ and costs
+$533 more ⟲ (Nov 16: rank 82 among 125, $530).
 
 **6. Isn't 1,100 kWh cherry-picked?**
 It's close to the EIA's Texas average (1,117 kWh a month, 2023–2025, docs/SOURCES.md). The slider goes from 200 to 3,000 and
@@ -118,17 +118,17 @@ plans Wattch couldn't read previewing as "the fine print, checked".
 **21. What does someone see when I send them a Wattch link?**
 A preview card made from the same code as the page, in the page's language and city. A results link shows the gap
 between the state site's #1 and your best plan; a plan link shows that plan's advertised price, its real yearly cost
-and its rank (Simple Saver 3: 6.2¢ advertised, $1,712 a year, #69 of 143 ⟲); a compare link shows which plan saves how
+and its rank (Simple Saver 3: 6.2¢ advertised, $1,712 a year, #61 of 126 ⟲); a compare link shows which plan saves how
 much. A test checks the card's rank and gap match the results page.
 
 **22. What kinds of traps did you find?**
 Seven, each found by code from the label's own numbers (src/lib/rank.ts `traps`): bill-credit cliffs (a credit only at
 1,000 kWh or more), minimum-use fees, credits that need autopay or an extra, 3-month teaser prices, time-of-use pricing,
-tiered prices and setup fees. In Houston, 17 ⟲ of the 143 ranked plans have a usage trap (a credit cliff or minimum-use fee; Dallas:
-13 ⟲ of 125), the home page's count. The trap guide (/traps) shows a real plan for each kind and what it costs at three usages.
+tiered prices and setup fees. In Houston, 13 ⟲ of the 126 ranked plans have a usage trap (a credit cliff or minimum-use fee; Dallas:
+13 ⟲ of 127), the home page's count. The trap guide (/traps) shows a real plan for each kind and what it costs at three usages.
 
 **23. Is Simple Saver 3 still the state site's #1 today?**
-Honest answer: in Dallas–Fort Worth, yes. In Houston, prices moved after I read the labels on Nov 16: SimpleSaver 12 (same
+Honest answer: yes in both cities on my Dec 19 re-read: Simple Saver 3 (6.2¢) is again the lowest advertised 1,000 kWh price. On Nov 19–20 it wasn't in Houston: prices moved after I read the labels on Nov 16: SimpleSaver 12 (same
 provider) dropped from 6.5¢ to 6.1¢ and now sits just above it. That's why the app and I say "listed first on Nov 16", never "lists first" today. The
 point doesn't change: a plan sorted to the top by its 1,000 kWh price can cost a normal home hundreds more over a year,
 and Wattch shows it with the label's own numbers. Plans that leave the state's list are marked on their page and never

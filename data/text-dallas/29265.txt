@@ -54,8 +54,8 @@ Electricity Facts Label (EFL)
 Ranchero Power
 P: 1.888.204.3202 8am-6pm (CST)
 E: Hello@RancheroPower.com
-O: RancheroPower.comRanchero No Worries - 705-Nov-202605-Nov-202612.711.811.3ONCOR0.0402834.957 Months.Yes. $99This is a restricted product that is not available for customers represented by a 3rd party client agent
+O: RancheroPower.comRanchero No Worries - 615-Dec-202615-Dec-202612.411.511ONCOR0.0373174.956 Months.Yes. $99This is a restricted product that is not available for customers represented by a 3rd party client agent
 broker - see the Ranchero™ Terms of Service for full details. Some customers may be subject to other
 non-recurring charges that are not included in the total average price for electric service. The customer
 can determine the price and applicability of all non-recurring charges by visiting our full Terms of Service
-(TOS).1105202653Fixed Rate - Unbundled
+(TOS).1215202613Fixed Rate - Unbundled

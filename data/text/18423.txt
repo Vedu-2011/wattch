@@ -6,17 +6,17 @@ WITH USAGE BILL CREDIT
 + AC PROTECTION FOR 2 UNITS and HVAC Monitoring,
 HEATING SYSTEM COVERAGE 2 UNITS,
 WATER HEATER COVERAGE 1 UNIT,
-11/11/2026
+12/16/2026
 Electricity
 Price
 Average Monthly Use 500kWh 1,000kWh 2,000kWh
-Average price per kWh 19.1¢ 15.1¢ 15.9¢
+Average price per kWh 19.4¢ 15.4¢ 16.2¢
 This estimated average Price per kWh disclosure is an example and is calculated using:
-Energy Charge 11.58 ¢ per kWh
+Energy Charge 11.84 ¢ per kWh
 AC Protection for 2 Units and HVAC Monitoring, Heating System Coverage 2 Units, Water Heater
 Coverage 1 Unit has been added to this product by Constellation.
 Minimum Usage Fee 0.00000 $ per bill month
-TDU Delivery Charge* 6.5333 ¢ per kWh
+TDU Delivery Charge* 6.5611 ¢ per kWh
 TDU Delivery Charge* 4.90 $ per bill month
 Residential Usage Credit 35.00 $ per bill month if usage >= 1000kWh
 Additional Residential Usage Credit 15.00 $ per bill month if usage >= 2000kWh
@@ -65,5 +65,5 @@ FAX NUMBER: Toll-Free 1-866-477-8576
 HOURS OF OPERATION: Monday-Friday 7:00 am – 8:00 pm CST
 Saturday 8:00 am – 5:00 pm CST
 PUCT License #: 10014
-Contract Version #: 5056871
-DH EFL - 5056871 – CNP12 MONTH RESIDENTIAL FIXED RATE 11/11/2026
+Contract Version #: 5068857
+DH EFL - 5068857 – CNP12 MONTH RESIDENTIAL FIXED RATE 12/16/2026

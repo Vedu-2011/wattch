@@ -2,18 +2,18 @@ Electricity Facts Label
 Champion Energy Services, LLC PUC #10098
 Residential Service ⇒ Champ Saver-24
 Oncor Electric Delivery
-11/16/2026
+12/19/2026
 Electricity Price
 Average Monthly Use: 500 kWh 1,000 kWh 2,000 kWh
 Average price per kilowatt-hour :
-Oncor Electric Delivery 14.1¢ 13.7¢ 13.5¢
+Oncor Electric Delivery 15.5¢ 15.1¢ 14.9¢
 This price disclosure reflects the total average price for electric service including all applicable charges listed below and
 PUC Assessment, and is exclusive of state and local sales taxes. Your average price per kilowatt-hour will vary based
 on your actual usage.
 Champion Energy Charges
 Energy Charge
 (per kWh) Base Charge
-6.4¢/kWh $0.00
+7.8¢/kWh $0.00
 Delivery Charges from
 Oncor Electric Delivery
 per kWh per month

@@ -2,13 +2,13 @@ Electricity Facts Label (EFL)
 Companion Energy
 Companion + Perks 6
 CenterPoint Energy
-Date:11/13/2026
+Date:12/15/2026
 Electricity
 Price
 Average Monthly Use 500 kWh 1000 kWh 2000 kWh
-Average Price per kWh 11.1 ¢ 10.6 ¢ 10.4 ¢
+Average Price per kWh 11.2 ¢ 10.7 ¢ 10.5 ¢
 The above price disclosure is based on the following prices:
-Energy Charge 3.5900 ¢ per kWh
+Energy Charge 3.6900 ¢ per kWh
 TDU Delivery Charges $4.90 per billing cycle
 TDU Delivery Charges 6.5611 ¢ per kWh
 This average price disclosure is an example based on average monthly kWh usages indicated above. The
@@ -65,5 +65,5 @@ Operating Hours:
 Monday - Friday: 7:00 a.m. - 8:00 p.m CT
 Saturday 8:00 a.m. - 5:00 p.m CT
 Closed Sundays and holidays.
-EFL Version: EFL_CNP_CEPERK6_20261113_0000_87037_ENG
+EFL Version: EFL_CNP_CEPERK6_20261215_0000_87272_ENG
 LISH

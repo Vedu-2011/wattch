@@ -3,13 +3,13 @@ Constellation NewEnergy, Inc. (Constellation)
 Oncor Electric Company Service Area
 36 MONTH RESIDENTIAL FIXED RATE
 WITH USAGE BILL CREDIT
-11/11/2026
+12/16/2026
 Electricity
 Price
 Average Monthly Use 500kWh 1,000kWh 2,000kWh
-Average price per kWh 17.7¢ 13.8¢ 14.6¢
+Average price per kWh 17.9¢ 14.0¢ 14.8¢
 This estimated average Price per kWh disclosure is an example and is calculated using:
-Energy Charge 10.02 ¢ per kWh
+Energy Charge 10.22 ¢ per kWh
 Minimum Usage Fee 0.00000 $ per bill month
 TDU Delivery Charge* 6.8673 ¢ per kWh
 TDU Delivery Charge* 4.06 $ per bill month
@@ -60,5 +60,5 @@ FAX NUMBER: Toll-Free 1-866-477-8576
 HOURS OF OPERATION: Monday-Friday 7:00 am – 8:00 pm CST
 Saturday 8:00 am – 5:00 pm CST
 PUCT License #: 10014
-Contract Version #: 5056879
-DH EFL - 5056879 – ONCOR36 MONTH RESIDENTIAL FIXED RATE 11/11/2026
+Contract Version #: 5068849
+DH EFL - 5068849 – ONCOR36 MONTH RESIDENTIAL FIXED RATE 12/16/2026

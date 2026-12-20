@@ -1,14 +1,14 @@
 lectrici Fact Lael (FL)
 ATLANTX POWR – FIXD PRIC - LUMINOU
 ONCOR
-11/16/2026
+12/19/2026
 lectricit
 Price
 Average Monthl Ue 500 kWh 1000 kWh 2000 kWh
-Average Price per kWh 14.7¢ 14.3¢ 14.1¢
+Average Price per kWh 14.5¢ 14.1¢ 13.9¢
 Thi price dicloure for electric ervice i an example that i calculated utilizing the folloing price component:
 ae Charge $0.00 per illing ccle
-nerg Charge $0.0699 per kWh
+nerg Charge $0.0679 per kWh
 TDU Deliver Charge $0.068673 per kWh
 TDU Deliver Charge $4.06 per illing ccle
 Thi price dicloure i an example aed on average price. Your actual average price for electric ervice ill var

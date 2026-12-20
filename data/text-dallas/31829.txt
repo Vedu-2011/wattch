@@ -1,13 +1,13 @@
 ELECTRICITY FACTS LABEL (EFL)
 PTC 3 MONTH - POSTPAID
-Oncor Electric Delivery Service Area effective as of October 04, 2026
+Oncor Electric Delivery Service Area effective as of December 01, 2026
 ELECTRICITY
 PRICE
 Average Monthly Use 500 Kwh 1000 Kwh 2000 Kwh
-Average Price per KWh 11.6 ¢ 11.2 ¢ 11.0 ¢
+Average Price per KWh 12.1 ¢ 11.7 ¢ 11.5 ¢
 This price disclosure is based on the following:
 Monthly Charge $0.00 per month
-Energy Charge 3.9000¢ per kWh
+Energy Charge 4.4000¢ per kWh
 TDSP Delivery Charge 6.8673¢ per kWh
 TDSP Monthly Charge $4.06 per month
 OTHER KEY
