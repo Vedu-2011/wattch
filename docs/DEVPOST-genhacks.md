@@ -18,6 +18,12 @@ Wattch
 
 Recommended: option 1 (the 14-word version) — it has the number the judge feels.
 
+**New action (lands with branch act):** "Switch for me" builds your switch kit and the Power to Choose extension, so the answer ends with a switch, not just a number.
+
+## Opener (first paragraph of the write-up; options in docs/OPENER-OPTIONS.md)
+In February 2021, Akilah Scott-Amos of Spring, Texas, saw her daily Griddy statement go from $1.64 to $1,089.72 in nine days. I built Wattch because the real price of a Texas power plan is in the fine print, and today a typical Houston home pays about $381 ⟲ more a year on the plan the state site lists first.
+[VEDHANTH: 1–2 sentences, why you built this]
+
 ## Awards line (top of the write-up)
 **Earlier result for this project:** Honorable Mention, STEM2Connect AI Hackathon 2026. (Planner: confirm this wording before paste.)
 **What I changed for GenHacks:** a full redesign, plans dated to the day I read them, a label refresh, and a 3-minute video. (Edit if the redesign does not merge.)
@@ -113,3 +119,6 @@ Wattch lee la letra pequeña de todos los planes de luz de Houston y calcula lo 
 
 ## Pictures inside this write-up (P4)
 After the opener: card 1 (the $381 hook). After "What it does": card 3 (proof, hover the $125). After "How I built it": card 6 (how-it-works). Before "Try it": card 8 (phone). Files come from docs/GALLERY-genhacks.md.
+
+## Sources for the opener
+- FOX 7 Austin, Feb 22, 2021: https://www.fox7austin.com/news/i-need-help-texans-grapple-with-thousand-dollar-electric-bills ("Her daily statements started as $1.64 on February 10 and jumped to $1,089.72 by February 19, according to screenshots provided by Scott-Amos.") The story says nothing about Wattch; she has not endorsed it.
