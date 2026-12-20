@@ -112,7 +112,7 @@ lowest 1,000 kWh price is SimpleSaver 12 at 6.1¢ (Wattch read it at 6.5¢ on No
 Dallas's lowest is still Simple Saver 3 at 6.2¢.
 
 ### Dec 19 2026 re-read (job wt2-010)
-Same Power to Choose CSV export, downloaded Dec 19 2026 (evening PT; plan pages show Texas time, so Dec 20 UTC/Texas after 6 PM PT) by `scripts/refresh.ts --area all --apply`
+Same Power to Choose CSV export, downloaded Dec 19 2026 (Houston labels last read 11:04 PM CT, Dallas 11:09 PM CT, Dec 19 in Texas time, which is what the plan pages show) by `scripts/refresh.ts --area all --apply`
 (label downloads direct; Claude Haiku reads; prices rebuilt from the label's own 500/1,000/2,000 prices). Snapshots: `data/plans.json` (built 2026-12-20T05:04Z), `data/plans-dallas.json`
 (2026-12-20T05:09Z). The Nov 16 snapshot is kept in `data/archive/2026-11-16/`. Every number above comes from `npx tsx scripts/refresh-numbers.ts`
 (and `--archive data/archive/2026-11-16` for the Nov 16 side). AI spend about $2.11 (Houston $1.07 + Dallas $1.04, script's Haiku list-price estimate).

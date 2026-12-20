@@ -23,6 +23,9 @@ and its rank is still in the bottom half of the verified plans. The gap barely m
 `npx tsx --env-file=.env.local scripts/ingest.ts --area houston --redo-failed` (same for dallas) when Anakin has reads; the counts above will move.
 (2) 4 Houston and 2 Dallas labels now do not add up (Nov 16: 1 and 2); they are shown as "not verified", never ranked. Not yet inspected one by one.
 (3) The "17 of 143" style trap counts changed because the ranked set changed, not because providers removed catches.
+Real label changes seen: Texas Instant 12 (35975) raised its base charge from $130 to $135 a month (label text, data/text/35975.txt); Houston's four hand-read labels from Nov 15 are no longer pinned to the same
+label text, so none is "hand-read" any more: 17267 and 35975 were re-read by the AI and verify, 17330 now mismatches, 36599 is unread (Anakin). Power Perks - 12 (24328, the $125-credit example in the explainer tests) and Express Energy Flash Value 12/18
+(7¢, earlier a top trap card) are unread right now, so they are not ranked or shown until the retry.
 Spend about $2.11 of the $5 cap. Nothing in src/ or messages was edited; hard-coded Nov 16 numbers there are listed in the handoff.
 
 ## Nov 19–20 (final-1) — what changed and how to check it (5 minutes, on the live site)

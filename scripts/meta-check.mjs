@@ -73,7 +73,10 @@ for (const [u, to] of [["/?lang=es", "/es"], ["/?lang=es&area=dallas", "/es?lang
   bad += ok ? 0 : 1;
 }
 // a plan that left Power to Choose (data/delisted.json) says so in its preview
-for (const u of ["/plan/39294", "/plan/39294?lang=es"]) {
+// (the id comes from data/delisted.json; a fresh re-read can leave that list empty, then there is nothing to check)
+const gone = JSON.parse((await import("node:fs")).readFileSync(new URL("../data/delisted.json", import.meta.url), "utf8")).houston?.[0];
+if (!gone) console.log("skip    delisted-plan preview: data/delisted.json is empty (no plan has left the list since the last read)");
+for (const u of gone ? [`/plan/${gone}`, `/plan/${gone}?lang=es`] : []) {
   const d = ((await page(u)).match(OWN) ?? []).join(" ");
   const ok = /No longer on Power to Choose|Ya no está en Power to Choose/.test(d);
   console.log(ok ? "ok     " : "DELISTED", u, ok ? "" : "\n   " + d);
