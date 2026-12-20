@@ -31,7 +31,7 @@ for (const lang of ["en", "es"]) {
     await page.getByRole("button", { name }).first().scrollIntoViewIfNeeded();
     await page.getByRole("button", { name }).first().click();
     await page.waitForTimeout(200);
-    check(await page.getByText(lang === "es" ? "No se sube ni se guarda nada" : "Nothing is uploaded or stored").isVisible(), `${lang} ${w}: privacy line shown`);
+    check(await page.getByText(lang === "es" ? "Nunca se sube ni se guarda" : "It is never uploaded or stored").isVisible(), `${lang} ${w}: privacy line shown`);
     check((await page.locator("ol li").filter({ hasText: /SmartMeterTexas|Export My Report|Submit Update/ }).count()) === 3, `${lang} ${w}: 3 steps`);
     check((await page.locator('a[href*="smartmetertexas.com"]').count()) >= 2, `${lang} ${w}: links to Smart Meter Texas`);
     await page.screenshot({ path: `${out}/panel-${lang}-${w}.png`, fullPage: false });

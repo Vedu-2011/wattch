@@ -83,7 +83,7 @@ describe("what a file may look like", () => {
   const ok = (rows: string) => parseMeterCsv(rows);
   it("understands 12-hour clocks, quotes, thousands commas and a BOM", () => {
     const r = ok('\uFEFFDate,"Start Time","Usage, kWh"\n01/02/2026,"1:15 PM","1,234.5"\n01/02/2026,12:00 AM,0.5\n');
-    expect(r.ok && r.readings).toEqual([{ y: 2026, mo: 1, d: 2, h: 13, kwh: 1234.5 }, { y: 2026, mo: 1, d: 2, h: 0, kwh: 0.5 }]);
+    expect(r.ok && r.readings).toEqual([{ y: 2026, mo: 1, d: 2, h: 13, mi: 15, kwh: 1234.5 }, { y: 2026, mo: 1, d: 2, h: 0, mi: 0, kwh: 0.5 }]);
   });
   it("takes the START time when a file has start and end columns", () => {
     const r = ok("Usage Date,Start Time,End Time,Usage kWh\n2026-01-02,09:00,09:15,0.2\n");
@@ -128,5 +128,33 @@ describe("night shares of the two synthetic homes", () => {
     const avg = (a: number[]) => a.reduce((s, v) => s + v, 0) / 12;
     expect(avg(day.profile.shares!["night23-6"])).toBeLessThan(0.15);
     expect(avg(night.profile.shares!["night23-6"])).toBeGreaterThan(0.55);
+  });
+});
+
+describe("review fixes (synthetic files)", () => {
+  it("refuses a 15-minute year where 3 of 4 readings per hour are missing after day 1", () => {
+    const full = syntheticCsv({ ...YEAR, kwhAt: () => 1, shape: "15min" }).trim().split("\n");
+    const thin = [full[0], ...full.slice(1).filter((l, i) => i < 96 || l.includes(":00,"))].join("\n");
+    const r = readMeterFile(thin);
+    expect(r.ok).toBe(false);
+  });
+  it("finds the newest 12-month run even when a gap sits later in the file", () => {
+    const csv = syntheticCsv({ from: { y: 2024, mo: 6 }, months: 20, kwhAt: () => 1, skipDays: ["2025-8-10"] });
+    // Jun 2024 → Jan 2026; Aug 2025 has a gap, so the newest 12 in a row end in Jul 2025 (Aug 2024 → Jul 2025)
+    const early = readMeterFile(csv);
+    expect(early.ok && early.profile.to).toBe("2025-07");
+    const csv2 = syntheticCsv({ from: { y: 2024, mo: 1 }, months: 26, kwhAt: () => 1, skipDays: ["2026-1-5"] });
+    const r = readMeterFile(csv2);
+    expect(r.ok && r.profile.to).toBe("2025-12");
+  });
+  it("rejects kilowatts (power), generation columns and end-only timestamps", () => {
+    expect(parseMeterCsv("Date,Start Time,Power (kilowatts)\n01/02/2026,01:00,1\n")).toEqual({ ok: false, error: "noKwh" });
+    expect(parseMeterCsv("Date,Start Time,Generation kWh\n01/02/2026,01:00,1\n")).toEqual({ ok: false, error: "generation" });
+    expect(parseMeterCsv("End Timestamp,kWh\n2026-01-02 06:00,1\n")).toEqual({ ok: false, error: "endOnly" });
+  });
+  it("refuses decimal commas and impossible dates/times instead of guessing", () => {
+    expect(parseMeterCsv("Date;kWh\n2026-01-02;20,5\n")).toEqual({ ok: false, error: "noRows" });
+    expect(parseMeterCsv("Date,kWh\n2026-02-31,5\n")).toEqual({ ok: false, error: "noRows" });
+    expect(parseMeterCsv("Date,Start Time,kWh\n01/02/2026,08:90,5\n")).toEqual({ ok: false, error: "noRows" });
   });
 });

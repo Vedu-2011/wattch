@@ -9,7 +9,9 @@
  *   - a date column with no time at all = daily readings (monthly totals only, no time-of-day split).
  * Pure code. Runs in the browser; nothing is uploaded.
  */
-export type Reading = { y: number; mo: number; d: number; h: number; kwh: number };
+import { daysInMonth } from "./windows";
+
+export type Reading = { y: number; mo: number; d: number; h: number; kwh: number; /** minute of the hour the reading starts (0 when the file has none) */ mi?: number };
 
 export type MeterErrorCode =
   | "empty" | "tooBig" | "noKwh" | "noDate" | "endOnly" | "zone" | "negative" | "generation" | "badRows" | "noRows";
@@ -55,11 +57,11 @@ function readDate(s: string): { y: number; mo: number; d: number } | null {
   const m = DATE_RE.exec(s);
   if (!m) return null;
   const [y, mo, d] = m[1] ? [+m[1], +m[2], +m[3]] : [+m[6], +m[4], +m[5]];
-  return mo >= 1 && mo <= 12 && d >= 1 && d <= 31 ? { y, mo, d } : null;
+  return mo >= 1 && mo <= 12 && d >= 1 && d <= daysInMonth(y, mo) ? { y, mo, d } : null;
 }
 
-/** Hour (0–23) of a time of day; understands 24-hour clocks and "2:15 PM". "24:00" is not a start time, so it is refused. */
-function readHour(s: string): number | null {
+/** Hour (0–23) and minute of a time of day; understands 24-hour clocks and "2:15 PM". "24:00" or "08:90" are refused. */
+function readTime(s: string): { h: number; mi: number } | null {
   // the time must not be the tail of a date-only string
   const m = TIME_RE.exec(s.replace(DATE_RE, " "));
   if (!m) return null;
@@ -68,11 +70,17 @@ function readHour(s: string): number | null {
     if (h < 1 || h > 12) return null;
     h = (h % 12) + (m[3].toLowerCase() === "p" ? 12 : 0);
   }
-  return h >= 0 && h <= 23 ? h : null;
+  const mi = +m[2];
+  return h >= 0 && h <= 23 && mi <= 59 ? { h, mi } : null;
 }
 
-const kwhNumber = (s: string) => {
-  const t = s.replace(/,/g, "").trim();
+/** A kWh cell. A comma only counts as a thousands mark ("1,234.5"); "20,5" is ambiguous (decimal comma?) so it is a bad cell. */
+const kwhNumber = (s: string, sep: string) => {
+  let t = s.trim();
+  if (t.includes(",")) {
+    if (sep === ";" || !/^[-+]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return null;
+    t = t.replace(/,/g, "");
+  }
   return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : null;
 };
 
@@ -80,10 +88,16 @@ type Cols = { kwh: number; ts: number | null; date: number | null; time: number 
 
 function findColumns(header: string[]): Cols | MeterErrorCode {
   const h = header.map(norm);
-  const kwh = h.findIndex((x) => /\bkwh\b|kilowatt/.test(x) || x.includes("kwh"));
-  if (kwh < 0) return "noKwh";
+  // energy in kWh only (never "kilowatts", which is power); a generation / sent-to-grid column is never billed as use
+  const isKwh = (x: string) => x.includes("kwh") || /kilowatt ?hour/.test(x);
+  const isGen = (x: string) => /generat|received|to grid|solar|export/.test(x);
+  const candidates = h.map((x, i) => (isKwh(x) ? i : -1)).filter((i) => i >= 0);
+  if (candidates.length === 0) return "noKwh";
+  const kwh = candidates.find((i) => !isGen(h[i])) ?? -1;
+  if (kwh < 0) return "generation";
   const idx = (re: RegExp) => h.map((x, i) => (re.test(x) ? i : -1)).filter((i) => i >= 0 && i !== kwh);
-  const ts = idx(/timestamp|date ?time|datetime|date and time/)[0] ?? null;
+  const tsAll = idx(/timestamp|date ?time|datetime|date and time/);
+  const ts = tsAll.find((i) => !/end|stop/.test(h[i])) ?? tsAll[0] ?? null;
   const dates = idx(/date/).filter((i) => i !== ts);
   const times = idx(/time|hour|start|begin/).filter((i) => i !== ts && !dates.includes(i));
   const starts = times.filter((i) => /start|begin/.test(h[i]));
@@ -92,7 +106,7 @@ function findColumns(header: string[]): Cols | MeterErrorCode {
   // a date column may also be named "usage date"; a start/end column of dates is not a date column we want twice
   const date = dates.find((i) => !/end|stop/.test(h[i])) ?? dates[0] ?? null;
   if (ts === null && date === null) return "noDate";
-  const onlyEnd = ts === null && time === null && times.length > 0;
+  const onlyEnd = (ts === null && time === null && times.length > 0) || (ts !== null && /end|stop/.test(h[ts]));
   if (onlyEnd) return "endOnly";
   const gen = h.map((x, i) => (/generation|reading type/.test(x) ? i : -1)).filter((i) => i >= 0 && i !== kwh);
   return { kwh, ts, date, time, gen };
@@ -113,7 +127,7 @@ export function parseMeterCsv(text: string): MeterParse {
     const cells = splitLine(lines[i], sep);
     seenRows++;
     const raw = cells[cols.kwh] ?? "";
-    const kwh = raw === "" ? null : kwhNumber(raw);
+    const kwh = raw === "" ? null : kwhNumber(raw, sep);
     if (kwh === null) { bad++; continue; }
     if (kwh < 0) return { ok: false, error: "negative" };
     if (cols.gen.some((g) => /^(g|gen\w*)$/i.test((cells[g] ?? "").trim()))) return { ok: false, error: "generation" };
@@ -121,11 +135,12 @@ export function parseMeterCsv(text: string): MeterParse {
     const timeText = cols.time !== null ? cells[cols.time] ?? "" : dateText;
     if (ZONE_RE.test(timeText) || ZONE_RE.test(dateText)) return { ok: false, error: "zone" };
     const date = readDate(dateText);
-    const h = readHour(timeText);
+    const tm = readTime(timeText);
+    const h = tm ? tm.h : null;
     // a timestamp or time column that has no readable time on this row is a bad row; a plain date column just has no time
     if (!date || (h === null && (cols.ts !== null || cols.time !== null))) { bad++; continue; }
     if (h !== null) timedRows++;
-    readings.push({ ...date, h: h ?? 0, kwh });
+    readings.push({ ...date, h: h ?? 0, mi: tm?.mi ?? 0, kwh });
   }
   if (readings.length === 0) return { ok: false, error: "noRows" };
   if (bad / seenRows > BAD_ROW_LIMIT) return { ok: false, error: "badRows" };

@@ -14,8 +14,8 @@ describe("meter panel words", () => {
   }
   it("the privacy line says nothing is uploaded or stored, in both languages", () => {
     expect(METER_WORDS.en.privacy).toMatch(/only/i);
-    expect(METER_WORDS.en.privacy).toMatch(/Nothing is uploaded or stored/);
-    expect(METER_WORDS.es.privacy).toMatch(/No se sube ni se guarda nada/);
+    expect(METER_WORDS.en.privacy).toMatch(/never uploaded or stored/);
+    expect(METER_WORDS.es.privacy).toMatch(/Nunca se sube ni se guarda/);
   });
   it("links go to Smart Meter Texas", () => {
     expect(new URL(SMT_URL).hostname).toBe("www.smartmetertexas.com");

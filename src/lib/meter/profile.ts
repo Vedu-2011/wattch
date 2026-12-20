@@ -25,7 +25,8 @@ const MIN_HOURS_PER_DAY = 22;
 const MONTH_MAX = 10000;
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
-type MonthBucket = { y: number; mo: number; kwh: number; days: Map<number, Set<number>>; inWin: number[] };
+type DayCount = { slots: Set<number>; rows: number };
+type MonthBucket = { y: number; mo: number; kwh: number; days: Map<number, DayCount>; inWin: number[] };
 
 const ym = (y: number, mo: number) => y * 12 + (mo - 1);
 const label = (n: number) => `${Math.floor(n / 12)}-${String((n % 12) + 1).padStart(2, "0")}`;
@@ -38,24 +39,33 @@ export function buildProfile(readings: Reading[], hasTime: boolean): ProfileResu
     let b = buckets.get(key);
     if (!b) { b = { y: r.y, mo: r.mo, kwh: 0, days: new Map(), inWin: WINDOWS.map(() => 0) }; buckets.set(key, b); }
     b.kwh += r.kwh;
-    const hours = b.days.get(r.d) ?? new Set<number>();
-    hours.add(r.h);
-    b.days.set(r.d, hours);
+    const day = b.days.get(r.d) ?? { slots: new Set<number>(), rows: 0 };
+    day.slots.add(r.h * 60 + (r.mi ?? 0));
+    day.rows++;
+    b.days.set(r.d, day);
     if (hasTime) {
       const dow = dayOfWeek(r.y, r.mo, r.d);
       WINDOWS.forEach((w, i) => { if (inWindow(w, dow, r.h)) b!.inWin[i] += r.kwh; });
     }
   }
+  // readings per hour in this file (4 for 15-minute data, 1 for hourly): the most distinct start minutes any one hour has
+  const perHour = new Map<number, Set<number>>();
+  if (hasTime) for (const r of readings) {
+    const k = ym(r.y, r.mo) * 100000 + r.d * 100 + r.h;
+    (perHour.get(k) ?? perHour.set(k, new Set()).get(k)!).add(r.mi ?? 0);
+  }
+  const slotsPerHour = Math.max(1, ...[...perHour.values()].map((v) => v.size));
+  // a day is complete when it has about every slot of the file's cadence (a clock change skips or repeats one hour) and no duplicates
+  const dayOk = (d: DayCount) => d.slots.size >= MIN_HOURS_PER_DAY * slotsPerHour && d.rows - d.slots.size <= slotsPerHour;
   const complete = [...buckets.entries()]
-    .filter(([, b]) => b.days.size === daysInMonth(b.y, b.mo) && (!hasTime || [...b.days.values()].every((h) => h.size >= MIN_HOURS_PER_DAY)))
+    .filter(([, b]) => b.days.size === daysInMonth(b.y, b.mo) && (!hasTime || [...b.days.values()].every(dayOk)))
     .map(([k]) => k)
     .sort((a, b) => a - b);
   const set = new Set(complete);
-  const last = complete[complete.length - 1];
-  const run = last === undefined ? 0 : Array.from({ length: 12 }, (_, i) => last - i).findIndex((k) => !set.has(k));
-  const have = last === undefined ? 0 : run === -1 ? 12 : run;
-  if (have < 12) {
-    // count the longest full run anywhere, so the message is honest even when the newest month is partial
+  // the newest 12 months in a row, wherever they sit in the file
+  const last = [...complete].reverse().find((e) => Array.from({ length: 12 }, (_, i) => e - i).every((k) => set.has(k)));
+  if (last === undefined) {
+    // longest full run anywhere, so the message is honest
     let best = 0, cur = 0;
     for (let i = 0; i < complete.length; i++) {
       cur = i > 0 && complete[i] === complete[i - 1] + 1 ? cur + 1 : 1;

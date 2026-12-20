@@ -145,6 +145,7 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
         {p && (
           <section className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
             <h2 className="display text-xl sm:text-2xl">{t.billAt} <span className="num">{k(kwh)}</span> kWh</h2>
+            {meter && p.touPeriods && <p className="mt-1 text-xs text-ink-2">{t.billAtLabelSplit}</p>}
             <ul className="num mt-3 space-y-1 text-sm">
               {billLines(p, kwh, opts).map((l, i) => (
                 <HoverKey key={i} k={l.key} found={found(l.key)} className="-mx-1.5 block px-1.5 py-0.5">

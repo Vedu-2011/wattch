@@ -35,6 +35,7 @@ export const PLAN_WORDS = {
     mine: "Your own 12 months, as you typed them.",
     meterMine: "Your own 12 months, from your meter file.",
     meterReal: (what: string, real: number, label: number) => `Priced with your real meter data. Your ${what}: ${real}% (the label assumes ${label}%).`,
+    billAtLabelSplit: "This example uses the label's own split of hours. Your yearly price above uses your real hours.",
     meterCant: "Priced with the label's own split. Your meter file is loaded, but this plan's fine print doesn't give hours Wattch can check, so it can't tell for this plan.",
     shaped: (k: string, city: string, dallas: boolean) =>
       `Averaging ${k} kWh, shaped like a real ${city} year (${dallas ? "most in summer, more in winter too, least in spring and fall" : "more in summer, less in winter and spring"}).`,
@@ -94,6 +95,7 @@ export const PLAN_WORDS = {
     mine: "Tus propios 12 meses, como los escribiste.",
     meterMine: "Tus propios 12 meses, de tu archivo del medidor.",
     meterReal: (what: string, real: number, label: number) => `Precio con los datos reales de tu medidor. Tu ${what}: ${real}% (la etiqueta supone ${label}%).`,
+    billAtLabelSplit: "Este ejemplo usa el reparto de horas de la propia etiqueta. El precio anual de arriba usa tus horas reales.",
     meterCant: "Precio con el reparto de la propia etiqueta. Tu archivo del medidor está cargado, pero la letra pequeña de este plan no da horas que Wattch pueda comprobar, así que no se puede saber para este plan.",
     shaped: (k: string, city: string, dallas: boolean) =>
       `Un promedio de ${k} kWh, repartido como un año real en ${city} (${dallas ? "más en verano, también más en invierno, menos en primavera y otoño" : "más en verano, menos en invierno y primavera"}).`,

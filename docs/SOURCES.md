@@ -130,3 +130,5 @@ priced with when the home really uses power.
   with the label's own split and shown as "can't tell for this plan".
 - Tests use small SYNTHETIC meter files (made-up homes, clearly named; `src/lib/meter/synthetic.ts`,
   `scripts/make-synthetic-meter.ts`), never real customer data.
+
+**Codex review fixes (job 030).** Coverage now counts interval slots at the file's own cadence (a month with missing 15-minute readings is not "complete"); the newest 12-month run is searched wherever it sits; only kWh (energy) columns count, generation columns are refused, end-only timestamps are refused; decimal commas and impossible dates/times are refused rather than guessed; the privacy line says the derived totals ride in the page link. Known and left as-is: months under 50 kWh are raised to 50 (the same floor typed months use); a daily-only import is not remembered across page loads (no `t=`, so the "label split" note is dropped after a reload).
