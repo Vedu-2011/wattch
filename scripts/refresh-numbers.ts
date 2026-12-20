@@ -9,7 +9,7 @@ import { HEADLINE_KWH, headline, toClientPlan } from "../src/lib/headline";
 import { heroStats } from "../src/lib/hero";
 import { AREAS, type Area } from "../src/lib/plans/ptc";
 import type { PlanRecord } from "../src/lib/plans/schema";
-import { rank, rankable } from "../src/lib/rank";
+import { rank, rankable, traps } from "../src/lib/rank";
 
 const args = process.argv.slice(2);
 const dir = args.includes("--archive") ? args[args.indexOf("--archive") + 1] : null;
@@ -25,6 +25,9 @@ for (const area of Object.keys(AREAS) as Area[]) {
   console.log(`headline @${HEADLINE_KWH}: best ${h.best?.plan.provider} — ${h.best?.plan.planName} $${h.best?.annual}/yr`);
   console.log(`  state #1 ${h.pick?.plan.provider} — ${h.pick?.plan.planName} (ptc ${h.pick?.plan.ptc.k1000}¢ at 1,000 kWh) ranks #${h.pickRank} of ${h.ranked.length}, $${h.pick?.annual}/yr, avg ${h.pick?.avgCents}¢, gap $${Math.round(h.gap)}/yr`);
   console.log(`  top trap cards: ${hs.cards.map((c) => `${c.provider} ${c.planName} (sticker ${c.sticker}¢ → real ${c.real.toFixed(1)}¢, +$${c.over})`).join(" | ")}`);
+  const kinds: Record<string, number> = {};
+  for (const p of rankable(plans)) for (const k of new Set(traps(p.pricing!).map((t) => t.key))) kinds[k] = (kinds[k] ?? 0) + 1;
+  console.log(`  catches by kind (ranked plans; a plan can have several): ${JSON.stringify(kinds)}`);
   for (const p of plans.filter((x) => /GridPlus 12/.test(x.planName))) {
     const r = p.pricing ? rank([p], HEADLINE_KWH, { area })[0] : undefined;
     console.log(`  GridPlus 12 (${p.id}): ptc ${p.ptc.k1000}¢ · ${r ? `read; real avg ${r.avgCents.toFixed(1)}¢ · $${r.annual}/yr` : "NOT RANKED/UNREAD"}`);

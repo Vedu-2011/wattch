@@ -97,7 +97,9 @@ Read with a web-fetch tool on Nov 20 (Power to Choose pages with curl, because i
 
 ### Our own numbers are the headline anyway
 The strongest stat is ours and is reproducible from the repo (`npx tsx scripts/headline.ts`): at 1,100 kWh/month with Houston seasons,
-the plan Power to Choose listed first on Nov 16 ranks #69 of 143 and costs $378/yr more than the best plan.
+the plan Power to Choose lists first (Simple Saver 3, 6.2¢; re-read Dec 19 2026, Houston) ranks #61 of 126 and costs $381/yr more than the best plan
+(Dallas–Fort Worth: #99 of 127, $533). On the Nov 16 read it was rank 69 among 143 and $378 (Dallas rank 82 among 125, $530). The Dec 19 counts are provisional: 27 labels per city
+could not be opened (Anakin.io out of reads) and are unranked until they are retried with `scripts/ingest.ts --area <area> --redo-failed`.
 
 ### How the state's list changed (Nov 16 → Nov 20)
 Power to Choose's own CSV export (powertochoose.org/en-us/Plan/ExportToCsv), downloaded free on Nov 19 ~10:20 PM PT (= Nov 20, 12:20 AM Texas time, which is the date plan pages show) by
@@ -108,3 +110,11 @@ agreed (7:05 and 9:04 AM PT), so they're ranked again → 12 Houston, 13 Dallas,
 move day to day. Gone plans: data/delisted.json. On that list Houston's
 lowest 1,000 kWh price is SimpleSaver 12 at 6.1¢ (Wattch read it at 6.5¢ on Nov 16), then Simple Saver 3 at 6.2¢;
 Dallas's lowest is still Simple Saver 3 at 6.2¢.
+
+### Dec 19 2026 re-read (job wt2-010)
+Same Power to Choose CSV export, downloaded Dec 19 2026 (evening PT; plan pages show Texas time, so Dec 20 UTC/Texas after 6 PM PT) by `scripts/refresh.ts --area all --apply`
+(label downloads direct; Claude Haiku reads; prices rebuilt from the label's own 500/1,000/2,000 prices). Snapshots: `data/plans.json` (built 2026-12-20T05:04Z), `data/plans-dallas.json`
+(2026-12-20T05:09Z). The Nov 16 snapshot is kept in `data/archive/2026-11-16/`. Every number above comes from `npx tsx scripts/refresh-numbers.ts`
+(and `--archive data/archive/2026-11-16` for the Nov 16 side). AI spend about $2.11 (Houston $1.07 + Dallas $1.04, script's Haiku list-price estimate).
+Houston 172 listed → 141 verified / 4 mismatch / 27 unread; Dallas 170 listed → 141 / 2 / 27. All 54 unread are "Anakin.io couldn't open this page" (out of reads or HTTP 429), none because a label was unreadable.
+`data/delisted.json` was rebuilt against the new list: 0 plans no longer listed (the snapshot now is the current list).

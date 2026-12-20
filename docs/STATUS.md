@@ -3,6 +3,28 @@
 Live: https://getwattch.vercel.app (main) · Overnight work: branch `overnight` (Vercel preview, 225 commits ahead of
 main, NOT merged — waits for Vedhanth's "merge") · Repo: github.com/Vedu-2011/wattch
 
+## What changed since Nov 16 (Dec 19 2026 re-read, job wt2-010; branch data-dec20, not merged)
+Source: `npx tsx scripts/refresh-numbers.ts` (Dec 19) vs `--archive data/archive/2026-11-16` (Nov 16), plus the `scripts/refresh.ts` dry run before the re-read.
+| | Nov 16 read | Dec 19 re-read |
+|---|---|---|
+| Houston plans listed | 172 | 172 (29 new, 29 gone since Nov 16; 108 advertised prices changed; 83 label links moved) |
+| Houston labels verified / mismatch / unread | 171 / 1 / 0 | 141 / 4 / 27 |
+| Houston ranked (verified, listed) | 154 (143 after the Nov 20 departures) | 126 |
+| Houston plans with a usage trap (home-page count) | 18 (17 of 143 after departures) | 13 |
+| Houston reveal: state #1 | Simple Saver 3 (6.2¢), #74 of 154 (#69 of 143 after departures), $378/yr more | Simple Saver 3 (6.2¢), **#61 of 126, $381/yr more**; best plan now Just Energy Sustainable Living Bundle - 3 ($1,331/yr) |
+| Dallas–Fort Worth plans listed | 172 | 170 (26 new, 28 gone; 102 prices changed; 81 links moved) |
+| Dallas labels verified / mismatch / unread | 154 / 2 / 16 | 141 / 2 / 27 |
+| Dallas ranked / traps | 137 (125 after departures) / 14 | 127 / 13 |
+| Dallas reveal | #91 of 137 (#82 of 125), $530 more | **#99 of 127, $533 more**; best plan Just Energy Sustainable Days Bundle - 3 ($1,306/yr) |
+| Home-page example (GridPlus 12, Chariot) | 6.9¢ → 13.7¢ real at 1,100 kWh, +$900/yr (Houston) | 6.9¢ → 13.7¢, +$899/yr (Houston); Dallas 7¢ → 14.8¢ |
+**Plain read:** the finding held. Simple Saver 3 is again the lowest advertised price in both cities (on Nov 19–20 SimpleSaver 12 had briefly undercut it in Houston),
+and its rank is still in the bottom half of the verified plans. The gap barely moved ($378 → $381, $530 → $533). Three things are NOT the same, and must not be glossed over:
+(1) **Provisional:** 27 labels per city were not opened because Anakin.io had no reads left. They are unranked, which is why "ranked" fell. Retry with
+`npx tsx --env-file=.env.local scripts/ingest.ts --area houston --redo-failed` (same for dallas) when Anakin has reads; the counts above will move.
+(2) 4 Houston and 2 Dallas labels now do not add up (Nov 16: 1 and 2); they are shown as "not verified", never ranked. Not yet inspected one by one.
+(3) The "17 of 143" style trap counts changed because the ranked set changed, not because providers removed catches.
+Spend about $2.11 of the $5 cap. Nothing in src/ or messages was edited; hard-coded Nov 16 numbers there are listed in the handoff.
+
 ## Nov 19–20 (final-1) — what changed and how to check it (5 minutes, on the live site)
 Main is merged (merges no longer wait for "merge", max one per ~2 h). Data: the Nov 16 read; 12 Houston + 13 Dallas plans
 have since left Power to Choose → marked and never ranked. Headline: **#69 of 143, $378** (Houston) · **#82 of 125, $530** (Dallas).
