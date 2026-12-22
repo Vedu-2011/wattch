@@ -16,12 +16,14 @@ export function UnrankedList({ id, city, plans, lang }: { id: string; city: stri
       ) : (
         <ul className="mt-2 border-t-[3px] border-ink">
           {plans.map((p, i) => (
-            <li key={p.id} className={`flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-2.5 ${i ? "efl-rule" : ""}`}>
-              <span>
-                <Link href={`/plan/${p.id}${q}`} className="font-bold underline-offset-4 hover:underline">{p.planName}</Link>{" "}
-                <span className="text-sm font-semibold text-ink-2">· {providerTitle(p.provider)}</span>
+            <li key={p.id} className={`py-2.5 ${i ? "efl-rule" : ""}`}>
+              <span className="block">
+                <Link href={`/plan/${p.id}${q}`} className="underline-offset-4 hover:underline">
+                  <b>{p.planName}</b> <span className="text-sm font-semibold text-ink-2">· {providerTitle(p.provider)}</span>
+                  <span className="sr-only"> · {city}</span>
+                </Link>
               </span>
-              <span className={`text-sm ${p.reason === "mismatch" ? "font-semibold text-loss" : "text-ink-2"}`}>
+              <span className={`mt-0.5 block text-sm ${p.reason === "mismatch" ? "font-semibold text-loss" : "text-ink-2"}`}>
                 {p.reason === "unread" ? t.reasonUnread : t.reasonMismatch(p.off?.cents ?? 0, p.off?.kwh ?? 0)}
               </span>
             </li>

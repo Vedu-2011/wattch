@@ -5,7 +5,7 @@ import { Kapi } from "@/components/Kapi";
 import { EXPERTS } from "@/lib/experts";
 import { Pipeline } from "@/components/Pipeline";
 import { UnrankedList } from "@/components/UnrankedList";
-import { countLine } from "@/lib/countWords";
+import { countLine, countShort } from "@/lib/countWords";
 import { HOW_WORDS } from "@/lib/howWords";
 import { asLang } from "@/lib/i18n";
 import { areaInfo, labelCounts, pipelineCounts, unrankedPlans } from "@/lib/plans/data";
@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/how">): Pro
   const sp = await searchParams;
   const t = HOW_WORDS[asLang(one(sp.lang))];
   const lang = asLang(one(sp.lang));
-  return { title: t.title, description: `${t.desc} ${countLine(labelCounts("houston"), AREAS.houston.city, lang)}.`, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
+  return { title: t.title, description: `${t.desc} ${t.metaCounts(countShort(labelCounts("houston"), lang), countShort(labelCounts("dallas"), lang))}`, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
 }
 /** Reads ?lang= from the URL, so it renders per request. */
 export const instant = false;

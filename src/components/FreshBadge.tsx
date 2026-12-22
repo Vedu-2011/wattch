@@ -21,7 +21,7 @@ export function Badge({ c, lang = "en" }: { c: BadgeCounts; lang?: "en" | "es" }
       <span aria-hidden className="h-2.5 w-2.5 shrink-0 bg-ok" />
       {/* one line, cut with … — except on the smallest phones, where it wraps so "read 3 hours ago" isn't lost */}
       <span className="truncate max-[359px]:whitespace-normal">
-        <span className="num">{countShort(c, lang)}</span> ·{" "}
+        {countShort(c, lang).split(/(\d[\d,]*)/).map((part, i) => (i % 2 ? <span key={i} className="num">{part}</span> : part))} ·{" "}
         <Fresh at={c.builtAt} prefix={es ? "leídas" : "read"} lang={lang} dateOnly />
       </span>
     </Link>
