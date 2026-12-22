@@ -69,7 +69,7 @@ describe("home numbers per area", () => {
     const h = (JSON.parse(readFileSync("data/plans.json", "utf8")).plans as unknown[]).map((p) => toClientPlan(PlanRecord.parse(p)));
     expect(heroStats(h, 1100, 5, "en", "houston")).toEqual(heroStats(h));
     const d = heroStats(plans.map(toClientPlan), 1100, 5, "en", "dallas");
-    expect(d.total).toBe(172);
+    expect(d.total).toBe(170); // Dallas listed on the Dec 22 read (scripts/refresh-numbers.ts)
     expect(d.cards.length).toBeGreaterThan(0);
     for (const c of d.cards) expect(plans.some((p) => p.meta.id === c.id)).toBe(true);
   });

@@ -12,7 +12,7 @@ describe("'the state site's #1' is dated to the day Wattch read the list", () =>
     it(`${f} was read on ${LIST_DATE.en} (Texas time)`, () => {
       const builtAt = JSON.parse(readFileSync(f, "utf8")).builtAt as string;
       expect(tx(builtAt, "en-US")).toBe(LIST_DATE.en);
-      expect(LIST_DATE.es).toBe(`${tx(builtAt, "en-US").split(" ")[1]} de nov`);
+      expect(LIST_DATE.es).toBe(`${tx(builtAt, "en-US").split(" ")[1]} de dic`);
     });
   }
 

@@ -23,7 +23,7 @@ describe("/how diagram numbers", () => {
       expect(c.ranked).toBeLessThanOrEqual(c.verified);
     });
   }
-  it("Houston matches the numbers in the demo script (172 → 171 → 143; 12 left Power to Choose, checked Nov 20)", () => {
-    expect(pipelineCounts("houston")).toMatchObject({ total: 172, verified: 171, ranked: 143 });
+  it("Houston matches the numbers in the docs (Dec 22 read: 172 listed → 159 read → 157 verified → 142 ranked)", () => {
+    expect(pipelineCounts("houston")).toMatchObject({ total: 172, read: 159, verified: 157, mismatch: 2, unread: 13, ranked: 142 });
   });
 });

@@ -28,13 +28,13 @@ describe("compare page numbers on real plans", () => {
     });
   }
 
-  it("the demo pair matches the results page ($1,334 vs $1,712, $378 apart)", () => {
+  it("the demo pair matches the results page ($1,331 vs $1,703, $372 apart; Dec 22 read)", () => {
     const plans = clientPlans("houston");
-    const best = plans.find((p) => p.id === "37797")!, pick = plans.find((p) => p.id === "33633")!;
+    const best = plans.find((p) => p.id === "17287")!, pick = plans.find((p) => p.id === "36372")!;
     const c = compareYear(best.pricing!, pick.pricing!, yearFor(1100, true, "houston"));
-    expect(Math.round(c.totalA)).toBe(1334);
-    expect(Math.round(c.totalB)).toBe(1712);
-    expect(Math.round(c.diff)).toBe(378);
+    expect(Math.round(c.totalA)).toBe(1331);
+    expect(Math.round(c.totalB)).toBe(1703);
+    expect(Math.round(c.diff)).toBe(372);
   });
 });
 
