@@ -1,15 +1,15 @@
 lectricit Fact Lael (FL)
 A TXA – FIXD PRIC - MARTR CUR
 ONCOR
-11/16/2026
+12/19/2026
 lectricit
 Price
 Average Monthl Ue 500 kWh 1000 kWh 2000 kWh
-Average Price per kWh 12.7¢ 12.3¢ 12.1¢
+Average Price per kWh 12.5¢ 12.1¢ 11.9¢
 Thi price dicloure for electric ervice i an example that i calculated utilizing the folloing price
 component:
 ae Charge $0.00 per illing ccle
-nerg Charge $0.0499 per kWh
+nerg Charge $0.0479 per kWh
 TDU Deliver Charge $0.068673 per kWh
 TDU Deliver Charge $4.06 per illing ccle
 Thi price dicloure i an example aed on average price. Your actual average price for electric ervice ill

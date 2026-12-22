@@ -54,8 +54,8 @@ Electricity Facts Label (EFL)
 Ranchero Power
 P: 1.888.204.3202 8am-6pm (CST)
 E: Hello@RancheroPower.com
-O: RancheroPower.comRanchero Cheapskate Power Rate - 0305-Nov-202605-Nov-202612.711.711.2Centerpoint0.0420474.953 Months.Yes. $179This is a restricted product that is not available for customers represented by a 3rd party client agent
+O: RancheroPower.comRanchero Cheapskate Power Rate - 0307-Dec-202607-Dec-202612.511.511Centerpoint0.0395764.953 Months.Yes. $179This is a restricted product that is not available for customers represented by a 3rd party client agent
 broker - see the Ranchero™ Terms of Service for full details. Some customers may be subject to other
 non-recurring charges that are not included in the total average price for electric service. The customer
 can determine the price and applicability of all non-recurring charges by visiting our full Terms of Service
-(TOS).1105202641Fixed Rate - Unbundled
+(TOS).1207202611Fixed Rate - Unbundled

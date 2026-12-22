@@ -2,13 +2,13 @@ Electricity Facts Label (EFL)
 Constellation NewEnergy, Inc. (Constellation)
 CenterPoint Energy Service Area
 11 MONTH RESIDENTIAL FIXED RATE
-11/11/2026
+12/16/2026
 Electricity
 Price
 Average Monthly Use 500kWh 1,000kWh 2,000kWh
 Average price per kWh 13.9¢ 13.4¢ 13.2¢
 This estimated average Price per kWh disclosure is an example and is calculated using: (i) a Fixed
-Energy Charge of 6.38¢ per kWh, (ii) the applicable Transmission and Distribution Service Provider
+Energy Charge of 6.34¢ per kWh, (ii) the applicable Transmission and Distribution Service Provider
 ("TDU") tariff as established by the Public Utility Commission of Texas ("PUCT"), (iii) a monthly Base
 Charge per ESI-ID of $0.00 (NOTE: A Minimum Usage Fee of $ 0 will apply if usage is less than or equal
 to 999 kWh in a billing period), and (iv) all recurring charges. This average Price disclosure does not
@@ -57,5 +57,5 @@ FAX NUMBER: Toll-Free 1-866-477-8576
 HOURS OF OPERATION: Monday-Friday 7:00 am – 8:00 pm CST
 Saturday 8:00 am – 5:00 pm CST
 PUCT License #: 10014
-Contract Version #: 5056873
-DH EFL - 5056873 – CNP11 MONTH RESIDENTIAL FIXED RATE 11/11/2026
+Contract Version #: 5068855
+DH EFL - 5068855 – CNP11 MONTH RESIDENTIAL FIXED RATE 12/16/2026

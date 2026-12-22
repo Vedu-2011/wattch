@@ -2,7 +2,7 @@ Electricity Facts Label (EFL)
 SmartEnergy Holdings LLC (SmartEnergy)
 SmartGreen 3
 Centerpoint Service Territory
-November 6th, 2026
+December 1st, 2026
 Electricity
 Price
 Average Monthly Use: 500kWh 1000kWh 2000kWh
@@ -13,7 +13,7 @@ threshold. This total average price disclosure for electric is an example that i
 SmartEnergy Fixed Charge 2.6800 ¢ per kWh
 SmartEnergy Base Charge $ 4.95 per billing cycle
 Centerpoint pass thru Delivery Charges: $ 4.90 per billing cycle
-Centerpoint pass thru Delivery Charges: 6.5333 ¢ per kWh
+Centerpoint pass thru Delivery Charges: 6.5611 ¢ per kWh
 Average prices stated above do not include applicable state, local or other taxes, or reimbursed state miscellaneous
 gross receipts taxes, or the PUC Assessment all of which will be passed through the customer at cost.
 Other Key
@@ -51,6 +51,6 @@ Renewable Content This product is 100% renewable
 Statewide average for Renewable Content The statewide average for renewable content is 37%.
 SmartEnergy Holding, LLC dba SmartEnergy | 5302 Galveston Rd 87099 Houston 77287 |
 texas.smartenergy.com | customer.care@smartenergy.com | 800-339-3970 | Monday-Friday: 7am-6pm CST;
-Saturdays: 5am-5pm CST | PUCT Certification Number #10253 | EFL# 20261106_F_CPT_SG3_M2001_2
+Saturdays: 5am-5pm CST | PUCT Certification Number #10253 | EFL# 20261201_F_CPT_SG3_M2001
 TXFREFL260414
-November 6th, 2026
+December 1st, 2026

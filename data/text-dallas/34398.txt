@@ -3,10 +3,10 @@ Budget Power
 No Gimmicks 24 - Oncor
 Electricity Price
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average price per kWh 13.3¢ 12.9¢ 12.7¢
+Average price per kWh 13.1¢ 12.7¢ 12.5¢
 The above price disclosure is based on the following components:
 Base Charge $0 per billing cycle
-Fixed Energy Charge 5.664¢ per kWh
+Fixed Energy Charge 5.464¢ per kWh
 Oncor Delivery Charges 6.8673¢ per kWh
 Oncor Monthly Charges $4.06 per billing cycle
 The average prices shown above are examples based on the usage shown. Your average price for electricity
@@ -21,7 +21,7 @@ Disclosure Chart
 Type of Product Fixed Rate Product
 Contract Term 24 months
 Do I have a termination fee or any fees
-associated with terminating service? Yes, $150.00
+associated with terminating service? Yes, $125.00
 Can my price change during the contract
 period? Yes
 If the price can change, how will it change
@@ -47,5 +47,5 @@ www.budgetpowertx.com
 Care@budgetpowertx.com
 1 (888) 699-0747 • (8am-5pm M-F CPT)
 PUCT Certificate # 10293 Ver. #: No
-Gimmicks_24_ONC_FIXED_UN_5664_0_150_10292026
-October 29, 2026
+Gimmicks_24_ONC_FIXED_UN_5464_0_150_12182026
+December 18, 2026

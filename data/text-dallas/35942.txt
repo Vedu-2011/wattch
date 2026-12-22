@@ -2,7 +2,7 @@ Electricity Facts Label (EFL)
 Companion Energy
 Companion + Perks 6
 Oncor Electric
-Date:11/07/2026
+Date:12/15/2026
 Electricity
 Price
 Average Monthly Use 500 kWh 1000 kWh 2000 kWh
@@ -65,5 +65,5 @@ Operating Hours:
 Monday - Friday: 7:00 a.m. - 8:00 p.m CT
 Saturday 8:00 a.m. - 5:00 p.m CT
 Closed Sundays and holidays.
-EFL Version: EFL_ONCOR_ELEC_CEPERK6_20261107_0000_8
-6965_ENGLISH
+EFL Version: EFL_ONCOR_ELEC_CEPERK6_20261215_0000_8
+7275_ENGLISH

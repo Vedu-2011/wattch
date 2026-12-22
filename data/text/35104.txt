@@ -3,15 +3,15 @@ Constellation NewEnergy, Inc. (Constellation)
 CenterPoint Energy Service Area
 14 MONTH RESIDENTIAL FIXED RATE
 WITH USAGE BILL CREDIT
-11/11/2026
+12/16/2026
 Electricity
 Price
 Average Monthly Use 500kWh 1,000kWh 2,000kWh
 Average price per kWh 15.8¢ 11.8¢ 12.6¢
 This estimated average Price per kWh disclosure is an example and is calculated using:
-Energy Charge 8.28 ¢ per kWh
+Energy Charge 8.24 ¢ per kWh
 Minimum Usage Fee 0.00000 $ per bill month
-TDU Delivery Charge* 6.5333 ¢ per kWh
+TDU Delivery Charge* 6.5611 ¢ per kWh
 TDU Delivery Charge* 4.90 $ per bill month
 Residential Usage Credit 15.00 $ per bill month if usage >= 2000kWh
 Additional Residential Usage Credit 35.00 $ per bill month if usage >= 1000kWh
@@ -60,5 +60,5 @@ FAX NUMBER: Toll-Free 1-866-477-8576
 HOURS OF OPERATION: Monday-Friday 7:00 am – 8:00 pm CST
 Saturday 8:00 am – 5:00 pm CST
 PUCT License #: 10014
-Contract Version #: 5056877
-DH EFL - 5056877 – CNP14 MONTH RESIDENTIAL FIXED RATE 11/11/2026
+Contract Version #: 5068853
+DH EFL - 5068853 – CNP14 MONTH RESIDENTIAL FIXED RATE 12/16/2026

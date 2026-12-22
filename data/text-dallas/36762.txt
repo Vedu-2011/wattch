@@ -50,11 +50,10 @@ Summer Energy LLC dba Pronto Power www.powermepronto.com
 PO Box 460485, Houston, TX 77056 Hours: M - F 8am to 7pm; Sat 8am - 5pm
 Toll Free 1-888-234-1373 service@powermepronto.com
 PUCT License # 10205
-Pronto Fall 2026 10/29/2026
 Daily Customer Fee (DCF) $0.39 per day ($11.70 per 30 days)
 Energy Charge (per kWh) 8.0567¢ kWh
 TDSP (Oncor) delivery charges are passed through to the customer and consist of a monthly service charge of $4.06 per
-month and a delivery charge of 6.8673¢ per kWh.
+month and a delivery charge of ¢ per kWh.
 Fixed Rate
 the energy charge, daily customer fee $0.39, and all existing
 Fixed Rate Product
@@ -62,4 +61,6 @@ Fixed Rate Product
 %
 3 Months
 Yes, $50.00
-16.5¢ 18.1¢ 16.5¢ 15.7¢
+16.6¢ 18.2¢ 16.6¢ 15.8¢
+6.9700
+Pronto Fall 2026 12/1/2026

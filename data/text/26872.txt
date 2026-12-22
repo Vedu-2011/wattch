@@ -1,4 +1,4 @@
-D1F00204182191B
+D1F00200276007A
 Electricity Facts Label (EFL)
 Direct Energy®
 Auto Pay Texas 24
@@ -7,11 +7,11 @@ Date: 11/13/2026
 Electricity
 price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 16.1¢ 15.1¢ 14.6¢
+Average price per kWh: 14.7¢ 13.7¢ 13.2¢
 Your actual average price for electricity may vary according to your exact monthly usage. This price
 disclosure is an example of the total average price for electric service reflecting all CenterPoint Energy's
 recurring charges and is based on the following:
-Energy Charge: 7.5241¢ per kWh
+Energy Charge: 6.1963¢ per kWh
 Base Charge: $4.95 per month
 CenterPoint Energy Delivery Charges: $4.90 per month and 6.5611¢ per kWh
 CenterPoint Energy Delivery Charges include all recurring charges from CenterPoint Energy passed
@@ -60,7 +60,7 @@ credits for excess distributed renewable generation.
 Renewable energy sell back product availability is subject to
 change at Direct Energy's discretion.
 Renewable Content This product is 22% renewable.
-D1F00204182191B
+D1F00200276007A
 What is the statewide average for renewable
 content? The statewide average for renewable content is 37%.
 Direct Energy, LP (PUCT Certificate No. 10040)

@@ -2,32 +2,32 @@ Electricity Facts Label (EFL)
 Spark Energy, LLC
 CenterPoint Energy Service Area
 Choose 15
-ISSUE DATE: 11/16/2026
+ISSUE DATE: 12/19/2026
 Electricity
 Price
 Average Monthly Use (Residential) 500 kWh 1000 kWh 2000 kWh
-Average Price per Kilowatt-hour (¢ per kWh) 13.7¢ 13.2¢ 13.0¢
+Average Price per Kilowatt-hour (¢ per kWh) 13.8¢ 13.3¢ 13.1¢
 Average Monthly Use (Small Commercial) 1500 kWh 2500 kWh 3500 kWh
 Non-Demand Meter Average Price per
-Kilowatt-hour (¢ per kWh) 10.8¢ 10.7¢ 10.6¢
+Kilowatt-hour (¢ per kWh) 11.0¢ 10.8¢ 10.8¢
 Demand Meter Average Price per Kilowatt-
-hour (¢ per kWh) 12.2¢ 11.6¢ 11.6¢
+hour (¢ per kWh) 12.4¢ 11.7¢ 11.8¢
 The average price examples shown above include your Transmission and Distribution Utility (TDU) delivery costs,
 which will be passed through to you in accordance with the rates charged by your TDU. The average price per kWh
 examples are based on the specified monthly kWh consumption amounts using a 30% load factor, if applicable. The price
 disclosure is an estimate. This estimated average price per kWh disclosure is an example and is calculated using:
-Energy Charge 6.19¢ ¢ per kWh
+Energy Charge 6.29¢ ¢ per kWh
 Base Charge $0.00 $ per bill month
 Minimum Usage Fee $0.00 $ per bill month if usage < 1000 kWh
-TDU Delivery Charge 6.53330¢ ¢ per kWh
+TDU Delivery Charge 6.56110¢ ¢ per kWh
 TDU Delivery Charge $4.90 $ per bill month
 There is no incentive for this product.
 If Small Commercial
 TDU Delivery Charge Demand Meter 0.09300¢ ¢ per kWh
 TDU Delivery Charge Demand Meter $13.41 $ per bill month
-TDU Delivery Charge Non-Demand 4.29830¢ ¢ per kWh
+TDU Delivery Charge Non-Demand 4.33120¢ ¢ per kWh
 TDU Delivery Charge Non-Demand $4.96 $ per bill month
-TDU Demand Charges $10.82 $ per kW/kVa
+TDU Demand Charges $10.92 $ per kW/kVa
 This average price disclosure does not include applicable federal, state and local taxes or any fees (including gross receipt
 tax reimbursement), other non-recurring amounts charged by Spark Energy, governmental entities, or changes resulting
 from federal, state or local laws or regulatory actions that impose new or modified fees or costs that are outside our

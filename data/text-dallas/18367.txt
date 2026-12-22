@@ -1,17 +1,17 @@
-M1F00205744979A
+M1F00200275795A
 Electricity Facts Label (EFL)
 U.S. Retailers LLC dba Cirro Energy
 Smart Simple 12
 Oncor Electric Delivery service area
-Date: 11/01/2026
+Date: 11/13/2026
 Electricity
 price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 13.4 ¢ 13.0 ¢ 12.7 ¢
+Average price per kWh: 13.6 ¢ 13.2 ¢ 12.9 ¢
 The price you pay each month consists of the Base Charge, Energy Charge and TDSP Pass-Through
 Charges in effect for your monthly billing cycle.
 Base Charge: $0.00 per billing cycle
-Energy Charge: 5.6796¢ per kWh
+Energy Charge: 5.8796¢ per kWh
 Transmission and Distribution Service Provider (TDSP) Delivery Charges will be passed through to the
 customer as billed from TSDP without mark-up. For updated TDSP Delivery Charge information, please
 visit our website at www.cirroenergy.com/TDSPcharges.
@@ -56,7 +56,7 @@ change at Cirro Energy’s discretion.
 Renewable Content This product is 22% renewable.
 What is the statewide average for renewable
 content? The statewide average for renewable content is 37%.
-M1F00205744979A
+M1F00200275795A
 U.S. Retailers LLC dba Cirro Energy
 Mailing Address: PO Box 2229 Houston, TX 77252-2229
 Website: www.cirroenergy.com Email: service@cirroenergy.com

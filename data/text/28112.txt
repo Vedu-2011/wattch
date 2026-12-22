@@ -1,4 +1,4 @@
-R1F00204410033B
+R1F00200425047A
 Electricity Facts Label (EFL)
 Reliant Energy Retail Services, LLC
 Reliant Power On 18 plan
@@ -7,10 +7,10 @@ Date: 11/13/2026
 Electricity
 price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 15.8 ¢ 14.8 ¢ 14.3 ¢
+Average price per kWh: 14.4 ¢ 13.4 ¢ 12.9 ¢
 This price disclosure is based on the following components:
 Base Charge: $5.00 per billing cycle
-Energy Charge: 7.2216¢ per kWh
+Energy Charge: 5.8938¢ per kWh
 CenterPoint Energy Delivery Charges: $4.90 per billing cycle and 6.5611¢ per kwh
 TDU Delivery Charges include all recurring charges passed through without mark-up.
 This price disclosure is an example based on average prices - your average price for electricity service

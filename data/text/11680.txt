@@ -1,4 +1,4 @@
-M1F00205744901B
+M1F00200275791A
 Electricity Facts Label (EFL)
 U.S. Retailers LLC dba Cirro Energy
 Smart Simple 12
@@ -7,11 +7,11 @@ Date: 11/13/2026
 Electricity
 price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 13.3 ¢ 12.8 ¢ 12.6 ¢
+Average price per kWh: 13.5 ¢ 13.0 ¢ 12.7 ¢
 The price you pay each month consists of the Base Charge, Energy Charge and TDSP Pass-Through
 Charges in effect for your monthly billing cycle.
 Base Charge: $0.00 per billing cycle
-Energy Charge: 5.7716¢ per kWh
+Energy Charge: 5.9438¢ per kWh
 Transmission and Distribution Service Provider (TDSP) Delivery Charges will be passed through to the
 customer as billed from TSDP without mark-up. For updated TDSP Delivery Charge information, please
 visit our website at www.cirroenergy.com/TDSPcharges.

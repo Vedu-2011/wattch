@@ -1,17 +1,17 @@
-M1F00204455801A
+M1F00200405291A
 Electricity Facts Label (EFL)
 U.S. Retailers LLC dba Discount Power
 Saver 12
 Oncor Electric Delivery service area
-Date: 10/04/2026
+Date: 11/13/2026
 Electricity
 price
 Average monthly use: 500 kWh 1000 kWh 2000 kWh
-Average price per kWh: 14.8 ¢ 14.4 ¢ 14.1 ¢
+Average price per kWh: 13.6 ¢ 13.2 ¢ 12.9 ¢
 The price you pay each month consists of the Base Charge, Energy Charge, and TDSP Delivery Charges in
 effect for your monthly billing cycle.
 Base Charge: $0.00 per billing cycle
-Energy Charge: 7.0796¢ per kWh
+Energy Charge: 5.8796¢ per kWh
 Transmission and Distribution Service Provider (TDSP) Delivery Charges will be passed through to the
 customer as billed from TDSP without mark-up. For updated TDSP Delivery Charge information, please
 visit our website at www.discountpowertx.com/TDSPcharges.
@@ -58,7 +58,7 @@ is subject to change at Discount Power’s discretion.
 Renewable Content This product is 22% renewable.
 What is the statewide average for renewable
 content? The statewide average for renewable content is 37%.
-M1F00204455801A
+M1F00200405291A
 U.S. Retailers LLC dba Discount Power, PO Box 2229 Houston, TX 77252-2229
 Website: www.discountpowertx.com, Email: service@discountpowertx.com
 Phone: 1-877-455-4674, Monday-Sunday from 7 a.m. to 10 p.m. CST

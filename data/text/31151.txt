@@ -5,10 +5,10 @@ care@joinarevolution.com
 Electricity Facts Label (EFL)
 Revolution Energy LLC, Liberty Bell Green Flex Plan
 Residential Meters in CenterPoint Energy
-Effective November 02, 2026
+Effective November 16, 2026
 CenterPoint Energy
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average Price per kWh 11.1 10.3 9.9
+Average Price per kWh 11.4 10.6 10.2
 These average prices are examples. Your average price for electricity service will vary according to your usage.
 The price you pay per billing cycle will include:
 1 The energy charge(s) below with applicable CenterPoint Energy charges passed through at cost
@@ -16,9 +16,9 @@ The price you pay per billing cycle will include:
 3 All applicable taxes, fees and surcharges from ERCOT, the PUCT and any governmental entity.
 ENERGY CHARGES
 Revolution Energy
-Energy Charge: 2.977 cents/kWh
+Energy Charge: 3.255 cents/kWh
 Base Charge: $2.95 per billing cycle
-CenterPoint Energy 6.5333 cents/kWh and $4.90 per month
+CenterPoint Energy 6.5611 cents/kWh and $4.90 per month
 Except for price changes allowed by law or regulatory action, this price is the price that will be applied during your first
 billing cycle; this price may change in subsequent months at the sole discretion of Revolution Energy. Please review the
 historical price of this product available at https://www.joinarevolution.com/rate-history/ or call 888-374-1776.
@@ -50,4 +50,4 @@ The statewide average for Renewable Content 37.2%
 Revolution Energy LLC
 PUCT Certificate Number: 10299
 2020 SW Freeway, STE 325, Houston, TX 77098
-Version #LibertyBellGreenFlex-CENTERPT-20261102-162800(ENG)Electricity PriceDisclosure Chart
+Version #LibertyBellGreenFlex-CENTERPT-20261116-121700(ENG)Electricity PriceDisclosure Chart
