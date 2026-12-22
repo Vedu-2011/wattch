@@ -97,41 +97,9 @@ Read with a web-fetch tool on Nov 20 (Power to Choose pages with curl, because i
 
 ### Our own numbers are the headline anyway
 The strongest stat is ours and is reproducible from the repo (`npx tsx scripts/headline.ts`): at 1,100 kWh/month with Houston seasons,
-the plan Power to Choose lists first (Simple Saver 3, 6.2¢; re-read Dec 19 2026, Houston) ranks #61 of 126 and costs $381/yr more than the best plan
-(Dallas–Fort Worth: #99 of 127, $533). On the Nov 16 read it was rank 69 among 143 and $378 (Dallas rank 82 among 125, $530). The Dec 19 counts are provisional: 27 labels per city
-could not be opened (Anakin.io out of reads) and are unranked until they are retried with `scripts/ingest.ts --area <area> --redo-failed`.
-
-### How the state's list changed (Nov 16 → Nov 20)
-Power to Choose's own CSV export (powertochoose.org/en-us/Plan/ExportToCsv), downloaded free on Nov 19 ~10:20 PM PT (= Nov 20, 12:20 AM Texas time, which is the date plan pages show) by
-`scripts/delisted.ts` and `npx tsx scripts/refresh.ts` (dry run, no AI): Houston 12 of 172 read plans gone, 76 advertised
-price changes; Dallas–Fort Worth 13 of 172 gone, 68 price changes. Overnight on Nov 20 (about 12:20–5:40 AM PT) 4 more Houston plans were missing from the export (Constellation: 12 Month
-A/C Protect Plus for 2 Units, 14 + 36 Month Usage Bill Credit, Simple Switch 11). By 7 AM they were back, and two checks
-agreed (7:05 and 9:04 AM PT), so they're ranked again → 12 Houston, 13 Dallas, as of Nov 20 9:04 AM PT. The list really does
-move day to day. Gone plans: data/delisted.json. On that list Houston's
-lowest 1,000 kWh price is SimpleSaver 12 at 6.1¢ (Wattch read it at 6.5¢ on Nov 16), then Simple Saver 3 at 6.2¢;
-Dallas's lowest is still Simple Saver 3 at 6.2¢.
-
-## "Use my real meter data" — Smart Meter Texas (job 030, Dec 20 2026, Claude Code)
-Idea from Prof. Ross Baldick (UT Austin): import a home's real interval usage, so time-of-use and free-nights plans are
-priced with when the home really uses power.
-- How the file is downloaded (steps shown in the app): the official *Smart Meter Texas Residential User Guide* (32 pages),
-  https://www.smartmetertexas.com/commonapi/gethelpguide/help-guides/Smart_Meter_Texas_Residential_User_Guide.pdf — log in at
-  SmartMeterTexas.com; on the Dashboard pick a Report Type ("Energy Data 15 Min Interval", "Daily Meter Reads" or "Monthly
-  Billing Information"), set Start Date and End Date, click "Submit Update", then "Export My Report" for a CSV. Up to two
-  years of data are available. Read Dec 20 2026.
-- **What I could NOT confirm:** the exact column headers of that CSV. The portal is a JavaScript app that automated fetches
-  can't open, and neither the User Guide nor the 185-page Interface Guide prints the CSV's column names (the Interface Guide
-  covers only the API/JSON). So the parser does not claim SMT's layout. It reads a generic CSV: a column with "kWh" in its
-  name, plus either a date column and a start-time column, or one timestamp column. It refuses (with a plain message)
-  anything it can't be sure of: no kWh column (it never guesses units), a file with only an interval END time, times with a
-  time zone, negative or generation rows, more than 1% unreadable rows, fewer than 12 complete calendar months.
-  A real file from Vedhanth's or a teacher's home would settle this (see NEEDS-VEDHANTH.md).
-- Time-of-use hours: stored label data has no hours, so they live in `src/lib/meter/touHours.ts`, one entry per plan id with
-  the exact label sentence quoted; a test checks every quote appears in that plan's own label text in `data/text*`. A TOU
-  plan without a verified entry (e.g. Dallas TXU Free Nights 36601, whose check is "mismatch" and is never ranked) is priced
-  with the label's own split and shown as "can't tell for this plan".
-- Tests use small SYNTHETIC meter files (made-up homes, clearly named; `src/lib/meter/synthetic.ts`,
-  `scripts/make-synthetic-meter.ts`), never real customer data.
+the plan Power to Choose lists first (Budget Power Prime 12, 6.1¢; re-read Dec 22 2026, Houston) ranks #69 of 142 and costs $372/yr more than the best plan
+(Dallas–Fort Worth: SimpleSaver 12, #105 of 137, $530). On the Nov 16 read it was Simple Saver 3, rank 69 among 143 and $378 (Dallas rank 82 among 125, $530). The Dec 22 counts are provisional: 13 labels per city
+could not be opened (the provider's page blocked the download or timed out; see the Dec 22 section) and are unranked.
 
 **Codex review fixes (job 030).** Coverage now counts interval slots at the file's own cadence (a month with missing 15-minute readings is not "complete"); the newest 12-month run is searched wherever it sits; only kWh (energy) columns count, generation columns are refused, end-only timestamps are refused; decimal commas and impossible dates/times are refused rather than guessed; the privacy line says the derived totals ride in the page link. Known and left as-is: months under 50 kWh are raised to 50 (the same floor typed months use); a daily-only import is not remembered across page loads (no `t=`, so the "label split" note is dropped after a reload).
 
@@ -142,3 +110,14 @@ Same Power to Choose CSV export, downloaded Dec 19 2026 (Houston labels last rea
 (and `--archive data/archive/2026-11-16` for the Nov 16 side). AI spend about $2.11 (Houston $1.07 + Dallas $1.04, script's Haiku list-price estimate).
 Houston 172 listed → 141 verified / 4 mismatch / 27 unread; Dallas 170 listed → 141 / 2 / 27. All 54 unread are "Anakin.io couldn't open this page" (out of reads or HTTP 429), none because a label was unreadable.
 `data/delisted.json` was rebuilt against the new list: 0 plans no longer listed (the snapshot now is the current list).
+
+### Dec 22 2026 re-read (job wt1-060)
+Same Power to Choose CSV export, downloaded Dec 22 2026 by `scripts/refresh.ts --area all --apply` (Houston first, then Dallas; label downloads direct, Anakin.io fallback, Claude Haiku reads; prices rebuilt from the label's own 500/1,000/2,000 prices).
+Snapshots: `data/plans.json` (built 2026-12-22T06:01Z = 12:01 AM CT Dec 22), `data/plans-dallas.json` (06:08Z). Earlier snapshots kept in `data/archive/2026-11-16/` and `data/archive/2026-12-19/`. Every number comes from `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/video-facts.ts` and `node scripts/archive-diff.mjs <date>`.
+AI spend about $1.73 (Houston $0.86 + Dallas $0.87, the script's Haiku list-price estimate); cap was $5.
+Houston 172 listed → 157 verified / 2 mismatch / 13 unread (159 read: 153 direct, 6 through Anakin.io; median 3.5 s a label); Dallas 170 → 152 / 5 / 13 (157 read: 151 direct, 6 Anakin.io).
+The state site's first plan is now Budget Power Prime 12 in Houston (it was Simple Saver 3) and SimpleSaver 12 in Dallas. Simple Saver 3 is still verified and ranks 79th among the 142 ranked in Houston.
+Against Nov 16 (same plan id kept, price compared): Houston 28 new, 28 gone, 111 prices changed, 33 same; Dallas 25 new, 27 gone, 103 changed, 42 same. Against Dec 19: Houston 8 new, 8 gone, 12 changed, 152 same; Dallas 8 / 8 / 6 / 156.
+The 13 unread Houston labels (Dallas has 13 too): Amigo Basics PTC-24 (31969), Basics PTC-36 (24621), Power Perks-12 (24328); Green Mountain e-Plus 12 (22013), 13 (39488), 18 (28131), 24 (24540), 7 (39675); Just Energy Basics PTC-60 (31957), Smart Choice-12 (24644); Tara Basics PTC-24 (31979), Basics PTC-36 (27803), Value Choice-12 (24340).
+Why: Green Mountain's label address answers with a small bot-check page (Incapsula), even in a real Chrome; the Amigo, Tara and Just Energy label pages time out (curl got HTTP 522 from Just Energy). They stay "unread", are never priced, and the app says so. Their `data/text/<id>.txt` files are the old Dec 19 text and are not used for any number.
+`data/delisted.json` rebuilt: 0 plans gone in either city. A fresh saved Power to Choose page for ZIP 77002 (143 rows, 2026-12-22) is in `test-data/ptc/results-77002.html`; `scripts/ext-check.mjs` measured 0 of 143 listed prices changed since the read (130 same, 13 unread).

@@ -3,6 +3,23 @@
 Live: https://getwattch.vercel.app (main) · Overnight work: branch `overnight` (Vercel preview, 225 commits ahead of
 main, NOT merged — waits for Vedhanth's "merge") · Repo: github.com/Vedu-2011/wattch
 
+## What changed since Dec 19 (Dec 22 2026 re-read, job wt1-060; branch fresh-dec22, not merged)
+Source: `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/video-facts.ts` and `node scripts/archive-diff.mjs 2026-12-19` (Dec 19 side) / `2026-11-16`. The Dec 19 table below is history.
+| | Dec 19 | Dec 22 re-read |
+|---|---|---|
+| Houston labels verified / mismatch / unread | 141 / 4 / 27 | 157 / 2 / 13 |
+| Houston read / ranked / with a trap | 145 / 126 / 13 | 159 / 142 / 17 |
+| Houston reveal: state #1 | Simple Saver 3 (6.2¢), #61 of 126, $381/yr more | **Budget Power Prime 12 (6.1¢), #69 of 142, $372/yr more**; best plan Just Energy Sustainable Living Bundle - 3 ($1,331/yr; the state's #1 costs $1,703/yr) |
+| Dallas labels verified / mismatch / unread | 141 / 2 / 27 | 152 / 5 / 13 |
+| Dallas read / ranked / with a trap | 143 / 127 / 13 | 157 / 137 / 16 |
+| Dallas reveal | #99 of 127, $533 more | **SimpleSaver 12 (6.2¢), #105 of 137, $530 more**; best plan $1,309/yr |
+| Houston list vs Dec 19 | | 8 new, 8 gone, 12 prices changed, 152 same |
+| Houston list vs Nov 16 | | 28 new, 28 gone, 111 prices changed, 33 same |
+| GridPlus 12 trap | Houston 6.9¢ → 13.7¢, +$899 | Houston 36117 6.9¢ → 13.7¢, +$899; Dallas 7¢ → 14.8¢, +$1,026 |
+**Plain read:** the finding held, and the plan on top changed: Power to Choose now lists Budget Power Prime 12 first in Houston, and it still costs a normal home hundreds more a year. Simple Saver 3 is still on the list, verified, 79th of 142.
+13 labels per city are unread because the providers' pages blocked or timed out (not Anakin credits; list in docs/SOURCES.md). They are never ranked and never priced from older data.
+A fresh Power to Choose page for ZIP 77002 shows 0 of the 143 listed prices changed since the read. Spend about $1.73 of the $5 cap. Recorded video, gallery screenshots and the live site still show the Nov 16 or Dec 19 numbers until this branch is merged and they are redone.
+
 ## What changed since Nov 16 (Dec 19 2026 re-read, job wt2-010; branch data-dec20, not merged)
 Source: `npx tsx scripts/refresh-numbers.ts` (Dec 19) vs `--archive data/archive/2026-11-16` (Nov 16), plus the `scripts/refresh.ts` dry run before the re-read.
 | | Nov 16 read | Dec 19 re-read |

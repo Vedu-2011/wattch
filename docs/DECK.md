@@ -16,14 +16,14 @@ Vedhanth M., Founder & CEO · Houston · getwattch.vercel.app
   that's only true at exactly 1,000 kWh a month.
 - Product: Wattch reads every plan's legally required fine-print label, checks its own reading against the label's
   printed prices, and ranks plans by what they cost over a real Houston year.
-- Proof: 141 of 172 ⟲ Houston plans verified (Dec 19 re-read; 27 unread, 4 mismatched). For an average home, the plan the state site lists first (Dec 19) ranks #61 ⟲
-  of 126 and costs $381 ⟲ a year more than the best.
+- Proof: 157 of 172 ⟲ Houston plans verified (Dec 22 re-read; 13 unread, 2 mismatched). For an average home, the plan the state site lists first (Dec 22) ranks #69 ⟲
+  of 142 and costs $372 ⟲ a year more than the best.
 - Model: free for families; revenue from switch referrals, shown openly and never used to rank.
 - Ask: (see slide 14).
 
 **3 · The problem, in one plan**
-Simple Saver 3: "6.2¢ ⟲ per kWh", first on Power to Choose's list when Wattch read it (Nov 16). The label: a $125 credit only in months above 1,000 kWh.
-A Houston home averaging 1,100 kWh misses it 6 months ⟲ a year → $1,712 ⟲ for the year vs $1,334 ⟲ for the best plan.
+Budget Power Prime 12: "6.1¢ ⟲ per kWh", first on Power to Choose's list when Wattch read it (Dec 22). The label: a $125 credit only in months above 999 kWh.
+A Houston home averaging 1,100 kWh misses it 6 months ⟲ a year → $1,703 ⟲ for the year vs $1,331 ⟲ for the best plan.
 Visual: the 12-month bars with the 1,000 kWh line (screenshot from /wall).
 Source: scripts/headline.ts; the plan's label (linked from /plan/33633).
 
@@ -33,8 +33,8 @@ cost mattered most." Small print on the slide: "EnergyBot is a commercial compar
 Source: energybot.com/electricity-plan-study.html (quoted in SOURCES.md).
 
 **5 · How big the trap is in the data**
-13 ⟲ of the 126 ⟲ ranked Houston plans have a hidden catch that changes the price; 7 kinds of trap. Breakdown (plans can have more than one):
-Nov 16 breakdown, NOT re-derived on Dec 19: 3-month teaser 20 · autopay credit 15 · bill-credit cliff 12 · minimum-use fee 9 · time-of-use 9 · setup fee 6 · tiered 1 ⟲. Dec 19 (scripts/refresh-numbers.ts, ranked plans): autopay/condition 10 · bill-credit cliff 8 · time-of-use 6 · minimum-use fee 5 · setup fee 4 · tiered 1.
+17 ⟲ of the 142 ⟲ ranked Houston plans have a hidden catch that changes the price; 7 kinds of trap. Breakdown (plans can have more than one):
+Nov 16 breakdown, NOT re-derived on Dec 22: 3-month teaser 20 · autopay credit 15 · bill-credit cliff 12 · minimum-use fee 9 · time-of-use 9 · setup fee 6 · tiered 1 ⟲. Dec 22 (scripts/refresh-numbers.ts, ranked plans): autopay/condition 14 · bill-credit cliff 11 · time-of-use 8 · minimum-use fee 6 · setup fee 6 · tiered 1.
 Source: data/plans.json via /traps and src/lib/hero.ts (checked Nov 20, plans that left the list excluded). Wording matters: "17 plans with a trap that
 makes them cost more than they look" = rankable plans with at least one red ("over") warning (hero.ts). The per-kind
 counts are bigger because they include softer catches (autopay credit, 3-month price) — say "catches", not "traps", for those.
@@ -44,13 +44,13 @@ counts are bigger because they include softer catches (autopay credit, 3-month p
   650,559 high-winter), Profile Type Counts, Nov 2 2026. Source: ERCOT (SOURCES.md).
 - Average Texas home uses about **1,117 kWh a month** (EIA-861M 2023–2025). Source: SOURCES.md.
 - **2,693,274** Oncor homes in the North Central weather zone (Dallas–Fort Worth; 947,346 low-winter + 1,745,928
-  high-winter), same ERCOT file. Wattch already covers them: 170 ⟲ plans listed, 141 ⟲ verified (Dec 19). Together ≈ 5.2 million
+  high-winter), same ERCOT file. Wattch already covers them: 170 ⟲ plans listed, 152 ⟲ verified (Dec 22). Together ≈ 5.2 million
   homes in the two areas Wattch reads today. Source: ERCOT (SOURCES.md).
 - The same pipeline works for the rest of Texas's competitive market (AEP, TNMP): ERCOT "administers retail switching
   for 8 million premises in competitive choice areas" (ercot.com/about, read Nov 20; its profile page says "nearly 8
   million"). Say "about 8 million homes and businesses can choose" — premises include businesses, so not "8 million families".
-- Illustration only, my math: if 1% of CenterPoint homes (≈25,000) switched off a plan that costs them $381 more,
-  that's ≈ $9.6M a year back to families. Label it "illustration", not a forecast.
+- Illustration only, my math: if 1% of CenterPoint homes (≈25,000) switched off a plan that costs them $372 more,
+  that's ≈ $9.4M a year back to families. Label it "illustration", not a forecast.
 
 **7 · Product (demo slide)**
 Screens: home → the wall reading every plan → the reveal → plan page with the fine print highlighted.
@@ -90,8 +90,8 @@ them show: every label read for you, checked against its own printed prices, and
 print — plus the trap guide and the switch-or-wait math.
 
 **11 · Traction / proof**
-- Houston: 172 ⟲ listed, 141 verified, 126 ranked (Dec 19; 27 labels unread). Dallas–Fort Worth: 170 ⟲ listed, 141 verified, 127 ranked
-  (same "6.2¢" plan ranks #99 ⟲ there, $533 ⟲ more a year). All public and re-checkable live.
+- Houston: 172 ⟲ listed, 157 verified, 142 ranked (Dec 22; 13 labels unread). Dallas–Fort Worth: 170 ⟲ listed, 152 verified, 137 ranked
+  (the plan the state site lists first there, SimpleSaver 12 at "6.2¢", ranks #105 ⟲, $530 ⟲ more a year). All public and re-checkable live.
 - Reading a whole area costs about $1.15 in AI (0.67¢ a label); unchanged labels cost $0 to re-check.
 - English + Spanish on every page (same math, only the words change); contract-end calendar reminders; 276 ⟲ automated tests.
 - Accessibility: 0 axe issues on 27 pages (English + Spanish); Lighthouse accessibility 100 on every page tested.
@@ -121,6 +121,6 @@ partners, not cash.
 "Texas gave families the power to choose. Wattch gives them the time back." · getwattch.vercel.app · QR to /demo.
 
 ---
-**Checked (Claude Code, Dec 19, scripts/refresh-numbers.ts):** $381 / #61 / 126 / 172 / 141; Dallas $533 / #99 / 127 / 170 / 141. Older line (Nov 20; labels read Nov 16): $378 / #69 / 143 / 172 / 171 / $1,712 / $1,334 / 6 months / $125 — headline.ts.
+**Checked (Claude Code, Dec 22, scripts/refresh-numbers.ts + headline.ts):** $372 / #69 / 142 / 172 / 157; $1,703 / $1,331 (1,100 kWh); Dallas $530 / #105 / 137 / 170 / 152. Dec 19 line: $381 / #61 / 126 / 141; Dallas $533 / #99 / 127. Older line (Nov 20; labels read Nov 16): $378 / #69 / 143 / 172 / 171 / $1,712 / $1,334 / 6 months / $125 — headline.ts.
 Trap counts — summary of /traps data (re-run before slides). 2,519,376 — 1,868,817 + 650,559 from SOURCES.md.
-1,117 kWh — SOURCES.md. $0.68 re-read — PROGRESS.md A1. 1% illustration: 2,519,376 × 1% × $381 = $9.60M (Dec 19; Nov 16 was $378 = $9.52M).
+1,117 kWh — SOURCES.md. $0.68 re-read — PROGRESS.md A1. 1% illustration: 2,519,376 × 1% × $372.08 = $9.37M (Dec 22, computed; Dec 19 was $381 = $9.60M; Nov 16 was $378 = $9.52M).
