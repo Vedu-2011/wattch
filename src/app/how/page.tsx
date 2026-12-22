@@ -5,7 +5,7 @@ import { Kapi } from "@/components/Kapi";
 import { EXPERTS } from "@/lib/experts";
 import { Pipeline } from "@/components/Pipeline";
 import { UnrankedList } from "@/components/UnrankedList";
-import { countLine, countShort } from "@/lib/countWords";
+import { countBoth, countLine } from "@/lib/countWords";
 import { HOW_WORDS } from "@/lib/howWords";
 import { asLang } from "@/lib/i18n";
 import { areaInfo, labelCounts, pipelineCounts, unrankedPlans } from "@/lib/plans/data";
@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/how">): Pro
   const sp = await searchParams;
   const t = HOW_WORDS[asLang(one(sp.lang))];
   const lang = asLang(one(sp.lang));
-  return { title: t.title, description: `${t.desc} ${t.metaCounts(countShort(labelCounts("houston"), lang), countShort(labelCounts("dallas"), lang))}`, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
+  return { title: t.title, description: `${t.desc} ${countBoth(labelCounts("houston"), labelCounts("dallas"), lang)}`, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
 }
 /** Reads ?lang= from the URL, so it renders per request. */
 export const instant = false;
@@ -55,12 +55,12 @@ export default async function How({ searchParams }: PageProps<"/how">) {
           <p>{t.reader(areaInfo("houston").model)}</p>
         </div>
       </div>
-      <section id="not-ranked" aria-labelledby="not-ranked-h" className="mt-12 scroll-mt-6">
-        <h2 id="not-ranked-h" className="display text-3xl">{t.unrankedH}</h2>
+      <section id="not-verified" aria-labelledby="not-verified-h" className="mt-12 scroll-mt-6">
+        <h2 id="not-verified-h" className="display text-3xl">{t.unrankedH}</h2>
         <p className="mt-2 max-w-prose text-ink-2">{t.unrankedIntro}</p>
         <div className="mt-6 space-y-8">
           {areas.map((a) => (
-            <UnrankedList key={a} id={`not-ranked-${a}`} city={AREAS[a].city} plans={unrankedPlans(a)} lang={lang} />
+            <UnrankedList key={a} id={`not-verified-${a}`} city={AREAS[a].city} plans={unrankedPlans(a)} lang={lang} />
           ))}
         </div>
       </section>

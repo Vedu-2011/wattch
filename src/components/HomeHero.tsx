@@ -6,7 +6,7 @@ import { useState } from "react";
 import { FactsLabel } from "@/components/FactsLabel";
 import { UsagePicker } from "@/components/UsagePicker";
 import { YearBars } from "@/components/YearBars";
-import { countParts, notRanked, type LabelCounts } from "@/lib/countWords";
+import { countParts, notVerified, type LabelCounts } from "@/lib/countWords";
 import type { TrapCard } from "@/lib/hero";
 import type { HeroLabel } from "@/lib/heroLabel";
 import { type Lang, words } from "@/lib/i18n";
@@ -58,8 +58,8 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
           {/* who does what: the AI only reads; plain code does the money and checks the AI */}
           <p className="mt-4 max-w-xl bg-ok-2 px-3 py-2.5 text-sm leading-relaxed sm:text-base">
             {w.methodStrip}{" "}
-            <Link href={`/how${lang === "es" ? "?lang=es" : ""}#not-ranked-${area}`} className="font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">
-              {w.methodLink(notRanked(h.counts))}
+            <Link href={`/how${lang === "es" ? "?lang=es" : ""}#not-verified-${area}`} className="font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">
+              {w.methodLink(notVerified(h.counts))}
             </Link>
           </p>
         </div>

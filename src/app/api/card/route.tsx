@@ -53,9 +53,12 @@ export async function GET(req: Request) {
             <div style={{ display: "flex", fontSize: 80, fontWeight: 800, lineHeight: 1.05 }}>{r.best?.plan.planName ?? "—"}</div>
           </div>
         )}
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#d4d5d0" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 26, color: "#d4d5d0" }}>
           <div style={{ display: "flex" }}>{r.best ? t.my1(r.best.plan.planName, money(r.best.annual)) : ""}</div>
-          <div style={{ display: "flex" }}>{countShort(labelCounts(area), lang)} · getwattch.vercel.app</div>
+          <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22 }}>
+            <div style={{ display: "flex" }}>{countShort(labelCounts(area), lang)}</div>
+            <div style={{ display: "flex" }}>getwattch.vercel.app</div>
+          </div>
         </div>
       </div>
     ),
