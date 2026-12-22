@@ -4,32 +4,49 @@
  *   npm run build && npx next start -p 3000   then   node scripts/demo-flow.mjs
  */
 import { chromium, devices } from "playwright-core";
-const D = "docs/gallery-final";
+import { execSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { mkdirSync } from "node:fs";
+// BASE = where the app runs (default :3000). OUT = where screenshots go (default docs/gallery-final).
+// DEMO_SIZES=small → 375 and 1440 wide instead of iPhone / iPad mini / 1920.
+// The two gaps come from scripts/headline.ts (the single headline), never typed by hand.
+const BASE = process.env.BASE ?? "http://localhost:3000";
+const D = process.env.OUT ?? "docs/gallery-final";
+mkdirSync(D, { recursive: true });
+const headlineOut = execSync("npx tsx scripts/headline.ts", { encoding: "utf8" });
+const gaps = [...headlineOut.matchAll(/HEADLINE[^\n]*\n[^\n]*\n[^\n]*gap \$(\d+)\/yr/g)].map((m) => m[1]);
+if (gaps.length < 2) { console.log("Couldn't read the two gaps from scripts/headline.ts"); process.exit(1); }
+const [GAP_HOUSTON, GAP_DALLAS] = gaps;
+const delisted = JSON.parse(readFileSync("data/delisted.json", "utf8"));
+const delistedId = delisted.houston?.[0]?.id ?? delisted.houston?.[0] ?? null;
+const SIZES = process.env.DEMO_SIZES === "small"
+  ? [["375", { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }], ["1440", { viewport: { width: 1440, height: 900 } }]]
+  : [["iphone", { ...devices["iPhone 13"] }], ["ipad", { ...devices["iPad Mini"] }], ["1920", { viewport: { width: 1920, height: 1080 } }]];
 let failed = 0;
 const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
-for (const [tag, ctxOpts] of [["iphone", { ...devices["iPhone 13"] }], ["ipad", { ...devices["iPad Mini"] }], ["1920", { viewport: { width: 1920, height: 1080 } }]]) {
+for (const [tag, ctxOpts] of SIZES) {
   const ctx = await b.newContext(ctxOpts); const pg = await ctx.newPage();
   const errs = []; pg.on("pageerror", (e) => errs.push(e.message)); pg.on("console", (m) => m.type() === "error" && errs.push(m.text() + " @ " + m.location().url + " on " + pg.url()));
   const t0 = Date.now(); pg.on("response", (r) => r.status() >= 400 && errs.push(`HTTP ${r.status()} ${r.url()}`)); const shot = async (n) => { await pg.screenshot({ path: `${D}/${tag}-${n}.png` }); console.log(tag, n, `${((Date.now() - t0) / 1000).toFixed(1)}s`); };
-  const tap = (l) => (tag === "1920" ? l.click() : l.tap());
-  await pg.goto("http://localhost:3000/", { waitUntil: "networkidle" }); await shot("1-home");
+  const tap = (l) => (ctxOpts.hasTouch ? l.tap() : l.click());
+  await pg.goto(BASE + "/", { waitUntil: "networkidle" }); await shot("1-home");
   await tap(pg.getByRole("button", { name: /Average home/ }));
   await tap(pg.getByRole("button", { name: /Read every plan/ }));
   await pg.waitForURL(/wall/); await shot("2-reading");
-  await pg.waitForFunction(() => /\$378/.test(document.body.innerText), null, { timeout: 30000 }); await pg.waitForTimeout(1500); await shot("3-reveal");
+  await pg.waitForFunction((g) => new RegExp("\\$" + g).test(document.body.innerText), GAP_HOUSTON, { timeout: 30000 }); await pg.waitForTimeout(1500); await shot("3-reveal");
   await tap(pg.getByRole("link", { name: /See the math/ }).first()); await pg.waitForURL(/plan\//); await pg.waitForLoadState("networkidle"); await shot("4-plan");
   await pg.goBack(); await pg.waitForLoadState("networkidle");
   await tap(pg.getByRole("link", { name: /Side by side/ }).first()); await pg.waitForURL(/compare/); await pg.waitForLoadState("networkidle"); await shot("5-compare");
   await tap(pg.getByRole("link", { name: /^Español$/ }).first()); await pg.waitForURL(/lang=es/); await pg.waitForLoadState("networkidle"); await shot("6-espanol");
-  await pg.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+  await pg.goto(BASE + "/", { waitUntil: "networkidle" });
   await tap(pg.getByRole("radio", { name: /Dallas/ }).first()); await pg.waitForTimeout(500); await shot("7-dallas-home");
   await tap(pg.getByRole("button", { name: /Average home/ })); await tap(pg.getByRole("button", { name: /Read every plan/ }));
-  await pg.waitForURL(/area=dallas/); await pg.waitForFunction(() => /\$530/.test(document.body.innerText), null, { timeout: 30000 }); await pg.waitForTimeout(1500); await shot("8-dallas-reveal");
-  // a plan that left Power to Choose says so on its page (data/delisted.json), in both languages
-  for (const [q, re] of [["", /No longer on Power to Choose/], ["&lang=es", /Ya no está en Power to Choose/]]) {
-    await pg.goto(`http://localhost:3000/plan/39294?kwh=1100${q}`, { waitUntil: "networkidle" });
+  await pg.waitForURL(/area=dallas/); await pg.waitForFunction((g) => new RegExp("\\$" + g).test(document.body.innerText), GAP_DALLAS, { timeout: 30000 }); await pg.waitForTimeout(1500); await shot("8-dallas-reveal");
+  // a plan that left Power to Choose says so on its page (data/delisted.json), in both languages. Skipped when nothing has left.
+  if (delistedId) for (const [q, re] of [["", /No longer on Power to Choose/], ["&lang=es", /Ya no está en Power to Choose/]]) {
+    await pg.goto(`${BASE}/plan/${delistedId}?kwh=1100${q}`, { waitUntil: "networkidle" });
     if (!re.test(await pg.locator("main").innerText())) errs.push(`delisted note missing${q}`);
-  }
+  } else console.log(tag, "no plan has left the list on this read: delisted-note check skipped (covered by unit tests)");
   await shot("9-left-the-list");
   console.log(tag, "errors:", errs.length ? errs.slice(0, 3).join(" | ") : "none");
   failed += errs.length;
