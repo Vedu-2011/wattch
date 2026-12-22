@@ -1,7 +1,8 @@
 import { ImageResponse } from "next/og";
 import { CARD_WORDS as W } from "@/lib/cardWords";
 import { compareYear, notFirm } from "@/lib/compare";
-import { areaOf, clientPlans, planById } from "@/lib/plans/data";
+import { areaOf, clientPlans, labelCounts, planById } from "@/lib/plans/data";
+import { countShort } from "@/lib/countWords";
 import { realTouShares } from "@/lib/meter";
 import { anyFilter, filterOpts, parseWallParams } from "@/lib/params";
 import { AREAS } from "@/lib/plans/ptc";
@@ -54,7 +55,7 @@ export async function GET(req: Request) {
         )}
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#d4d5d0" }}>
           <div style={{ display: "flex" }}>{r.best ? t.my1(r.best.plan.planName, money(r.best.annual)) : ""}</div>
-          <div style={{ display: "flex" }}>getwattch.vercel.app</div>
+          <div style={{ display: "flex" }}>{countShort(labelCounts(area), lang)} · getwattch.vercel.app</div>
         </div>
       </div>
     ),

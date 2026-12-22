@@ -6,6 +6,7 @@ import { useState } from "react";
 import { FactsLabel } from "@/components/FactsLabel";
 import { UsagePicker } from "@/components/UsagePicker";
 import { YearBars } from "@/components/YearBars";
+import { countParts, notRanked, type LabelCounts } from "@/lib/countWords";
 import type { TrapCard } from "@/lib/hero";
 import type { HeroLabel } from "@/lib/heroLabel";
 import { type Lang, words } from "@/lib/i18n";
@@ -14,7 +15,7 @@ import type { Area } from "@/lib/plans/ptc";
 
 /** One area's home-page numbers, computed on the server (src/components/HomeView.tsx). */
 export type AreaHero = {
-  total: number; read: number; verified: number; withTrap: number; date: string; cards: TrapCard[];
+  counts: LabelCounts; city: string; withTrap: number; date: string; cards: TrapCard[];
   label: HeroLabel | null; kwh: number;
 };
 
@@ -54,6 +55,13 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
             </a>
           </p>
           <h1 id="home-title" className="display mt-3 text-[2.15rem] leading-[0.95] sm:mt-4 sm:text-6xl lg:text-[4.1rem]">{w.heroTitle}</h1>
+          {/* who does what: the AI only reads; plain code does the money and checks the AI */}
+          <p className="mt-4 max-w-xl bg-ok-2 px-3 py-2.5 text-sm leading-relaxed sm:text-base">
+            {w.methodStrip}{" "}
+            <Link href={`/how${lang === "es" ? "?lang=es" : ""}#not-ranked-${area}`} className="font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">
+              {w.methodLink(notRanked(h.counts))}
+            </Link>
+          </p>
         </div>
 
         {h.label && (
@@ -99,10 +107,10 @@ export function HomeHero({ lang, heroes, initial = "houston" }: { lang: Lang; he
         <div>
           <p className="serif max-w-xl text-lg leading-relaxed sm:text-xl">{w.heroBody}</p>
           <dl className="mt-6 max-w-xl border-y-[3px] border-ink">
-            {([[h.read, w.statRead], [h.verified, w.statChecked], [h.withTrap, w.statTrap]] as const).map(([n, label], i) => (
+            {[...countParts(h.counts, h.city, lang), [String(h.withTrap), w.statTrap] as [string, string]].map(([n, label], i) => (
               <div key={label} className={`flex items-baseline gap-4 py-2.5 ${i ? "efl-rule" : ""}`}>
                 <dt className="order-2 font-semibold">{label}</dt>
-                <dd className={`num order-1 w-16 shrink-0 text-right text-2xl font-medium ${i === 2 ? "text-loss" : ""}`}>{n}</dd>
+                <dd className={`num order-1 w-16 shrink-0 text-right text-2xl font-medium ${i === 3 ? "text-loss" : ""}`}>{n}</dd>
               </div>
             ))}
           </dl>

@@ -4,9 +4,11 @@ import { ExpertNotes } from "@/components/ExpertNotes";
 import { Kapi } from "@/components/Kapi";
 import { EXPERTS } from "@/lib/experts";
 import { Pipeline } from "@/components/Pipeline";
+import { UnrankedList } from "@/components/UnrankedList";
+import { countLine } from "@/lib/countWords";
 import { HOW_WORDS } from "@/lib/howWords";
 import { asLang } from "@/lib/i18n";
-import { areaInfo, pipelineCounts } from "@/lib/plans/data";
+import { areaInfo, labelCounts, pipelineCounts, unrankedPlans } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
 
 /** "claude-haiku-5-5" → "Claude Haiku" */
@@ -16,7 +18,8 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 export async function generateMetadata({ searchParams }: PageProps<"/how">): Promise<Metadata> {
   const sp = await searchParams;
   const t = HOW_WORDS[asLang(one(sp.lang))];
-  return { title: t.title, description: t.desc, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
+  const lang = asLang(one(sp.lang));
+  return { title: t.title, description: `${t.desc} ${countLine(labelCounts("houston"), AREAS.houston.city, lang)}.`, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
 }
 /** Reads ?lang= from the URL, so it renders per request. */
 export const instant = false;
@@ -47,11 +50,20 @@ export default async function How({ searchParams }: PageProps<"/how">) {
           {areas.map((a) => {
             const i = areaInfo(a);
             const when = new Date(i.builtAt).toLocaleString(lang === "es" ? "es-US" : "en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Chicago" }) + " CT";
-            return <p key={a}>{t.last(AREAS[a].city, when, i.counts.verified ?? 0, i.total, i.counts.mismatch ?? 0, i.counts.unread ?? 0)}</p>;
+            return <p key={a}>{t.last(AREAS[a].city, when, countLine(labelCounts(a), AREAS[a].city, lang))}</p>;
           })}
           <p>{t.reader(areaInfo("houston").model)}</p>
         </div>
       </div>
+      <section id="not-ranked" aria-labelledby="not-ranked-h" className="mt-12 scroll-mt-6">
+        <h2 id="not-ranked-h" className="display text-3xl">{t.unrankedH}</h2>
+        <p className="mt-2 max-w-prose text-ink-2">{t.unrankedIntro}</p>
+        <div className="mt-6 space-y-8">
+          {areas.map((a) => (
+            <UnrankedList key={a} id={`not-ranked-${a}`} city={AREAS[a].city} plans={unrankedPlans(a)} lang={lang} />
+          ))}
+        </div>
+      </section>
       <ExpertNotes experts={EXPERTS} lang={lang} />
     </div>
   );

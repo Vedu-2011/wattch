@@ -9,6 +9,7 @@ import { parseSnapshot } from "./snapshot";
 import { toClientPlan } from "@/lib/headline";
 import { type ClientPlan, rankable } from "@/lib/rank";
 import { signupUrl } from "@/lib/switchKit";
+import type { LabelCounts } from "@/lib/countWords";
 
 // zod-checked once per server start; a broken file throws here and the visitor sees app/global-error.tsx
 const snaps: Record<Area, ReturnType<typeof parseSnapshot>> = { houston: parseSnapshot(raw), dallas: parseSnapshot(rawDallas) };
@@ -18,6 +19,35 @@ const info = (s: ReturnType<typeof parseSnapshot>) => ({ builtAt: s.builtAt, sou
 /** Houston (the main area): when it was read and how many labels add up. */
 export const snapshotInfo = info(snap);
 export const areaInfo = (area: Area) => info(snaps[area]);
+
+/**
+ * How many plans were listed, checked, and left out — counted from each plan's own check result, so it can't
+ * disagree with the plans. Header, home, /how and the share card all read this one function (src/lib/countWords.ts).
+ */
+export function labelCounts(area: Area): LabelCounts {
+  const plans = snaps[area].plans;
+  const n = (st: PlanRecord["check"]["status"]) => plans.filter((p) => p.check.status === st).length;
+  return { total: plans.length, verified: n("verified"), unread: n("unread"), mismatch: n("mismatch") };
+}
+
+export type UnrankedPlan = {
+  id: string; planName: string; provider: string; reason: "unread" | "mismatch";
+  /** mismatch only: the label price furthest from Wattch's math — how far off (cents/kWh) and at which usage */
+  off?: { cents: number; kwh: number };
+};
+
+/** Every plan whose label couldn't be read or didn't add up, with the reason. Shown on /how. */
+export function unrankedPlans(area: Area): UnrankedPlan[] {
+  return snaps[area].plans.filter((p) => p.check.status !== "verified").map((p) => {
+    const base = { id: p.meta.id, planName: p.meta.planName, provider: p.meta.provider };
+    if (p.check.status === "unread") return { ...base, reason: "unread" as const };
+    const worst = p.check.rows.reduce<{ cents: number; kwh: number } | undefined>((w, r) => {
+      const cents = Math.round(Math.abs(r.printed - r.ours) * 100) / 100;
+      return !w || cents > w.cents ? { cents, kwh: r.kwh } : w;
+    }, undefined);
+    return { ...base, reason: "mismatch" as const, off: worst };
+  }).sort((a, b) => (a.reason === b.reason ? 0 : a.reason === "mismatch" ? -1 : 1));
+}
 
 /** The /how diagram's numbers for one area, straight from its snapshot. */
 export function pipelineCounts(area: Area) {
