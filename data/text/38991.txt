@@ -1,16 +1,16 @@
 Electricity Facts Label (EFL)
 Value Based Brands LLC d/b/a Veteran Energy
-Veteran Energy Basic 8SM
+Veteran Energy Basic 11SM
 CenterPoint Energy
-Issue Date: November 16, 2026
+Issue Date: December 22, 2026
 Electricity
 Price
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average Price per kWh 12.0¢ 11.6¢ 11.3¢
+Average Price per kWh 12.7¢ 12.2¢ 12.0¢
 These average prices are examples.
 Your average price per kWh for electric service will depend on your usage and the following pricing components:
 Base Charge: $0.00 Per billing cycle
-Energy Charge: 4.5000¢ Per kWh
+Energy Charge: 5.1939¢ Per kWh
 Monthly TDU Delivery Charges ($): ** TDU charges passed through as billed
 Per kWh (¢) TDU Charges: ** TDU charges passed through as billed
 The EFL average prices include pass through TDU Delivery Charges as of the issue date of this EFL.
@@ -27,7 +27,7 @@ must be maintained while receiving service on this plan. Failure to provide and 
 this plan may subject the customer to certain fees described in the Terms of Service Agreement, including the e-Docs
 Breakage Fee. See Terms of Service for a full listing of fees and other terms.
 Type of Product Fixed Rate
-Contract Term 8 Months
+Contract Term 11 Months
 Do I have a termination fee or any fees associated with
 terminating service?
 Yes. A termination fee of $20 multiplied by the number of
@@ -57,4 +57,4 @@ Dallas, TX 75266-0313
 PUC REPCertificate No. 10041
 Email: service@VeteranEnergyUSA.com
 Internet Address: veteranenergyusa.com
-CPVTBASICAC08AB
+CPVTBASICAC11AA

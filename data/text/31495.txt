@@ -2,7 +2,7 @@ Electricity Facts Label (EFL)
 TriEagle Energy, LP
 TriEagle Energy Simple Savings 12SM
 Service Area - CenterPoint Energy
-November 16, 2026
+December 22, 2026
 Electricity
 Price
 Average Monthly Use 500 kWh 1000 kWh 2000 kWh
@@ -50,7 +50,7 @@ P.O. Box 650544 Dallas, TX 75265-0544
 email: customercare@trieagleenergy.com website: trieagleenergy.com
 Version:
 CPXTESMSAVC12AA
-November 16, 2026
+December 22, 2026
 10082024_BUN
 Additional
 Detail

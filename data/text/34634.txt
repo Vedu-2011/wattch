@@ -1,7 +1,7 @@
 lectricit Fact Lael (FL)
 A TXA – FIXD PRIC - MARTR CUR
 CNTRPOINT NRGY
-12/19/2026
+12/21/2026
 lectricit
 Price
 Average Monthl Ue 500 kWh 1000 kWh 2000 kWh

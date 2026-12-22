@@ -2,13 +2,13 @@ Electricity Facts Label
 Chariot Energy
 Centerpoint Service Area
 Bright Nights 24
-December 10, 2026
+December 21, 2026
 Electricity Price
 Average Price per kWh
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average price per kWh 14.5¢ 13.0¢ 12.3¢
+Average price per kWh 14.4¢ 12.9¢ 12.2¢
 The above price disclosure is based on the following price components:
-Chariot Energy Daytime Energy Charge 7.67¢ per kWh
+Chariot Energy Daytime Energy Charge 7.51¢ per kWh
 Chariot Energy Bright Nights Energy Charge 0¢ per kWh
 Chariot Energy Base Monthly Charge $9.95 per billing cycle
 Centerpoint Delivery Charges $4.9 per billing cycle
@@ -48,12 +48,12 @@ CustomerCare@MyChariotEnergy.com
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
 PUCT Certificate # 10260 Ver. #: Bright Nights
-24_CNP_U_0767_995_15_12102026
+24_CNP_U_0751_995_15_12212026
 Electricity Facts Label
 Chariot Energy
 Centerpoint Service Area
 Bright Nights 24
-December 10, 2026
+December 21, 2026
 Disclosure Chart
 If the price can change, how will it change and
 by how much?
@@ -82,4 +82,4 @@ CustomerCare@MyChariotEnergy.com
 Monday - Friday: 8:00 a.m. - 6:00 p.m. CST
 Saturday: 9:00 a.m. - 1:00 p.m. CST
 PUCT Certificate # 10260 Ver. #: Bright Nights
-24_CNP_U_0767_995_15_12102026
+24_CNP_U_0751_995_15_12212026

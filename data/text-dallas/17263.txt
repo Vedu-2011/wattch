@@ -2,7 +2,7 @@ TX_TE_BALANCEDDAYSBUNDLE_EFL_ENG_V1.1_JUL_01_26
 Electricity Facts Label (EFL)
 Tara Energy - Balanced Days Bundle - 3
 For Service Area: Oncor
-Date: 12/19/2026
+Date: 12/22/2026
 Electricity
 Price
 (Residential)

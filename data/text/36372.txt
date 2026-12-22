@@ -3,11 +3,11 @@ Budget Power
 Prime 12 - Centerpoint
 Electricity Price
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average price per kWh 19.6¢ 6.6¢ 12.6¢
+Average price per kWh 19.1¢ 6.1¢ 12.1¢
 The above price disclosure is based on the following components:
 Base Charge $0 per billing cycle
-Fixed Energy Charge 12.12¢ per kWh
-Centerpoint Delivery Charges 6.533¢ per kWh
+Fixed Energy Charge 11.58¢ per kWh
+Centerpoint Delivery Charges 6.5611¢ per kWh
 Centerpoint Monthly Charges $4.9 per billing cycle
 If your usage exceeds 999 kWh in a billing cycle you will receive a bill credit of $125
 The average prices shown above are examples based on the usage shown. Your average price for electricity
@@ -22,7 +22,7 @@ Disclosure Chart
 Type of Product Fixed Rate Product
 Contract Term 12 months
 Do I have a termination fee or any fees
-associated with terminating service? Yes, $100.00
+associated with terminating service? Yes, $75.00
 Can my price change during the contract
 period? Yes
 If the price can change, how will it change
@@ -47,5 +47,5 @@ www.budgetpowertx.com
 Care@budgetpowertx.com
 1 (888) 699-0747 • (8am-5pm M-F CPT)
 PUCT Certificate # 10293 Ver. #:
-Prime_12_CNP_FIXED_UNC_1212_0_100_11132026
-November 13, 2026
+Prime_12_CNP_FIXED_UNC_1158_0_75_12212026
+December 21, 2026

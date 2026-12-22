@@ -1,18 +1,18 @@
 # Electricity Facts Label (EFL)
 
-## OCTOPUS ENERGY - Octo Simple 3 \- CNP \- 10/20/2026
+## OCTOPUS ENERGY - Octo Simple 6 \- CNP \- 12/01/2026
 
 Electricity Price
 
-Average monthly use:500 kWh1000 kWh2000 kWhAverage price per kWh:10.6¢10.6¢10.6¢
+Average monthly use:500 kWh1000 kWh2000 kWhAverage price per kWh:10.9¢10.9¢11.0¢
 
 Octopus Energy Charge
 
-4.0664¢ per kWh
+4.3969¢ per kWh
 
 CNP Charge per kWh
 
-6.5333¢ per kWh
+6.5611¢ per kWh
 
 CNP per meter Fee
 
@@ -39,7 +39,7 @@ More information regarding Octopus Energy's Intelligent Octopus (IO) feature wil
 Disclosure Chart
 
 - **Type of Product**: Fixed Rate Product
-- **Contract Term**: 3 months
+- **Contract Term**: 6 months
 - **Do I have a termination fee or any fees associated with terminating service?**: Yes, $150
 - **Can my price change during the contract period?**: Yes
 - **If the price can change, how will it change and by how much?**: The average prices shown above may change during the contract term only under the following circumstances: to reflect actual changes to the TDU charges; changes to the Electric Reliability Council of Texas or Texas Regional Entity administrative fees charged to loads; or changes resulting from federal, state or local laws or regulatory actions that impose new or modified fees or costs that are outside our control.
@@ -62,7 +62,7 @@ heretohelp@octopusenergy.com
 
 (9 a.m. - 5 p.m. on Monday, Tuesday, Wednesday, Friday and 9 a.m. - 4 p.m. on Thursday, CT)
 
-Ver. # OCTO-SIMPLE-3-CENTERPOINT-LZ\_HOUSTON-202610201015
+Ver. # OCTO-SIMPLE-6-CENTERPOINT-LZ\_HOUSTON-202612010000
 
 **Contact Address**
 

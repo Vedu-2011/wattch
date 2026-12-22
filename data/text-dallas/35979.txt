@@ -2,14 +2,14 @@ Electricity Facts Label (EFL)
 Texans Choice Power, LLC
 Oncor Service Area
 Texas Instant 12
-ISSUE DATE: 12/19/2026
+ISSUE DATE: 12/22/2026
 Electricity
 Price
 Average Monthly Use 500 kWh 1000 kWh 2000 kWh
-Average Price per Kilowatt-hour (¢ per kWh) 26.0¢ 13.0¢ 13.5¢
+Average Price per Kilowatt-hour (¢ per kWh) 27.0¢ 13.5¢ 13.8¢
 This estimated average price per kWh disclosure is an example and is calculated using:
 *Energy Charge 14.00¢ ¢ per kWh
-Base Charge $130.00 $ per bill month
+Base Charge $135.00 $ per bill month
 Minimum Usage Fee $0.00 $ per bill month if usage < 1000 kWh
 TDU Delivery Charge 0.00000¢ ¢ per kWh
 TDU Delivery Charge $0.00 $ per bill month

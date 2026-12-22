@@ -1,10 +1,10 @@
 # Electricity Facts Label (EFL)
 
-## OCTOPUS ENERGY - Octo Simple 12 \- CNP \- 10/26/2026
+## OCTOPUS ENERGY - Octo Simple 12 \- CNP \- 12/01/2026
 
 Electricity Price
 
-Average monthly use:500 kWh1000 kWh2000 kWhAverage price per kWh:11.8¢11.8¢11.8¢
+Average monthly use:500 kWh1000 kWh2000 kWhAverage price per kWh:11.9¢11.9¢11.9¢
 
 Octopus Energy Charge
 
@@ -12,7 +12,7 @@ Octopus Energy Charge
 
 CNP Charge per kWh
 
-6.5333¢ per kWh
+6.5611¢ per kWh
 
 CNP per meter Fee
 
@@ -62,7 +62,7 @@ heretohelp@octopusenergy.com
 
 (9 a.m. - 5 p.m. on Monday, Tuesday, Wednesday, Friday and 9 a.m. - 4 p.m. on Thursday, CT)
 
-Ver. # OCTO-SIMPLE-12-CENTERPOINT-LZ\_HOUSTON-202610261600
+Ver. # OCTO-SIMPLE-12-CENTERPOINT-LZ\_HOUSTON-202612010000
 
 **Contact Address**
 

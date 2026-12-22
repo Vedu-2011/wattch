@@ -2,7 +2,7 @@ Electricity Facts Label (EFL)
 Texans Choice Power, LLC
 CenterPoint Energy Service Area
 Texas Instant 12
-ISSUE DATE: 12/19/2026
+ISSUE DATE: 12/21/2026
 Electricity
 Price
 Average Monthly Use 500 kWh 1000 kWh 2000 kWh

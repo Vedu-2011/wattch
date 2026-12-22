@@ -3,10 +3,10 @@ Budget Power
 Prime 12 - Oncor
 Electricity Price
 Average Monthly Use 500 kWh 1,000 kWh 2,000 kWh
-Average price per kWh 19.5¢ 6.6¢ 12.7¢
+Average price per kWh 19.1¢ 6.2¢ 12.3¢
 The above price disclosure is based on the following components:
 Base Charge $0 per billing cycle
-Fixed Energy Charge 11.87¢ per kWh
+Fixed Energy Charge 11.4624¢ per kWh
 Oncor Delivery Charges 6.8673¢ per kWh
 Oncor Monthly Charges $4.06 per billing cycle
 If your usage exceeds 999 kWh in a billing cycle you will receive a bill credit of $125
@@ -22,7 +22,7 @@ Disclosure Chart
 Type of Product Fixed Rate Product
 Contract Term 12 months
 Do I have a termination fee or any fees
-associated with terminating service? Yes, $100.00
+associated with terminating service? Yes, $75.00
 Can my price change during the contract
 period? Yes
 If the price can change, how will it change
@@ -47,5 +47,5 @@ www.budgetpowertx.com
 Care@budgetpowertx.com
 1 (888) 699-0747 • (8am-5pm M-F CPT)
 PUCT Certificate # 10293 Ver. #:
-Prime_12_ONC_FIXED_UNC_1187_0_100_11132026
-November 13, 2026
+Prime_12_ONC_FIXED_UNC_114624_0_100_12212026
+December 21, 2026

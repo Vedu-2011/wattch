@@ -2,7 +2,7 @@ TX_JE_BASICS_PTC_EFL_ENG_V1.3_JUL_01_26
 Electricity Facts Label (EFL)
 Just Energy - Basics PTC - 24
 For Service Area: Oncor
-Date: 12/19/2026
+Date: 12/22/2026
 Electricity
 Price
 (Residential)

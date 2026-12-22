@@ -1,30 +1,30 @@
 {
- "builtAt": "2026-12-20T05:09:50.774Z",
+ "builtAt": "2026-12-22T06:08:44.088Z",
  "source": "https://www.powertochoose.org/en-us/Plan/ExportToCsv",
  "model": "claude-haiku-5-5",
  "counts": {
-  "verified": 141,
-  "unread": 27,
-  "mismatch": 2
+  "verified": 152,
+  "unread": 13,
+  "mismatch": 5
  },
  "plans": [
   {
    "meta": {
-    "id": "39971",
+    "id": "40063",
     "provider": "Abundance Energy",
     "planName": "Confident Renter 12",
     "rateType": "Fixed",
     "renewablePct": 26,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/629C343CBD89129AE06382F2000A662F",
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/6327732685EDE7C5E06382F2000A6D13",
     "enrollUrl": "https://join.abundanceenergy.com/signup?ref=ptc",
     "website": "www.abundanceenergy.com",
     "rating": 3,
     "ptc": {
-     "k500": 13.7,
-     "k1000": 13.3,
-     "k2000": 13.1
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
     }
    },
    "pricing": {
@@ -32,7 +32,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 6
+      "cents": 5.66
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -47,43 +47,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.7,
-     "k1000": 13.3,
-     "k2000": 13.1
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
     },
     "notes": [
-     "Termination fee $200, waived only if you move and prove it",
-     "Price can change during contract for TDSP or regulatory charges",
+     "Termination fee $200; waived only if you move and provide proof",
+     "Price can change during contract for TDSP and regulatory charges",
      "Delivery charges are passed through and may change",
-     "Averages exclude taxes, TDU underground and municipal fees"
+     "Averages exclude taxes, TDU fees for underground service, and municipal charges"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:04.156Z",
+    "fetchedAt": "2026-12-22T06:01:43.391Z",
     "via": "direct",
-    "sha256": "0c31f3e8436abeb38875dd913db714224b0c475683d160598cf45ae028750b0b",
+    "sha256": "87dfaccbf7ed9a7b17f8d6ed76d0d29e467f318d6afdc0501ccf92f571f4c596",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2871
+    "readMs": 3133
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.7,
-      "ours": 13.7,
-      "ok": true
-     },
-     {
-      "kwh": 1000,
       "printed": 13.3,
       "ours": 13.3,
       "ok": true
      },
      {
+      "kwh": 1000,
+      "printed": 12.9,
+      "ours": 12.9,
+      "ok": true
+     },
+     {
       "kwh": 2000,
-      "printed": 13.1,
-      "ours": 13.1,
+      "printed": 12.7,
+      "ours": 12.7,
       "ok": true
      }
     ],
@@ -92,21 +92,21 @@
   },
   {
    "meta": {
-    "id": "39969",
+    "id": "40061",
     "provider": "Abundance Energy",
-    "planName": "Confident Renter 6",
+    "planName": "Confident Renter 3",
     "rateType": "Fixed",
     "renewablePct": 26,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/629C214DC7D87181E06382F2000AB5EF",
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63277326856BE7C5E06382F2000A6D13",
     "enrollUrl": "https://join.abundanceenergy.com/signup?ref=ptc",
     "website": "www.abundanceenergy.com",
     "rating": 3,
     "ptc": {
-     "k500": 12.5,
-     "k1000": 12,
-     "k2000": 11.8
+     "k500": 12.2,
+     "k1000": 11.8,
+     "k2000": 11.6
     }
    },
    "pricing": {
@@ -114,7 +114,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 4.77
+      "cents": 4.53
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -123,49 +123,49 @@
     "usageFees": [],
     "amortizedFees": [],
     "touPeriods": [],
-    "termMonths": 6,
+    "termMonths": 3,
     "earlyTerminationFee": {
      "dollars": 200,
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 12.5,
-     "k1000": 12,
-     "k2000": 11.8
+     "k500": 12.2,
+     "k1000": 11.8,
+     "k2000": 11.6
     },
     "notes": [
-     "Price can change during contract for TDSP and fee changes",
-     "$200 termination fee; waived if you move with proof",
-     "Renewable content 25.5%, below statewide average",
-     "Delivery charges are passed through; base charge is $0"
+     "Termination fee $200; waived only if you move and show proof",
+     "Price can change during contract for TDSP and regulatory charges",
+     "Average prices exclude taxes, TDU fees for underground service, and municipal charges",
+     "Renewable content 25.5%, below statewide average of 37.2%"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:03.946Z",
+    "fetchedAt": "2026-12-22T06:01:41.152Z",
     "via": "direct",
-    "sha256": "f3fd8a5d4d9f86cf45617983554f9d65b7c0291344b300259bf51e19cc4cf23f",
+    "sha256": "d22a4fe61bfee83788fc684fb2c7672fa309bceffcd46e491c32dfbb86f21220",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2641
+    "readMs": 2968
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 12.5,
-      "ours": 12.5,
+      "printed": 12.2,
+      "ours": 12.2,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 12,
-      "ours": 12,
+      "printed": 11.8,
+      "ours": 11.8,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 11.8,
-      "ours": 11.8,
+      "printed": 11.6,
+      "ours": 11.6,
       "ok": true
      }
     ],
@@ -174,21 +174,21 @@
   },
   {
    "meta": {
-    "id": "39973",
+    "id": "40065",
     "provider": "Abundance Energy",
     "planName": "Straight Forward 12",
     "rateType": "Fixed",
     "renewablePct": 26,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/629C343CBDA6129AE06382F2000A662F",
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/63278FCA3BDFD11CE06382F2000AD87B",
     "enrollUrl": "https://join.abundanceenergy.com/signup?ref=ptc",
     "website": "www.abundanceenergy.com",
     "rating": 3,
     "ptc": {
-     "k500": 14.3,
-     "k1000": 13.4,
-     "k2000": 12.9
+     "k500": 13.9,
+     "k1000": 13,
+     "k2000": 12.6
     }
    },
    "pricing": {
@@ -196,7 +196,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.59
+      "cents": 5.26
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -211,43 +211,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 14.3,
-     "k1000": 13.4,
-     "k2000": 12.9
+     "k500": 13.9,
+     "k1000": 13,
+     "k2000": 12.6
     },
     "notes": [
-     "$200 termination fee; waived only if you move and provide proof",
-     "Price can change during contract for TDSP and regulatory charges",
+     "Termination fee $200, waived only if you move and show proof",
+     "Price can change during contract for TDSP or regulatory charges",
      "Base charge $5.00 per billing cycle plus TDU delivery $4.06 monthly",
      "Averages exclude taxes, TDU fees for underground service, and municipal charges"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:04.247Z",
+    "fetchedAt": "2026-12-22T06:01:43.573Z",
     "via": "direct",
-    "sha256": "4ce0349cb8b8c03753108d1782499ecb523147bcc2592eba73934849df548e37",
+    "sha256": "58a7cf859dc14baa263db1e46c9215db392206455348cbb58101e4d29e3236e4",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3356
+    "readMs": 3027
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 14.3,
-      "ours": 14.3,
+      "printed": 13.9,
+      "ours": 13.9,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13.4,
-      "ours": 13.4,
+      "printed": 13,
+      "ours": 13,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 12.9,
-      "ours": 12.9,
+      "printed": 12.6,
+      "ours": 12.6,
       "ok": true
      }
     ],
@@ -256,21 +256,21 @@
   },
   {
    "meta": {
-    "id": "39975",
+    "id": "40067",
     "provider": "Abundance Energy",
     "planName": "Straight Forward 24",
     "rateType": "Fixed",
     "renewablePct": 26,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/629C3E590B106E19E06382F2000AE9AE",
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/632770F2C924CE7FE06382F2000AB245",
     "enrollUrl": "https://join.abundanceenergy.com/signup?ref=ptc",
     "website": "www.abundanceenergy.com",
     "rating": 3,
     "ptc": {
-     "k500": 14.8,
-     "k1000": 13.9,
-     "k2000": 13.4
+     "k500": 14.4,
+     "k1000": 13.5,
+     "k2000": 13.1
     }
    },
    "pricing": {
@@ -278,7 +278,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 6.1
+      "cents": 5.76
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -293,23 +293,105 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 14.8,
-     "k1000": 13.9,
-     "k2000": 13.4
+     "k500": 14.4,
+     "k1000": 13.5,
+     "k2000": 13.1
     },
     "notes": [
-     "Flat energy price plus Oncor delivery charges passed through.",
-     "$5.00 monthly base charge applies every bill.",
+     "Price can change during contract for TDSP and regulatory charges.",
      "$200 termination fee; waived if you move with proof.",
-     "Price can change during contract for TDSP and regulatory changes."
+     "Averages exclude taxes, TDU underground fees, and municipal charges.",
+     "Renewable content 25.5%, below statewide average 37.2%."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:06.590Z",
+    "fetchedAt": "2026-12-22T06:01:44.122Z",
     "via": "direct",
-    "sha256": "b8c225d3e243f62003dfa7e7d2414fd9b2ef019b84d12a8fd9f1188e131f2d66",
+    "sha256": "9cdadbdf511d4e2b409ce78419636b2d0734eb096c23f54ecac3ad9bccb95fa6",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2913
+    "readMs": 2652
+   },
+   "check": {
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 14.4,
+      "ours": 14.4,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 13.5,
+      "ours": 13.5,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 13.1,
+      "ours": 13.1,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
+   }
+  },
+  {
+   "meta": {
+    "id": "40069",
+    "provider": "Abundance Energy",
+    "planName": "Straight Forward 36",
+    "rateType": "Fixed",
+    "renewablePct": 26,
+    "prepaid": false,
+    "timeOfUse": false,
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/6327904BF244D117E06382F2000A7671",
+    "enrollUrl": "https://join.abundanceenergy.com/signup?ref=ptc",
+    "website": "www.abundanceenergy.com",
+    "rating": 3,
+    "ptc": {
+     "k500": 14.8,
+     "k1000": 13.9,
+     "k2000": 13.5
+    }
+   },
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.14
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 13.9,
+     "k2000": 13.5
+    },
+    "notes": [
+     "Termination fee $200; waived only if you move with proof.",
+     "Price can change during contract for TDSP and regulatory charges.",
+     "Base charge $5.00 per billing cycle applies monthly.",
+     "Averages exclude taxes, underground fees, and municipal relocation charges."
+    ]
+   },
+   "read": {
+    "fetchedAt": "2026-12-22T06:01:46.525Z",
+    "via": "direct",
+    "sha256": "afdcb1932a828cf7bf10a8c5c84317ae731b47139c912a58ac518a1baf7e3d2b",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 2808
    },
    "check": {
     "status": "verified",
@@ -328,90 +410,8 @@
      },
      {
       "kwh": 2000,
-      "printed": 13.4,
-      "ours": 13.4,
-      "ok": true
-     }
-    ],
-    "message": "All 3 label averages match."
-   }
-  },
-  {
-   "meta": {
-    "id": "39977",
-    "provider": "Abundance Energy",
-    "planName": "Straight Forward 36",
-    "rateType": "Fixed",
-    "renewablePct": 26,
-    "prepaid": false,
-    "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/document/efl/629C43C0D8DD9E7FE06382F2000ADED8",
-    "enrollUrl": "https://join.abundanceenergy.com/signup?ref=ptc",
-    "website": "www.abundanceenergy.com",
-    "rating": 3,
-    "ptc": {
-     "k500": 15.1,
-     "k1000": 14.2,
-     "k2000": 13.8
-    }
-   },
-   "pricing": {
-    "baseChargeDollars": 5,
-    "energyTiers": [
-     {
-      "fromKwh": 0,
-      "cents": 6.44
-     }
-    ],
-    "tduCentsPerKwh": 6.8673,
-    "tduMonthlyDollars": 4.06,
-    "credits": [],
-    "usageFees": [],
-    "amortizedFees": [],
-    "touPeriods": [],
-    "termMonths": 36,
-    "earlyTerminationFee": {
-     "dollars": 200,
-     "perMonthRemaining": false
-    },
-    "labelAvg": {
-     "k500": 15.1,
-     "k1000": 14.2,
-     "k2000": 13.8
-    },
-    "notes": [
-     "Price can change during term for TDSP or regulatory charges",
-     "$200 termination fee; waived if you move with proof",
-     "Prices exclude taxes, TDU fees for underground service, and municipal charges",
-     "Renewable content 25.5%, below statewide average 37.2%"
-    ]
-   },
-   "read": {
-    "fetchedAt": "2026-12-20T05:05:07.027Z",
-    "via": "direct",
-    "sha256": "bdc1fab95846c051fe084962818ac33656c6b0b19a7f3097cf015207d145736f",
-    "parsedBy": "claude-haiku-5-5",
-    "readMs": 2751
-   },
-   "check": {
-    "status": "verified",
-    "rows": [
-     {
-      "kwh": 500,
-      "printed": 15.1,
-      "ours": 15.1,
-      "ok": true
-     },
-     {
-      "kwh": 1000,
-      "printed": 14.2,
-      "ours": 14.2,
-      "ok": true
-     },
-     {
-      "kwh": 2000,
-      "printed": 13.8,
-      "ours": 13.8,
+      "printed": 13.5,
+      "ours": 13.5,
       "ok": true
      }
     ],
@@ -462,18 +462,18 @@
      "k2000": 14.2
     },
     "notes": [
-     "Early termination fee is $20 per month remaining in term.",
-     "Price can change for TDU charges and regulatory or administrative fees.",
-     "Non-recurring fees are not included in the average price.",
-     "Taxes, TDU underground fees, and relocation fees are extra."
+     "Early termination fee is $20 per month remaining.",
+     "Price can change for TDU, regulatory, and other pass-through charges.",
+     "Averages exclude taxes, TDU underground fees, and relocation fees.",
+     "Non-recurring fees are not included in the price."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:34.407Z",
+    "fetchedAt": "2026-12-22T06:03:42.107Z",
     "via": "direct",
-    "sha256": "a3315d1839726439bb67c1bb5c7ebbcc219ccb4b5adb4dd75c9bbe5111d5945a",
+    "sha256": "dbe5b03145108450faa1daf61ccbac10e29ee49b4f9109bed8f4ee093a93d95e",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 4967
+    "readMs": 5188
    },
    "check": {
     "status": "verified",
@@ -544,18 +544,18 @@
      "k2000": 11.9
     },
     "notes": [
-     "Early termination fee is $20 per month remaining.",
-     "Price can change for TDU, RCOT, PUCT and other fees.",
-     "Average prices exclude taxes, underground fees, and municipal charges.",
-     "Non-recurring charges are not included in the price."
+     "Early termination fee is $20 per month remaining in term.",
+     "Price can change for TDU, regulatory, and other pass-through charges.",
+     "Non-recurring fees are not included in the average price.",
+     "Averages exclude taxes, underground service fees, and municipal relocation charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:25.154Z",
+    "fetchedAt": "2026-12-22T06:03:26.846Z",
     "via": "direct",
-    "sha256": "b72dfbf8c175b8a0048a846a7e5b7dd8cc5f413b79359a892d0b1709f13b7ff9",
+    "sha256": "1bae143ea5ab27e6ec9d9456e8c2cec8de95967935476c27eabb103189460672",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5084
+    "readMs": 6625
    },
    "check": {
     "status": "verified",
@@ -603,7 +603,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:07:02.878Z",
+    "fetchedAt": "2026-12-22T06:04:05.944Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -612,7 +612,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -636,7 +636,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:08:59.778Z",
+    "fetchedAt": "2026-12-22T06:06:59.514Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -645,7 +645,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -669,7 +669,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:09:03.256Z",
+    "fetchedAt": "2026-12-22T06:07:01.071Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -678,7 +678,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -716,7 +716,7 @@
      {
       "dollars": 49.99,
       "months": 12,
-      "label": "GoodBundle set up and carbon offset purchase"
+      "label": "GoodBundle set up and carbon offset purchase (one-time)"
      }
     ],
     "touPeriods": [],
@@ -731,18 +731,18 @@
      "k2000": 9.7
     },
     "notes": [
-     "One-time $49.99 GoodBundle setup fee required to enroll",
-     "Average prices exclude JustGreen charge",
-     "Exit fee is $175 per ESI ID",
-     "Prices exclude sales taxes and some city TDSP underground charges"
+     "Average prices exclude JustGreen charge.",
+     "Exit fee is $175 per ESI ID.",
+     "One-time $49.99 GoodBundle setup is required to enroll.",
+     "Prices exclude sales taxes, fees, and city underground facility charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:13.573Z",
+    "fetchedAt": "2026-12-22T06:08:02.098Z",
     "via": "direct",
-    "sha256": "31d065b5f5257e4627e397390a305106eab72da380106223d2ecd6c60c390918",
+    "sha256": "f59024acbb62fa4d669ae72ce6f1631ece0bf6d47437d532979198e1f2b25c89",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2868
+    "readMs": 3028
    },
    "check": {
     "status": "verified",
@@ -804,19 +804,14 @@
      {
       "dollars": 49.99,
       "months": 12,
-      "label": "GoodBundle setup and carbon offset (one-time, 1/12 included)"
+      "label": "GoodBundle setup and carbon offset (one-time)"
      }
     ],
     "touPeriods": [
      {
-      "label": "Day Hours (9:00 AM - 4:00 PM) energy credit",
+      "label": "Day Hours (9 AM - 4 PM) credit",
       "share": 0.33,
       "cents": 0
-     },
-     {
-      "label": "Other hours",
-      "share": 0.67,
-      "cents": 3.6
      }
     ],
     "termMonths": 3,
@@ -830,42 +825,42 @@
      "k2000": 9.7
     },
     "notes": [
-     "Day Hours energy is credited back, lowering the average price",
-     "One-time $49.99 GoodBundle setup fee is spread into averages",
-     "Exit fee is $175 per ESI ID",
-     "Averages exclude JustGreen charge and sales taxes"
+     "Day Hours (9AM-4PM) usage is credited; off-peak pays full rate.",
+     "One-time $49.99 GoodBundle setup fee spread into averages.",
+     "Exit fee $175 per ESI ID.",
+     "Price excludes JustGreen charge, taxes, and city fees."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:35.601Z",
+    "fetchedAt": "2026-12-22T06:08:30.067Z",
     "via": "direct",
-    "sha256": "fe5762ee3fc1f31d9288ceb0a52907f4937742eca4a338cf5e99aaf846cf1f45",
-    "parsedBy": "claude-haiku-5-5 + code fix",
-    "readMs": 6876
+    "sha256": "7498361d792a2c748c618dc27c3ca8d8b0d7a585b2de915e56090e94e94412dc",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6105
    },
    "check": {
-    "status": "verified",
+    "status": "mismatch",
     "rows": [
      {
       "kwh": 500,
       "printed": 10.9,
-      "ours": 10.9,
-      "ok": true
+      "ours": 8.5,
+      "ok": false
      },
      {
       "kwh": 1000,
       "printed": 10.1,
-      "ours": 10.1,
-      "ok": true
+      "ours": 7.7,
+      "ok": false
      },
      {
       "kwh": 2000,
       "printed": 9.7,
-      "ours": 9.7,
-      "ok": true
+      "ours": 7.3,
+      "ok": false
      }
     ],
-    "message": "The reader counted credited-back hours as a negative price; on the label those hours are free (0¢). With that fixed, all 3 averages match."
+    "message": "Our math didn't match the label."
    }
   },
   {
@@ -902,7 +897,7 @@
       "minKwh": 1000,
       "maxKwh": null,
       "dollars": 125,
-      "label": "$125 credit when usage is >= 1,000 kWh in a billing cycle",
+      "label": "$125 credit when usage >= 1,000 kWh in a billing cycle",
       "conditional": false
      }
     ],
@@ -920,18 +915,18 @@
      "k2000": 12.2
     },
     "notes": [
-     "Price may change for TDSP charges and regulatory fee changes",
-     "$125 credit only applies at 1,000 kWh or more per cycle",
-     "Early termination fee of $150 applies",
-     "Averages at 500 kWh look high; 1,000 kWh average looks anomalous"
+     "Price can change for TDSP, ERCOT, and regulatory fee changes.",
+     "$125 credit applies only when usage is 1,000 kWh or more.",
+     "$150 early termination fee applies to this 3-month term.",
+     "Average prices assume 500, 1,000 and 2,000 kWh monthly usage."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:55.028Z",
+    "fetchedAt": "2026-12-22T06:03:57.536Z",
     "via": "direct",
-    "sha256": "58f50d731abae4b0e2928ac89c2dd1c6ed5a41243bbe8d5a1def74522062daf9",
+    "sha256": "71dbc60fb3e6c21224b6f9b447de8ccc0a9eef4dd31c0d136c77d3f57d6527e6",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3656
+    "readMs": 4455
    },
    "check": {
     "status": "verified",
@@ -972,9 +967,9 @@
     "website": "https://www.apge.com/lp/tx_p2c",
     "rating": 2,
     "ptc": {
-     "k500": 19.2,
-     "k1000": 6.3,
-     "k2000": 12.3
+     "k500": 19.1,
+     "k1000": 6.2,
+     "k2000": 12.2
     }
    },
    "pricing": {
@@ -982,7 +977,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 11.527
+      "cents": 11.427
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -992,7 +987,7 @@
       "minKwh": 1000,
       "maxKwh": null,
       "dollars": 125,
-      "label": "$125 credit when usage is >= 1,000 kWh in a billing cycle",
+      "label": "$125 credit when usage is at least 1,000 kWh per billing cycle",
       "conditional": false
      }
     ],
@@ -1005,47 +1000,47 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 19.2,
-     "k1000": 6.3,
-     "k2000": 12.3
+     "k500": 19.1,
+     "k1000": 6.2,
+     "k2000": 12.2
     },
     "notes": [
-     "Price is fixed for 12 months; pass-through TDSP charges can change",
-     "$150 early termination fee applies if you leave early",
-     "$125 credit only when usage reaches 1,000 kWh per cycle",
-     "Average prices shown exclude sales tax and Gross Receipts Reimbursement"
+     "Early termination fee is $150.00 flat.",
+     "$125 credit applies only at 1,000 kWh or more per cycle.",
+     "Price may change for TDSP, ERCOT, and regulatory fee changes.",
+     "Average prices shown are printed as 19.1, 6.2, 12.2 cents; verify."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:55.968Z",
+    "fetchedAt": "2026-12-22T06:03:57.547Z",
     "via": "direct",
-    "sha256": "8e5d11af572a6d78bcd7854fbc184063a6678029b7d1174f3ef19b7111e97f43",
-    "parsedBy": "claude-haiku-5-5 + averages from Power to Choose",
-    "readMs": 3881
+    "sha256": "211025c35c57f62056f8d13f45b117f76b9cf56b67886a4e8c0ca0845b7346c0",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 3593
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 19.2,
-      "ours": 19.2,
+      "printed": 19.1,
+      "ours": 19.1,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 6.3,
-      "ours": 6.3,
+      "printed": 6.2,
+      "ours": 6.2,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 12.3,
-      "ours": 12.3,
+      "printed": 12.2,
+      "ours": 12.2,
       "ok": true
      }
     ],
-    "message": "The reader copied one average wrong; with the averages the label prints, all 3 match."
+    "message": "All 3 label averages match."
    }
   },
   {
@@ -1092,18 +1087,18 @@
      "k2000": 12.8
     },
     "notes": [
-     "Fixed-rate plan for 14 months; price may change for TDSP/regulatory fees.",
-     "Early termination fee of $175.00 applies.",
-     "Delivery charges are passed through: 6.8673¢/kWh plus $4.06 monthly.",
-     "Average prices include delivery charges; the energy rate alone is 5.727¢."
+     "Fixed rate 14 months; $175 early termination fee.",
+     "Price may change for TDSP, ERCOT, or regulatory fee changes.",
+     "Average prices include delivery charges; base charge is $0.",
+     "Energy price 5.727¢ plus delivery 6.8673¢ per kWh plus $4.06 monthly."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:56.469Z",
+    "fetchedAt": "2026-12-22T06:03:59.641Z",
     "via": "direct",
-    "sha256": "372cf2cde6b7d5665a9d1e49f896b3cc4f1fdffb94f3430e3355731b705ae71e",
+    "sha256": "71427e16637b269471b77e659659af956012160f823ff447295848ec17b3bf30",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3094
+    "readMs": 3096
    },
    "check": {
     "status": "verified",
@@ -1154,7 +1149,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.627
+      "cents": 5.427
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -1169,43 +1164,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.3,
-     "k1000": 12.9,
-     "k2000": 12.7
+     "k500": 13.1,
+     "k1000": 12.7,
+     "k2000": 12.5
     },
     "notes": [
-     "Fixed rate for 12 months; price may change for TDSP/regulatory fees",
-     "Early termination fee is $125 flat",
-     "Oncor delivery charges are passed through and added to energy rate",
-     "Prices exclude sales tax and Gross Receipts Reimbursement"
+     "Fixed rate for 12 months; price may change for TDSP/regulatory fees.",
+     "Early termination fee is $125 flat.",
+     "Monthly TDSP delivery charges ($4.06 plus 6.8673¢/kWh) are passed through.",
+     "Prices exclude sales tax and Gross Receipts Reimbursement."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:59.850Z",
+    "fetchedAt": "2026-12-22T06:04:02.738Z",
     "via": "direct",
-    "sha256": "628f9cc2d4c9edefb7ec276f41c57cc40d319a6c2f8d0ee1c63c13d9524c7cab",
+    "sha256": "73cf5afcec91a45497ce80e9e9ef23febcd70413baf67fb722e2c95cd0cb2d56",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3028
+    "readMs": 3204
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.3,
-      "ours": 13.3,
+      "printed": 13.1,
+      "ours": 13.1,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 12.9,
-      "ours": 12.9,
+      "printed": 12.7,
+      "ours": 12.7,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 12.7,
-      "ours": 12.7,
+      "printed": 12.5,
+      "ours": 12.5,
       "ok": true
      }
     ],
@@ -1256,18 +1251,18 @@
      "k2000": 13.3
     },
     "notes": [
-     "Fixed rate for 24 months; early termination fee $175",
-     "Price may change for TDSP charges, ERCOT fees, or new laws",
-     "Delivery charges are passed through and included in the averages",
-     "Prices exclude sales tax and Gross Receipts Reimbursement"
+     "Fixed rate for 24 months; price may change for TDSP and regulatory fees",
+     "Early termination fee is $175.00 flat",
+     "Oncor delivery charges are passed through and added to energy rate",
+     "Average prices exclude sales tax and Gross Receipts Reimbursement"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:59.563Z",
+    "fetchedAt": "2026-12-22T06:04:01.992Z",
     "via": "direct",
-    "sha256": "c985a9643e18224de6f9e4cb02de9411953dca2726528a65938c4f0431363db1",
+    "sha256": "a3331b743923945321ec4a294acb2d4ad9c5c3316da3658b824175dac209f093",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3439
+    "readMs": 3403
    },
    "check": {
     "status": "verified",
@@ -1339,17 +1334,17 @@
     },
     "notes": [
      "Early termination fee is $20 per month remaining in term.",
-     "Price may change with TDU charges and other pass-through costs.",
-     "Non-recurring fees are not included in the price.",
-     "Average prices exclude taxes, underground fees, and municipal charges."
+     "Price can change with TDU charges and other pass-through fees.",
+     "Average prices exclude TDU fees for underground service and municipal charges.",
+     "Product is 23% renewable, below the 37% statewide average."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:01.084Z",
+    "fetchedAt": "2026-12-22T06:02:48.950Z",
     "via": "direct",
-    "sha256": "6d13e2e54374a08490f5f08a616177309ce4ccc5aa24b0865ef7b8ab1b8f8838",
+    "sha256": "3486aa0c5100bc1da0e3bee4ad1dca11dc2b9f6686b2f66bfe00aee5c171a40a",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5970
+    "readMs": 5187
    },
    "check": {
     "status": "verified",
@@ -1421,17 +1416,17 @@
     },
     "notes": [
      "Early termination fee is $20 per month remaining in term.",
-     "Price may change for TDU, regulatory or other administrative charges.",
-     "Non-recurring fees are not included in the price.",
-     "Averages exclude taxes, underground fees and municipal charges."
+     "Price can change for TDU, PUCT, ERCOT or other administrative charges.",
+     "Non-recurring fees and taxes are not included in the average price.",
+     "Only 23% renewable content; no monthly credits."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:01.969Z",
+    "fetchedAt": "2026-12-22T06:02:52.982Z",
     "via": "direct",
-    "sha256": "6e4c49d77e3fadfd4b1aec61f4bfc97bda59238c05a85dc17228d5f28893ba4d",
+    "sha256": "dafd85a204707b2e2aff15ae3b5362bc1a260f01ce10d3560e432989f8b42534",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 4963
+    "readMs": 5045
    },
    "check": {
     "status": "verified",
@@ -1502,18 +1497,18 @@
      "k2000": 13.4
     },
     "notes": [
-     "Fixed 12-month plan; renewable content 29%, below statewide 37.2%.",
-     "Early termination fee: $20 per whole month remaining in contract.",
-     "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees.",
-     "Prices exclude state and local sales taxes and Gross Receipts Reimbursement."
+     "Fixed 12-month plan; renewable content 29% versus 37.2% statewide",
+     "Early termination fee: $20 for each whole month remaining",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees",
+     "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:07:27.589Z",
+    "fetchedAt": "2026-12-22T06:05:13.682Z",
     "via": "direct",
-    "sha256": "249d4cef2e0c94224714be7bcf329c5e4ceacb1d23dce5cf840c388abecbf443",
+    "sha256": "908a7300a1737360534814178ca3a71e102c37b72dc75c1f404730ef136b07d0",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3272
+    "readMs": 3841
    },
    "check": {
     "status": "verified",
@@ -1587,15 +1582,15 @@
      "Early termination fee: $20 per whole month remaining",
      "Monthly Oncor delivery charge of $4.06 plus 6.97¢ per kWh",
      "Late payment penalty 5%; $30 NSF fee; $50 disconnect/reconnect fees",
-     "Renewable content 29%, below 37.2% statewide average"
+     "Renewable content 29%, below statewide average of 37.2%"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:32.000Z",
+    "fetchedAt": "2026-12-22T06:03:38.918Z",
     "via": "direct",
-    "sha256": "9a1bc7baf9b5d2f84d5b7a9f8dbc47017fa4a7def7be502b0e1476e0466db9b6",
+    "sha256": "1eaf77cf10f64df2e4a19513accc137e5740a6ef579df625e94e965ce5e3630f",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3611
+    "readMs": 4233
    },
    "check": {
     "status": "verified",
@@ -1666,18 +1661,18 @@
      "k2000": 13.5
     },
     "notes": [
-     "Early termination fee is $20 per whole month remaining",
-     "Monthly Oncor delivery charge of $4.06 plus 6.97¢ per kWh",
-     "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees",
-     "Renewable content 29%, below statewide average of 37.2%"
+     "Early termination fee: $20 per whole month remaining",
+     "Oncor delivery charges are passed through, not fixed",
+     "Price may change with TDSP and ERCOT fee changes",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect/reconnect fees"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:30.238Z",
+    "fetchedAt": "2026-12-22T06:03:37.859Z",
     "via": "direct",
-    "sha256": "3f004233c1749c8289fb964e55fd05448bc5599258b97c93db532397f8d13264",
+    "sha256": "79618f8f7ee7f1bbbf267e7a01802bd10b95c8f72ea72d33e4e17e186b62459f",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3411
+    "readMs": 4247
    },
    "check": {
     "status": "verified",
@@ -1749,17 +1744,17 @@
     },
     "notes": [
      "Early termination fee: $20 per whole month remaining.",
-     "Monthly price excludes sales tax and Gross Receipts Reimbursement.",
+     "Monthly Oncor delivery charge of $4.06 plus 6.97¢ per kWh.",
      "Late payment penalty 5%; $30 NSF fee; $50 disconnect/reconnect fees.",
      "Renewable content 29%, below 37.2% statewide average."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:07:29.316Z",
+    "fetchedAt": "2026-12-22T06:05:17.524Z",
     "via": "direct",
-    "sha256": "88a92ba0d49b73280f33edefafa427efc3ac7d7e4c031abcce82d53e296c682f",
+    "sha256": "a37e580933f763e99726790f17360250bb0efaa6b5faeb46eb499f18247b51ec",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3219
+    "readMs": 3666
    },
    "check": {
     "status": "verified",
@@ -1830,18 +1825,18 @@
      "k2000": 12.3
     },
     "notes": [
-     "Early termination fee: $20 per whole month remaining in contract.",
-     "Monthly Oncor delivery charge of $4.06 plus 6.97¢ per kWh.",
+     "Early termination fee is $20 per whole month remaining.",
+     "Price can change with TDSP charges and ERCOT fees.",
      "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees.",
-     "Prices exclude state and local sales taxes and gross receipts reimbursement."
+     "Prices exclude sales taxes and Gross Receipts Reimbursement."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:15.061Z",
+    "fetchedAt": "2026-12-22T06:03:05.890Z",
     "via": "direct",
-    "sha256": "a545add6a877898f1a5e57ff579692921c09776eac19c6387a208010c5e7462b",
+    "sha256": "ff91c18ae3e8e014d8b8085874d5cb91597d7120affc7e6e73486c3faa9cfd29",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3652
+    "readMs": 4301
    },
    "check": {
     "status": "verified",
@@ -1913,17 +1908,17 @@
     },
     "notes": [
      "Price can change with TDSP charge or regulatory changes.",
-     "Early termination fee is $75.00 flat.",
-     "23.8% renewable, below statewide average of 37.2%.",
-     "Prices exclude state and local taxes and miscellaneous gross receipts tax."
+     "Early termination fee is $75 flat.",
+     "Renewable content is 23.8%, below statewide average.",
+     "Prices exclude state and local taxes and gross receipts tax."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:42.958Z",
+    "fetchedAt": "2026-12-22T06:03:51.491Z",
     "via": "direct",
-    "sha256": "c3c1a125d60dabf03ae858a9e40a9aaaa3f2e890afd223f647cad5aea28a5e52",
+    "sha256": "afa522d2d47a55c5a27394e9935d89d7e54fd878122811ed9bd73d4909cad628",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2894
+    "readMs": 2927
    },
    "check": {
     "status": "verified",
@@ -1994,18 +1989,18 @@
      "k2000": 11.9
     },
     "notes": [
-     "Fixed 4.871¢ energy charge plus Oncor delivery charges and monthly fee.",
+     "Price can change with TDSP charge or regulatory changes.",
      "Early termination fee is $75 flat.",
-     "Price may change with TDSP, ERCOT, or regulatory charge changes.",
-     "Averages exclude state and local taxes."
+     "Oncor monthly charge of $4.06 applies every billing cycle.",
+     "Prices exclude state and local taxes and gross receipts tax."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:39.377Z",
+    "fetchedAt": "2026-12-22T06:03:47.295Z",
     "via": "direct",
-    "sha256": "de483051faa51a5b8f72bd862c51aaabafaa5f4223ceb38bb5e5196c80e33e39",
+    "sha256": "ef1347a5afcb675ed149c9e0a6701c00a81100d0775bdce7fce6d4d807b20b53",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3580
+    "readMs": 2982
    },
    "check": {
     "status": "verified",
@@ -2076,18 +2071,18 @@
      "k2000": 12.5
     },
     "notes": [
-     "Fixed rate for 24 months; price may change with TDSP charges",
-     "Early termination fee is $125 flat",
-     "Oncor monthly charge $4.06 per billing cycle applies",
-     "Price excludes state and local taxes and miscellaneous gross receipts tax"
+     "Price can change with TDSP, ERCOT, and legal/regulatory charges.",
+     "Early termination fee is $125 flat.",
+     "Monthly Oncor charges of $4.06 apply on every bill.",
+     "Only 23.8% renewable content; statewide average is 37.2%."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:41.175Z",
+    "fetchedAt": "2026-12-22T06:03:50.966Z",
     "via": "direct",
-    "sha256": "09de501a3e57fa66713b2228b6b7c00e15071748cd05ae218303217a2115dadc",
+    "sha256": "fb83c716ab8d2eecddfa0dfd9a0ee9e63443ec4dd7e07a021eeb0cca341fee1a",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3026
+    "readMs": 3369
    },
    "check": {
     "status": "verified",
@@ -2123,14 +2118,14 @@
     "renewablePct": 24,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://signup.budgetpowertx.com/Home/EFL?productId=35586&Promo=",
+    "eflUrl": "https://signup.budgetpowertx.com/Home/EFL?productId=35628&Promo=",
     "enrollUrl": "https://signup.budgetpowertx.com/Home/index?ProductCode=RN36000004&Promo=PTC",
     "website": "https://www.budgetpowertx.com",
     "rating": 1,
     "ptc": {
-     "k500": 13.5,
-     "k1000": 13.1,
-     "k2000": 12.9
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
     }
    },
    "pricing": {
@@ -2138,89 +2133,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.864
-     }
-    ],
-    "tduCentsPerKwh": 6.8673,
-    "tduMonthlyDollars": 4.06,
-    "credits": [],
-    "usageFees": [],
-    "amortizedFees": [],
-    "touPeriods": [],
-    "termMonths": 36,
-    "earlyTerminationFee": {
-     "dollars": 200,
-     "perMonthRemaining": false
-    },
-    "labelAvg": {
-     "k500": 13.5,
-     "k1000": 13.1,
-     "k2000": 12.9
-    },
-    "notes": [
-     "Price can change with TDSP charge or regulatory changes",
-     "$200 early termination fee applies",
-     "Fixed energy charge plus Oncor delivery charges; taxes excluded",
-     "Product is 23.8% renewable"
-    ]
-   },
-   "read": {
-    "fetchedAt": "2026-12-20T05:06:39.625Z",
-    "via": "direct",
-    "sha256": "40e8ecab575ba343009d33c753efcab4be3c64a85ac7aef50f34295c759f2022",
-    "parsedBy": "claude-haiku-5-5",
-    "readMs": 3365
-   },
-   "check": {
-    "status": "verified",
-    "rows": [
-     {
-      "kwh": 500,
-      "printed": 13.5,
-      "ours": 13.5,
-      "ok": true
-     },
-     {
-      "kwh": 1000,
-      "printed": 13.1,
-      "ours": 13.1,
-      "ok": true
-     },
-     {
-      "kwh": 2000,
-      "printed": 12.9,
-      "ours": 12.9,
-      "ok": true
-     }
-    ],
-    "message": "All 3 label averages match."
-   }
-  },
-  {
-   "meta": {
-    "id": "37715",
-    "provider": "Budget Power",
-    "planName": "No Gimmicks Green 36",
-    "rateType": "Fixed",
-    "renewablePct": 100,
-    "prepaid": false,
-    "timeOfUse": false,
-    "eflUrl": "https://signup.budgetpowertx.com/Home/EFL?productId=35496&Promo=",
-    "enrollUrl": "https://signup.budgetpowertx.com/Home/index?ProductCode=RN36001038&Promo=PTC",
-    "website": "https://www.budgetpowertx.com",
-    "rating": 1,
-    "ptc": {
-     "k500": 13.6,
-     "k1000": 13.2,
-     "k2000": 13
-    }
-   },
-   "pricing": {
-    "baseChargeDollars": 0,
-    "energyTiers": [
-     {
-      "fromKwh": 0,
-      "cents": 5.964
+      "cents": 5.764
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -2235,43 +2148,133 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.6,
-     "k1000": 13.2,
-     "k2000": 13
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
     },
     "notes": [
-     "Fixed energy price 5.964¢ plus Oncor delivery charges apply.",
-     "Early termination fee is $150 flat.",
-     "Price may change for TDSP or regulatory fee changes.",
-     "Average prices exclude state and local taxes."
+     "Fixed 36-month term; early termination fee $150.",
+     "Oncor delivery charges and monthly charges are passed through and can change.",
+     "Price excludes state and local taxes.",
+     "Product is 23.8% renewable, below statewide average 37.2%."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:38.110Z",
+    "fetchedAt": "2026-12-22T06:03:50.278Z",
     "via": "direct",
-    "sha256": "7f67966e366d8b3722f81dced32915adc307e2f078c0ecac3a0fa19e137cbca4",
+    "sha256": "48d7afacbc3be944bfc1a9b6bb96970985d28e1773e5decaad12d63cda6785f8",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3520
+    "readMs": 2987
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.6,
-      "ours": 13.6,
+      "printed": 13.4,
+      "ours": 13.4,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13.2,
-      "ours": 13.2,
+      "printed": 13,
+      "ours": 13,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 13,
-      "ours": 13,
+      "printed": 12.8,
+      "ours": 12.8,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
+   }
+  },
+  {
+   "meta": {
+    "id": "36373",
+    "provider": "Budget Power",
+    "planName": "Prime 12",
+    "rateType": "Fixed",
+    "renewablePct": 24,
+    "prepaid": false,
+    "timeOfUse": false,
+    "eflUrl": "https://signup.budgetpowertx.com/Home/EFL?productId=35605&Promo=",
+    "enrollUrl": "https://signup.budgetpowertx.com/Home/index?ProductCode=RN12001216&Promo=PTC",
+    "website": "https://www.budgetpowertx.com",
+    "rating": 1,
+    "ptc": {
+     "k500": 19.1,
+     "k1000": 6.2,
+     "k2000": 12.3
+    }
+   },
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 11.4624
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 999,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Bill credit if usage exceeds 999 kWh per billing cycle",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 19.1,
+     "k1000": 6.2,
+     "k2000": 12.3
+    },
+    "notes": [
+     "Bill credit of $125 applies only when usage exceeds 999 kWh",
+     "Early termination fee is $75 flat",
+     "Price can change with TDSP charge or regulatory changes",
+     "Oncor delivery charges are passed through and may change"
+    ]
+   },
+   "read": {
+    "fetchedAt": "2026-12-22T06:02:43.517Z",
+    "via": "direct",
+    "sha256": "0bf8d0ae2746afb1bc7919fdfaaee525f27aabc770af6b5d0387cc4d2abce319",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 3692
+   },
+   "check": {
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 19.1,
+      "ours": 19.1,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 6.2,
+      "ours": 6.2,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 12.3,
+      "ours": 12.3,
       "ok": true
      }
     ],
@@ -2322,18 +2325,18 @@
      "k2000": 13.8
     },
     "notes": [
-     "Fixed rate for 12 months; early termination fee $150.",
-     "Oncor delivery charges are passed through and may change.",
-     "Price may change with TDU, ERCOT, or regulatory fee changes.",
-     "Solar buyback available only for customers with on-site solar."
+     "Fixed rate for 12 months; price can change with TDU charges",
+     "Early termination fee $150 if you leave before term ends",
+     "Delivery charges from Oncor passed through; $4.06 monthly plus per-kWh",
+     "Solar buyback may be available; ask Customer Care for details"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:42.484Z",
+    "fetchedAt": "2026-12-22T06:08:36.175Z",
     "via": "direct",
-    "sha256": "c6be83a0c379028766f4606a6cd7666f5740688e1c27a1bd7a2db1d0e8858079",
+    "sha256": "02ed3712231abd1daeddd2e44925cd169626d8cbd9331ede1736ad20c5f361c2",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3798
+    "readMs": 3519
    },
    "check": {
     "status": "verified",
@@ -2405,17 +2408,17 @@
     },
     "notes": [
      "Fixed rate for 24 months; early termination fee $250.",
-     "Oncor delivery charges passed through and can change during term.",
-     "Price may change due to TDU, ERCOT, or regulatory fee changes.",
-     "Solar buyback available only if you own or lease on-site solar."
+     "Prices may change with TDU charge or regulatory fee changes.",
+     "Solar Buyback may be available; contact Customer Care for details.",
+     "Fee waived if you move and provide forwarding address."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:43.817Z",
+    "fetchedAt": "2026-12-22T06:08:37.779Z",
     "via": "direct",
-    "sha256": "38a81d9c7c6e104ac9093933ab1d2c03d5d503f66f955b310b4152b092a87351",
+    "sha256": "15fbb3aba7e2e60c5b92e403e9918a0f0d17a5b6f5fa31f0b0b890e7e5a98a60",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2889
+    "readMs": 2931
    },
    "check": {
     "status": "verified",
@@ -2451,14 +2454,14 @@
     "renewablePct": 100,
     "prepaid": false,
     "timeOfUse": true,
-    "eflUrl": "https://signup.chariotenergy.com//Home/EFl?productId=48940",
+    "eflUrl": "https://signup.chariotenergy.com//Home/EFl?productId=49033",
     "enrollUrl": "https://signup.chariotenergy.com//Home/index?ProductCode=RNR12002706&Promo=GqAtunAVIGY=",
     "website": "https://chariotenergy.com/",
     "rating": 1,
     "ptc": {
-     "k500": 13.7,
-     "k1000": 12.3,
-     "k2000": 11.6
+     "k500": 13.6,
+     "k1000": 12.2,
+     "k2000": 11.5
     }
    },
    "pricing": {
@@ -2466,7 +2469,100 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 6.25
+      "cents": 6.09
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [
+     {
+      "label": "Daytime (6:00 AM - 11:00 PM)",
+      "share": 0.65,
+      "cents": 6.09
+     },
+     {
+      "label": "Bright Nights (11:00 PM - 6:00 AM)",
+      "share": 0.35,
+      "cents": 0
+     }
+    ],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 12.2,
+     "k2000": 11.5
+    },
+    "notes": [
+     "Bright Nights free hours only 11 PM-6 AM; averages assume 35% usage",
+     "$5 processing fee per bill without Auto-Pay enrollment",
+     "Early termination: $15 times months remaining on term",
+     "Price can change for Oncor charges and regulatory fees"
+    ]
+   },
+   "read": {
+    "fetchedAt": "2026-12-22T06:03:38.181Z",
+    "via": "direct",
+    "sha256": "9803ea4758de7cd20b4893517c55251d3dd266d7115d7d7704c5141a1ce45e9a",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 3671
+   },
+   "check": {
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 13.6,
+      "ours": 13.6,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.2,
+      "ours": 12.2,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 11.5,
+      "ours": 11.5,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
+   }
+  },
+  {
+   "meta": {
+    "id": "35755",
+    "provider": "CHARIOT ENERGY",
+    "planName": "Bright Nights 6",
+    "rateType": "Fixed",
+    "renewablePct": 100,
+    "prepaid": false,
+    "timeOfUse": true,
+    "eflUrl": "https://signup.chariotenergy.com//Home/EFl?productId=49036",
+    "enrollUrl": "https://signup.chariotenergy.com//Home/index?ProductCode=RNR06000898&Promo=GqAtunAVIGY=",
+    "website": "https://chariotenergy.com/",
+    "rating": 1,
+    "ptc": {
+     "k500": 12.9,
+     "k1000": 11.5,
+     "k2000": 10.8
+    }
+   },
+   "pricing": {
+    "baseChargeDollars": 9.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.02
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -2483,100 +2579,7 @@
      {
       "label": "Daytime (6 AM-11 PM)",
       "share": 0.65,
-      "cents": 6.25
-     }
-    ],
-    "termMonths": 12,
-    "earlyTerminationFee": {
-     "dollars": 15,
-     "perMonthRemaining": true
-    },
-    "labelAvg": {
-     "k500": 13.7,
-     "k1000": 12.3,
-     "k2000": 11.6
-    },
-    "notes": [
-     "Bright Nights hours (11 PM-6 AM) are free; price assumes 35% usage there.",
-     "$5 processing fee each month without Auto-Pay or with non-Auto-Pay payment.",
-     "Early termination: $15 times months remaining on term.",
-     "Price can change for Oncor charge changes and regulatory actions."
-    ]
-   },
-   "read": {
-    "fetchedAt": "2026-12-20T05:06:30.909Z",
-    "via": "direct",
-    "sha256": "b20cc34829e13eec32a93b1027c01b487bd6777dc4d151576c7be845f42beba7",
-    "parsedBy": "claude-haiku-5-5",
-    "readMs": 3498
-   },
-   "check": {
-    "status": "verified",
-    "rows": [
-     {
-      "kwh": 500,
-      "printed": 13.7,
-      "ours": 13.7,
-      "ok": true
-     },
-     {
-      "kwh": 1000,
-      "printed": 12.3,
-      "ours": 12.3,
-      "ok": true
-     },
-     {
-      "kwh": 2000,
-      "printed": 11.6,
-      "ours": 11.6,
-      "ok": true
-     }
-    ],
-    "message": "All 3 label averages match."
-   }
-  },
-  {
-   "meta": {
-    "id": "35755",
-    "provider": "CHARIOT ENERGY",
-    "planName": "Bright Nights 6",
-    "rateType": "Fixed",
-    "renewablePct": 100,
-    "prepaid": false,
-    "timeOfUse": true,
-    "eflUrl": "https://signup.chariotenergy.com//Home/EFl?productId=48935",
-    "enrollUrl": "https://signup.chariotenergy.com//Home/index?ProductCode=RNR06000898&Promo=GqAtunAVIGY=",
-    "website": "https://chariotenergy.com/",
-    "rating": 1,
-    "ptc": {
-     "k500": 13,
-     "k1000": 11.6,
-     "k2000": 10.9
-    }
-   },
-   "pricing": {
-    "baseChargeDollars": 9.95,
-    "energyTiers": [
-     {
-      "fromKwh": 0,
-      "cents": 5.17
-     }
-    ],
-    "tduCentsPerKwh": 6.8673,
-    "tduMonthlyDollars": 4.06,
-    "credits": [],
-    "usageFees": [],
-    "amortizedFees": [],
-    "touPeriods": [
-     {
-      "label": "Daytime",
-      "share": 0.65,
-      "cents": 5.17
-     },
-     {
-      "label": "Bright Nights (11 PM-6 AM)",
-      "share": 0.35,
-      "cents": 0
+      "cents": 5.02
      }
     ],
     "termMonths": 6,
@@ -2585,43 +2588,43 @@
      "perMonthRemaining": true
     },
     "labelAvg": {
-     "k500": 13,
-     "k1000": 11.6,
-     "k2000": 10.9
+     "k500": 12.9,
+     "k1000": 11.5,
+     "k2000": 10.8
     },
     "notes": [
-     "Bright Nights free hours are 11 PM to 6 AM; average assumes 35% usage there.",
-     "$5 processing fee each month without Auto-Pay.",
-     "Early termination: $15 per month remaining on term.",
-     "Price can change for Oncor charges and regulatory fee changes."
+     "Bright Nights hours (11 PM-6 AM) are free; averages assume 35% usage then.",
+     "$5 processing fee each month without Auto-Pay or with non-Auto-Pay payment.",
+     "Early termination: $15 times months remaining on contract.",
+     "Price can change for Oncor charge changes and regulatory actions."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:22.911Z",
+    "fetchedAt": "2026-12-22T06:03:13.760Z",
     "via": "direct",
-    "sha256": "ab66f4250a07c464d814b6ff50112e18cadb1c23d26025313735fdef4d5a0d7d",
+    "sha256": "ff9b455afe43567077650ab8aa2fc8b9f36563f9674775e6e91e17053562ddbc",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3405
+    "readMs": 3863
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13,
-      "ours": 13,
+      "printed": 12.9,
+      "ours": 12.9,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 11.6,
-      "ours": 11.6,
+      "printed": 11.5,
+      "ours": 11.5,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 10.9,
-      "ours": 10.9,
+      "printed": 10.8,
+      "ours": 10.8,
       "ok": true
      }
     ],
@@ -2672,18 +2675,18 @@
      "k2000": 12.9
     },
     "notes": [
-     "Oncor delivery charges are passed through and change with tariff",
-     "Early termination fee is $99 flat",
-     "Oncor underground facilities charge may apply, not included",
-     "Disconnect, insufficient funds, and late payment fees not included"
+     "Fixed rate for 24 months; price may change with Oncor charges",
+     "$99 early termination fee applies",
+     "Disconnect, insufficient funds, and late payment fees not included",
+     "Oncor underground cost recovery charge may apply, not included"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:16.442Z",
+    "fetchedAt": "2026-12-22T06:08:05.127Z",
     "via": "direct",
-    "sha256": "e3186842220bf1c519ba33f6e8e0febd90e05e72c2a24908e789eb42c5883c1f",
+    "sha256": "f24dfbbabbc22ceb4e24e3c1279ab31ad8c173b2a2acb7d543a5d69f8de6d916",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2968
+    "readMs": 3577
    },
    "check": {
     "status": "verified",
@@ -2754,18 +2757,18 @@
      "k2000": 13.3
     },
     "notes": [
-     "Oncor delivery charges are passed through and added to the price",
-     "Early termination fee is $99 flat",
-     "Price may change if Oncor charges change",
-     "Some Oncor areas have an extra underground cost recovery charge not included"
+     "Price can change with Oncor charges and new fees or laws.",
+     "Termination fee $99 applies to early exit.",
+     "Disconnect, insufficient funds, and late payment fees not included in price.",
+     "Oncor underground facilities charge may apply in some cities, not included."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:19.413Z",
+    "fetchedAt": "2026-12-22T06:08:08.705Z",
     "via": "direct",
-    "sha256": "38c889ef492c2db4aa2d672eecae128d65f72bb0740dc612be6bbf1d49ee2431",
+    "sha256": "99e38b3daf7420f253e81c0dd0c4da2e628d17d1e2aca2bf82e732236df7e864",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3427
+    "readMs": 3207
    },
    "check": {
     "status": "verified",
@@ -2836,18 +2839,18 @@
      "k2000": 17.2
     },
     "notes": [
-     "Variable rate; energy price can change at Chariot's discretion",
-     "Oncor delivery charges are passed through and may change",
-     "Oncor underground facilities charge applies in some cities, not included",
-     "Late payment penalty 5% of past due balances; disconnect fees apply"
+     "Variable rate; price can change at Chariot Energy's discretion.",
+     "Oncor delivery charges included: $4.06 monthly plus 6.8673¢ per kWh.",
+     "Excludes sales tax and possible Oncor underground charges for some cities.",
+     "Non-payment fees: disconnect notice $10, insufficient funds $35, late penalty 5%."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:31.988Z",
+    "fetchedAt": "2026-12-22T06:05:50.502Z",
     "via": "direct",
-    "sha256": "1e807fedbfad5b9b54946885ab7d8d7f694cd7073a0118cde1effabf4067ecc1",
+    "sha256": "80cc361523dc14cd92fc7a67d65219aed307ea474554c6de43936497bf2fc1ec",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3200
+    "readMs": 3572
    },
    "check": {
     "status": "verified",
@@ -2908,7 +2911,7 @@
       "minKwh": 1000,
       "maxKwh": null,
       "dollars": 125,
-      "label": "Residential Usage Credit when usage >= 1000 kWh",
+      "label": "Chariot Energy Residential Usage Credit when usage >=1000 kWh",
       "conditional": false
      }
     ],
@@ -2927,17 +2930,17 @@
     },
     "notes": [
      "$125 credit applies only when usage is at least 1,000 kWh",
-     "Early termination: $15 per month remaining on contract",
-     "Oncor delivery charges included; underground cost recovery charge extra in some cities",
-     "Disconnect, insufficient funds, and late payment fees not included in price"
+     "Early termination fee: $15 per month remaining on term",
+     "Oncor delivery charges included; $10-$35 non-pay and NSF fees extra",
+     "Oncor underground facilities charge may apply, not included in price"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:06.932Z",
+    "fetchedAt": "2026-12-22T06:02:58.031Z",
     "via": "direct",
-    "sha256": "d7704d38e8efe0f49fa72e32804ffd0a455ee244d513ef203f17cee920fd91d3",
+    "sha256": "37c7977b512613bb25ca735fcd02ccc8a6cc335a9d456b63bbdd088f60295330",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 4307
+    "readMs": 4347
    },
    "check": {
     "status": "verified",
@@ -3008,18 +3011,18 @@
      "k2000": 12.9
     },
     "notes": [
-     "Label's averages (13.6/13.2/12.9¢) are higher than the energy charge alone.",
-     "TDSP delivery charges are passed through but amounts are not printed on this label.",
-     "$150 early termination fee; waived only if customer moves with proof.",
-     "Price may change for TDSP, ERCOT fees, or new laws or regulatory actions."
+     "Label averages (13.6/13.2/12.9¢) exceed energy charge; TDSP delivery charges not printed",
+     "Delivery (Oncor) charges are passed through and billed separately, not in the energy price",
+     "$150 early termination fee; waived only if customer moves",
+     "Price may change for TDSP, ERCOT, or regulatory-driven fee changes"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:34.780Z",
+    "fetchedAt": "2026-12-22T06:08:25.034Z",
     "via": "direct",
-    "sha256": "9a0ef33516d790bef3637305cba27b2b26ab557139fac673791b428c11bb6726",
+    "sha256": "55b53b92fa45ecbf5874ce27d9f95f0410895e1521046898083c59db021bc0bd",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5360
+    "readMs": 6096
    },
    "check": {
     "status": "verified",
@@ -3091,18 +3094,19 @@
      "k2000": 12.8
     },
     "notes": [
-     "Oncor delivery charges are passed through and not printed on the label",
-     "Early termination fee $150, waived if customer moves with proof",
-     "Price may change for TDSP, ERCOT, and legal/regulatory changes",
-     "Special local charges for some cities are not included in averages"
+     "Label prints no TDSP delivery dollar amounts; passed through, so recorded as 0",
+     "Energy charge is 5.7796¢ per kWh; averages are higher than energy charge alone",
+     "$150 early termination fee; waived only if customer moves",
+     "Price may change for TDSP, ERCOT and regulatory-driven fee changes",
+     "22% renewable content"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:20.409Z",
+    "fetchedAt": "2026-12-22T06:02:08.204Z",
     "via": "direct",
-    "sha256": "4f2b578476f55fc85c7b662a4da3d0b9be7286232bbb882e2002cb1e5f2959a5",
+    "sha256": "0f85dd7179384887e7010cd73975dcd7c6ae8f3f375174f19c1e605983020c06",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5658
+    "readMs": 6008
    },
    "check": {
     "status": "verified",
@@ -3174,18 +3178,18 @@
      "k2000": 12.9
     },
     "notes": [
-     "Delivery (TDSP) charges are passed through and billed separately, not shown here",
-     "$180 early termination fee; waived only if customer moves",
-     "Price can change for TDSP, ERCOT and regulatory-driven fee changes",
-     "Label averages exceed energy charge alone; delivery charges are the gap"
+     "Oncor TDSP delivery charges are passed through, amounts not printed on label",
+     "Early termination fee $180; waived if customer moves with proof",
+     "Price may change for TDSP, ERCOT fee, and regulatory changes",
+     "22% renewable; statewide average is 37%"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:28.633Z",
+    "fetchedAt": "2026-12-22T06:08:18.138Z",
     "via": "direct",
-    "sha256": "ae9b5817d8b8fa1cacd36a309b6239cca91c14e0ba3c13939ef6c401b5e5638e",
+    "sha256": "11ba7cddfbcc523af00f42a4a4f1e4f1646cf894eb28c48944b69db4ce085335",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 6146
+    "readMs": 6364
    },
    "check": {
     "status": "verified",
@@ -3257,18 +3261,18 @@
      "k2000": 13.2
     },
     "notes": [
-     "Label prints no TDSP delivery dollar amounts; passed through separately",
+     "Oncor TDSP delivery charges are passed through, not printed; not included here",
      "$295 early termination fee applies through end of contract",
-     "Price may change for TDSP and regulatory charges",
-     "Averages include delivery charges not printed on this label"
+     "Price may change for TDSP and regulatory charges during term",
+     "Averages are higher than energy charge alone; delivery charges likely add the difference"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:30.799Z",
+    "fetchedAt": "2026-12-22T06:08:24.502Z",
     "via": "direct",
-    "sha256": "906c6504dbfec30edc4a7eb76dcf9d9e5ec2536a21b3a3a22b295f2f718b86f8",
+    "sha256": "6343b6f87727f7576f2aa79314a7103749f1277bdfde95d53a0b11397925e37b",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 4801
+    "readMs": 5552
    },
    "check": {
     "status": "verified",
@@ -3340,18 +3344,18 @@
      "k2000": 12.1
     },
     "notes": [
-     "Label averages exclude TDSP delivery charges, which are passed through as billed",
-     "Price may change for TDSP, ERCOT and regulatory fee changes",
+     "Label averages exclude TDSP delivery charges, which are passed through unpriced",
+     "Price can change for TDSP and regulatory fee changes",
      "$75 early termination fee; waived if customer moves",
-     "Special city charges may apply and are not in the average price"
+     "Renewable content 22%; sell-back credits available on a separate product"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:07.603Z",
+    "fetchedAt": "2026-12-22T06:01:46.774Z",
     "via": "direct",
-    "sha256": "0363cf5a00388a77123b5ac02257486c1afc9fc58aa5d795fe3281b21afbc8dc",
+    "sha256": "17486666cd30624743038ac5aaff2173f65e215fcb70432ce251b883e72507df",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 6031
+    "readMs": 6257
    },
    "check": {
     "status": "verified",
@@ -3423,18 +3427,18 @@
      "k2000": 13.1
     },
     "notes": [
-     "$75 flat termination fee; waived if moving with forwarding address",
-     "Autopay required per Other Key Terms",
-     "Price can change for Oncor, ERCOT, PUCT, and legal/regulatory cost changes",
-     "Oncor underground facilities charge may apply locally, not included in price"
+     "$75 flat early termination fee; waived if moving with forwarding address",
+     "Autopay required for this plan",
+     "Price may change for Oncor, ERCOT, PUCT, or regulatory cost changes",
+     "Oncor underground facilities charge may apply locally and is not included"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:13.526Z",
+    "fetchedAt": "2026-12-22T06:05:31.936Z",
     "via": "direct",
-    "sha256": "fa7277b1e0607989bd8cd22125b90bca1a99cfdcd9c202676438a225ca2fb807",
+    "sha256": "5e519bb62f1f7fee48b8f7f66e7913ad8ee7333cddba45d9e56dddde23145c74",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3505
+    "readMs": 2969
    },
    "check": {
     "status": "verified",
@@ -3505,18 +3509,18 @@
      "k2000": 13.5
     },
     "notes": [
-     "$150 flat early termination fee; waived if moving with forwarding address",
-     "Autopay required for this plan",
-     "Price may change for Oncor, ERCOT, PUCT, and regulatory charges",
-     "Oncor underground facilities charge may apply locally and is not included"
+     "$150 flat termination fee; waived only if moving with forwarding address",
+     "Price can change for Oncor charges and regulatory fee changes",
+     "Autopay required per Other Key Terms",
+     "Average prices exclude taxes, GRR, PUC assessment, and city underground charges"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:16.258Z",
+    "fetchedAt": "2026-12-22T06:05:32.163Z",
     "via": "direct",
-    "sha256": "8b46f0cf089e9427bcb76bc5a7535cf793fe0fb002ed679ff615484a1d90addf",
+    "sha256": "f0a3b73c041d04a1761a99658ee57e5c9bd6fca7940b33bd032072d023d3eed2",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3148
+    "readMs": 3144
    },
    "check": {
     "status": "verified",
@@ -3587,18 +3591,18 @@
      "k2000": 12.8
     },
     "notes": [
-     "$50 flat termination fee; waived if you move and provide proof.",
-     "Autopay required to get the listed price.",
-     "Price can change for Oncor, ERCOT, PUCT, and new law-driven fees.",
-     "Oncor underground cost recovery charge may apply and is not included."
+     "$50 flat termination fee; waived if you move and provide forwarding address.",
+     "Price can change for Oncor, ERCOT, PUCT, and new law-driven charges.",
+     "Autopay required per label.",
+     "Oncor underground cost recovery charge in some cities not included."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:28.140Z",
+    "fetchedAt": "2026-12-22T06:02:31.686Z",
     "via": "direct",
-    "sha256": "1b64b429436d0e8deba209de30b9e8aeed340462d11196cc400df78a95fa0cdd",
+    "sha256": "816b5880cced8d31c48bdb30e4ed62c17ff5bef3b17d9369204ab790aae600f4",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3134
+    "readMs": 3640
    },
    "check": {
     "status": "verified",
@@ -3933,15 +3937,15 @@
      "$35 credit applies only at 1,000 kWh or more monthly",
      "Extra $15 credit applies only at 2,000 kWh or more",
      "Early termination fee is $150 flat",
-     "Price may change for TDU charges or legal fee changes"
+     "Price may change for TDU or ERCOT-related charge changes"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:26.814Z",
+    "fetchedAt": "2026-12-22T06:08:17.598Z",
     "via": "direct",
-    "sha256": "bff540a136d20e0ac9638017394c3a17c45ba314ed05249cea652cc2708ec93d",
+    "sha256": "ce767dbcee1896e311bbf47abc10f0490144d3df354990b3130d7808282b0403",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3984
+    "readMs": 7434
    },
    "check": {
     "status": "verified",
@@ -4000,7 +4004,7 @@
     "credits": [
      {
       "minKwh": 1000,
-      "maxKwh": 1999.999,
+      "maxKwh": 1999.99,
       "dollars": 35,
       "label": "Residential Usage Credit (usage >= 1000 kWh)",
       "conditional": false
@@ -4027,18 +4031,18 @@
      "k2000": 14.8
     },
     "notes": [
-     "$35 credit applies only when usage is at least 1,000 kWh",
-     "Extra $15 credit applies only at 2,000 kWh or more",
-     "Below 1,000 kWh, no usage credit applies",
-     "Early termination fee is a flat $150"
+     "$35 monthly credit only if usage is at least 1,000 kWh",
+     "Extra $15 monthly credit only at 2,000 kWh or more",
+     "Early termination fee is $150 flat",
+     "Price may change for TDU charge or regulatory cost changes"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:03.185Z",
+    "fetchedAt": "2026-12-22T06:02:54.137Z",
     "via": "direct",
-    "sha256": "a807019890f857c6c5f68175163ac0c5e246e7265a27afb864001f12923e928f",
+    "sha256": "380a4edfd56727f5bfa3ea72281f9e2fb746007ee0b28f261ff41f38af3f6fe8",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 4678
+    "readMs": 4506
    },
    "check": {
     "status": "verified",
@@ -4097,9 +4101,9 @@
     "credits": [],
     "usageFees": [
      {
-      "belowKwh": 1000,
+      "belowKwh": 999,
       "dollars": 0,
-      "label": "Minimum Usage Fee (listed as $0)"
+      "label": "Minimum usage fee of $0 if usage is less than or equal to 999 kWh"
      }
     ],
     "amortizedFees": [],
@@ -4115,18 +4119,18 @@
      "k2000": 12.9
     },
     "notes": [
-     "Label's averages are much higher than the 5.82¢ energy charge.",
-     "TDU delivery charges are passed through and not printed as amounts.",
-     "Early termination fee of $50 applies.",
-     "Minimum usage fee of $0 applies below 1,000 kWh."
+     "Label's averages exceed energy charge; TDU delivery charges are not printed on label",
+     "Early termination fee is a flat $50",
+     "Price may change for TDU charges and regulatory cost changes",
+     "Renewable content is 24.7%"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:19.926Z",
+    "fetchedAt": "2026-12-22T06:05:37.921Z",
     "via": "direct",
-    "sha256": "aabf9019efaaca7ee96f6ce4b8261a7af121d5d7379821f23205933d79059c7e",
+    "sha256": "a280b7ce4655e530b0b4f144cc0ef4e81aa5339eb460b9a103368eab4871a75d",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 6310
+    "readMs": 6596
    },
    "check": {
     "status": "verified",
@@ -4199,17 +4203,17 @@
     },
     "notes": [
      "Autopay required; $5.00 breakage fee if autopay fails",
-     "Price may change for TDSP and regulatory fee changes",
+     "Price may change for TDSP and regulatory charge changes",
      "$150 early termination fee through end of term",
-     "Excludes state and local sales taxes and gross receipts reimbursement"
+     "Only 22% renewable content"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:17.032Z",
+    "fetchedAt": "2026-12-22T06:05:34.908Z",
     "via": "direct",
-    "sha256": "ed8cf2d012e5f9057651fdcef16bab7d4209f8832cefb0c298e26bdd373e39b7",
+    "sha256": "1f450fd1a3743424c250c6f9c00cc2b76655919fc90f9259425c8a07c9ebcdc4",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2894
+    "readMs": 3012
    },
    "check": {
     "status": "verified",
@@ -4280,18 +4284,18 @@
      "k2000": 13.1
     },
     "notes": [
-     "$5.00 autopay breakage fee if autopay fails or is opted out",
-     "Requires automatic payment enrollment and web enrollment",
-     "Price may change for TDSP and regulatory charge changes",
-     "Early termination fee $150 through end of contract"
+     "Requires automatic payments; $5.00 autopay breakage fee per cycle",
+     "Early termination fee $150 through end of term",
+     "Price may change for TDSP and regulatory charges",
+     "Fee waived if customer moves with forwarding address"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:28.105Z",
+    "fetchedAt": "2026-12-22T06:02:22.883Z",
     "via": "direct",
-    "sha256": "27260221b18de7fd9f3f2b0ac36bf0f9fa9606c64cbe5211b153b9ea7885910e",
+    "sha256": "013078ab3a564bb1debfb97a72d99ea2ec5dba80827547a88e2405dd1564d83c",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3278
+    "readMs": 3016
    },
    "check": {
     "status": "verified",
@@ -4363,17 +4367,17 @@
     },
     "notes": [
      "Autopay required; $5.00 breakage fee if autopay fails",
-     "Early termination fee $180 through end of term",
+     "Early termination fee $180 through end of 18-month term",
      "Price may change for TDSP and regulatory charges",
-     "Not a pay-in-advance product; 22% renewable content"
+     "Not a pay-in-advance product; fixed rate for 18 months"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:27.681Z",
+    "fetchedAt": "2026-12-22T06:05:44.521Z",
     "via": "direct",
-    "sha256": "dd558ff21f7c61147253db44bb6b0160f16ddd435729d1eadb0d9fe9c93a8e94",
+    "sha256": "92e1b1c623d9b6495f430db994cae279fe24a254a4cfce20836924f114c273be",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2877
+    "readMs": 2837
    },
    "check": {
     "status": "verified",
@@ -4444,18 +4448,18 @@
      "k2000": 13.4
     },
     "notes": [
+     "Fixed rate for 24 months; price may change for TDSP charges",
      "Requires automatic payments; $5.00 autopay breakage fee per cycle",
-     "Early termination fee $295 through end of contract",
-     "Price may change for TDSP and regulatory charges",
-     "Renewable content is 22%, below statewide 37%"
+     "Early termination fee $295 through end of term",
+     "Excludes sales tax and Gross Receipts Reimbursement; special city charges may apply"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:19.407Z",
+    "fetchedAt": "2026-12-22T06:05:35.308Z",
     "via": "direct",
-    "sha256": "e2e0de47aedb1053a71e9149e04a114659098febe9ab0ebe684376e56ce5186f",
+    "sha256": "fbe93d3e3b7c82f69366467b615516e94b5db83408620e197346762e8f9339c8",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2724
+    "readMs": 3444
    },
    "check": {
     "status": "verified",
@@ -4526,18 +4530,18 @@
      "k2000": 12.3
     },
     "notes": [
-     "Requires automatic payments; $5 breakage fee if autopay fails",
-     "$75 early termination fee applies through contract end",
-     "Price may change for TDSP and regulatory charges",
-     "Plan is web enrollment only"
+     "Requires automatic payments; $5 autopay breakage fee per billing cycle",
+     "Early termination fee $75 through end of contract",
+     "Price may change for TDSP and regulatory fee changes",
+     "Fixed 7-month term; no monthly usage credits listed"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:15.689Z",
+    "fetchedAt": "2026-12-22T06:01:56.769Z",
     "via": "direct",
-    "sha256": "0f47dbf0dda9b42f7d104bec74db6dc375e4e10aa3d7c5f9dd1a0289821ce147",
+    "sha256": "2c9cf43c5fd9ec9c47246a12f5c6411d19378e6641e64f8f09a8f13b85f18a24",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3010
+    "readMs": 3216
    },
    "check": {
     "status": "verified",
@@ -4608,18 +4612,18 @@
      "k2000": 12.9
     },
     "notes": [
-     "Label's averages exclude TDSP delivery charges, which are passed through unpriced",
-     "Early termination fee $150; waived only if you move",
-     "Price may change for TDSP, ERCOT and regulatory fee changes",
-     "Product is 22% renewable versus 37% statewide average"
+     "Delivery (TDSP) charges are passed through and not printed on this label",
+     "$150 early termination fee; waived only if customer moves",
+     "Price may change for TDSP and regulatory charges during term",
+     "Averages exceed the energy charge; delivery charges account for the gap"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:19.695Z",
+    "fetchedAt": "2026-12-22T06:08:10.531Z",
     "via": "direct",
-    "sha256": "14ab9e0ddb5961e12a0a234fd7477a999700bbf437867be2d3bc84e8e11739f2",
+    "sha256": "e5d0a1a796f0b0068a1e96eb911d9333597a35a9b25ef79e989f7d292caabbf0",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5485
+    "readMs": 5533
    },
    "check": {
     "status": "verified",
@@ -4691,18 +4695,18 @@
      "k2000": 12.8
     },
     "notes": [
-     "Label does not print TDSP delivery charge amounts; passed through separately.",
-     "$150 early termination fee; waived if customer moves with proof.",
-     "Price may change for TDSP, ERCOT, and regulatory changes.",
-     "Renewable content is 22%, below the 37% statewide average."
+     "Label does not print TDSP delivery charge amounts; they are passed through extra.",
+     "$150 early termination fee; waived only if you move with proof.",
+     "Price may change for TDSP, ERCOT, and legal/regulatory cost changes.",
+     "Averages exclude delivery charges and any city-specific special charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:18.617Z",
+    "fetchedAt": "2026-12-22T06:02:02.163Z",
     "via": "direct",
-    "sha256": "b088dc154f73d7c8697a797c1897910d231eea0f183015588c15821d967cb600",
+    "sha256": "d1619c2e6ba0ec1576517e8caaaa02f46c863260c4510e311fc1bab13db43e86",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5890
+    "readMs": 6040
    },
    "check": {
     "status": "verified",
@@ -4774,18 +4778,18 @@
      "k2000": 12.9
     },
     "notes": [
-     "Label's averages are much higher than the energy charge alone.",
+     "Label's averages are much higher than the 5.9¢ energy charge.",
      "TDSP delivery charges are passed through and not printed on this label.",
-     "Early termination fee $180 applies through end of contract term.",
-     "Price may change for TDSP, ERCOT and regulatory changes."
+     "Early termination fee of $180 applies through end of term.",
+     "Price may change for TDSP and regulatory charges during the contract."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:44.765Z",
+    "fetchedAt": "2026-12-22T06:08:38.283Z",
     "via": "direct",
-    "sha256": "9325afdad6b8c7190a88a12203e72c79e33fc37fcda338ea8272afd6c1f023cf",
+    "sha256": "085e8797450c55a7502e9c6a9dc83f6aef061dcf2e3fc3f588316802c99b99c6",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5938
+    "readMs": 5760
    },
    "check": {
     "status": "verified",
@@ -4858,17 +4862,17 @@
     },
     "notes": [
      "Label averages exclude TDSP delivery charges, which are passed through and not printed.",
-     "$295 early termination fee applies through end of 24-month term.",
+     "$295 early termination fee applies through end of contract.",
      "Price can change for TDSP, ERCOT, and regulatory-driven fee changes.",
-     "Renewable sell-back credits apply only to enrolled renewable sell-back customers."
+     "Averages are examples; your actual average will vary with usage."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:14.073Z",
+    "fetchedAt": "2026-12-22T06:08:04.194Z",
     "via": "direct",
-    "sha256": "b156042b3aea395cd2a11cc5b6330766cc8a6b35ca03eb8f661774db9d53f956",
+    "sha256": "ae6ca48fa13f50dc25abd24be735629dd0454d85c012c759562a4a47e1553c34",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5622
+    "readMs": 6336
    },
    "check": {
     "status": "verified",
@@ -4940,18 +4944,18 @@
      "k2000": 12.1
     },
     "notes": [
-     "Label's averages are about 12.1-12.8¢, far above the 5.08¢ energy charge.",
-     "TDSP delivery charges are passed through and not printed on this label.",
-     "$75 early termination fee; waived only if you move.",
-     "Price may change for TDSP, ERCOT fee, or law-driven charges."
+     "Delivery (TDSP) charges are passed through and not printed on the label",
+     "$75 early termination fee; waived only if customer moves",
+     "Price may change for TDSP and regulatory fee changes",
+     "Label averages exceed energy charge; delivery charges account for the gap"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:09.779Z",
+    "fetchedAt": "2026-12-22T06:01:49.336Z",
     "via": "direct",
-    "sha256": "a509d59e8b3a0e62d2fc0fe8a8fb02c0bde60d1766e7462e5d92c35f19a116af",
+    "sha256": "b9b729d94e690be32ba2c28e1018d430d6b1cdbcb728b627e3835fb95396c6dd",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5909
+    "readMs": 6028
    },
    "check": {
     "status": "verified",
@@ -5031,18 +5035,18 @@
      "k2000": 12.1
     },
     "notes": [
-     "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if autopay fails or email becomes invalid",
-     "$20 early termination fee per remaining month",
-     "Oncor delivery charges can change at any time"
+     "Auto Pay and paperless credit of $5 monthly is conditional",
+     "Credit lost if autopay or paperless stops or payment fails",
+     "Early termination fee is $20 per remaining month",
+     "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:29.021Z",
+    "fetchedAt": "2026-12-22T06:03:36.030Z",
     "via": "direct",
-    "sha256": "ec57b745ae69f050dbc2ee862df3d0deb38c05bb23f5cb275a18153cbb15f569",
+    "sha256": "68f046ba62f6a3e0c62e8fdb8fe074712f3c482ca6f95a17b78bfb777dd44f0c",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2979
+    "readMs": 2887
    },
    "check": {
     "status": "verified",
@@ -5121,19 +5125,18 @@
      "k2000": 13.7
     },
     "notes": [
-     "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if Auto Pay fails or email is missing",
+     "Auto Pay and paperless credit of $5 monthly is conditional",
+     "Credit lost if autopay or paperless is stopped or payment fails",
      "Early termination fee is $20 per remaining month",
-     "Oncor delivery charges can change at any time",
-     "Average price may change with TDSP and ERCOT fee changes"
+     "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:28.150Z",
+    "fetchedAt": "2026-12-22T06:03:35.581Z",
     "via": "direct",
-    "sha256": "31262e70b51d6b3427ad4880215e2eeaf4b8095750b2f14509ec74e14b3e7477",
+    "sha256": "323aa4a2f7f1d6aed848e708cad5fb974a89ff29b8821b9635f90bb499b7941a",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2758
+    "readMs": 2599
    },
    "check": {
     "status": "verified",
@@ -5174,9 +5177,9 @@
     "website": "https://www.energytexas.com/?rcid=power-to-choose&utm_source=powertochoose&utm_medium=state-shoppin",
     "rating": 3,
     "ptc": {
-     "k500": 11.3,
-     "k1000": 11.3,
-     "k2000": 11.4
+     "k500": 11,
+     "k1000": 11,
+     "k2000": 11.1
     }
    },
    "pricing": {
@@ -5184,7 +5187,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 4.576
+      "cents": 4.276
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -5207,44 +5210,43 @@
      "perMonthRemaining": true
     },
     "labelAvg": {
-     "k500": 11.3,
-     "k1000": 11.3,
-     "k2000": 11.4
+     "k500": 11,
+     "k1000": 11,
+     "k2000": 11.1
     },
     "notes": [
-     "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if Auto Pay fails or email is missing",
-     "Early termination fee $20 per remaining month",
-     "Oncor delivery charges can change at any time",
-     "Paperless only; bills arrive by email, not mail"
+     "Auto Pay and paperless credit of $5 lost if autopay or paperless stops",
+     "Early termination fee is $20 per remaining month",
+     "Oncor delivery charges are passed through and can change",
+     "Price may change with TDSP and ERCOT fee changes"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:31.274Z",
+    "fetchedAt": "2026-12-22T06:02:25.900Z",
     "via": "direct",
-    "sha256": "b22a32fe8d62d46379ca4b21f4c6503458726bbea72feb666ebe5382c207a803",
+    "sha256": "b9b6bac145e93d86ed777e14156649d39cd544c1ff2b65846756b397fb0c0b5c",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2898
+    "readMs": 2774
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 11.3,
-      "ours": 11.3,
+      "printed": 11,
+      "ours": 11,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 11.3,
-      "ours": 11.3,
+      "printed": 11,
+      "ours": 11,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 11.4,
-      "ours": 11.4,
+      "printed": 11.1,
+      "ours": 11.1,
       "ok": true
      }
     ],
@@ -5303,18 +5305,18 @@
      "k2000": 14.6
     },
     "notes": [
-     "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if autopay fails or email becomes invalid",
-     "$20 early termination fee per remaining month",
+     "$5 monthly credit requires autopay and paperless billing",
+     "Credit lost if autopay or paperless stops, or email missing",
+     "Early termination fee is $20 per remaining month",
      "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:26.317Z",
+    "fetchedAt": "2026-12-22T06:03:34.715Z",
     "via": "direct",
-    "sha256": "1bbc49e52b59f96b12f187b10c8d7ac5cdbb5e4b4a89bf050201a5b44a3d5198",
+    "sha256": "0c28d7b1935a3e269c12e20ee764b3393cb40d6fab6f6d7c8a403e8998283882",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2704
+    "readMs": 3143
    },
    "check": {
     "status": "verified",
@@ -5394,17 +5396,17 @@
     },
     "notes": [
      "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if autopay fails or email is invalid",
+     "Credit lost if Auto Pay fails or email becomes invalid",
      "$20 early termination fee per whole month remaining",
      "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:29.378Z",
+    "fetchedAt": "2026-12-22T06:02:24.984Z",
     "via": "direct",
-    "sha256": "8036a9b8e2d9541cbbe91d574c8cfc533f8423508dafe48dd67be108156bd014",
+    "sha256": "e293f3b76cd6bf9e95d1eb529a7ebdf474a126d44d10f0ee5c6a8237f83207f6",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3208
+    "readMs": 3008
    },
    "check": {
     "status": "verified",
@@ -5450,18 +5452,77 @@
      "k2000": 13.1
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 12.3267
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Monthly Bill Credit: $125 per billing cycle above 999 kWh",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 20,
+     "k1000": 7.1,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$125 monthly credit applies only above 999 kWh usage",
+     "TDU delivery charges are passed through and not listed",
+     "Early termination: $20 per month remaining on term",
+     "Renewable content 3% unless upgraded during enrollment",
+     "Paperless billing required; e-Docs Breakage Fee may apply"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:46.558Z",
+    "fetchedAt": "2026-12-22T06:02:42.556Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "c59464f934cdea27bda4d1bcf3f84b27a2c13006f487fd1efa13afcfda0a7d3b",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6393
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 20,
+      "ours": 20,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 7.1,
+      "ours": 7.1,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 13.1,
+      "ours": 13.1,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   },
   {
@@ -5483,18 +5544,76 @@
      "k2000": 13.1
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 12.3267
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Monthly Bill Credit: $125 per billing cycle when usage > 999 kWh",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 20,
+     "k1000": 7.1,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$125 monthly bill credit applies only above 999 kWh usage",
+     "TDU delivery charges are passed through and not printed; not included here",
+     "Early termination: $20 per month remaining on the contract",
+     "Renewable content is only 3% unless upgraded during enrollment"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:17.065Z",
+    "fetchedAt": "2026-12-22T06:01:55.365Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "1abb16e4af2cd4a61915bca869b48b4c5925c3bb84aa623acff5fe63426658da",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6796
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 20,
+      "ours": 20,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 7.1,
+      "ours": 7.1,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 13.1,
+      "ours": 13.1,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   },
   {
@@ -5516,18 +5635,68 @@
      "k2000": 11.9
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.8297
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.5,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "Energy charge is 4.8297¢ per kWh; TDU delivery charges are passed through extra.",
+     "TDU delivery charges are not printed on the label; check the linked page.",
+     "Early termination: $20 times months remaining on the contract.",
+     "Paperless product; a valid email address is required or fees may apply."
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:22.840Z",
+    "fetchedAt": "2026-12-22T06:08:11.913Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "6a838702a40ac77105338c90706dc977e81fb818a1ca268988fe2755e37a72b6",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6217
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 12.5,
+      "ours": 12.5,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.1,
+      "ours": 12.1,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 11.9,
+      "ours": 11.9,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   },
   {
@@ -5549,18 +5718,68 @@
      "k2000": 12.1
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0297
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Average prices exclude Oncor TDU delivery charges, passed through as billed.",
+     "Paperless product: a valid email address is required, or e-Docs Breakage Fee applies.",
+     "Early termination: $20 per month remaining on the 13-month term.",
+     "Renewable content is only 3% unless you upgrade during enrollment."
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:27.307Z",
+    "fetchedAt": "2026-12-22T06:02:17.184Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "400078abdf19260b9aae91c3536102fa76af1d75eff41749aec645af84364b32",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 5699
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 12.7,
+      "ours": 12.7,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.3,
+      "ours": 12.3,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 12.1,
+      "ours": 12.1,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   },
   {
@@ -6167,7 +6386,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:09:18.123Z",
+    "fetchedAt": "2026-12-22T06:08:05.244Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -6176,7 +6395,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Anakin.io couldn't open this page (429)."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -6200,7 +6419,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:05:18.701Z",
+    "fetchedAt": "2026-12-22T06:01:59.986Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -6209,7 +6428,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -6233,7 +6452,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:08:09.623Z",
+    "fetchedAt": "2026-12-22T06:05:26.781Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -6242,7 +6461,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Anakin.io couldn't open this page (429)."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -6266,7 +6485,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:08:36.215Z",
+    "fetchedAt": "2026-12-22T06:05:57.908Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -6275,7 +6494,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Anakin.io couldn't open this page (429)."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -6299,7 +6518,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:05:09.504Z",
+    "fetchedAt": "2026-12-22T06:01:46.600Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -6308,7 +6527,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -7095,16 +7314,16 @@
     "notes": [
      "Exit fee is $175 per ESI ID.",
      "Average prices exclude JustGreen charge and sales taxes.",
-     "Price can change for TDU/TDSP and certain fee or law changes.",
-     "Some cities add TDSP underground facilities charge not included."
+     "Price can change for TDU/TDSP and government-imposed charges.",
+     "Some Oncor cities may have extra underground facilities charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:58.684Z",
+    "fetchedAt": "2026-12-22T06:04:01.141Z",
     "via": "direct",
-    "sha256": "e40a25d41b846990983e0b1adbe6542a6cbc7a8db0dfdfb7779f3ffef742e405",
+    "sha256": "b196b85a50fc312c2dca25f0f4794cc9b7a1241af058d9aca0e7b6ba28447d34",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3145
+    "readMs": 6414
    },
    "check": {
     "status": "verified",
@@ -7152,7 +7371,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:07:03.003Z",
+    "fetchedAt": "2026-12-22T06:04:07.556Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -7161,7 +7380,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -7185,7 +7404,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:08:35.189Z",
+    "fetchedAt": "2026-12-22T06:05:54.075Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -7194,7 +7413,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -7217,7 +7436,7 @@
     }
    },
    "pricing": {
-    "baseChargeDollars": 4.06,
+    "baseChargeDollars": 0,
     "energyTiers": [
      {
       "fromKwh": 0,
@@ -7225,26 +7444,21 @@
      }
     ],
     "tduCentsPerKwh": 6.8673,
-    "tduMonthlyDollars": 0,
+    "tduMonthlyDollars": 4.06,
     "credits": [],
     "usageFees": [],
     "amortizedFees": [
      {
       "dollars": 49.99,
       "months": 12,
-      "label": "GoodBundle setup and carbon offset (1/12 included)"
+      "label": "One-time GoodBundle set up and carbon offset purchase"
      }
     ],
     "touPeriods": [
      {
-      "label": "Day Hours (9AM-4PM) credit on energy",
+      "label": "Day Hours (9 AM - 4 PM) credit",
       "share": 0.33,
-      "cents": 0
-     },
-     {
-      "label": "Non-Day Hours energy",
-      "share": 0.67,
-      "cents": 3.4
+      "cents": -3.4
      }
     ],
     "termMonths": 3,
@@ -7258,42 +7472,42 @@
      "k2000": 9.6
     },
     "notes": [
-     "Day Hours (9AM-4PM) energy receives a bill credit",
-     "One-time $49.99 GoodBundle setup fee, spread into averages",
-     "Exit fee $175 per ESI ID",
-     "Averages exclude JustGreen charge and sales taxes"
+     "Day Hours credit (9AM-4PM) lowers the average price; interval meter needed.",
+     "One-time $49.99 setup fee is spread into the averages.",
+     "Exit fee is $175 per ESI ID.",
+     "TDSP delivery charges are passed through at cost and excluded from averages."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:34.103Z",
+    "fetchedAt": "2026-12-22T06:05:53.852Z",
     "via": "direct",
-    "sha256": "cb279bc7ffe12584586da5b3e21b8ac7264759b08fab56c51a2a2e2cea723159",
-    "parsedBy": "claude-haiku-5-5 + code fix",
-    "readMs": 5935
+    "sha256": "752fe6ed54aa006d5c266445b041a14c3d58c4e41443063c6814582d2847bee8",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6609
    },
    "check": {
-    "status": "verified",
+    "status": "mismatch",
     "rows": [
      {
       "kwh": 500,
       "printed": 10.8,
-      "ours": 10.8,
-      "ok": true
+      "ours": 7.4,
+      "ok": false
      },
      {
       "kwh": 1000,
       "printed": 10,
-      "ours": 10,
-      "ok": true
+      "ours": 6.6,
+      "ok": false
      },
      {
       "kwh": 2000,
       "printed": 9.6,
-      "ours": 9.6,
-      "ok": true
+      "ours": 6.2,
+      "ok": false
      }
     ],
-    "message": "The reader counted credited-back hours as a negative price; on the label those hours are free (0¢). With that fixed, all 3 averages match."
+    "message": "Our math didn't match the label."
    }
   },
   {
@@ -7331,7 +7545,7 @@
      {
       "dollars": 49.99,
       "months": 12,
-      "label": "GoodBundle setup and carbon offset purchase"
+      "label": "One-time GoodBundle set up and carbon offset purchase"
      }
     ],
     "touPeriods": [],
@@ -7346,18 +7560,18 @@
      "k2000": 9.6
     },
     "notes": [
-     "Average prices exclude JustGreen charge",
-     "One-time $49.99 setup fee spread into averages; required to enroll",
-     "Exit fee $175 per ESI ID if you terminate early",
-     "Prices exclude sales taxes, fees, and city underground facilities charges"
+     "Average prices exclude JustGreen charge.",
+     "Setup fee of $49.99 is spread into averages; one-time.",
+     "Exit fee is $175 per ESI ID.",
+     "Prices exclude sales taxes and other government charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:41.755Z",
+    "fetchedAt": "2026-12-22T06:08:35.399Z",
     "via": "direct",
-    "sha256": "273560c6a58fc03ed7f0d61c65a007590e9e9e63cbb9b18311d82ed4f6d3d2db",
+    "sha256": "abb2a768a842c8e885f64c43fae622b6c623a001e6f9937fbcaec363c78fc6e0",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3010
+    "readMs": 2882
    },
    "check": {
     "status": "verified",
@@ -7485,18 +7699,75 @@
      "k2000": 12.2
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.3117
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.1,
+     "k1000": 12.2,
+     "k2000": 12.2
+    },
+    "notes": [
+     "Energy charge 5.3117¢ plus 6.97¢ TDU per kWh, plus $4.06 monthly",
+     "$5.00 autopay credit requires a valid card registered before second invoice",
+     "Credit removed from second invoice if card enrollment not confirmed",
+     "$150 early termination fee for 12-month term"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:07:19.126Z",
-    "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "fetchedAt": "2026-12-22T06:05:08.710Z",
+    "via": "anakin",
+    "sha256": "79dc64dd290f721e1a60da16abf35c3288bd2cda806d78c5a714d56f092f60e2",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 19772
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 12.1,
+      "ours": 12.1,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.2,
+      "ours": 12.2,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 12.2,
+      "ours": 12.2,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
    }
   },
   {
@@ -7518,18 +7789,75 @@
      "k2000": 12.3
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.346
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount (valid card registered; first invoice only otherwise)",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 14,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.1,
+     "k1000": 12.2,
+     "k2000": 12.3
+    },
+    "notes": [
+     "$5 autopay credit requires valid card enrollment before second invoice",
+     "ACH bank payments not supported for initial setup",
+     "Early termination fee $200 flat",
+     "Prices may change for TDU, ERCOT, or regulatory fee changes"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:24.308Z",
-    "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "fetchedAt": "2026-12-22T06:03:15.552Z",
+    "via": "anakin",
+    "sha256": "9cef4329f5bead87674eba3b5a1954ab435cad93b89ad9afa957193fe5f2a5b6",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 20028
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 12.1,
+      "ours": 12.1,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.2,
+      "ours": 12.2,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 12.3,
+      "ours": 12.3,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
    }
   },
   {
@@ -7551,18 +7879,75 @@
      "k2000": 13.8
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.832
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount (initial invoice only; must register card before second invoice to keep)",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.7,
+     "k2000": 13.8
+    },
+    "notes": [
+     "$5 autopay credit is removed unless a card is registered before second invoice",
+     "ACH bank accounts not accepted for initial setup",
+     "Early termination fee is $200 flat",
+     "Credit card processing fee 2% per transaction"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:24.604Z",
-    "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "fetchedAt": "2026-12-22T06:03:17.624Z",
+    "via": "anakin",
+    "sha256": "92eabba67e610e0d63461c5acacb7bf9e42c4a5deaf7fcc44fe2e933063375a6",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 17088
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 13.6,
+      "ours": 13.6,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 13.7,
+      "ours": 13.7,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 13.8,
+      "ours": 13.8,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
    }
   },
   {
@@ -7584,18 +7969,67 @@
      "k2000": 11.3
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.3778
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.2,
+     "k1000": 11.3,
+     "k2000": 11.3
+    },
+    "notes": [
+     "$5 monthly autopay credit applies only with valid card enrollment before second invoice.",
+     "New accounts get $5 credit on first invoice only if card enrolled.",
+     "ACH bank payment not supported for initial setup, per label.",
+     "Early termination fee is $150 flat; taxes and TDU fees extra."
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:18.714Z",
-    "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "fetchedAt": "2026-12-22T06:03:06.540Z",
+    "via": "anakin",
+    "sha256": "8e7c038c6acf8c222c1ae38dd6d4f3af214068c6f7d0bb835fa85a727d46633d",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 20305
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "mismatch",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 11.2,
+      "ours": 12.2,
+      "ok": false
+     },
+     {
+      "kwh": 1000,
+      "printed": 11.3,
+      "ours": 11.8,
+      "ok": false
+     },
+     {
+      "kwh": 2000,
+      "printed": 11.3,
+      "ours": 11.6,
+      "ok": false
+     }
+    ],
+    "message": "Our math didn't match the label."
    }
   },
   {
@@ -7617,18 +8051,75 @@
      "k2000": 11.5
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.5382
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount (valid card enrolled)",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.3,
+     "k1000": 11.4,
+     "k2000": 11.5
+    },
+    "notes": [
+     "$5 autopay credit requires valid card enrolled before second invoice",
+     "New accounts get $5 credit on first invoice only as grace period",
+     "ACH bank payment not supported for initial setup",
+     "Credit card processing fee 2% per transaction"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:40.086Z",
-    "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "fetchedAt": "2026-12-22T06:02:34.053Z",
+    "via": "anakin",
+    "sha256": "bda73060b6d2b520cd724e825d4ff8211cb72ad27640a18a66ed59b188646b5a",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 18928
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 11.3,
+      "ours": 11.3,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 11.4,
+      "ours": 11.4,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 11.5,
+      "ours": 11.5,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
    }
   },
   {
@@ -8233,18 +8724,64 @@
      "k2000": 20.4
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 11.7,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 18.63
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 0,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 21,
+     "k1000": 19.8,
+     "k2000": 19.2
+    },
+    "notes": [
+     "Prepaid. A $0.39 daily fee (about $11.70 a month) is in the averages."
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:58.454Z",
-    "via": "direct",
-    "sha256": "aea30f33b243b5b9d2cbd7f2a07ccc65ae078f30075cb1dd390ce1e19582d8c7",
-    "parsedBy": "claude-haiku-5-5",
-    "readMs": 4731
+    "fetchedAt": "2026-12-22T06:02:47.904Z",
+    "via": "anakin",
+    "sha256": "df0ca51e7ebedad7700bab5192d2531d2c92ffa023b699e9f048e379334a1295",
+    "parsedBy": "code (Pronto label reader)",
+    "readMs": 17355
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "The label's prices aren't readable in this copy of the fine print."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 21,
+      "ours": 21,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 19.8,
+      "ours": 19.8,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 19.2,
+      "ours": 19.2,
+      "ok": true
+     }
+    ],
+    "message": "Read by code: the label prints its rate and the 3 averages in one row, and a daily fee over 30 days; all 3 match."
    }
   },
   {
@@ -8771,18 +9308,18 @@
      "k2000": 13.1
     },
     "notes": [
-     "Fixed rate for 12 months; price may change for delivery or regulatory fees",
-     "$150 early termination fee applies through contract end; waived if you move",
-     "Base charge $5.00 per month plus Oncor delivery charges",
-     "Product is 22% renewable, below the 37% statewide average"
+     "Early termination fee $150, waived if customer moves",
+     "Price may change for TDSP and regulatory charges",
+     "Oncor delivery charges are passed through; may vary by city",
+     "Excess solar buy-back requires separate Payback product"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:30.560Z",
+    "fetchedAt": "2026-12-22T06:05:47.359Z",
     "via": "direct",
-    "sha256": "14ab5fbf9f18bfc28fbdf086b80d3b0b09cb9828efe92756b58d75724c521543",
+    "sha256": "5707411a41b1099204c8efc022a4fd074f9a28ea165ff0100032a43c321b0f37",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3541
+    "readMs": 3142
    },
    "check": {
     "status": "verified",
@@ -8853,18 +9390,18 @@
      "k2000": 13.1
     },
     "notes": [
-     "Early termination fee $150 through end of contract term",
-     "Price may change for TDSP and regulatory charge changes",
-     "Excess renewable buy-back requires separate Payback product",
-     "Special city charges may apply, not included in averages"
+     "Flat fixed rate for 13 months; price may change for TDSP charges",
+     "$150 early termination fee applies through end of term",
+     "Fee waived if customer moves with forwarding address",
+     "Product is 22% renewable versus 37% statewide average"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:24.508Z",
+    "fetchedAt": "2026-12-22T06:02:20.852Z",
     "via": "direct",
-    "sha256": "5c08176ba2f81e30bc8ef1fb4e8a9b45710b6ec588b6dd55cfea66fe8a2c91e0",
+    "sha256": "b1f92a7a4ed7f4ad2c2ac59c08c000339545333ad29691d6d98f1b9bf73fa12e",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3629
+    "readMs": 4132
    },
    "check": {
     "status": "verified",
@@ -8935,18 +9472,18 @@
      "k2000": 13.1
     },
     "notes": [
-     "Early termination fee $180 through end of contract term.",
-     "Price may change for TDSP charges and fee or law changes.",
-     "Oncor delivery charges are passed through and may change.",
-     "Special city charges may apply, not included in average price."
+     "Early termination fee of $180 applies through end of term",
+     "Price may change for TDSP and ERCOT/regulatory fee changes",
+     "Oncor delivery charges are passed through and may change",
+     "Special city charges may apply and are not included in averages"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:10.487Z",
+    "fetchedAt": "2026-12-22T06:05:28.483Z",
     "via": "direct",
-    "sha256": "0fce84efb030cf07bdc43a6360f034c52bc2405f0f2941fa1163746bc15d93d3",
+    "sha256": "2590e27e89a6fe08f7b472c1f5635f77291a85ee473e2700ef17d52d30cade25",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3037
+    "readMs": 3395
    },
    "check": {
     "status": "verified",
@@ -9017,18 +9554,18 @@
      "k2000": 13.4
     },
     "notes": [
-     "Fixed-rate 24-month term; $295 early termination fee applies.",
-     "Price may change for TDSP, ERCOT fee, or law changes.",
-     "Oncor delivery charges are passed through and may change.",
-     "Some locations may have extra city-authorized charges not in averages."
+     "Fixed rate for 24 months; price may change for TDSP or regulatory charges",
+     "$295 early termination fee applies through end of contract",
+     "Oncor delivery charges are passed through and may change",
+     "Special municipal charges may apply and are not included in averages"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:33.356Z",
+    "fetchedAt": "2026-12-22T06:05:50.564Z",
     "via": "direct",
-    "sha256": "7ab12e7fbecd9fd598a62182fd449b1c3688b2ab7441f05629aaff71c2dfe9a2",
+    "sha256": "a2341e78497fa8d5a175f555b76ef49ee2e9a6b773651ede964ae7933463a36d",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2858
+    "readMs": 3286
    },
    "check": {
     "status": "verified",
@@ -9099,18 +9636,18 @@
      "k2000": 12.3
     },
     "notes": [
-     "$75 early termination fee through end of contract",
+     "$75 early termination fee applies through contract end",
      "Price may change for TDSP and regulatory fee changes",
-     "$5 base charge plus $4.06 Oncor delivery charge monthly",
-     "Special municipal charges may apply and are not included"
+     "Base charge $5.00 per billing cycle applies every month",
+     "Oncor delivery charges are passed through and may change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:13.635Z",
+    "fetchedAt": "2026-12-22T06:01:53.034Z",
     "via": "direct",
-    "sha256": "fb64bf5322aaf4bbc957379332970cde75c4816fe0760044ffdecba7688cbef5",
+    "sha256": "8b19444fa9925317508e4527d62022f5f397f6e84b13c8b1881b72dcbcca2433",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3428
+    "readMs": 3734
    },
    "check": {
     "status": "verified",
@@ -9929,17 +10466,16 @@
     "notes": [
      "$5 monthly credit requires Auto Pay and paperless billing",
      "Credit lost if Auto Pay fails or email is invalid",
-     "Early termination fee is $20 per month remaining",
-     "Oncor delivery charges can change at any time, passed through",
-     "Renewable content 100%; no distributed renewable buyback"
+     "$20 early termination fee per whole month remaining",
+     "Oncor delivery charges can change at any time"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:25.535Z",
+    "fetchedAt": "2026-12-22T06:03:33.471Z",
     "via": "direct",
-    "sha256": "72a170ae35cf89be4be38a71ff9f6678b11acf9bbbed62a67169167d56880d06",
+    "sha256": "72a70f7608dfef15566ffa33c21ebb7b97015a1081ca0321ad2cc05129a65412",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2614
+    "readMs": 2559
    },
    "check": {
     "status": "verified",
@@ -10019,17 +10555,17 @@
     },
     "notes": [
      "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if Auto Pay fails or email is invalid",
-     "$20 early termination fee per remaining month",
-     "Oncor delivery charges are passed through and can change"
+     "Early termination fee is $20 per remaining month",
+     "Oncor delivery charges can change at any time",
+     "Paperless plan: bills only sent by email"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:20.051Z",
+    "fetchedAt": "2026-12-22T06:03:12.698Z",
     "via": "direct",
-    "sha256": "a3c5390969d795c86aa62ad42043fd2041f5d72d3568ef8d6dc159f1f2aea364",
+    "sha256": "bd9e940da7796f3bc8acddada191049f94d69688984f0cd31819d9a707b69372",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2859
+    "readMs": 2853
    },
    "check": {
     "status": "verified",
@@ -10070,9 +10606,9 @@
     "website": "https://www.gotrhythm.com/power-to-choose-plan-select/?rcid=power-to-choose&utm_source=powertochoose&utm_medium=state-shopping",
     "rating": 3,
     "ptc": {
-     "k500": 11.3,
-     "k1000": 11.3,
-     "k2000": 11.4
+     "k500": 11,
+     "k1000": 11,
+     "k2000": 11.1
     }
    },
    "pricing": {
@@ -10080,7 +10616,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 4.576
+      "cents": 4.276
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -10103,44 +10639,43 @@
      "perMonthRemaining": true
     },
     "labelAvg": {
-     "k500": 11.3,
-     "k1000": 11.3,
-     "k2000": 11.4
+     "k500": 11,
+     "k1000": 11,
+     "k2000": 11.1
     },
     "notes": [
      "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if Auto Pay fails or email is missing",
-     "Early termination fee $20 per remaining month",
-     "Oncor delivery charges can change and are passed through",
-     "Fixed 3-month term; price may change with TDSP charges"
+     "Auto Pay credit lost if autopay fails from insufficient funds",
+     "Early termination fee is $20 per remaining month",
+     "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:32.588Z",
+    "fetchedAt": "2026-12-22T06:02:28.675Z",
     "via": "direct",
-    "sha256": "7b52e76f15ef5092b8868bec03eee767314ac89c5c7ff0c11b9a474b094ee047",
+    "sha256": "17649f278939f843f49e0c651c7d67eb90e43fd832be530696e37552b567b4dd",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2815
+    "readMs": 3011
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 11.3,
-      "ours": 11.3,
+      "printed": 11,
+      "ours": 11,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 11.3,
-      "ours": 11.3,
+      "printed": 11,
+      "ours": 11,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 11.4,
-      "ours": 11.4,
+      "printed": 11.1,
+      "ours": 11.1,
       "ok": true
      }
     ],
@@ -10199,18 +10734,18 @@
      "k2000": 14.6
     },
     "notes": [
-     "$5 monthly credit requires Auto Pay and paperless billing",
-     "Credit lost if Auto Pay fails from insufficient funds or wrong info",
-     "Early termination fee is $20 per month remaining",
-     "Oncor delivery charges are passed through and can change"
+     "Auto Pay and paperless credit of $5 requires both enrollments every month.",
+     "Credit lost if Auto Pay fails from insufficient funds or wrong payment info.",
+     "Early termination fee is $20 per remaining month.",
+     "Oncor delivery charges can change at any time and are passed through."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:19.038Z",
+    "fetchedAt": "2026-12-22T06:03:10.192Z",
     "via": "direct",
-    "sha256": "a42e762b8506cfade9a13efed53de8cb7869bba1810ab5e670db1c2e434deda2",
+    "sha256": "6a99702261f3b2a2b4edcc14ebf3cd8bd56e2373a0cab1426d46eaf6b3383025",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2943
+    "readMs": 3023
    },
    "check": {
     "status": "verified",
@@ -10289,18 +10824,18 @@
      "k2000": 11
     },
     "notes": [
-     "$5 monthly credit requires autopay and paperless billing",
-     "Credit lost if autopay fails or email becomes invalid",
-     "$20 early termination fee per whole month remaining",
+     "Requires Auto Pay and paperless billing to get $5 credit",
+     "Credit lost if Auto Pay fails or email is invalid",
+     "Early termination fee $20 per remaining month",
      "Oncor delivery charges are passed through and can change"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:31.384Z",
+    "fetchedAt": "2026-12-22T06:02:27.993Z",
     "via": "direct",
-    "sha256": "e512db833cdfe0efc57d62a5bac0ff8875b7b53e1f899fd3bc4862b3a8a67fa8",
+    "sha256": "991a2f2d4cb700c5e5c4bfa3becac08de98915ba4be58a5b8b00cb1943518a7b",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3518
+    "readMs": 3303
    },
    "check": {
     "status": "verified",
@@ -11159,7 +11694,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.89
+      "cents": 5.69
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -11180,43 +11715,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.6,
-     "k1000": 13.2,
-     "k2000": 13
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
     },
     "notes": [
-     "Residential average prices shown; small commercial rates listed separately.",
-     "Prices can change for TDSP charge and regulatory fee changes.",
-     "Early termination fee $100; waived if you move with proof.",
-     "Fees not in price: insufficient funds $30, disconnection $50, DNP notice $9.99."
+     "Price can change for TDSP, ERCOT, or regulatory charge changes",
+     "Early termination fee $100; waived if moving with forwarding address",
+     "Insufficient funds $30; DNP notice $9.99; disconnection $50",
+     "Averages exclude taxes and fees; Small Commercial rates not used"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:26.238Z",
+    "fetchedAt": "2026-12-22T06:05:44.251Z",
     "via": "direct",
-    "sha256": "b26c1fc21d70ecd17731604a69f5f192fee1de3859d08de7889a2370b0b59b6c",
+    "sha256": "1544ad144a92dab773d5c81feb58e0a1bdae99e6b7227088c3054b6a6be4f1dd",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5750
+    "readMs": 6312
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.6,
-      "ours": 13.6,
+      "printed": 13.4,
+      "ours": 13.4,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13.2,
-      "ours": 13.2,
+      "printed": 13,
+      "ours": 13,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 13,
-      "ours": 13,
+      "printed": 12.8,
+      "ours": 12.8,
       "ok": true
      }
     ],
@@ -11247,19 +11782,13 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 6.09
+      "cents": 5.89
      }
     ],
     "tduCentsPerKwh": 6.8673,
     "tduMonthlyDollars": 4.06,
     "credits": [],
-    "usageFees": [
-     {
-      "belowKwh": 1000,
-      "dollars": 0,
-      "label": "Minimum Usage Fee (listed as $0.00 if usage < 1000 kWh)"
-     }
-    ],
+    "usageFees": [],
     "amortizedFees": [],
     "touPeriods": [],
     "termMonths": 15,
@@ -11268,43 +11797,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.8,
-     "k1000": 13.4,
-     "k2000": 13.2
+     "k500": 13.6,
+     "k1000": 13.2,
+     "k2000": 13
     },
     "notes": [
-     "Price can change for TDSP, ERCOT, or regulatory charge changes",
-     "$100 early termination fee; waived only if moving away",
-     "Fees not in price: insufficient funds $30, DNP $9.99, disconnection $50",
-     "Averages exclude taxes and gross receipts tax reimbursement"
+     "Residential prices exclude taxes and other fees.",
+     "Price can change for TDSP, ERCOT, or regulatory changes.",
+     "Early termination fee $100; waived if moving with address proof.",
+     "Insufficient funds $30, disconnection $50, DNP notice $9.99 not included."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:22.132Z",
+    "fetchedAt": "2026-12-22T06:05:38.753Z",
     "via": "direct",
-    "sha256": "6552038d1a7f56ef296357ab607733ca45ecb51f414a833fc625a46886f0fca8",
+    "sha256": "dcfe88537095a49042ba97a5cea38281c5ee37687421a71918c72c5eee74f946",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5548
+    "readMs": 5496
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.8,
-      "ours": 13.8,
+      "printed": 13.6,
+      "ours": 13.6,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13.4,
-      "ours": 13.4,
+      "printed": 13.2,
+      "ours": 13.2,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 13.2,
-      "ours": 13.2,
+      "printed": 13,
+      "ours": 13,
       "ok": true
      }
     ],
@@ -11341,7 +11870,13 @@
     "tduCentsPerKwh": 6.8673,
     "tduMonthlyDollars": 4.06,
     "credits": [],
-    "usageFees": [],
+    "usageFees": [
+     {
+      "belowKwh": 1000,
+      "dollars": 0,
+      "label": "Minimum Usage Fee (listed as $0.00 if usage < 1000 kWh)"
+     }
+    ],
     "amortizedFees": [],
     "touPeriods": [],
     "termMonths": 3,
@@ -11355,18 +11890,18 @@
      "k2000": 10.9
     },
     "notes": [
-     "Residential price shown; small commercial rates listed separately.",
-     "$100 termination fee; waived if moving with forwarding address.",
-     "Price can change for TDSP, ERCOT, and government-driven fee changes.",
-     "Fees not in price: insufficient funds $30, disconnection $50, DNP notice $9.99."
+     "Price can change for TDSP, ERCOT, or regulatory charge changes",
+     "Early termination fee $100; waived if moving with forwarding address",
+     "Non-recurring fees not in price: insufficient funds $30, DNP $9.99, disconnection $50",
+     "Label shows a Residential rate; small commercial rates listed separately"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:18.920Z",
+    "fetchedAt": "2026-12-22T06:03:06.700Z",
     "via": "direct",
-    "sha256": "3155423176eba9df47aa96a4773727bcb149b05c3d60a4005b328e62688cfaf3",
+    "sha256": "581803ca4528ba447466c2049e446efebc2d30537b2e8eaed86dfca82c16d7c4",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5683
+    "readMs": 5996
    },
    "check": {
     "status": "verified",
@@ -11427,7 +11962,7 @@
      {
       "belowKwh": 1000,
       "dollars": 0,
-      "label": "Minimum Usage Fee $0.00 if usage < 1000 kWh"
+      "label": "Minimum Usage Fee (listed as $0.00 if usage < 1000 kWh)"
      }
     ],
     "amortizedFees": [],
@@ -11443,18 +11978,18 @@
      "k2000": 12.2
     },
     "notes": [
-     "Price can change for TDSP, ERCOT, and regulatory charge changes",
-     "Early termination fee $100; waived if you move",
-     "Insufficient funds fee $30; disconnection fee $50",
-     "Average prices exclude taxes and fees; renewable content 37.2%"
+     "Price may change for TDSP, ERCOT, or regulatory charge changes",
+     "$100 early termination fee; waived if moving with forwarding address",
+     "Insufficient funds $30; disconnection $50; DNP notice $9.99",
+     "Averages exclude taxes and fees; 37.2% renewable"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:08:07.178Z",
+    "fetchedAt": "2026-12-22T06:05:25.431Z",
     "via": "direct",
-    "sha256": "acca994d68f91ffad509a9b3989879e98bfaa7f0fafbc87f760267383e216938",
+    "sha256": "cdd9d53a778f6ac0baf48588dc93247ec03b81441ccbdba78e688386a61c81b5",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 6194
+    "readMs": 6505
    },
    "check": {
     "status": "verified",
@@ -11515,7 +12050,7 @@
       "minKwh": 1000,
       "maxKwh": null,
       "dollars": 100,
-      "label": "Monthly service fee credit when usage is greater than 1,000 kWh",
+      "label": "Monthly service fee credit if usage greater than 1,000 kWh",
       "conditional": false
      }
     ],
@@ -11534,17 +12069,17 @@
     },
     "notes": [
      "$100 monthly credit only applies when usage exceeds 1,000 kWh",
-     "Averages exclude taxes and fees; 1,000 kWh average looks low due to credit",
-     "Price can change for TDSP, ERCOT, and regulatory charges",
-     "Insufficient funds $30, disconnection $50, DNP notice $9.99"
+     "Averages exclude taxes and fees; price may change for TDU charges",
+     "Insufficient funds fee $30; disconnection fee $50",
+     "Early termination fee $100; waived if moving with forwarding address"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:38.338Z",
+    "fetchedAt": "2026-12-22T06:02:33.008Z",
     "via": "direct",
-    "sha256": "9d85b31145084560e29cb946db5e2247b20d6e09c16e7fb6da76ce632629f234",
+    "sha256": "67ddba18cec021a0238b18a7bb6dc020dee93012ded823876402043f244413db",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3800
+    "readMs": 3659
    },
    "check": {
     "status": "verified",
@@ -11591,7 +12126,7 @@
     }
    },
    "pricing": {
-    "baseChargeDollars": 4.06,
+    "baseChargeDollars": 0,
     "energyTiers": [
      {
       "fromKwh": 0,
@@ -11599,7 +12134,7 @@
      }
     ],
     "tduCentsPerKwh": 6.8673,
-    "tduMonthlyDollars": 0,
+    "tduMonthlyDollars": 4.06,
     "credits": [],
     "usageFees": [],
     "amortizedFees": [
@@ -11611,7 +12146,7 @@
     ],
     "touPeriods": [
      {
-      "label": "Day Hours (9 AM - 4 PM)",
+      "label": "Day Hours 9AM-4PM (bill credit on energy charges)",
       "share": 0.33,
       "cents": 0
      },
@@ -11632,18 +12167,18 @@
      "k2000": 9.7
     },
     "notes": [
-     "Day Hours (9AM-4PM) energy is credited; assumes 33% usage then",
-     "One-time $49.99 setup fee is spread into averages",
-     "Exit fee $175 per ESI ID if you terminate early",
-     "Price excludes taxes, JustGreen charge, and city underground charges"
+     "Day Hours (9AM-4PM) energy is credited back, lowering the average price",
+     "One-time $49.99 setup fee is spread into averages; it is not monthly",
+     "Exit fee is $175 per ESI ID",
+     "Averages exclude JustGreen charges and taxes"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:40.142Z",
+    "fetchedAt": "2026-12-22T06:08:31.131Z",
     "via": "direct",
-    "sha256": "aa19098bba0b4e6d7eeebb66743bf558680183595f49d3b2ec2abc1e77bc3160",
-    "parsedBy": "claude-haiku-5-5",
-    "readMs": 3675
+    "sha256": "9ac8938fbc435863f12da58735a7dc1044be8b0a8f0aa07d1357c531f1417ebe",
+    "parsedBy": "claude-haiku-5-5 + code fix",
+    "readMs": 6648
    },
    "check": {
     "status": "verified",
@@ -11667,7 +12202,7 @@
       "ok": true
      }
     ],
-    "message": "All 3 label averages match."
+    "message": "The reader counted credited-back hours as a negative price; on the label those hours are free (0¢). With that fixed, all 3 averages match."
    }
   },
   {
@@ -11691,7 +12226,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:07:01.830Z",
+    "fetchedAt": "2026-12-22T06:04:05.395Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -11700,7 +12235,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -11724,7 +12259,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:08:40.040Z",
+    "fetchedAt": "2026-12-22T06:06:00.461Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -11733,7 +12268,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -11771,7 +12306,7 @@
      {
       "dollars": 49.99,
       "months": 12,
-      "label": "GoodBundle set up and carbon offset purchase (one-time)"
+      "label": "GoodBundle setup and carbon offset purchase (one-time)"
      }
     ],
     "touPeriods": [],
@@ -11787,17 +12322,17 @@
     },
     "notes": [
      "Average prices exclude JustGreen charge",
-     "One-time $49.99 setup fee is spread into averages",
+     "One-time $49.99 GoodBundle setup required to enroll",
      "Exit fee is $175 per ESI ID",
-     "Prices exclude sales taxes and certain city TDSP underground charges"
+     "Excludes sales taxes, fees, and possible TDSP underground facilities charge"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:09:10.578Z",
+    "fetchedAt": "2026-12-22T06:08:00.546Z",
     "via": "direct",
-    "sha256": "cc67571a4247918314f9a3f7632130ac0368301c5347d2884f3d07222f8d830d",
+    "sha256": "7470e85c892d87870b4cdfd6c891a40cfc0d8862e30f86a2a162bb15d3723b1e",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3495
+    "readMs": 3647
    },
    "check": {
     "status": "verified",
@@ -11845,7 +12380,7 @@
    },
    "pricing": null,
    "read": {
-    "fetchedAt": "2026-12-20T05:09:07.546Z",
+    "fetchedAt": "2026-12-22T06:07:04.192Z",
     "via": "direct",
     "sha256": "",
     "parsedBy": "none",
@@ -11854,7 +12389,7 @@
    "check": {
     "status": "unread",
     "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "message": "The page opened, but it doesn't look like a fine-print label."
    }
   },
   {
@@ -11881,17 +12416,17 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.79
+      "cents": 5.59
      }
     ],
-    "tduCentsPerKwh": 6.7917,
+    "tduCentsPerKwh": 6.8673,
     "tduMonthlyDollars": 4.06,
     "credits": [],
     "usageFees": [
      {
       "belowKwh": 1000,
       "dollars": 0,
-      "label": "Minimum Usage Fee (listed as $0.00 if usage < 1000 kWh)"
+      "label": "Minimum Usage Fee: $0.00 if usage < 1000 kWh (no fee printed)"
      }
     ],
     "amortizedFees": [],
@@ -11902,43 +12437,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.5,
-     "k1000": 13.1,
-     "k2000": 12.9
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
     },
     "notes": [
      "Price can change for TDSP, ERCOT, or regulatory charge changes",
-     "$100 early termination fee; waived only if moving with forwarding address",
-     "Insufficient funds $30, disconnection $50, DNP notice $9.99 not in price",
-     "Average prices exclude taxes and fees; price may vary with TDU charges"
+     "Termination fee $100; waived if moving with forwarding address",
+     "Fees not in price: insufficient funds $30, disconnection $50, DNP notice $9.99",
+     "Label shows residential averages; small commercial rates listed separately"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:11.239Z",
+    "fetchedAt": "2026-12-22T06:03:02.379Z",
     "via": "direct",
-    "sha256": "e83760c7169e3ae4a4e39e6c1e7672008269093d32a4e138d30ca315f8bd8708",
+    "sha256": "339f2b802d3de96507771f6391dc1d887ac9a39cd74a27bd73a5b6c89d9ab287",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3821
+    "readMs": 4157
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.5,
-      "ours": 13.4,
+      "printed": 13.3,
+      "ours": 13.3,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13.1,
-      "ours": 13,
+      "printed": 12.9,
+      "ours": 12.9,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 12.9,
-      "ours": 12.8,
+      "printed": 12.7,
+      "ours": 12.7,
       "ok": true
      }
     ],
@@ -11975,13 +12510,7 @@
     "tduCentsPerKwh": 6.8673,
     "tduMonthlyDollars": 4.06,
     "credits": [],
-    "usageFees": [
-     {
-      "belowKwh": 1000,
-      "dollars": 0,
-      "label": "Minimum usage fee (none printed as amount; $0.00 if usage below 1000 kWh)"
-     }
-    ],
+    "usageFees": [],
     "amortizedFees": [],
     "touPeriods": [],
     "termMonths": 6,
@@ -11995,18 +12524,18 @@
      "k2000": 12.1
     },
     "notes": [
-     "Price may change for TDSP charge, ERCOT fee, or law changes",
-     "Early termination fee $100; waived if moving with forwarding address",
-     "Other fees: insufficient funds $30, DNP notice $9.99, disconnection $50",
-     "Price excludes taxes, fees, and possible TDU underground facilities charge"
+     "Price can change for TDSP, ERCOT, and regulatory charges.",
+     "$100 early termination fee; waived if moving with forwarding address.",
+     "Insufficient funds $30; disconnection $50; DNP notice $9.99 extra.",
+     "Averages exclude taxes and fees; no monthly credits apply."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:07.055Z",
+    "fetchedAt": "2026-12-22T06:02:58.644Z",
     "via": "direct",
-    "sha256": "d8384c593dd4504f875f8ac584bd7460784c6c0c0aa6d1c3e22e7f696e382f1b",
+    "sha256": "c7014c51f6e459b2f282ac00e2f3f2edbbc0f62d523d7c2f68eb4897e554401d",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3994
+    "readMs": 3563
    },
    "check": {
     "status": "verified",
@@ -12053,12 +12582,8 @@
     }
    },
    "pricing": {
-    "baseChargeDollars": 130,
+    "baseChargeDollars": 135,
     "energyTiers": [
-     {
-      "fromKwh": 0,
-      "cents": 0
-     },
      {
       "fromKwh": 1000,
       "cents": 14
@@ -12067,7 +12592,13 @@
     "tduCentsPerKwh": 0,
     "tduMonthlyDollars": 0,
     "credits": [],
-    "usageFees": [],
+    "usageFees": [
+     {
+      "belowKwh": 1000,
+      "dollars": 0,
+      "label": "Minimum Usage Fee"
+     }
+    ],
     "amortizedFees": [],
     "touPeriods": [],
     "termMonths": 12,
@@ -12076,43 +12607,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 26,
-     "k1000": 13,
-     "k2000": 13.5
+     "k500": 27,
+     "k1000": 13.5,
+     "k2000": 13.8
     },
     "notes": [
-     "Energy charge applies only to usage above 1000 kWh.",
-     "$130 monthly base charge applies every bill.",
-     "Delivery charges are bundled into base charge and energy rate.",
-     "Early termination fee $200; waived if moving with forwarding address."
+     "Energy charge applies only to usage above 1000 kWh",
+     "$135 monthly base charge applies every bill",
+     "TDU delivery charges are bundled into base and energy rate",
+     "$200 early termination fee; waived if moving with forwarding address"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:07.864Z",
+    "fetchedAt": "2026-12-22T06:03:02.208Z",
     "via": "direct",
-    "sha256": "ac031e5610f6839318b57412914a516de02f19757ee982efadb821302164e24c",
+    "sha256": "f78c7d7a0f917d36944e109a0c603c979665320c70c4a98711a15dd0a60f825c",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5730
+    "readMs": 3329
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 26,
-      "ours": 26,
+      "printed": 27,
+      "ours": 27,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13,
-      "ours": 13,
+      "printed": 13.5,
+      "ours": 13.5,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 13.5,
-      "ours": 13.5,
+      "printed": 13.8,
+      "ours": 13.8,
       "ok": true
      }
     ],
@@ -12163,18 +12694,18 @@
      "k2000": 9.7
     },
     "notes": [
-     "Base charge $4.95 per billing cycle plus TDU delivery charges",
-     "Product change fee of $29.95 to adjust plan rate",
-     "Price can change with TDSP charges and regulatory changes",
-     "Autopay required per label; averages exclude taxes and fees"
+     "Price can change during contract for TDSP and regulatory charges.",
+     "Product change fee of $29.95 applies if you adjust plan rate.",
+     "Autopay authorization and continued enablement required.",
+     "Average prices exclude taxes, TDU underground fees, and municipal charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:42.991Z",
+    "fetchedAt": "2026-12-22T06:03:53.265Z",
     "via": "direct",
-    "sha256": "5b71223269c1ad17e57654a8f1cf0961e9f676dec554ffd32e6f535112075e69",
+    "sha256": "09c42fddddb7ed9ec3b20cea58799b4ac1ac4bb7fe10a212faf40482b74c42b6",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 4820
+    "readMs": 6368
    },
    "check": {
     "status": "verified",
@@ -12245,18 +12776,18 @@
      "k2000": 14
     },
     "notes": [
-     "Price can change for TDSP charges and regulatory fee changes.",
-     "Product change fee of $29.95 to adjust plan rate.",
-     "Early termination fee is $200 flat.",
-     "Average prices exclude taxes and other pass-through charges."
+     "Price can change for TDSP charges and regulatory fee changes",
+     "Product change fee of $29.95 to adjust plan rate",
+     "Early termination fee is $200 flat",
+     "Averages exclude taxes, TDU underground fees, and municipal charges"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:35.611Z",
+    "fetchedAt": "2026-12-22T06:03:43.151Z",
     "via": "direct",
-    "sha256": "e647bfc860e6ef07ea93894060112b0f718a87cb661e028437a2b95ed0ea9106",
+    "sha256": "eae7508c1fcc841ead0ce4e5f453d875f637905b9765f98a1196e635265b7d8c",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5563
+    "readMs": 8339
    },
    "check": {
     "status": "verified",
@@ -12327,18 +12858,18 @@
      "k2000": 14.6
     },
     "notes": [
-     "Product change fee of $29.95 to adjust plan rate",
-     "Automatic payment authorization required; enrollment depends on autopay",
-     "Price can change for TDSP charges and regulatory fee changes",
-     "Base charge $4.95 per billing cycle plus TDU delivery charges"
+     "Price can change for TDSP charge changes and regulatory fees.",
+     "Product change fee of $29.95 applies to rate adjustments.",
+     "Automatic payment authorization and enablement required for this plan.",
+     "Average prices exclude taxes, TDU underground fees, and municipal charges."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:33.649Z",
+    "fetchedAt": "2026-12-22T06:03:41.854Z",
     "via": "direct",
-    "sha256": "03cc7fda2ed48008e22293e4e50dc955e7db1bf9c90e4fbc8dd44d7245719007",
+    "sha256": "a225a91aa2db6e108f49d0eb2b1c1b7a1e86c635664d9829f65b3d9ae4d23d20",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 5976
+    "readMs": 9112
    },
    "check": {
     "status": "verified",
@@ -12384,18 +12915,67 @@
      "k2000": 14.9
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 14.7
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 15.7,
+     "k1000": 15.2,
+     "k2000": 14.9
+    },
+    "notes": [
+     "Early cancellation fee: $20 per month remaining in term.",
+     "Price may change if TDU charges or fees change.",
+     "Average prices exclude municipal relocation fees and other municipal charges.",
+     "Only 3% renewable content."
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:07:18.111Z",
+    "fetchedAt": "2026-12-22T06:05:08.282Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "0480df5591268c132cec9e860c9de667fb36b45622c832adb8faa3d2de3d950d",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 3795
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 15.7,
+      "ours": 15.7,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 15.2,
+      "ours": 15.2,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 14.9,
+      "ours": 14.9,
+      "ok": true
+     }
+    ],
+    "message": "All 3 label averages match."
    }
   },
   {
@@ -12482,21 +13062,21 @@
   },
   {
    "meta": {
-    "id": "40009",
+    "id": "40089",
     "provider": "TRUE POWER",
     "planName": "True Value 24",
     "rateType": "Fixed",
     "renewablePct": 15,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62C8A33F9E4C003FE06382F2000A1403/view",
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/632F12325D67E8CAE06382F2000AC8BF/view",
     "enrollUrl": "http://portal.truepower.com/signup?ref=ptc",
     "website": "www.TruePower.com",
     "rating": 1,
     "ptc": {
-     "k500": 13.1,
-     "k1000": 12.7,
-     "k2000": 12.5
+     "k500": 13,
+     "k1000": 12.6,
+     "k2000": 12.4
     }
    },
    "pricing": {
@@ -12504,7 +13084,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.41
+      "cents": 5.31
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -12519,43 +13099,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.1,
-     "k1000": 12.7,
-     "k2000": 12.5
+     "k500": 13,
+     "k1000": 12.6,
+     "k2000": 12.4
     },
     "notes": [
      "Price can change during contract for TDSP and regulatory charges.",
      "Early termination fee is $300 flat.",
      "Only 15% renewable content.",
-     "Excludes sales taxes and some city TDU underground charges."
+     "Some areas have TDU underground charges not included in price."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:01.109Z",
+    "fetchedAt": "2026-12-22T06:01:40.550Z",
     "via": "direct",
-    "sha256": "70c8569967c17fe83b1c5eaafe515c3bcb5ec0db4f9bf61226bf4bb701147736",
+    "sha256": "41fa59fc23fd52851e2e9482c38112a1080035669a8fc91a2cbc3b3723b88049",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2825
+    "readMs": 3010
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.1,
-      "ours": 13.1,
+      "printed": 13,
+      "ours": 13,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 12.7,
-      "ours": 12.7,
+      "printed": 12.6,
+      "ours": 12.6,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 12.5,
-      "ours": 12.5,
+      "printed": 12.4,
+      "ours": 12.4,
       "ok": true
      }
     ],
@@ -12564,21 +13144,21 @@
   },
   {
    "meta": {
-    "id": "40011",
+    "id": "40091",
     "provider": "TRUE POWER",
     "planName": "True Value 36",
     "rateType": "Fixed",
     "renewablePct": 15,
     "prepaid": false,
     "timeOfUse": false,
-    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/62C8A4EA69F50049E06382F2000A704B/view",
+    "eflUrl": "https://gb008a8dbfa8724-worx4uv1.adb.us-ashburn-1.oraclecloudapps.com/ords/worx4u/admin/efls/632F1231F509E86EE06382F2000A63D6/view",
     "enrollUrl": "http://portal.truepower.com/signup?ref=ptc",
     "website": "www.TruePower.com",
     "rating": 1,
     "ptc": {
-     "k500": 13.4,
-     "k1000": 13,
-     "k2000": 12.8
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
     }
    },
    "pricing": {
@@ -12586,7 +13166,7 @@
     "energyTiers": [
      {
       "fromKwh": 0,
-      "cents": 5.75
+      "cents": 5.65
      }
     ],
     "tduCentsPerKwh": 6.8673,
@@ -12601,43 +13181,43 @@
      "perMonthRemaining": false
     },
     "labelAvg": {
-     "k500": 13.4,
-     "k1000": 13,
-     "k2000": 12.8
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
     },
     "notes": [
-     "Fixed rate 5.75¢ energy plus Oncor delivery charges",
-     "Early termination fee is $300 flat",
-     "Price can change for TDSP and regulatory charges",
-     "Renewable content is 15%, below statewide average 37.2%"
+     "Price can change during contract for TDSP and regulatory charges.",
+     "Early termination fee is $300 flat.",
+     "Only 15% renewable content.",
+     "Some areas have extra TDU underground or city charges not included."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:01.110Z",
+    "fetchedAt": "2026-12-22T06:01:40.552Z",
     "via": "direct",
-    "sha256": "62fea2de7f6da2f70377e646a1f63a80c00ad1a30a1d01c228cfca48ed99eb8e",
+    "sha256": "7248ee19fb94ed1f0a15a06218cd4cdaaaeb8570553a9cdae125d598c4b1deb6",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3135
+    "readMs": 2837
    },
    "check": {
     "status": "verified",
     "rows": [
      {
       "kwh": 500,
-      "printed": 13.4,
-      "ours": 13.4,
+      "printed": 13.3,
+      "ours": 13.3,
       "ok": true
      },
      {
       "kwh": 1000,
-      "printed": 13,
-      "ours": 13,
+      "printed": 12.9,
+      "ours": 12.9,
       "ok": true
      },
      {
       "kwh": 2000,
-      "printed": 12.8,
-      "ours": 12.8,
+      "printed": 12.7,
+      "ours": 12.7,
       "ok": true
      }
     ],
@@ -12663,18 +13243,68 @@
      "k2000": 13.8
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 9.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.2
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.9,
+     "k1000": 14.5,
+     "k2000": 13.8
+    },
+    "notes": [
+     "TDU delivery charges are passed through and not printed; check txu.com/tducharges.",
+     "Early cancellation fee of $150 applies if you leave before term ends.",
+     "Averages exclude municipal facility relocation fees and other municipal charges.",
+     "Averages are about 3% renewable; statewide average is 37%."
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:41.630Z",
+    "fetchedAt": "2026-12-22T06:02:37.130Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "db637b2add8bd9b4fc5d67d2412a8989438a96a7f30f401b95ed47ab1b1dfed4",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6384
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Anakin.io couldn't open this page (429)."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 15.9,
+      "ours": 15.9,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 14.5,
+      "ours": 14.5,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 13.8,
+      "ours": 13.8,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   },
   {
@@ -12721,18 +13351,18 @@
      "k2000": 11.9
     },
     "notes": [
+     "Requires enrollment in electronic delivery and auto-payment.",
+     "Early termination fee is $150 one time.",
      "Price can change with TDU charge changes and regulatory actions.",
-     "$150 one-time early termination fee.",
-     "Requires electronic document delivery and auto-payment enrollment.",
      "Average prices exclude taxes and gross receipts reimbursements."
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:06:13.594Z",
+    "fetchedAt": "2026-12-22T06:03:02.768Z",
     "via": "direct",
-    "sha256": "5e267e82a8cd960fb16d5babece65678a1277c4f51932616495df7ce8a93430d",
+    "sha256": "8587ebb9de54b80a0316423cdb79440d1962226bf7ba251b5b2966a0c7831651",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 2960
+    "readMs": 3213
    },
    "check": {
     "status": "verified",
@@ -12803,18 +13433,18 @@
      "k2000": 12.6
     },
     "notes": [
-     "Requires enrollment in electronic delivery and auto-payment.",
-     "Early termination fee is $150 one time.",
-     "Price can change with TDU charges or regulatory changes.",
-     "Only 24.1% renewable content."
+     "Requires enrollment in electronic delivery and auto-payment",
+     "$150 one-time early termination fee",
+     "Price can change with TDU charge changes and regulatory actions",
+     "Oncor delivery charges are included in the average price"
     ]
    },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:34.903Z",
+    "fetchedAt": "2026-12-22T06:02:30.567Z",
     "via": "direct",
-    "sha256": "a58392a89e22c6ac14345c1451ef92bbfc1f053be75d80081cb284c6588059f4",
+    "sha256": "889787b03a71251b8ed15e08bde7b1aa73da7a3bbafac126debcf156fe5259ab",
     "parsedBy": "claude-haiku-5-5",
-    "readMs": 3207
+    "readMs": 3485
    },
    "check": {
     "status": "verified",
@@ -12860,18 +13490,68 @@
      "k2000": 12.1
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0297
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 11,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "TDU delivery charges are passed through, not printed; billed separately",
+     "Early termination: $20 times months remaining on term",
+     "Paperless only; e-Docs Breakage Fee applies without valid email",
+     "Municipal relocation fees and charges are excluded from averages"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:26.068Z",
+    "fetchedAt": "2026-12-22T06:02:14.748Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "d86d8f1a881c21c875820ec7a61eb3be81f9d4f00d9dd7496867651c196c59ad",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 6102
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Out of Anakin.io reads for now."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 12.7,
+      "ours": 12.7,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.3,
+      "ours": 12.3,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 12.1,
+      "ours": 12.1,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   },
   {
@@ -12893,18 +13573,68 @@
      "k2000": 11.9
     }
    },
-   "pricing": null,
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.8297
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.5,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "TDU delivery charges are passed through and not printed on the label",
+     "Average prices exclude municipal fees and facility relocation charges",
+     "Early termination: $20 per month remaining on the term",
+     "Paperless billing only; a valid email address is required"
+    ]
+   },
    "read": {
-    "fetchedAt": "2026-12-20T05:05:42.138Z",
+    "fetchedAt": "2026-12-22T06:02:36.667Z",
     "via": "direct",
-    "sha256": "",
-    "parsedBy": "none",
-    "readMs": 0
+    "sha256": "a8e731c1a8bd2be9aced3ba311812549eb3c3307e99b482bc1bdaada47dd3a9e",
+    "parsedBy": "claude-haiku-5-5",
+    "readMs": 5887
    },
    "check": {
-    "status": "unread",
-    "rows": [],
-    "message": "Anakin.io couldn't open this page (429)."
+    "status": "verified",
+    "rows": [
+     {
+      "kwh": 500,
+      "printed": 12.5,
+      "ours": 12.5,
+      "ok": true
+     },
+     {
+      "kwh": 1000,
+      "printed": 12.1,
+      "ours": 12.1,
+      "ok": true
+     },
+     {
+      "kwh": 2000,
+      "printed": 11.9,
+      "ours": 11.9,
+      "ok": true
+     }
+    ],
+    "message": "The label doesn't print delivery charges; with Oncor's, all 3 averages match.",
+    "tduFilled": true
    }
   }
  ]

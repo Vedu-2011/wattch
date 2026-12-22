@@ -1,7 +1,7 @@
 lectricit Fact Lael (FL)
 A TXA – FIXD PRIC - MARTR CUR
 ONCOR
-12/19/2026
+12/22/2026
 lectricit
 Price
 Average Monthl Ue 500 kWh 1000 kWh 2000 kWh
