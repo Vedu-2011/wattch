@@ -1,6 +1,6 @@
 /**
  * Loads extension/ unpacked in Chrome for Testing and checks it on a saved copy of a real Power to Choose results
- * page (test-data/ptc/results-77002.html, ZIP 77002, all 144 plans, read Dec 20 2026). Nothing goes to the internet:
+ * page (test-data/ptc/results-77002.html, ZIP 77002, all 143 plans, read Dec 22 2026). Nothing goes to the internet:
  * powertochoose.org is served from test-data/ptc/site, everything else gets an empty reply.
  * Usage: node scripts/ext-check.mjs  (SHOTS=1 also saves docs/gallery/ext-popup.png)
  */
@@ -78,7 +78,9 @@ function compare(boxes, kwh) {
   const trapIds = boxes.filter((b) => b.trap).map((b) => b.id);
   check(trapBad.length === 0 && trapIds.length > 0, `${kwh} kWh: usage-trap badge on exactly the right ${trapIds.length} plans (${trapIds.join(", ")})`);
   const changed = boxes.filter((b) => w[b.id].changed);
-  check(changed.length > 0 && changed.every((b) => b.text.includes("New price since Nov 16") && !b.monthly), `${kwh} kWh: the ${changed.length} plans whose price changed since the read say so and show no old cost`);
+  // Zero changed is a real answer right after a fresh read (Dec 22: the page and the read agree). Any plan that did change must say so.
+  check(changed.every((b) => b.text.includes("New price since " + DATA.readOn) && !b.monthly), `${kwh} kWh: the ${changed.length} plans whose price changed since the read say so and show no old cost`);
+  if (kwh === 1100) console.log(`DRIFT listed=${boxes.length} changed=${changed.length} same=${boxes.filter((b) => b.monthly).length} unread=${boxes.filter((b) => !w[b.id].known).length}`);
   const unknown = boxes.filter((b) => !w[b.id].known);
   check(unknown.every((b) => b.text.includes("Not read by Wattch yet")), `${kwh} kWh: the ${unknown.length} plans Wattch hasn't read say so, no made-up price`);
   const priced = boxes.filter((b) => b.monthly);

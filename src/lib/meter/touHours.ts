@@ -39,8 +39,9 @@ const TXU_FREE_NIGHTS: PlanHours = {
 
 /** Plan id (Power to Choose's) → hours. Houston and Dallas ids never overlap. */
 export const PLAN_HOURS: Readonly<Record<string, PlanHours>> = {
-  // Amigo / Tara / Just Energy "Days" plans: the 9 AM–4 PM energy is credited back
-  "17330": DAY_HOURS, "17267": DAY_HOURS, "24638": DAY_HOURS, "24636": DAY_HOURS,
+  // Amigo / Tara / Just Energy "Days" plans: the 9 AM–4 PM energy is credited back.
+  // (Dec 22 2026: Dallas 24636 left this list — its label no longer adds up, so it is never ranked; Dallas 17263 joined.)
+  "17330": DAY_HOURS, "17267": DAY_HOURS, "24638": DAY_HOURS, "17263": DAY_HOURS,
   // Chariot Bright Nights: free 11 PM–6 AM
   "34725": BRIGHT_NIGHTS, "34735": BRIGHT_NIGHTS, "34749": BRIGHT_NIGHTS, "35752": BRIGHT_NIGHTS, "34727": BRIGHT_NIGHTS, "35755": BRIGHT_NIGHTS,
   // Champion Free Weekends: all day Saturday and Sunday
@@ -50,5 +51,7 @@ export const PLAN_HOURS: Readonly<Record<string, PlanHours>> = {
     quotes: ["Weekend hours are all day Saturday and Sunday"],
   },
   // TXU Free Nights & Cool Summer (Houston). Its Dallas twin (36601) did not add up on its label check, so it is never ranked.
+  // Dec 22 2026: Power to Choose now lists id 36599 as "Simple Value 12" (no time-of-use periods), so this returns "can't
+  // tell" until the id is a time-of-use plan again. The Nov 16 label is kept in data/archive/2026-11-16/ for the tests.
   "36599": TXU_FREE_NIGHTS,
 };

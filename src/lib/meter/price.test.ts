@@ -13,6 +13,11 @@ const load = (f: string) => parseSnapshot(JSON.parse(readFileSync(join(process.c
 const houston = load("plans.json");
 const dallas = load("plans-dallas.json");
 const plan = (id: string) => [...houston, ...dallas].find((r) => r.meta.id === id)!;
+// Dec 22 2026: Power to Choose now lists id 36599 as "Simple Value 12" (flat price). The TXU Free Nights & Cool Summer record
+// and label it was checked against are kept in data/archive/2026-11-16/ so its Cool Summer Bonus logic stays tested.
+const RETIRED_LABEL = { "36599": "text-36599.txt" } as const;
+const retiredPlan = (id: keyof typeof RETIRED_LABEL) =>
+  (parseSnapshot(JSON.parse(readFileSync(join(process.cwd(), "data/archive/2026-11-16/plans.json"), "utf8"))).plans as PlanRecord[]).find((r) => r.meta.id === id)!;
 
 const YEAR = { from: { y: 2025, mo: 12 }, months: 12 };
 const profile = (kwhAt: (d: number, h: number, mo: number) => number): MeterProfile => {
@@ -31,10 +36,10 @@ describe("priced on your real time of day (synthetic homes)", () => {
     const labelYear = annualCost(p, day.months);
     const realYear = annualCost(p, day.months, { touSharesByMonth: shares });
     expect(realYear).toBeGreaterThan(labelYear);
-    // by hand for January (slot 0): kwh × (night share × 0¢ + (1 − night share) × 6.79¢)
+    // by hand for January (slot 0): kwh × (night share × 0¢ + (1 − night share) × 6.59¢)
     const k = day.months[0], n = day.shares!["night23-6"][0];
-    const energy = (k * (1 - n) * 6.79) / 100;
-    const label = (k * 0.65 * 6.79) / 100;
+    const energy = (k * (1 - n) * 6.59) / 100;
+    const label = (k * 0.65 * 6.59) / 100;
     expect(monthlyBill(p, k, { touShares: shares[0] }) - monthlyBill(p, k)).toBeCloseTo(energy - label, 1);
   });
 
@@ -79,7 +84,7 @@ describe("priced on your real time of day (synthetic homes)", () => {
   });
 
   it("TXU Free Nights: the Cool Summer Bonus applies only July–September and never beats the daytime charge", () => {
-    const t = plan("36599").pricing!;
+    const t = retiredPlan("36599").pricing!;
     const home = profile(nightHeavyHome);
     const shares = realTouShares("36599", t, home)!;
     expect(shares[0][2]).toBe(0); // January: no bonus
@@ -127,6 +132,7 @@ describe("the link (?t=) round-trips", () => {
 
 describe("stored hours match the labels", () => {
   const text = (id: string) => {
+    if (id in RETIRED_LABEL) return readFileSync(join(process.cwd(), "data/archive/2026-11-16", RETIRED_LABEL[id as keyof typeof RETIRED_LABEL]), "utf8").replace(/\s+/g, " ");
     for (const d of ["text", "text-dallas"]) {
       try { return readFileSync(join(process.cwd(), "data", d, `${id}.txt`), "utf8").replace(/\s+/g, " "); } catch { /* try the next folder */ }
     }
@@ -141,7 +147,7 @@ describe("stored hours match the labels", () => {
   });
   it("each plan's periods line up with the label data (same count, a free/zero period where the hours say so)", () => {
     for (const [id, h] of Object.entries(PLAN_HOURS)) {
-      const tp = plan(id).pricing!.touPeriods;
+      const tp = (id in RETIRED_LABEL ? retiredPlan(id as keyof typeof RETIRED_LABEL) : plan(id)).pricing!.touPeriods;
       expect(tp.length, id).toBe(h.periods.length);
       expect(h.headline.index).toBeLessThan(tp.length);
     }

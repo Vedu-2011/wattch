@@ -54,7 +54,9 @@ describe("every plan record", () => {
   });
   it("hand-read labels say so in Spanish too", () => {
     const hand = ids.map((id) => planById(id)!).filter((r) => r.read.parsedBy.startsWith("hand-read"));
-    expect(hand.length).toBeGreaterThan(0);
+    // Dec 22 2026: every label was re-read by the AI reader, so no stored record is hand-read any more. The Spanish
+    // wording is still checked on the exact string the Nov 15 hand-reads used.
+    expect(PLAN_WORDS.es.readBy("hand-read by Claude Code, Nov 15 2026")).toBe("leída a mano por Claude Code, 15 nov 2026");
     for (const r of hand) expect(PLAN_WORDS.es.readBy(r.read.parsedBy), r.meta.id).toMatch(/^leída a mano por .+, \d{1,2} [a-z]{3} \d{4}$/);
   });
 });

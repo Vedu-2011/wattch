@@ -1,13 +1,14 @@
 /**
- * One honest, dated line wherever Wattch shows plan prices: the prices come from the Nov 16 read, and the state
- * site's prices have moved since. The Dec 20 numbers are what the extension check measured on the real Power to
- * Choose results page for Houston ZIP 77002 ("See all", 144 plans; saved copy in test-data/ptc/, checked by
- * scripts/ext-check.mjs: 28 same price, 86 new price, the other 30 not in the Nov 16 read or not matched).
+ * One honest, dated line wherever Wattch shows plan prices: the prices come from the last read (LIST_DATE), and the state
+ * site's prices may have moved since. The Dec 22 numbers are what the extension check measured on the real Power to
+ * Choose results page for Houston ZIP 77002 ("See all", 143 plans; saved copy in test-data/ptc/, saved by
+ * scripts/ptc-save.mjs at 2026-12-22T06:16Z, checked by scripts/ext-check.mjs: 130 same price, 0 new price, the
+ * other 13 are the labels Wattch couldn't read).
  * Dallas was not checked, so Dallas pages get only the dated first sentence. Change these only after a new check.
  */
 import { LIST_DATE } from "@/lib/listDate";
 
-export const DRIFT_CHECK = { listed: 144, changed: 86, same: 28, zip: "77002", on: { en: "Dec 20", es: "20 de dic" } } as const;
+export const DRIFT_CHECK = { listed: 143, changed: 0, same: 130, zip: "77002", on: { en: "Dec 22", es: "22 de dic" } } as const;
 const rest = DRIFT_CHECK.listed - DRIFT_CHECK.changed - DRIFT_CHECK.same;
 
 const DATED = {
@@ -16,8 +17,8 @@ const DATED = {
 } as const;
 
 const HOUSTON_CHECK = {
-  en: `Live check ${DRIFT_CHECK.on.en} (Houston, ZIP ${DRIFT_CHECK.zip}): ${DRIFT_CHECK.changed} of the ${DRIFT_CHECK.listed} plans listed showed a different price, ${DRIFT_CHECK.same} still matched, and the other ${rest} weren't in the ${LIST_DATE.en} read or couldn't be matched.`,
-  es: `Revisión en vivo del ${DRIFT_CHECK.on.es} (Houston, código postal ${DRIFT_CHECK.zip}): ${DRIFT_CHECK.changed} de los ${DRIFT_CHECK.listed} planes mostraban otro precio, ${DRIFT_CHECK.same} seguían igual y los otros ${rest} no estaban en la lectura del ${LIST_DATE.es} o no se pudieron emparejar.`,
+  en: `Live check ${DRIFT_CHECK.on.en} (Houston, ZIP ${DRIFT_CHECK.zip}): ${DRIFT_CHECK.changed} of the ${DRIFT_CHECK.listed} plans listed showed a different price, ${DRIFT_CHECK.same} still matched, and the other ${rest} are plans whose labels Wattch couldn't read.`,
+  es: `Revisión en vivo del ${DRIFT_CHECK.on.es} (Houston, código postal ${DRIFT_CHECK.zip}): ${DRIFT_CHECK.changed} de los ${DRIFT_CHECK.listed} planes mostraban otro precio, ${DRIFT_CHECK.same} seguían igual y los otros ${rest} son planes cuya etiqueta Wattch no pudo leer.`,
 } as const;
 
 const OPEN = { en: "Open the plan's fine print before you switch.", es: "Abre la letra pequeña del plan antes de cambiarte." } as const;

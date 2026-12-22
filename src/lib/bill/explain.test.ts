@@ -5,10 +5,14 @@ import { billLines } from "./index";
 import { explainBill } from "./explain";
 
 const plans = (JSON.parse(readFileSync("data/plans.json", "utf8")).plans as unknown[]).map((p) => PlanRecord.parse(p));
-const pricing = (id: string) => plans.find((p) => p.meta.id === id)!.pricing!;
+// Dec 22 2026: 24328 (Power Perks - 12) is one of the 13 labels Wattch couldn't read this time, so it has no pricing in
+// data/plans.json. Its logic test uses the Nov 16 record (verified then, hand-checked) kept in data/archive/.
+const archived = (JSON.parse(readFileSync("data/archive/2026-11-16/plans.json", "utf8")).plans as unknown[]).map((p) => PlanRecord.parse(p));
+const pricing = (id: string) => (plans.find((p) => p.meta.id === id)?.pricing ?? archived.find((p) => p.meta.id === id)?.pricing)!;
 const text = (id: string, kwh: number, opts = {}) => Object.fromEntries(explainBill(pricing(id), kwh, opts).map((w) => [w.key, w.text]));
 
-// Three plans checked by hand against their labels (data/text/<id>.txt), Nov 16.
+// Three plans checked by hand against their labels (data/text/<id>.txt): Nov 16, re-checked Dec 22 (17330: 4.2¢ and the
+// day-hours wording; 35975: base charge now $135.00; 24328: unread Dec 22, so it uses the Nov 16 record).
 describe("why each bill line (hand-checked plans)", () => {
   it("Power Perks - 12 (24328): $125 credit at 1,000 kWh, $4.99 fee under 400", () => {
     const at900 = text("24328", 900);
@@ -23,13 +27,13 @@ describe("why each bill line (hand-checked plans)", () => {
   });
   it("Sustainable Simply Days - 3 (17330): time-of-day mix + a setup fee spread over 12 months", () => {
     const t = text("17330", 1100);
-    expect(t.energy).toBe("Priced by time of day, using the label's own mix: 33% at 0¢ (Day Hours 9 AM–4 PM (energy credited back)), 67% at 4.3¢ (All other hours). Your mix may differ.");
+    expect(t.energy).toBe("Priced by time of day, using the label's own mix: 33% at 0¢ (Day Hours (9:00 AM - 4:00 PM) credit), 67% at 4.2¢ (Non-Day Hours). Your mix may differ.");
     expect(t["amort-0"]).toBe("A one-time $49.99 charge, spread over 12 months the same way the label counts it.");
   });
   it("Texas Instant 12 (35975): delivery folded in, two price blocks, a $0 fee", () => {
     const t = text("35975", 1500);
     expect(t.energy).toBe("This plan changes price as you use more: the first 1,000 kWh at 0¢, then the next 500 kWh at 14¢.");
-    expect(t.base).toBe("A flat $130.00 from the provider every month, however much you use.");
+    expect(t.base).toBe("A flat $135.00 from the provider every month, however much you use.");
     expect(t.tduKwh).toMatch(/folds CenterPoint's delivery charges into its other prices/);
     expect(text("35975", 800)["fee-0"]).toBe("The label lists this fee at $0, so it costs nothing.");
   });

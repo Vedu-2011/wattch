@@ -5,10 +5,13 @@ import { questions } from "./questions";
 import { yearFor } from "./rank";
 
 const plans = (JSON.parse(readFileSync("data/plans.json", "utf8")).plans as unknown[]).map((p) => PlanRecord.parse(p));
-const pricing = (id: string) => plans.find((p) => p.meta.id === id)!.pricing!;
+// Dec 22 2026: 24328 (Power Perks - 12) is one of the 13 labels Wattch couldn't read this time, so it has no pricing in
+// data/plans.json. Its logic test uses the Nov 16 record (verified then, hand-checked) kept in data/archive/.
+const archived = (JSON.parse(readFileSync("data/archive/2026-11-16/plans.json", "utf8")).plans as unknown[]).map((p) => PlanRecord.parse(p));
+const pricing = (id: string) => (plans.find((p) => p.meta.id === id)?.pricing ?? archived.find((p) => p.meta.id === id)?.pricing)!;
 const year = yearFor(1100, true);
 
-// Hand-checked against data/text/<id>.txt on Nov 16 (exit fees: 33633 $150, 24328 $175, 17330 $175, 35975 $200).
+// Hand-checked against data/text/<id>.txt on Nov 16, 17330 re-checked Dec 22 (exit fees: 33633 $150, 24328 $175, 17330 $175, 35975 $200).
 describe("questions to ask before you sign", () => {
   it("Simple Saver 3 (33633): the credit cliff first, with YOUR missed months; then the 3-month term; then the $150 exit fee", () => {
     const q = questions(pricing("33633"), year);
@@ -26,7 +29,7 @@ describe("questions to ask before you sign", () => {
     const q = questions(pricing("17330"), year);
     expect(q.map((x) => x.key)).toEqual(["short", "tou", "setup", "exit"]);
     expect(q[1].q).toMatch(/move 33% of my use/);
-    expect(q[2].q).toBe('Am I okay paying a one-time $49.99 for "One-time GoodBundle setup"?');
+    expect(q[2].q).toBe('Am I okay paying a one-time $49.99 for "One-time GoodBundle setup and carbon offset purchase"?');
   });
   it("a heavy user who always clears the credit still gets a gentler warning", () => {
     const q = questions(pricing("33633"), yearFor(2000, false));
