@@ -9,7 +9,7 @@ submitting, re-run headline.ts and update the numbers marked ⟲.
 Wattch
 
 ## Tagline (≤200 chars)
-Texas lets you pick your power plan, then hides the real price in the fine print. Wattch reads every Houston plan's label, checks its own work, and shows what each one really costs you.
+Texas lets you pick your power plan, then hides the real price in the fine print. Wattch reads every Houston plan's label it can open, checks its own work, and shows what each one really costs you.
 
 ## Inspiration
 In Houston you have to pick your own electricity plan. The state's site, Power to Choose, listed 172 ⟲ of them when I read them and
@@ -27,12 +27,12 @@ number it shows. That fits the theme exactly: a more efficient way to live means
 for a number that was never real.
 
 ## What it does
-- **Reads every Houston plan.** Wattch pulls the full plan list from Power to Choose, opens every plan's fine-print
-  label, and reads it. On my Dec 22 re-read, 157 of 172 ⟲ labels check out (2 don't add up and are not ranked; 13 could not be opened that day and are shown as unread). The wall of tiles shows each one being read and stamped.
+- **Reads every Houston plan it can open.** Wattch pulls the full plan list from Power to Choose, opens each fine-print
+  label it can, and reads it. On my Dec 22 re-read, 157 of 172 ⟲ labels check out (2 don't add up and are not ranked; 13 could not be opened that day and are shown as unread). The wall of tiles shows each one being read and stamped.
 - **Your real year, not one number.** Pick your usage (or type your own 12 months from your bill). Wattch spreads it
   across a real Houston year using ERCOT's grid data — an August bill is about 2.6× a February one — and prices every
   plan month by month.
-- **The reveal.** For an average 1,100 kWh home, the plan with the lowest advertised price on Power to Choose when Wattch
+- **The reveal.** For a modeled Houston home averaging 1,100 kWh a month over the year, the plan with the lowest advertised price on Power to Choose when Wattch
   read the list (Budget Power Prime 12, "6.1¢") ranks **#69 of 142** ⟲ and costs **$372 a year more** ⟲ than the best plan. Why: its $125 credit
   only starts above 999 kWh, and that home is under that six months a year. A bar chart shows exactly which months miss.
 - **Proof for every number.** Each plan page shows the label text the AI read with every number the math used
@@ -70,10 +70,10 @@ for a number that was never real.
 - **Seasons:** ERCOT's 15-minute residential load profiles for the Coast weather zone (2023–2025), mixed by how many
   CenterPoint homes are in each profile type. That gives the monthly shape; your average sets the size.
 - **Deciding:** the bill math, yearly cost, ranking, price cliffs, filters, switching math and every "why" sentence
-  are plain code with 377 tests ⟲, including a test that every verified plan still rebuilds its own label.
+  are plain code with 462 tests ⟲, including a test that every verified plan still rebuilds its own label.
 - **Staying fresh:** `npm run refresh` downloads the state's list for free and shows what changed; `--apply`
-  re-downloads every label and only sends the ones whose text changed to the AI. The Dallas read cost $1.15 for 172
-  labels, about 0.67¢ each. A free check (`scripts/delisted.ts`) marks plans that have left the state's list since
+  re-downloads every label and only sends the ones whose text changed to the AI. The Nov 16 Dallas read cost about $0.11 for 172
+  labels, about 0.07¢ each. A free check (`scripts/delisted.ts`) marks plans that have left the state's list since
   they were read: their page says so, and they're never ranked.
 - **Stack:** Next.js 16 + React 19 + TypeScript, Tailwind CSS, zod (validates the AI's output and the data file),
   unpdf (PDF text), Vercel. Accessibility checked with axe (0 issues on 27 pages, phone and desktop) and Lighthouse
@@ -97,7 +97,7 @@ for a number that was never real.
 
 ## Accomplishments that I'm proud of
 - 157 of 172 ⟲ Houston plans verified against their own label on the Dec 22 re-read (171 of 172 on Nov 16), to about a tenth of a cent. The other 13 are shown as "couldn't read this label" instead of guessed.
-- Finding that the cheapest-looking plan ranks #69 ⟲ for a typical home, and being able to show why with a bar chart
+- Finding that the cheapest-looking plan ranks #69 ⟲ for a modeled Houston home averaging 1,100 kWh a month, and being able to show why with a bar chart
   anyone understands.
 - Every number on screen can be traced back to a line of fine print.
 
@@ -106,7 +106,7 @@ How Texas electricity labels work, how to make an AI useful without trusting it 
 the work in code), and that the honest answer is often "it depends on your months" — so the tool should ask for them.
 
 ## What's next for Wattch
-- The other Texas utility areas (AEP, TNMP) — the pipeline is the same; Dallas took one command and $1.15.
+- The other Texas utility areas (AEP, TNMP) — the pipeline is the same; Dallas took one command and about $0.11 of AI.
 - A native Spanish speaker's review of the translations (an AI tool wrote them; tests only check nothing is missing).
 - Re-reading every label automatically each night (the refresh script is ready; it needs a scheduler).
 
@@ -117,21 +117,22 @@ vercel · vitest · playwright · axe-core · power-to-choose · ercot-load-prof
 ## AI tools used (STEM2Connect + GenHacks require this)
 - **Anthropic Claude API, claude-haiku-5-5** — inside the product: reads each label into JSON. Never trusted until code
   rebuilds the label's prices.
-- **Claude Code** and **Codex** — coding assistants that wrote and tested most of the code, and reviewed each other.
-  Claude Code also wrote the Spanish translations.
+- **Claude Code** — wrote and tested most of the code, and wrote the Spanish translations.
+- **Codex** — reviewed code, edited the November demo video and checked the write-up claims.
+- **Whisper** — made the video captions.
 - **Claude (claude.ai chat)** — planning, architecture and writing help.
 - **Anakin.io** — opens labels that need a real browser (scraping service, sponsor).
 
 ## Gallery (docs/gallery/, 1920×1080, upload in this order; captions ≤ 1 line)
-1. `1-home.png` — Pick your usage. Wattch has read all 172 ⟲ Houston plans.
+1. `1-home.png` — $372 ⟲ more a year on the plan Texas lists first (modeled for a home averaging 1,100 kWh a month).
 2. `2-reading-every-plan.png` — Every tile is a real plan's fine print being read and checked.
-3. `3-the-reveal.png` — The plan the state site lists first (Dec 22 read) costs an average home $372 ⟲ more a year, and the bars show why.
+3. `3-the-reveal.png` — The plan the state site lists first (Dec 22 read) costs $372 ⟲ more a year (modeled for a home averaging 1,100 kWh a month), and the bars show why.
 4. `4-fine-print-proof.png` — Every number traced back to the label: hover the $125 credit and it lights up in the fine print.
 5. `5-side-by-side.png` — The best plan vs the state site's #1 (Dec 22 read), month by month.
 6. `6-trap-guide.png` — Every kind of catch Wattch found, each with a real plan.
 7. `7-dallas-fort-worth.png` — Dallas–Fort Worth too: the plan listed first there costs $530 ⟲ more a year.
 8. `8-en-espanol.png` — En español: every bill line explained in plain words, next to the label check.
-Retake with `node scripts/gallery.mjs` (or `node scripts/gallery.mjs 7,8` for just the new two) against a local prod build on :3000 if the data changes.
+Retake picture 1 with `node docs/cards/raw-new-home.mjs` and pictures 2–8 with `node scripts/gallery.mjs` (or `node scripts/gallery.mjs 7,8` for just those two) against a local prod build on :3000 if the data changes.
 
 ## Links
 - Live app: https://getwattch.vercel.app
@@ -139,15 +140,15 @@ Retake with `node scripts/gallery.mjs` (or `node scripts/gallery.mjs 7,8` for ju
 - Demo video: (add)
 
 ## Checked against the code (Claude Code, Dec 22; labels re-read Dec 22, first read Nov 16)
-Dec 22 (scripts/refresh-numbers.ts, data/plans.json): Houston 172 plans / 157 verified / 2 mismatch / 13 unread / 142 ranked / #69 / $372; Dallas 170 / 152 / 5 / 13 / 137 ranked / #105 / $530. The 13 unread per city
+Dec 22 (scripts/refresh-numbers.ts, data/plans.json): Houston 172 plans / 157 verified / 2 mismatch / 13 unread / 142 ranked / #69 / $372 (modeled for a home averaging 1,100 kWh a month); Dallas 170 / 152 / 5 / 13 / 137 ranked / #105 / $530. The 13 unread per city
 are labels the reader could not open (bot-blocked or timed-out provider pages, listed in docs/SOURCES.md); they are retried on the next refresh, so these counts are provisional. Nov 16 and Nov 20 lines below are history:
 172 plans / 171 verified / 143 ranked / #69 / $378 / 6 months / $125 / 1,000 kWh / 6.2¢: scripts/headline.ts.
 Dec 22: 153 direct / 6 Anakin of the 159 read, median 3,450 ms: data/plans.json (Nov 16: 158 / 14 / 3,707 ms). 7 trap kinds: src/lib/trapGuide.ts. 2.6× Aug/Feb: docs/SOURCES.md.
-377 tests: `npm test`. axe 0 on 27 pages: scripts/axe.mjs. Lighthouse a11y 100 on /, /wall, /plan (D2) and /remind, /how,
+462 tests: `npm test`. axe 0 on 27 pages: scripts/axe.mjs. Lighthouse a11y 100 on /, /wall, /plan (D2) and /remind, /how,
 Dallas wall, Dallas traps (H7): PROGRESS.md.
 Screen-reader links, heading levels and page language on 19 pages: scripts/link-names.mjs. All page checks: scripts/check-all.mjs.
-Dallas (added later Nov 16): 172 plans / 154 verified / 125 ranked / #82 / $530: scripts/headline.ts; $1.149 read cost:
-PROGRESS.md (F2). Bill sentence "1,100 kWh × 6.5611¢": src/lib/bill/explain.ts on plan 33633. Questions "6 months, $750":
+Dallas (added later Nov 16): 172 plans / 154 verified / 125 ranked / #82 / $530: scripts/headline.ts; about $0.11 read cost:
+PROGRESS.md (F2) token counts (707k in / 88k out) at Haiku 5.5's list price, $0.10 / $0.50 per million; the $1.149 logged there used rates 10 times too high. Bill sentence "1,100 kWh × 6.5611¢": src/lib/bill/explain.ts on plan 33633. Questions "6 months, $750":
 src/lib/questions.test.ts.
 "12 left / about 70 re-priced": scripts/delisted.ts + `npx tsx scripts/refresh.ts` dry run, Nov 19–20 (Houston 12 gone, 76
 price changes; Dallas 13 gone, 68). EnergyBot quote: docs/SOURCES.md (verified). NOT used: Peltier/Lieber $480 (couldn't find it).

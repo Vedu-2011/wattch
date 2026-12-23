@@ -74,7 +74,7 @@ export default async function Compare({ searchParams }: PageProps<"/compare">) {
   const cheaper = c.diff > 0 ? a : c.diff < 0 ? b : null;
   return (
     <div lang={lang} className="mx-auto max-w-4xl px-5 pt-6">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3"><Link href={`/wall?${qs}`} className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink">{t.all}</Link><span className="flex items-center gap-2"><ShareLink title={`${a.meta.planName} vs ${b.meta.planName} · Wattch`} lang={lang} /><PrintButton lang={lang} /></span></div>
+      <div className="no-print flex flex-wrap items-center justify-between gap-3"><Link href={`/wall?${qs}`} className="-my-3 inline-block whitespace-nowrap py-3 text-sm font-medium text-ink-2 hover:text-ink">{t.all}</Link><span className="flex items-center gap-2"><ShareLink title={`${a.meta.planName} vs ${b.meta.planName} · Wattch`} lang={lang} /><PrintButton lang={lang} /></span></div>
       <h1 className="display mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">{t.h1}</h1>
       <p className="mt-1 text-ink-2">
         {mine ? t.mine : t.avg(kwh.toLocaleString("en-US"), AREAS[area].city, seasons)}. {t.today}
@@ -142,7 +142,7 @@ function Side({ rec, total, tone, months, qs, cliffs, lang }: { rec: PlanRecord;
         {cliffs.length ? t.cliffs(cliffs.length, cliffs.map((x) => t.cliff(x.kwh.toLocaleString("en-US"), Math.abs(x.below - x.at).toFixed(0))).join(", ")) : t.noCliffs}
         {p.earlyTerminationFee.dollars ? t.exit(p.earlyTerminationFee.dollars, p.earlyTerminationFee.perMonthRemaining) : ""}
       </p>
-      <Link href={`/plan/${rec.meta.id}?${qs}`} aria-label={t.finePrintOf(rec.meta.planName)} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">{t.finePrint}</Link>
+      <Link href={`/plan/${rec.meta.id}?${qs}`} aria-label={t.finePrintOf(rec.meta.planName)} className="mt-2 inline-block py-1 text-sm font-semibold underline underline-offset-4">{t.finePrint}</Link>
     </div>
   );
 }

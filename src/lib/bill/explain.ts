@@ -64,6 +64,8 @@ type Words = (typeof EXPLAIN_WORDS)[Lang];
 function energyWhy(p: PlanPricing, kwh: number, W: Words): string {
   if (p.touPeriods.length > 0) return W.tou(p.touPeriods.map((t) => W.touPart(Math.round(t.share * 100), c(t.cents), t.label)).join(", "));
   const tiers = [...p.energyTiers].sort((a, b) => a.fromKwh - b.fromKwh);
+  // no price printed below the first tier = those kWh are free (Texas Instant 12: the first 1,000)
+  if (tiers[0]?.fromKwh > 0) tiers.unshift({ ...tiers[0], fromKwh: 0, cents: 0 });
   if (tiers.length === 1) return W.flat(n(kwh), c(tiers[0].cents));
   const used = tiers.filter((t) => kwh > t.fromKwh);
   const parts = used.map((t, i) => {

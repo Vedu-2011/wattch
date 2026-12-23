@@ -12,21 +12,25 @@ import { isListed } from "@/lib/plans/delisted";
 import { delistedDate } from "@/lib/delistedDate";
 import { PrintButton } from "@/components/PrintButton";
 import { ShareLink } from "@/components/ShareLink";
+import { SwitchButton } from "@/components/SwitchKit";
 import { YearBars } from "@/components/YearBars";
 import { annualCost, billLines, monthlyBill } from "@/lib/bill";
 import { notFirm } from "@/lib/compare";
 import { explainBill } from "@/lib/bill/explain";
 import { asLang } from "@/lib/i18n";
+import { LABEL_SUMMARY } from "@/lib/labelWords";
 import { PLAN_WORDS, lineLabel } from "@/lib/planWords";
 import { questions } from "@/lib/questions";
 import { whyLine, yearFor } from "@/lib/rank";
 import { belongs, labelSegments } from "@/lib/finePrint";
 import { monthsFromParam } from "@/lib/months";
 import { realHeadlineShare, realTouShares } from "@/lib/meter";
+import { PLAN_HOURS } from "@/lib/meter/touHours";
 import { billQs, parseWallParams, readKwh } from "@/lib/params";
-import { areaOf, labelText, planById } from "@/lib/plans/data";
+import { areaOf, labelText, planById, signupLinks } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
-import { shortProvider as tidyName } from "@/lib/names";
+import { providerTitle, shortProvider as tidyName } from "@/lib/names";
+import { SWITCH_WORDS } from "@/lib/switchWords";
 
 /** Reads ?kwh= from the URL, so it renders per request. */
 export const instant = false;
@@ -93,11 +97,13 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
   const missed = whyAll.filter((w) => w.key.startsWith("missed-"));
   const real = p ? realHeadlineShare(id, p, meter, months) : null;
   const year = p ? annualCost(p, months, { ...opts, touSharesByMonth: realTouShares(id, p, meter) }) : 0;
-  const meterNote = !p || !meter || !p.touPeriods.length ? null : real ? t.meterReal(es ? real.es : real.en, Math.round(real.real * 100), Math.round(real.label * 100)) : t.meterCant;
+  const meterNote = !p || !p.touPeriods.length ? null : !meter ? t.labelSplitOnly(!!PLAN_HOURS[id]) : real ? t.meterReal(es ? real.es : real.en, Math.round(real.real * 100), Math.round(real.label * 100)) : t.meterCant;
   const loose = notFirm(rec); // variable / prepaid / not verified: the yearly number is only a rough guide
   const why = p ? whyLine(p, months, lang) : null;
   const line = p?.credits.filter((c) => !c.conditional && c.minKwh > 0).sort((a, b) => b.dollars - a.dollars)[0]?.minKwh;
   const back = billQs({ kwh, seasons, months: mine, meter, withConditional, area, filters, lang });
+  // same rule as the wall: only plans Wattch ranks (verified, firm price, still listed) get the switch button
+  const link = p ? signupLinks(area)[id] : undefined;
   const text = p ? labelText(id) : null;
   const fp = p && text ? labelSegments(text, p, { tduFilled: rec.check.tduFilled }) : null;
   const marks = fp ? fp.segments.filter((x) => x.key).length : 0;
@@ -107,10 +113,16 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
   return (
     <HighlightScope es={es}>
     <div lang={lang} className="mx-auto max-w-4xl px-5 pt-6">
-      <div className="no-print flex flex-wrap items-center justify-between gap-3"><Link href={`/wall?${back}`} className="whitespace-nowrap text-sm font-medium text-ink-2 hover:text-ink">{t.all}</Link><span className="flex items-center gap-2"><ShareLink title={`${rec.meta.planName} · Wattch`} lang={lang} /><PrintButton lang={lang} /></span></div>
+      <div className="no-print flex flex-wrap items-center justify-between gap-3"><Link href={`/wall?${back}`} className="-my-3 inline-block whitespace-nowrap py-3 text-sm font-medium text-ink-2 hover:text-ink">{t.all}</Link><span className="flex items-center gap-2"><ShareLink title={`${rec.meta.planName} · Wattch`} lang={lang} /><PrintButton lang={lang} /></span></div>
       <h1 className="display mt-3 text-4xl leading-none sm:text-6xl">{rec.meta.planName}</h1>
       <p className="mt-1 text-ink-2">{rec.meta.provider} · {es ? ({ Fixed: "Precio fijo", Variable: "Precio variable" } as Record<string, string>)[rec.meta.rateType] ?? rec.meta.rateType : rec.meta.rateType} {p ? `· ${t.months(p.termMonths)} ` : ""}· {t.renewable(rec.meta.renewablePct)}</p>
       {!isListed(rec.meta.id) && <p role="note" className="mt-3 rounded-2xl bg-marker-2 px-4 py-3 text-sm font-medium">{t.delisted(delistedDate(lang))}</p>}
+      {p && link && (
+        <div className="no-print mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <SwitchButton plan={{ id, provider: providerTitle(rec.meta.provider), planName: rec.meta.planName }} pricing={p} signup={link.signup} eflUrl={link.efl} qs={back} lang={lang} className="rounded-sm bg-marker px-5 py-2.5 font-bold text-ink" />
+          <p className="max-w-md text-sm text-ink-2">{SWITCH_WORDS[lang].buttonNote(providerTitle(rec.meta.provider))}</p>
+        </div>
+      )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-[1.2fr_1fr]">
         <section className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
@@ -142,12 +154,13 @@ export default async function PlanPage({ params, searchParams }: PageProps<"/pla
             </>}
             <a className="underline" href={rec.meta.eflUrl} target="_blank" rel="noreferrer">{t.original}</a>
           </p>
+          <p id="label-summary" className="mt-2 text-xs text-ink-2">{LABEL_SUMMARY[lang]}</p>
           <p className="mt-2 text-xs text-ink-2">{priceDrift(lang, area)}</p>
         </section>
         {p && (
           <section className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
             <h2 className="display text-xl sm:text-2xl">{t.billAt} <span className="num">{k(kwh)}</span> kWh</h2>
-            {meter && p.touPeriods && <p className="mt-1 text-xs text-ink-2">{t.billAtLabelSplit}</p>}
+            {meter && p.touPeriods.length > 0 && <p className="mt-1 text-xs text-ink-2">{t.billAtLabelSplit}</p>}
             <ul className="num mt-3 space-y-1 text-sm">
               {billLines(p, kwh, opts).map((l, i) => (
                 <HoverKey key={i} k={l.key} found={found(l.key)} className="-mx-1.5 block px-1.5 py-0.5">

@@ -46,7 +46,7 @@ To unblock: a working ANTHROPIC_API_KEY in .env.local AND Anakin credits/key (as
 ---
 ## Dec 19 2026 ~11 PM CT — full re-read DONE (replaces the BLOCKED notes above)
 Commands: `npx tsx --env-file=.env.local scripts/refresh.ts --area all --apply`, then `npx tsx scripts/delisted.ts`, `npx tsx scripts/headline.ts`, `npx tsx scripts/refresh-numbers.ts`.
-AI spend about $2.11 (Houston $1.073 + Dallas $1.036 at the script's Haiku list price). Nothing hand-typed.
+AI spend about $0.21 at Haiku 5.5's list price (the script printed $1.073 + $1.036 = $2.11 with rates 10 times too high). Nothing hand-typed.
 Unread = never guessed or carried over from Nov 16. Retry: `npx tsx --env-file=.env.local scripts/ingest.ts --area houston --redo-failed` (and dallas).
 
 ### Houston: 141 verified, 4 mismatch, 27 unread (of 172)

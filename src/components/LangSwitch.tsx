@@ -17,7 +17,7 @@ export function LangSwitch() {
   return <PageByQuery path={path} />;
 }
 
-const PAGES = ["/wall", "/remind", "/compare", "/traps", "/how", "/sources"];
+const PAGES = ["/wall", "/remind", "/compare", "/traps", "/how", "/sources", "/extension"];
 
 function HomeKeepsQuery({ es }: { es: boolean }) {
   const q = useSearchParams().toString();
@@ -26,7 +26,7 @@ function HomeKeepsQuery({ es }: { es: boolean }) {
 
 function PageByQuery({ path }: { path: string }) {
   const sp = useSearchParams();
-  if (!PAGES.includes(path) && !path.startsWith("/plan/")) return null;
+  if (!PAGES.includes(path) && !path.startsWith("/plan/") && !path.startsWith("/switch/")) return null;
   const es = sp.get("lang") === "es";
   const q = new URLSearchParams(sp.toString());
   if (es) q.delete("lang"); else q.set("lang", "es");

@@ -1,20 +1,19 @@
 # GenHacks video script — Wattch (2:45, hard cap 3:00)
 
-wt2 job 020, Dec 19 2026. GenHacks: video ≤ 3:00 on YouTube or Vimeo. The rules don't ban an AI voice, so one is allowed here;
-the root CLAUDE.md says ask Vedhanth before using one (for DSH he recorded his own). Default: his own voice; AI voice only if he says yes.
+wt2 job 020, Dec 19 2026. GenHacks: video ≤ 3:00 on YouTube or Vimeo. No AI voice (Vedhanth's standing rule, Dec 22 2026): his own
+recorded voice, or captions only. The live video (1:58, his voice) is https://youtu.be/Tq39I4gHmR8.
 Numbers marked ⟲ are from the Dec 22 re-read (`npx tsx scripts/refresh-numbers.ts`; provisional: 13 labels per city unread). The clips in video/raw still show the Nov 16 numbers ($378, #69 of 143, Simple Saver 3 as the first plan): re-record after fresh-dec22 is live, or say "Nov 16" on those shots.
 Narration ≈ 360 words (~2:35 at 140 wpm) + pauses = 2:45. Captions on every line (P3). Music bed low, free, credited.
 
 ## Hook (the person + the number)
-A real person's story isn't in docs/SOURCES.md, so I don't invent one. The hook uses the checked survey and a typical home:
-"A typical Houston home" = 1,100 kWh a month. If Vedhanth has a real family story (his own home's bill), swap it into line 1.
+This script's hook uses the checked survey and a modeled home that averages 1,100 kWh a month over the year. If Vedhanth has a real family story (his own home's bill), swap it into line 1.
 
 ## Script
 | # | Time | On screen | Narration | Re-record after redesign? |
 |---|---|---|---|---|
-| 1 | 0:00–0:15 | **Number card first**: "$372 ⟲ more a year" in huge type, then cut to the results page with the $ counting up (04-05-wall-reveal) | "The plan Texas listed first costs a typical Houston home $372 more a year than the best plan. I built Wattch to show why." | YES (results page restyled) |
+| 1 | 0:00–0:15 | **Number card first**: "$372 ⟲ more a year" in huge type with "modeled for a home averaging 1,100 kWh a month" under it, then cut to the results page with the $ counting up (04-05-wall-reveal) | "The plan Texas listed first costs $372 more a year than the best plan, for a modeled Houston home averaging 1,100 kilowatt-hours a month. I built Wattch to show why." | YES (results page restyled) |
 | 2 | 0:15–0:35 | Home page, scroll the stat tiles | "In Houston you pick your own power plan. The state site sorts plans by one number: the price if you use exactly 1,000 kilowatt-hours. In a 2024 survey of Dallas and Houston shoppers, 98 percent didn't pick the cheapest plan, even though 87 percent said cost mattered most." | YES |
-| 3 | 0:35–0:50 | Average home → **Read every plan** → the wall, tiles stamping | "Wattch opens the fine-print label on every plan and reads it. An AI reads. But I don't trust the AI." | YES |
+| 3 | 0:35–0:50 | Average home → **Read every plan** → the wall, tiles stamping | "Wattch opens every fine-print label it can and reads it. An AI reads. But I don't trust the AI." | YES |
 | 4 | 0:50–1:15 | Wall, then zoom on the three-price check (plan page table) | "Texas makes every label print its price at three usages. My code rebuilds those three prices from what the AI read, and they must match to a tenth of a cent. 157 of 172 check out ⟲ on my Dec 22 re-read. The 13 I couldn't open say so, and only the ones that check out get ranked." | YES |
 | 5 | 1:15–1:45 | Reveal: the year bars; point at the months under the 1,000 line | "That first plan, 6.1 cents, ranks number 69 of 142 ⟲. Its 125-dollar credit needs more than 999 kilowatt-hours. This home misses it six months a year, so the credit never comes." | YES |
 | 6 | 1:45–2:10 | Open the state site's #1 fine print → hover the energy line and the **$125 credit** so the number lights in the label | "Every number is provable. Hover a bill line and the exact number lights up in the real label." | YES |
@@ -24,10 +23,10 @@ A real person's story isn't in docs/SOURCES.md, so I don't invent one. The hook 
 | 10 | 2:42–2:45 | End card: "Wattch · getwattch.vercel.app · Prices as of the day I read them" | "AI reads. Code decides. Try it at getwattch dot vercel dot app." | Card is new |
 
 ## Production list (P3)
-- 0–5 s: caption + number card, no logo intro. Result on screen by 0:15 (row 1). Zoom (200%) on the $372 and on the three-price table.
+- 0–5 s: caption + number card, no logo intro. Result on screen by 0:15 (row 1). Zoom (200%) on the $372 (modeled for a home averaging 1,100 kWh a month) and on the three-price table.
 - Captions burned in, one sentence at a time. Low music bed (free, credited in the description and in "Built with").
 - Clean cuts, no dead air on typing; speed up typing 2×. End on the call to action.
-- Thumbnail: title "$372 more a year?" + the year bars, same card style as the gallery (see GALLERY-genhacks.md).
+- Thumbnail: title "$372 more a year?" (modeled for a home averaging 1,100 kWh a month) + the year bars, same card style as the gallery (see GALLERY-genhacks.md).
 - Mic check: quiet room; record 10 s and listen.
 
 ## Shot list and what must be re-recorded after the wt1 redesign
@@ -47,5 +46,5 @@ Fallback if the live site is slow: `/demo?speed=slow` plays the same scenes on i
 Do a dry run on the live site before the take; the first load once took 30 s.
 
 ## Checked against
-Numbers and order from docs/SCRIPT.md (Nov 20 check) and docs/SOURCES.md (EnergyBot wording). The "$372 ⟲", "#69 of 142 ⟲", "157 of 172 ⟲",
+Numbers and order from docs/SCRIPT.md (Nov 20 check) and docs/SOURCES.md (EnergyBot wording). The "$372 ⟲" (modeled for a home averaging 1,100 kWh a month), "#69 of 142 ⟲", "157 of 172 ⟲",
 "6 months ⟲" figures are from scripts/headline.ts and scripts/refresh-numbers.ts on the Dec 22 re-read (Houston: miss the credit 6 months a year, $750; same as Nov 16). They WILL move again if the 13 unread labels per city are ever opened.

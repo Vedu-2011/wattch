@@ -1,4 +1,5 @@
 import { LIST_DATE } from "./listDate";
+import { modeledLine } from "./modeledWords";
 /**
  * English + Spanish words for the core flow (home → pick usage → the wall → the answer).
  * Numbers never live here: every number is still computed by code and dropped into these sentences.
@@ -61,7 +62,6 @@ const en = {
   wallIntro: (when: string) => `Each tile is one real Houston plan's fine-print label, read on ${when}. ✓ means our math rebuilt the label's own prices to about a tenth of a cent.`,
   counterRead: "read",
   counterChecked: "checked ✓",
-  skip: "Skip",
   tileTou: "time-of-use",
   tileCliff: "cliff",
   tileGone: "left the list",
@@ -77,17 +77,26 @@ const en = {
   tSeasons: "Houston seasons", tSeasonsHint: "August ≈ 2.6× February",
   tLocked: "Price locked 12+ months", tNoCliffs: "No bill-credit traps", tGreen: "50%+ renewable",
   tRated: "4+ stars", tRatedHint: "Power to Choose rating", tAutopay: "Count autopay discounts",
-  monthPrice: (m: number) => `${m}-month price`,
+  monthPrice: (m: number) => (m <= 0 ? "month-to-month price" : `${m}-month price`),
   perYear: "/yr",
   compareWith1: "Compare with #1 →",
   rankNote: (notRanked: number) => `Yearly cost at prices as of ${LIST_DATE.en}, before taxes. ${notRanked} variable-rate plans aren't ranked: their price can change every month, so a yearly number would be a guess. Prepaid plans, plans we couldn't verify, and plans that have left Power to Choose since Wattch read them aren't ranked either.`,
   // reveal
   atUsage: (kwh: number, seasons: boolean, mine: boolean) => mine
     ? `With your own 12 months (about ${n(kwh, "en")} kWh a month)`
-    : `At ${n(kwh, "en")} kWh a month${seasons ? ", with real Houston seasons" : ", same every month"}`,
+    : `${modeledLine("en", kwh, seasons)}${seasons ? ", with real Houston seasons" : ""}`,
   moreAYear: (filtered: boolean) => `more a year — if you pick the plan the state site listed first on ${LIST_DATE.en}${filtered ? " (among plans that pass your filters)" : ""}.`,
   stateFirst: (rank: number) => `State site's #1, ${LIST_DATE.en} · #${rank}\u00a0for\u00a0you`,
   yourFirst: "Your #1",
+  /** under the gap when your #1 is a short plan: plain about needing to switch again, then the 12+ month-only number
+   *  (save = null when there is no saving to keep, e.g. "Just shopping" on the home page: that sentence is left out) */
+  shortTerm: (term: number, save: string | null, lockedGap: string | null) => {
+    const after = term <= 0 ? "" : term === 1 ? " after 1 month" : ` after ${term} months`;
+    return (term <= 0 ? "Your #1 here is a month-to-month plan, so its price can change every month. " : `Your #1 here is a ${term}-month plan, so its price can change${after}. `) +
+    (save ? `To keep the full ${save} saving, you'd have to switch plans again${after || " if the price goes up"}. ` : "") +
+    (lockedGap ? `Comparing only plans locked for 12 months or more, the state's #1 costs ${lockedGap} more a year.` : "Comparing only plans locked for 12 months or more, the state's #1 is the cheapest.");
+  },
+  showLocked: "Show only plans locked 12+ months",
   why: "Why?",
   creditNeeds: (kwh: number) => `credit needs ${n(kwh, "en")} kWh`,
   bestTitle: "Your best plan: ",
@@ -99,7 +108,8 @@ const en = {
   surpriseBody: (sticker: string, real: string, over: string): Parts => [`Advertised at `, sticker, ` per kWh. Over your year you'd really pay `, real, ` — `, over, ` more than the sticker price suggests.`],
   showWhy: "Show me why",
   sticker: "sticker", real: "real",
-  shareGap: (gap: string) => `The power plan the state site listed first on ${LIST_DATE.en} would cost me ${gap} more a year than my best plan. Wattch read the fine print on every Houston plan:`,
+  /** basis = what the gap was modeled for (MODELED), or null when it was priced with the visitor's own 12 months */
+  shareGap: (gap: string, basis: string | null) => `The power plan the state site listed first on ${LIST_DATE.en} would cost me ${gap} more a year than my best plan${basis ? ` (${basis})` : ""}. Wattch read the fine print on every Houston plan:`,
   shareBest: "Wattch read the fine print on every Houston power plan and found my best one:",
   shareMine: "Share my result", shareCard: "Share card", linkCopied: "Link copied",
   shareFailed: "Couldn't share — copy the address bar instead",
@@ -142,7 +152,6 @@ const es: Words = {
   wallIntro: (when) => `Cada cuadro es la etiqueta de un plan real de Houston, leída el ${when}. ✓ quiere decir que nuestras cuentas reconstruyeron los precios de la propia etiqueta, con cerca de una décima de centavo de diferencia o menos.`,
   counterRead: "leídos",
   counterChecked: "revisados ✓",
-  skip: "Saltar",
   tileTou: "por horario",
   tileCliff: "trampa",
   tileGone: "ya no está",
@@ -158,16 +167,23 @@ const es: Words = {
   tSeasons: "Temporadas de Houston", tSeasonsHint: "agosto ≈ 2.6× febrero",
   tLocked: "Precio fijo 12+ meses", tNoCliffs: "Sin créditos con trampa", tGreen: "50%+ renovable",
   tRated: "4+ estrellas", tRatedHint: "calificación de Power to Choose", tAutopay: "Contar descuentos por pago automático",
-  monthPrice: (m) => (m === 1 ? "precio por 1 mes" : `precio por ${m} meses`),
+  monthPrice: (m) => (m <= 0 ? "precio mes a mes" : m === 1 ? "precio por 1 mes" : `precio por ${m} meses`),
   perYear: "/año",
   compareWith1: "Comparar con el #1 →",
   rankNote: (notRanked) => `Costo anual con precios del ${LIST_DATE.es}, sin impuestos. ${notRanked} planes de tarifa variable no están en la lista: su precio puede cambiar cada mes, así que un número anual sería adivinar. Los planes prepagados, los que no pudimos verificar y los que ya salieron de Power to Choose después de que Wattch los leyó tampoco.`,
   atUsage: (kwh, seasons, mine) => mine
     ? `Con tus propios 12 meses (unos ${n(kwh, "es")} kWh al mes)`
-    : `Con ${n(kwh, "es")} kWh al mes${seasons ? ", con las temporadas reales de Houston" : ", igual cada mes"}`,
+    : `${modeledLine("es", kwh, seasons)}${seasons ? ", con las temporadas reales de Houston" : ""}`,
   moreAYear: (filtered) => `más al año — si escoges el plan que el sitio del estado mostraba primero el ${LIST_DATE.es}${filtered ? " (entre los planes que pasan tus filtros)" : ""}.`,
   stateFirst: (rank) => `#1 del estado el ${LIST_DATE.es} · #${rank}\u00a0para\u00a0ti`,
   yourFirst: "Tu #1",
+  shortTerm: (term, save, lockedGap) => {
+    const after = term <= 0 ? "" : term === 1 ? " después de 1 mes" : ` después de ${term} meses`;
+    return (term <= 0 ? "Tu #1 aquí es un plan mes a mes, así que su precio puede cambiar cada mes. " : `Tu #1 aquí es un plan de ${term === 1 ? "1 mes" : `${term} meses`}, así que su precio puede cambiar${after}. `) +
+    (save ? `Para conservar todo el ahorro de ${save}, tendrías que cambiar de plan otra vez${after || " si el precio sube"}. ` : "") +
+    (lockedGap ? `Comparando solo planes con precio fijo por 12 meses o más, el #1 del estado cuesta ${lockedGap} más al año.` : "Comparando solo planes con precio fijo por 12 meses o más, el #1 del estado es el más barato.");
+  },
+  showLocked: "Mostrar solo planes con precio fijo 12+ meses",
   why: "¿Por qué?",
   creditNeeds: (kwh) => `el crédito pide ${n(kwh, "es")} kWh`,
   bestTitle: "Tu mejor plan: ",
@@ -179,7 +195,7 @@ const es: Words = {
   surpriseBody: (sticker, real, over) => [`Anunciado a `, sticker, ` por kWh. En tu año pagarías en realidad `, real, ` — `, over, ` más de lo que sugiere el precio anunciado.`],
   showWhy: "Muéstrame por qué",
   sticker: "anunciado", real: "real",
-  shareGap: (gap) => `El plan que el sitio del estado mostraba primero el ${LIST_DATE.es} me costaría ${gap} más al año que mi mejor plan. Wattch leyó la letra pequeña de cada plan de Houston:`,
+  shareGap: (gap, basis) => `El plan que el sitio del estado mostraba primero el ${LIST_DATE.es} me costaría ${gap} más al año que mi mejor plan${basis ? ` (${basis})` : ""}. Wattch leyó la letra pequeña de cada plan de Houston:`,
   shareBest: "Wattch leyó la letra pequeña de cada plan de luz de Houston y encontró el mejor para mí:",
   shareMine: "Compartir mi resultado", shareCard: "Tarjeta para compartir", linkCopied: "Enlace copiado",
   shareFailed: "No se pudo compartir — copia la dirección de la barra",

@@ -1,0 +1,2392 @@
+{
+ "builtAt": "2026-12-23T08:04:23.067Z",
+ "model": "claude-haiku-5-5",
+ "runs": 3,
+ "source": "Label text saved on the Dec 22, 2026 data build (data/text, data/text-dallas). Same model, prompt and one-retry check as the app (src/lib/reader/parse.ts). AI reader only: no Anakin.io re-fetch, no code rescue.",
+ "cost": {
+  "calls": 1149,
+  "inputTokens": 4640145,
+  "outputTokens": 584784,
+  "dollars": 0.7564,
+  "allSessionsDollars": 0.7615,
+  "price": "Haiku 5.5 list price $0.10 / $0.50 per million input / output tokens"
+ },
+ "overall": {
+  "labels": 342,
+  "perRun": [
+   {
+    "run": 1,
+    "verified": 256,
+    "mismatch": 49,
+    "unreadable": 37,
+    "verified_rate": {
+     "k": 256,
+     "n": 342,
+     "rate": 0.7485,
+     "ciLow": 0.7,
+     "ciHigh": 0.7916
+    }
+   },
+   {
+    "run": 2,
+    "verified": 256,
+    "mismatch": 48,
+    "unreadable": 38,
+    "verified_rate": {
+     "k": 256,
+     "n": 342,
+     "rate": 0.7485,
+     "ciLow": 0.7,
+     "ciHigh": 0.7916
+    }
+   },
+   {
+    "run": 3,
+    "verified": 256,
+    "mismatch": 48,
+    "unreadable": 38,
+    "verified_rate": {
+     "k": 256,
+     "n": 342,
+     "rate": 0.7485,
+     "ciLow": 0.7,
+     "ciHigh": 0.7916
+    }
+   }
+  ],
+  "verified_majority": {
+   "k": 255,
+   "n": 342,
+   "rate": 0.7456,
+   "ciLow": 0.6969,
+   "ciHigh": 0.7889
+  },
+  "verified_all_runs": {
+   "k": 255,
+   "n": 342,
+   "rate": 0.7456,
+   "ciLow": 0.6969,
+   "ciHigh": 0.7889
+  },
+  "verified_any_run": {
+   "k": 258,
+   "n": 342,
+   "rate": 0.7544,
+   "ciLow": 0.7061,
+   "ciHigh": 0.797
+  },
+  "same_verdict_all_runs": {
+   "k": 339,
+   "n": 342,
+   "rate": 0.9912,
+   "ciLow": 0.9745,
+   "ciHigh": 0.997
+  },
+  "field_agreement": {
+   "labels": 304,
+   "all_fields": {
+    "k": 290,
+    "n": 304,
+    "rate": 0.9539,
+    "ciLow": 0.9242,
+    "ciHigh": 0.9724
+   },
+   "energyCharge": {
+    "k": 302,
+    "n": 304,
+    "rate": 0.9934,
+    "ciLow": 0.9763,
+    "ciHigh": 0.9982
+   },
+   "baseCharge": {
+    "k": 302,
+    "n": 304,
+    "rate": 0.9934,
+    "ciLow": 0.9763,
+    "ciHigh": 0.9982
+   },
+   "credits": {
+    "k": 296,
+    "n": 304,
+    "rate": 0.9737,
+    "ciLow": 0.9489,
+    "ciHigh": 0.9866
+   },
+   "tduCharges": {
+    "k": 301,
+    "n": 304,
+    "rate": 0.9901,
+    "ciLow": 0.9714,
+    "ciHigh": 0.9966
+   },
+   "contractLength": {
+    "k": 304,
+    "n": 304,
+    "rate": 1,
+    "ciLow": 0.9875,
+    "ciHigh": 1
+   },
+   "earlyExitFee": {
+    "k": 304,
+    "n": 304,
+    "rate": 1,
+    "ciLow": 0.9875,
+    "ciHigh": 1
+   }
+  },
+  "retry": {
+   "first_read_misses": 236,
+   "retried": 159,
+   "fixed_by_retry": 14,
+   "fixed_rate": {
+    "k": 14,
+    "n": 159,
+    "rate": 0.0881,
+    "ciLow": 0.0532,
+    "ciHigh": 0.1424
+   }
+  },
+  "verdict_changed": [
+   {
+    "id": "17267",
+    "provider": "TARA ENERGY",
+    "planName": "Balanced Days Bundle - 3",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "verified"
+    ]
+   },
+   {
+    "id": "33364",
+    "provider": "AP GAS & ELECTRIC (TX) LLC",
+    "planName": "SimpleSaver 12",
+    "verdicts": [
+     "verified",
+     "unreadable",
+     "unreadable"
+    ]
+   },
+   {
+    "id": "17263",
+    "provider": "TARA ENERGY",
+    "planName": "Balanced Days Bundle - 3",
+    "verdicts": [
+     "mismatch",
+     "verified",
+     "mismatch"
+    ]
+   }
+  ],
+  "never_verified": [
+   {
+    "id": "33362",
+    "provider": "AP GAS & ELECTRIC (TX) LLC",
+    "planName": "SimpleSaver 12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "17330",
+    "provider": "AMIGO ENERGY",
+    "planName": "Sustainable Simply Days - 3",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39422",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 13",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "11680",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "18368",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 24",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "17379",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 18",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39663",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 7",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "24734",
+    "provider": "CONSTELLATION NEWENERGY INC",
+    "planName": "Simple Switch 11",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "26357",
+    "provider": "CONSTELLATION NEWENERGY INC",
+    "planName": "Simple Switch 7",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "16205",
+    "provider": "Discount Power",
+    "planName": "Saver 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39468",
+    "provider": "Discount Power",
+    "planName": "Saver 13",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "26355",
+    "provider": "Discount Power",
+    "planName": "Saver 18",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "21784",
+    "provider": "Discount Power",
+    "planName": "Saver 24",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39651",
+    "provider": "Discount Power",
+    "planName": "Saver 7",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "36619",
+    "provider": "Express Energy",
+    "planName": "Flash Value 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39531",
+    "provider": "Express Energy",
+    "planName": "Flash Value 18",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "21212",
+    "provider": "Express Energy",
+    "planName": "Speedy 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "38979",
+    "provider": "Express Energy",
+    "planName": "Speedy 13",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39488",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 13 Choice",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "28131",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 18 Choice",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "39675",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 7 Choice",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "24638",
+    "provider": "JUST ENERGY",
+    "planName": "Sustainable Days Bundle - 3",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "29288",
+    "provider": "Ranchero Power",
+    "planName": "No Contract Advantage",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29273",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero Cheapskate - 3",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29255",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero Fixed Prime - 48",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "36326",
+    "provider": "PRONTO POWER",
+    "planName": "Pronto Saver One",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "36760",
+    "provider": "PRONTO POWER",
+    "planName": "Pronto Fall 2026",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "33670",
+    "provider": "PRONTO POWER",
+    "planName": "Power To Choose",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "29268",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero No Worries - 6",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29278",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero Smart & Fixed - 12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29283",
+    "provider": "Ranchero Power",
+    "planName": "Smart & Fixed - 36",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29306",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Better Rate - 18",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29342",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Better Rate - 36",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29296",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Digital Saver Plus - 12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "36267",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Easy Out Fixed - 6",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29320",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Try Us Out - 3",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29362",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "Variable Advantage",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "36599",
+    "provider": "TXU ENERGY",
+    "planName": "Simple Value 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "38991",
+    "provider": "Veteran Energy",
+    "planName": "Basic 11",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "36630",
+    "provider": "Veteran Energy",
+    "planName": "Basic 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "31967",
+    "provider": "AMIGO ENERGY",
+    "planName": "Basics PTC - 24",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "24338",
+    "provider": "AMIGO ENERGY",
+    "planName": "Basics PTC - 36",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "22774",
+    "provider": "AMIGO ENERGY",
+    "planName": "Power Perks - 12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "17326",
+    "provider": "AMIGO ENERGY",
+    "planName": "Sustainable Simply Days - 3",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "18367",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "17380",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 18",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "18366",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 24",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39418",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 13",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39661",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 7",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "26358",
+    "provider": "CONSTELLATION NEWENERGY INC",
+    "planName": "Simple Switch 7",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39466",
+    "provider": "Discount Power",
+    "planName": "Saver 13",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "21516",
+    "provider": "Discount Power",
+    "planName": "Saver 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "16206",
+    "provider": "Discount Power",
+    "planName": "Saver 18",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "21786",
+    "provider": "Discount Power",
+    "planName": "Saver 24",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39649",
+    "provider": "Discount Power",
+    "planName": "Saver 7",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39519",
+    "provider": "Express Energy",
+    "planName": "Flash Value 18",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "36618",
+    "provider": "Express Energy",
+    "planName": "Flash Value 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "38982",
+    "provider": "Express Energy",
+    "planName": "Speedy 13",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "21211",
+    "provider": "Express Energy",
+    "planName": "Speedy 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "39486",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 13 Choice",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "28133",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 18 Choice",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "39673",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 7 Choice",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "31355",
+    "provider": "Octopus Energy",
+    "planName": "Octo Simple 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "29272",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero Cheapskate - 3",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29287",
+    "provider": "Ranchero Power",
+    "planName": "No Contract Advantage",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29230",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero Fixed Prime - 48",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "36762",
+    "provider": "PRONTO POWER",
+    "planName": "Pronto Fall 2026",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "33671",
+    "provider": "PRONTO POWER",
+    "planName": "Power To Choose",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "29265",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero No Worries - 6",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29277",
+    "provider": "Ranchero Power",
+    "planName": "Ranchero Smart & Fixed -12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29282",
+    "provider": "Ranchero Power",
+    "planName": "Smart & Fixed - 36",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "36329",
+    "provider": "PRONTO POWER",
+    "planName": "Pronto Saver One",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "29302",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Better Rate - 18",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29339",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Better Rate - 36",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29295",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Digital Saver Plus - 12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29354",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Easy Out Fixed - 6",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29322",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "SoFed Try Us Out - 3",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "29361",
+    "provider": "SOUTHERN FEDERAL POWER LLC",
+    "planName": "Variable Advantage",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "The label's prices aren't readable in this copy of the fine print."
+   },
+   {
+    "id": "31977",
+    "provider": "TARA ENERGY",
+    "planName": "Basics PTC - 24",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "24348",
+    "provider": "TARA ENERGY",
+    "planName": "Basics PTC - 36",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "22764",
+    "provider": "TARA ENERGY",
+    "planName": "Value Choice - 12",
+    "verdicts": [
+     "unreadable",
+     "unreadable",
+     "unreadable"
+    ],
+    "why": "No label text saved (the PDF had no readable text)."
+   },
+   {
+    "id": "36601",
+    "provider": "TXU ENERGY",
+    "planName": "Simple Value 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "38993",
+    "provider": "Veteran Energy",
+    "planName": "Basic 11",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   },
+   {
+    "id": "36629",
+    "provider": "Veteran Energy",
+    "planName": "Basic 12",
+    "verdicts": [
+     "mismatch",
+     "mismatch",
+     "mismatch"
+    ],
+    "why": "Our math didn't match the label."
+   }
+  ]
+ },
+ "cities": {
+  "houston": {
+   "labels": 172,
+   "perRun": [
+    {
+     "run": 1,
+     "verified": 131,
+     "mismatch": 25,
+     "unreadable": 16,
+     "verified_rate": {
+      "k": 131,
+      "n": 172,
+      "rate": 0.7616,
+      "ciLow": 0.6927,
+      "ciHigh": 0.8191
+     }
+    },
+    {
+     "run": 2,
+     "verified": 131,
+     "mismatch": 25,
+     "unreadable": 16,
+     "verified_rate": {
+      "k": 131,
+      "n": 172,
+      "rate": 0.7616,
+      "ciLow": 0.6927,
+      "ciHigh": 0.8191
+     }
+    },
+    {
+     "run": 3,
+     "verified": 132,
+     "mismatch": 24,
+     "unreadable": 16,
+     "verified_rate": {
+      "k": 132,
+      "n": 172,
+      "rate": 0.7674,
+      "ciLow": 0.6989,
+      "ciHigh": 0.8243
+     }
+    }
+   ],
+   "verified_majority": {
+    "k": 131,
+    "n": 172,
+    "rate": 0.7616,
+    "ciLow": 0.6927,
+    "ciHigh": 0.8191
+   },
+   "verified_all_runs": {
+    "k": 131,
+    "n": 172,
+    "rate": 0.7616,
+    "ciLow": 0.6927,
+    "ciHigh": 0.8191
+   },
+   "verified_any_run": {
+    "k": 132,
+    "n": 172,
+    "rate": 0.7674,
+    "ciLow": 0.6989,
+    "ciHigh": 0.8243
+   },
+   "same_verdict_all_runs": {
+    "k": 171,
+    "n": 172,
+    "rate": 0.9942,
+    "ciLow": 0.9678,
+    "ciHigh": 0.999
+   },
+   "field_agreement": {
+    "labels": 156,
+    "all_fields": {
+     "k": 150,
+     "n": 156,
+     "rate": 0.9615,
+     "ciLow": 0.9186,
+     "ciHigh": 0.9823
+    },
+    "energyCharge": {
+     "k": 155,
+     "n": 156,
+     "rate": 0.9936,
+     "ciLow": 0.9646,
+     "ciHigh": 0.9989
+    },
+    "baseCharge": {
+     "k": 154,
+     "n": 156,
+     "rate": 0.9872,
+     "ciLow": 0.9545,
+     "ciHigh": 0.9965
+    },
+    "credits": {
+     "k": 154,
+     "n": 156,
+     "rate": 0.9872,
+     "ciLow": 0.9545,
+     "ciHigh": 0.9965
+    },
+    "tduCharges": {
+     "k": 154,
+     "n": 156,
+     "rate": 0.9872,
+     "ciLow": 0.9545,
+     "ciHigh": 0.9965
+    },
+    "contractLength": {
+     "k": 156,
+     "n": 156,
+     "rate": 1,
+     "ciLow": 0.976,
+     "ciHigh": 1
+    },
+    "earlyExitFee": {
+     "k": 156,
+     "n": 156,
+     "rate": 1,
+     "ciLow": 0.976,
+     "ciHigh": 1
+    }
+   },
+   "retry": {
+    "first_read_misses": 122,
+    "retried": 83,
+    "fixed_by_retry": 9,
+    "fixed_rate": {
+     "k": 9,
+     "n": 83,
+     "rate": 0.1084,
+     "ciLow": 0.0581,
+     "ciHigh": 0.1934
+    }
+   },
+   "verdict_changed": [
+    {
+     "id": "17267",
+     "provider": "TARA ENERGY",
+     "planName": "Balanced Days Bundle - 3",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "verified"
+     ]
+    }
+   ],
+   "never_verified": [
+    {
+     "id": "33362",
+     "provider": "AP GAS & ELECTRIC (TX) LLC",
+     "planName": "SimpleSaver 12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "17330",
+     "provider": "AMIGO ENERGY",
+     "planName": "Sustainable Simply Days - 3",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39422",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 13",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "11680",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "18368",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 24",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "17379",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 18",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39663",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 7",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "24734",
+     "provider": "CONSTELLATION NEWENERGY INC",
+     "planName": "Simple Switch 11",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "26357",
+     "provider": "CONSTELLATION NEWENERGY INC",
+     "planName": "Simple Switch 7",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "16205",
+     "provider": "Discount Power",
+     "planName": "Saver 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39468",
+     "provider": "Discount Power",
+     "planName": "Saver 13",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "26355",
+     "provider": "Discount Power",
+     "planName": "Saver 18",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "21784",
+     "provider": "Discount Power",
+     "planName": "Saver 24",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39651",
+     "provider": "Discount Power",
+     "planName": "Saver 7",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "36619",
+     "provider": "Express Energy",
+     "planName": "Flash Value 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39531",
+     "provider": "Express Energy",
+     "planName": "Flash Value 18",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "21212",
+     "provider": "Express Energy",
+     "planName": "Speedy 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "38979",
+     "provider": "Express Energy",
+     "planName": "Speedy 13",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39488",
+     "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+     "planName": "Pollution Free e-Plus 13 Choice",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "28131",
+     "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+     "planName": "Pollution Free e-Plus 18 Choice",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "39675",
+     "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+     "planName": "Pollution Free e-Plus 7 Choice",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "24638",
+     "provider": "JUST ENERGY",
+     "planName": "Sustainable Days Bundle - 3",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "29288",
+     "provider": "Ranchero Power",
+     "planName": "No Contract Advantage",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29273",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero Cheapskate - 3",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29255",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero Fixed Prime - 48",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "36326",
+     "provider": "PRONTO POWER",
+     "planName": "Pronto Saver One",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "36760",
+     "provider": "PRONTO POWER",
+     "planName": "Pronto Fall 2026",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "33670",
+     "provider": "PRONTO POWER",
+     "planName": "Power To Choose",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "29268",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero No Worries - 6",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29278",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero Smart & Fixed - 12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29283",
+     "provider": "Ranchero Power",
+     "planName": "Smart & Fixed - 36",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29306",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Better Rate - 18",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29342",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Better Rate - 36",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29296",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Digital Saver Plus - 12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "36267",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Easy Out Fixed - 6",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29320",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Try Us Out - 3",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29362",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "Variable Advantage",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "36599",
+     "provider": "TXU ENERGY",
+     "planName": "Simple Value 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "38991",
+     "provider": "Veteran Energy",
+     "planName": "Basic 11",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "36630",
+     "provider": "Veteran Energy",
+     "planName": "Basic 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    }
+   ]
+  },
+  "dallas": {
+   "labels": 170,
+   "perRun": [
+    {
+     "run": 1,
+     "verified": 125,
+     "mismatch": 24,
+     "unreadable": 21,
+     "verified_rate": {
+      "k": 125,
+      "n": 170,
+      "rate": 0.7353,
+      "ciLow": 0.6643,
+      "ciHigh": 0.7959
+     }
+    },
+    {
+     "run": 2,
+     "verified": 125,
+     "mismatch": 23,
+     "unreadable": 22,
+     "verified_rate": {
+      "k": 125,
+      "n": 170,
+      "rate": 0.7353,
+      "ciLow": 0.6643,
+      "ciHigh": 0.7959
+     }
+    },
+    {
+     "run": 3,
+     "verified": 124,
+     "mismatch": 24,
+     "unreadable": 22,
+     "verified_rate": {
+      "k": 124,
+      "n": 170,
+      "rate": 0.7294,
+      "ciLow": 0.6581,
+      "ciHigh": 0.7906
+     }
+    }
+   ],
+   "verified_majority": {
+    "k": 124,
+    "n": 170,
+    "rate": 0.7294,
+    "ciLow": 0.6581,
+    "ciHigh": 0.7906
+   },
+   "verified_all_runs": {
+    "k": 124,
+    "n": 170,
+    "rate": 0.7294,
+    "ciLow": 0.6581,
+    "ciHigh": 0.7906
+   },
+   "verified_any_run": {
+    "k": 126,
+    "n": 170,
+    "rate": 0.7412,
+    "ciLow": 0.6705,
+    "ciHigh": 0.8012
+   },
+   "same_verdict_all_runs": {
+    "k": 168,
+    "n": 170,
+    "rate": 0.9882,
+    "ciLow": 0.9581,
+    "ciHigh": 0.9968
+   },
+   "field_agreement": {
+    "labels": 148,
+    "all_fields": {
+     "k": 140,
+     "n": 148,
+     "rate": 0.9459,
+     "ciLow": 0.897,
+     "ciHigh": 0.9724
+    },
+    "energyCharge": {
+     "k": 147,
+     "n": 148,
+     "rate": 0.9932,
+     "ciLow": 0.9627,
+     "ciHigh": 0.9988
+    },
+    "baseCharge": {
+     "k": 148,
+     "n": 148,
+     "rate": 1,
+     "ciLow": 0.9747,
+     "ciHigh": 1
+    },
+    "credits": {
+     "k": 142,
+     "n": 148,
+     "rate": 0.9595,
+     "ciLow": 0.9144,
+     "ciHigh": 0.9813
+    },
+    "tduCharges": {
+     "k": 147,
+     "n": 148,
+     "rate": 0.9932,
+     "ciLow": 0.9627,
+     "ciHigh": 0.9988
+    },
+    "contractLength": {
+     "k": 148,
+     "n": 148,
+     "rate": 1,
+     "ciLow": 0.9747,
+     "ciHigh": 1
+    },
+    "earlyExitFee": {
+     "k": 148,
+     "n": 148,
+     "rate": 1,
+     "ciLow": 0.9747,
+     "ciHigh": 1
+    }
+   },
+   "retry": {
+    "first_read_misses": 114,
+    "retried": 76,
+    "fixed_by_retry": 5,
+    "fixed_rate": {
+     "k": 5,
+     "n": 76,
+     "rate": 0.0658,
+     "ciLow": 0.0284,
+     "ciHigh": 0.1449
+    }
+   },
+   "verdict_changed": [
+    {
+     "id": "33364",
+     "provider": "AP GAS & ELECTRIC (TX) LLC",
+     "planName": "SimpleSaver 12",
+     "verdicts": [
+      "verified",
+      "unreadable",
+      "unreadable"
+     ]
+    },
+    {
+     "id": "17263",
+     "provider": "TARA ENERGY",
+     "planName": "Balanced Days Bundle - 3",
+     "verdicts": [
+      "mismatch",
+      "verified",
+      "mismatch"
+     ]
+    }
+   ],
+   "never_verified": [
+    {
+     "id": "31967",
+     "provider": "AMIGO ENERGY",
+     "planName": "Basics PTC - 24",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "24338",
+     "provider": "AMIGO ENERGY",
+     "planName": "Basics PTC - 36",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "22774",
+     "provider": "AMIGO ENERGY",
+     "planName": "Power Perks - 12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "17326",
+     "provider": "AMIGO ENERGY",
+     "planName": "Sustainable Simply Days - 3",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "18367",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "17380",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 18",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "18366",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 24",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39418",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 13",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39661",
+     "provider": "CIRRO ENERGY",
+     "planName": "Smart Simple 7",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "26358",
+     "provider": "CONSTELLATION NEWENERGY INC",
+     "planName": "Simple Switch 7",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39466",
+     "provider": "Discount Power",
+     "planName": "Saver 13",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "21516",
+     "provider": "Discount Power",
+     "planName": "Saver 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "16206",
+     "provider": "Discount Power",
+     "planName": "Saver 18",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "21786",
+     "provider": "Discount Power",
+     "planName": "Saver 24",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39649",
+     "provider": "Discount Power",
+     "planName": "Saver 7",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39519",
+     "provider": "Express Energy",
+     "planName": "Flash Value 18",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "36618",
+     "provider": "Express Energy",
+     "planName": "Flash Value 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "38982",
+     "provider": "Express Energy",
+     "planName": "Speedy 13",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "21211",
+     "provider": "Express Energy",
+     "planName": "Speedy 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "39486",
+     "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+     "planName": "Pollution Free e-Plus 13 Choice",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "28133",
+     "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+     "planName": "Pollution Free e-Plus 18 Choice",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "39673",
+     "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+     "planName": "Pollution Free e-Plus 7 Choice",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "31355",
+     "provider": "Octopus Energy",
+     "planName": "Octo Simple 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "29272",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero Cheapskate - 3",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29287",
+     "provider": "Ranchero Power",
+     "planName": "No Contract Advantage",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29230",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero Fixed Prime - 48",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "36762",
+     "provider": "PRONTO POWER",
+     "planName": "Pronto Fall 2026",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "33671",
+     "provider": "PRONTO POWER",
+     "planName": "Power To Choose",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "29265",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero No Worries - 6",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29277",
+     "provider": "Ranchero Power",
+     "planName": "Ranchero Smart & Fixed -12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29282",
+     "provider": "Ranchero Power",
+     "planName": "Smart & Fixed - 36",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "36329",
+     "provider": "PRONTO POWER",
+     "planName": "Pronto Saver One",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "29302",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Better Rate - 18",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29339",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Better Rate - 36",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29295",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Digital Saver Plus - 12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29354",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Easy Out Fixed - 6",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29322",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "SoFed Try Us Out - 3",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "29361",
+     "provider": "SOUTHERN FEDERAL POWER LLC",
+     "planName": "Variable Advantage",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "The label's prices aren't readable in this copy of the fine print."
+    },
+    {
+     "id": "31977",
+     "provider": "TARA ENERGY",
+     "planName": "Basics PTC - 24",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "24348",
+     "provider": "TARA ENERGY",
+     "planName": "Basics PTC - 36",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "22764",
+     "provider": "TARA ENERGY",
+     "planName": "Value Choice - 12",
+     "verdicts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "why": "No label text saved (the PDF had no readable text)."
+    },
+    {
+     "id": "36601",
+     "provider": "TXU ENERGY",
+     "planName": "Simple Value 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "38993",
+     "provider": "Veteran Energy",
+     "planName": "Basic 11",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    },
+    {
+     "id": "36629",
+     "provider": "Veteran Energy",
+     "planName": "Basic 12",
+     "verdicts": [
+      "mismatch",
+      "mismatch",
+      "mismatch"
+     ],
+     "why": "Our math didn't match the label."
+    }
+   ]
+  }
+ },
+ "production": {
+  "houston": {
+   "builtAt": "2026-12-22T06:01:30.714Z",
+   "counts": {
+    "verified": 157,
+    "unread": 13,
+    "mismatch": 2
+   },
+   "labels": 172,
+   "gap": {
+    "verifiedLiveNotStudy": 36,
+    "verifiedStudyNotLive": 10,
+    "reasons": {
+     "the live AI read passed; the study reads did not": 4,
+     "label prints no delivery charge; code fills in the utility's published one": 19,
+     "code second chance: code (form-field reader)": 12,
+     "code second chance: code (Pronto label reader)": 1
+    },
+    "studyOnlyWhy": {
+     "live: unread — \"The page opened, but it doesn't look like a fine-print label.\"": 10
+    }
+   }
+  },
+  "dallas": {
+   "builtAt": "2026-12-22T06:08:44.088Z",
+   "counts": {
+    "verified": 152,
+    "unread": 13,
+    "mismatch": 5
+   },
+   "labels": 170,
+   "gap": {
+    "verifiedLiveNotStudy": 34,
+    "verifiedStudyNotLive": 6,
+    "reasons": {
+     "the live AI read passed; the study reads did not": 2,
+     "label prints no delivery charge; code fills in the utility's published one": 18,
+     "code second chance: code (form-field reader)": 12,
+     "code second chance: code (Pronto label reader)": 1,
+     "code second chance: claude-haiku-5-5 + code fix": 1
+    },
+    "studyOnlyWhy": {
+     "live: unread — \"The page opened, but it doesn't look like a fine-print label.\"": 4,
+     "live: mismatch — \"Our math didn't match the label.\"": 2
+    }
+   }
+  }
+ }
+}

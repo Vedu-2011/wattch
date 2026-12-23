@@ -55,7 +55,7 @@ describe("area in links and words", () => {
   });
   it("Dallas words never say Houston", () => {
     const w = words("en", "dallas");
-    const all = [w.wallIntro("Nov 16"), w.atUsage(1100, true, false), w.tSeasons, w.tSeasonsHint, w.shareBest, w.shareGap("$1")].join(" ");
+    const all = [w.wallIntro("Nov 16"), w.atUsage(1100, true, false), w.tSeasons, w.tSeasonsHint, w.shareBest, w.shareGap("$1", null)].join(" ");
     expect(all).not.toMatch(/Houston/);
     expect(all).toMatch(/Dallas–Fort Worth/);
     expect(words("es", "dallas").atUsage(1100, true, false)).toMatch(/Dallas–Fort Worth/);

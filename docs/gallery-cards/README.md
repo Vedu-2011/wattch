@@ -1,20 +1,19 @@
 # Wattch gallery cards (GenHacks) — 1600x1000 PNGs
 
-Built by `node docs/cards/build-cards.mjs [filter]` from live-look screenshots (`docs/cards/raw-*.mjs`, app on :3012). Numbers = Dec 19 re-read (`scripts/headline.ts`, `scripts/refresh-numbers.ts`).
+Built by `node docs/cards/build-cards.mjs [filter]` from live-look screenshots (`docs/cards/raw-*.mjs`, app on :3012). Numbers = Dec 22 re-read, taken from the app itself (screenshots: main ea370bc; words on card 1 redrawn Dec 23; cards 2 and 9 and `docs/gallery/1-home.png` retaken Dec 23 from the redesigned home by `docs/cards/raw-new-home.mjs`, which checks the numbers on screen against the data before it saves a picture). Upload order and captions: CAPTIONS.md.
 
-| # | File | One idea | Numbers shown |
-|---|------|----------|---------------|
-| 1 | card-01-hook.png | $381 more a year on the plan Texas lists first | $381, #61 of 126 |
-| 2 | card-02-usage.png | usage changes the answer | from the app |
-| 3 | card-03-wall.png | every tile is a real plan being checked | 141 verified tiles |
-| 4 | card-04-proof.png | hover a bill line, the fine print lights up | $125 credit |
-| 5 | card-05-check.png | the math check | from the app |
-| 6 | card-06-how.png | how it works | 141 of 172 passed, 4 did not add up, 27 would not open |
-| 7 | card-07-switch-kit.png | Switch for me: sign-up link + checklist | plan 37797, $1,334 a year |
-| 8 | card-08-extension.png | Chrome extension on powertochoose.org | $111/mo vs $112/mo (Nov 16 read) |
-| 9 | card-09-phone.png | the whole answer fits on a phone | $1,712 vs $1,331 |
-| 10 | card-10-action.png | already on a plan? switch or wait | $150 exit fee, pays back in 5 months |
-| extra | card-extra-bars.png | bonus | |
+| # | File | Numbers shown (all Dec 22) |
+|---|------|----------|
+| 1 | card-01-hook.png | $372, Budget Power Prime 12, #69 of 142 |
+| 2 | card-02-usage.png | 157 of 172 checked, 172 listed; Prime 12 picked; presets 600 / 1,100 / 2,100 kWh (new home) |
+| 3 | card-03-wall.png | the wall page, read Dec 22 12:01 AM CT |
+| 4 | card-04-proof.png | $125 credit, total $80.21 (Simple Saver 3 label) |
+| 5 | card-05-check.png | 19.2 / 6.2 / 12.2¢ label vs we get |
+| 6 | card-06-how.png | 172 plans, 157 passed, 2 did not add up, 13 would not open |
+| 7 | card-07-switch-kit.png | plan 37797, $1,338 a year, $111 a month |
+| 8 | card-08-extension.png | $111/mo lowest vs $112/mo on live powertochoose.org |
+| 9 | card-09-phone.png | 12.9¢ vs 6.1¢ sticker, $372, $146 with 12+ month plans only, $75 to leave, 3 months to pay back (new home) |
+| 10 | card-10-action.png | $372 more, $75 exit fee, pays back in 3 months |
+| extra | card-extra-bars.png | 6 months miss the 999 kWh credit, $750 |
 
-No expert card: docs/FEEDBACK.md has no real reply yet.
-Known: the app text on card 9 says "Nov 16" (src/lib/listDate.ts). The state's #1 was the same plan on Nov 16 and Dec 19, so it is true, but retake after LIST_DATE is bumped.
+No expert card. What experts told me is in docs/FEEDBACK.md.

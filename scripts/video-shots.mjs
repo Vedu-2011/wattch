@@ -9,15 +9,11 @@
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, renameSync, existsSync } from "node:fs";
-import { homedir } from "node:os";
-import { join } from "node:path";
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
-// Playwright's headless shell records the full 1920×1080; desktop Chrome on a Mac cuts the frame at the real screen's
-// height (a gray band at the bottom), so it's only the fallback.
-const SHELL = join(homedir(), "Library/Caches/ms-playwright/chromium_headless_shell-1217/chrome-headless-shell-mac-arm64/chrome-headless-shell");
-const CHROME = existsSync(SHELL) ? SHELL : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+// chromePath() is Playwright's headless build, which records the full 1920×1080 (a desktop browser cuts the frame at the real screen's height).
 const OUT = "video/raw";
 const SIZE = { width: 1920, height: 1080 };
 
@@ -79,8 +75,7 @@ const pick = process.argv.slice(2);
 const ids = pick.length ? pick : Object.keys(SHOTS);
 mkdirSync(OUT, { recursive: true });
 const hasFfmpeg = (() => { try { execFileSync("ffmpeg", ["-version"], { stdio: "ignore" }); return true; } catch { return false; } })();
-const b = await chromium.launch({ executablePath: CHROME });
-if (CHROME !== SHELL) console.log("(no Playwright headless shell found: clips may have a gray band at the bottom)");
+const b = await chromium.launch({ executablePath: chromePath() });
 let bad = 0;
 for (const id of ids) {
   const shot = SHOTS[id];

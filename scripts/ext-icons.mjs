@@ -1,9 +1,10 @@
 /** Makes extension/icons/*.png from src/app/icon.svg. Usage: node scripts/ext-icons.mjs */
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 import { readFileSync } from "node:fs";
 const W = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const svg = readFileSync(`${W}/src/app/icon.svg`, "utf8");
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const b = await chromium.launch({ executablePath: chromePath() });
 for (const s of [16, 32, 48, 128]) {
   const p = await b.newPage({ viewport: { width: s, height: s } });
   await p.setContent(`<html><body style="margin:0;background:transparent">${svg.replace("<svg ", `<svg width="${s}" height="${s}" `)}</body></html>`);

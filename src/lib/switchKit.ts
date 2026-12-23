@@ -48,6 +48,9 @@ export function contractEnd(now: Date, months: number): Date {
   return new Date(Date.UTC(y, m, Math.min(d, last)));
 }
 
+/** The date the kit's reminder counts back 30 days from. A month-to-month plan never ends, so its nudge lands about a month from now. */
+export const reminderEnd = (now: Date, months: number) => contractEnd(now, months <= 0 ? 2 : months);
+
 const usd = (n: number) => `$${Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)}`;
 const kwh = (n: number) => `${n.toLocaleString("en-US")} kWh`;
 
@@ -106,12 +109,20 @@ export function trapLines(p: PlanPricing, lang: Lang = "en"): string[] {
 export const KIT_ICS_WORDS = {
   en: {
     summary: (plan: string) => `Shop again: your ${plan} contract ends in 30 days`,
+    monthly: (plan: string) => `Compare power prices again: ${plan} is month to month`,
+    monthlyDesc: (plan: string, url: string) => `Your power plan (${plan}) is month to month, so its price can change every month. Compare every plan's real price: ${url}`,
+    monthlyAlarm: "Compare power prices again on Wattch.",
+    monthlyHead: "Usage traps to watch:",
     head: "Shop again before it ends. Usage traps to watch:",
     fee: "Early-cancel fee:",
     label: (url: string) => `The plan's fine print: ${url}`,
   },
   es: {
     summary: (plan: string) => `Vuelve a comparar: tu contrato ${plan} termina en 30 días`,
+    monthly: (plan: string) => `Vuelve a comparar precios de luz: ${plan} es mes a mes`,
+    monthlyDesc: (plan: string, url: string) => `Tu plan de luz (${plan}) es mes a mes, así que su precio puede cambiar cada mes. Compara el precio real de cada plan: ${url}`,
+    monthlyAlarm: "Vuelve a comparar precios de luz en Wattch.",
+    monthlyHead: "Trampas de consumo:",
     head: "Vuelve a comparar antes de que termine. Trampas de consumo:",
     fee: "Cargo por cancelar:",
     label: (url: string) => `La letra pequeña del plan: ${url}`,
@@ -122,15 +133,17 @@ export const KIT_ICS_WORDS = {
 export function kitIcs(o: { plan: KitPlan; pricing: PlanPricing; now: Date; siteUrl: string; eflUrl?: string; lang?: Lang }): { ics: string; end: Date; filename: string } {
   const lang = o.lang ?? "en";
   const W = KIT_ICS_WORDS[lang];
-  const end = contractEnd(o.now, o.pricing.termMonths);
+  const monthly = o.pricing.termMonths <= 0;
+  const end = reminderEnd(o.now, o.pricing.termMonths);
   const extra = [
     "",
-    W.head,
+    monthly ? W.monthlyHead : W.head,
     ...trapLines(o.pricing, lang).map((t) => `- ${t}`),
     `${W.fee} ${feeLine(o.pricing, lang)}`,
     ...(o.eflUrl ? [W.label(o.eflUrl)] : []),
   ];
-  const ics = reminderIcs({ end, now: o.now, planName: o.plan.planName, url: o.siteUrl, lang, summary: W.summary(o.plan.planName), extra });
+  const ics = reminderIcs({ end, now: o.now, planName: o.plan.planName, url: o.siteUrl, lang, extra,
+    ...(monthly ? { summary: W.monthly(o.plan.planName), desc: W.monthlyDesc(o.plan.planName, o.siteUrl), alarm: W.monthlyAlarm } : { summary: W.summary(o.plan.planName) }) });
   return { ics, end, filename: `wattch-shop-again-${o.plan.id}.ics` };
 }
 

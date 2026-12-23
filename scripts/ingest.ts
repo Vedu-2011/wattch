@@ -102,6 +102,6 @@ async function main() {
   results.sort((a, b) => a.meta.provider.localeCompare(b.meta.provider) || a.meta.planName.localeCompare(b.meta.planName));
   const counts = results.reduce<Record<string, number>>((c, r) => ((c[r.check.status] = (c[r.check.status] ?? 0) + 1), c), {});
   await writeFile(out, JSON.stringify({ builtAt: new Date().toISOString(), source: PTC_CSV_URL, model: READER_MODEL, counts, plans: results }, null, 1));
-  console.log("counts", counts, `tokens in ${inT} out ${outT}`, `≈ $${((inT * 1 + outT * 5) / 1e6).toFixed(3)} at Haiku list price`);
+  console.log("counts", counts, `tokens in ${inT} out ${outT}`, `≈ $${((inT * 0.1 + outT * 0.5) / 1e6).toFixed(3)} at Haiku list price`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

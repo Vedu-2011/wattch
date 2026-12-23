@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 // the list date comes from src/lib/listDate.ts, never hard-coded here
@@ -16,7 +17,7 @@ if (!existsSync(CSV)) execFileSync("npx", ["tsx", "scripts/make-synthetic-meter.
 const BASE = process.env.BASE ?? "https://getwattch.vercel.app";
 const OUT = process.env.OUT ?? "docs/screenshots/live";
 mkdirSync(OUT, { recursive: true });
-const b = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const b = await chromium.launch({ executablePath: chromePath() });
 let bad = 0;
 const check = (ok, what) => { console.log(ok ? "PASS" : "FAIL", what); if (!ok) bad++; };
 

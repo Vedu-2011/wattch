@@ -11,6 +11,7 @@ import { MeterImport } from "@/components/MeterImport";
 import { type MeterProfile, profileToParam } from "@/lib/meter";
 import { average, monthsToParam } from "@/lib/months";
 import { FILTER_KEYS, NO_FILTERS, type WallFilters, anyFilter, billQs, filterOpts as toOpts } from "@/lib/params";
+import { gapBasis } from "@/lib/modeledWords";
 import { CountUp } from "@/components/CountUp";
 import { type Lang, TRAP_LABELS, type Words, words } from "@/lib/i18n";
 import { AREAS, type Area } from "@/lib/plans/ptc";
@@ -18,28 +19,35 @@ import { ShareButton } from "@/components/ShareButton";
 import { SwitchButton } from "@/components/SwitchKit";
 import { SWITCH_WORDS } from "@/lib/switchWords";
 import { YearBars } from "@/components/YearBars";
-import { type ClientPlan, type Ranked, passesFilters, ptcTopPick, rank, traps, whyLine, yearFor } from "@/lib/rank";
+import { type ClientPlan, type Ranked, lockedCompare, passesFilters, ptcTopPick, rank, traps, whyLine, yearFor } from "@/lib/rank";
 import { providerTitle as title } from "@/lib/names";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const cents = (n: number) => `${n.toFixed(1)}¢`;
 
 /**
- * The wall replays real reads: faster reads finish first. Pace is by order (not raw time), so one very slow label
- * doesn't leave the wall sitting still — tiles land steadily across the whole replay.
+ * The answer shows first; the wall replays the real reads underneath it: faster reads finish first. Pace is by order
+ * (not raw time), so one very slow label doesn't leave the wall sitting still.
+ * Timing budget (all motion done by 1.5 s): the last tile starts its flip at LAST_TILE_MS, the flip takes 600 ms and
+ * the ✓ stamp lands 800 ms after its tile (globals.css .flip-inner / .stamp), so 700 + 800 = 1500 ms.
  */
 const SEEN_KEY = "wattch-wall-seen";
+export const LAST_TILE_MS = 700;
+export const GAP_COUNT_MS = 600;
 
-function useReveal(plans: ClientPlan[], seenKey: string, totalMs = 9000) {
-  const order = useMemo(() => {
-    const sorted = [...plans].sort((a, b) => (a.readMs || 0) - (b.readMs || 0));
-    const n = Math.max(sorted.length - 1, 1);
-    return sorted.map((p, i) => ({ id: p.id, at: 400 + (i / n) ** 1.15 * (totalMs - 1200) }));
-  }, [plans, totalMs]);
+/** When each tile flips, in ms after the page shows: fastest real read first, the last one at lastMs. */
+export function revealOrder(plans: Pick<ClientPlan, "id" | "readMs">[], lastMs = LAST_TILE_MS) {
+  const sorted = [...plans].sort((a, b) => (a.readMs || 0) - (b.readMs || 0));
+  const n = Math.max(sorted.length - 1, 1);
+  return sorted.map((p, i) => ({ id: p.id, at: (i / n) ** 1.15 * lastMs }));
+}
+
+function useReveal(plans: ClientPlan[], seenKey: string, totalMs = LAST_TILE_MS) {
+  const order = useMemo(() => revealOrder(plans, totalMs), [plans, totalMs]);
   const [now, setNow] = useState(0);
   const [skip, setSkip] = useState(false);
   // The replay plays once per browser tab. Coming back (back button, Español, a slider change) shows the
-  // answer at once instead of making people sit through 9 seconds again. A new tab, the other city, or ?replay=1 plays it again.
+  // full wall at once. A new tab, the other city, or ?replay=1 plays it again. The answer never waits for it.
   useEffect(() => {
     try {
       if (new URLSearchParams(window.location.search).get("replay") === "1") return;
@@ -62,13 +70,13 @@ function useReveal(plans: ClientPlan[], seenKey: string, totalMs = 9000) {
     if (!done) return;
     try { window.sessionStorage.setItem(seenKey, "1"); } catch { /* storage blocked: fine */ }
   }, [done, seenKey]);
-  return { readIds, done, skip: () => setSkip(true) };
+  return { readIds, done };
 }
 
 
 export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: initialSeasons, months: initialMonths = null, meter: initialMeter = null, filters: initialFilters = NO_FILTERS, withConditional: initialConditional = true, lang = "en", area = "houston", kwhNote = null }: { plans: ClientPlan[]; signup?: Record<string, { signup: string; efl: string }>; kwh: number; kwhNote?: "low" | "high" | "bad" | null; builtAt: string; seasons: boolean; months?: number[] | null; meter?: MeterProfile | null; filters?: WallFilters; withConditional?: boolean; lang?: Lang; area?: Area }) {
   const w = words(lang, area);
-  const { readIds, done, skip } = useReveal(plans, `${SEEN_KEY}-${area}`);
+  const { readIds, done } = useReveal(plans, `${SEEN_KEY}-${area}`);
   const [kwh, setKwh] = useState(initialKwh);
   const [seasons, setSeasons] = useState(initialSeasons);
   // your own 12 months, when you've typed them in; otherwise an average spread by Houston seasons
@@ -99,61 +107,60 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
   const ranked = useMemo(() => rank(plans, kwh, { includeConditional: withConditional, seasons, months: mine, meter, area, ...filterOpts }), [plans, kwh, withConditional, seasons, mine, meter, filterOpts, area]);
   // with the 12-month filter on, compare against the state site's #1 among those same plans
   const pick = useMemo(() => ptcTopPick(plans.filter((p) => p.pricing && passesFilters(p, filterOpts))), [plans, filterOpts]);
+  // your #1 is a short plan? then the same comparison among only 12+ month plans, so the gap isn't oversold
+  const short = useMemo(() => lockedCompare(plans, kwh, { includeConditional: withConditional, seasons, months: mine, meter, area, ...filterOpts }), [plans, kwh, withConditional, seasons, mine, meter, filterOpts, area]);
   const notRanked = plans.filter((p) => p.status === "verified" && !p.prepaid && p.rateType.toLowerCase() === "variable").length;
   const when = texasTime(builtAt, lang);
-  // when the last tile flips, bring the answer into view (the wall is long on a phone)
-  const [arrived, setArrived] = useState(false);
-  useEffect(() => {
-    if (!done || arrived) return;
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t = setTimeout(() => { if (window.scrollY < 200) document.getElementById("answer")?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); setArrived(true); }, smooth ? 450 : 0);
-    return () => clearTimeout(t);
-  }, [done, arrived]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex items-end gap-3">
-          <Kapi pose={done ? "celebrating" : "reading"} className="h-14 w-14 shrink-0" />
-          <div>
-            <h1 className="display text-3xl font-extrabold sm:text-4xl">{done ? w.wallDone : w.wallReading}</h1>
-            <p className="mt-1 max-w-2xl text-sm text-ink-2">{w.wallIntro(when)}</p>
-            <p className="mt-1 max-w-2xl text-xs text-ink-2">{priceDrift(lang, area)}</p>
-            {kwhNote && <p role="status" className="mt-2 max-w-2xl rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium">{w.kwhNote(kwhNote, initialKwh)}</p>}
+      <div className="flex items-end gap-3">
+        <Kapi pose={done ? "celebrating" : "reading"} className="h-14 w-14 shrink-0" />
+        <div>
+          <h1 className="display text-3xl font-extrabold sm:text-4xl">{done ? w.wallDone : w.wallReading}</h1>
+          <p className="mt-1 max-w-2xl text-sm text-ink-2">{w.wallIntro(when)}</p>
+          {kwhNote && <p role="status" className="mt-2 max-w-2xl rounded-2xl bg-marker-2 px-3 py-2 text-sm font-medium">{w.kwhNote(kwhNote, initialKwh)}</p>}
+        </div>
+      </div>
+
+      {/* the answer first, straight away: the numbers are ready on the server, so nobody waits for the wall to replay */}
+      <section id="answer" tabIndex={-1} className="pop mt-5 scroll-mt-4 outline-none">
+        {ranked.length > 0 ? (
+          <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} locked={filtered} short={short} onLock={() => { setF({ ...f, locked: true }); requestAnimationFrame(() => document.getElementById("answer")?.focus()); }} mine={!!mine} qs={qs} lang={lang} area={area} signup={signup[ranked[0].plan.id]?.signup} efl={signup[ranked[0].plan.id]?.efl} />
+        ) : (
+          <div className="flex items-center gap-4 rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)]">
+            <Kapi pose="thinking" className="h-16 w-16 shrink-0" />
+            <div>
+              <h2 className="text-lg font-bold">{w.noneTitle}</h2>
+              <p className="mt-1 text-ink-2">{w.noneBody}</p>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* the wall of every plan read, filling in under the answer */}
+      <section className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <p className="max-w-2xl text-xs text-ink-2">{priceDrift(lang, area)}</p>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Counter label={w.counterRead} value={readIds.size} of={plans.length} />
+            <Counter label={w.counterChecked} value={verifiedRead} tone="good" />
           </div>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Counter label={w.counterRead} value={readIds.size} of={plans.length} />
-          <Counter label={w.counterChecked} value={verifiedRead} tone="good" />
-          {!done && <button onClick={skip} className="rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-paper">{w.skip}</button>}
+
+        <Walker progress={readIds.size / Math.max(plans.length, 1)} done={done} label={w.progressName} valueText={w.progressOf(readIds.size, plans.length)} />
+
+        <div className="mt-4 grid grid-cols-10 gap-1 sm:grid-cols-8 sm:gap-2 lg:grid-cols-12">
+          {plans.map((p) => <Tile key={p.id} p={p} read={readIds.has(p.id)} w={w} />)}
         </div>
-      </div>
+      </section>
 
-      <Walker progress={readIds.size / Math.max(plans.length, 1)} done={done} label={w.progressName} valueText={w.progressOf(readIds.size, plans.length)} />
-
-      <div className="mt-4 grid grid-cols-10 gap-1 sm:grid-cols-8 sm:gap-2 lg:grid-cols-12">
-        {plans.map((p) => <Tile key={p.id} p={p} read={readIds.has(p.id)} w={w} />)}
-      </div>
-
-      {done && (
-        <section id="answer" className="pop mt-8 scroll-mt-4 space-y-6">
-          {ranked.length > 0 ? (
-            <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} locked={filtered} mine={!!mine} qs={qs} lang={lang} area={area} signup={signup[ranked[0].plan.id]?.signup} efl={signup[ranked[0].plan.id]?.efl} />
-          ) : (
-            <div className="flex items-center gap-4 rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)]">
-              <Kapi pose="thinking" className="h-16 w-16 shrink-0" />
-              <div>
-                <p className="text-lg font-bold">{w.noneTitle}</p>
-                <p className="mt-1 text-ink-2">{w.noneBody}</p>
-              </div>
-            </div>
-          )}
-
+      <section className="mt-8 space-y-6">
           <div className="rounded-3xl bg-paper p-5 shadow-[var(--shadow-rule)]">
             <label htmlFor="slide" className="block text-base font-semibold">
               {w.youAverage(kwh, !!mine)}
             </label>
-            <input id="slide" type="range" min={200} max={3000} step={10} value={kwh} aria-valuetext={`${kwh.toLocaleString("en-US")} kWh ${lang === "es" ? "al mes" : "a month"}`} onChange={(e) => { setMine(null); setMeter(null); setKwh(Number(e.target.value)); }} className="mt-3 w-full" />
+            <input id="slide" type="range" min={200} max={3000} step={10} value={kwh} aria-valuetext={`${kwh.toLocaleString("en-US")} kWh ${lang === "es" ? "al mes" : "a month"}`} onChange={(e) => { setMine(null); setMeter(null); setKwh(Number(e.target.value)); }} className="mt-3 h-7 w-full" />
             <div className="mt-3 flex flex-wrap gap-2">
               {!mine && <Toggle on={seasons} set={setSeasons} label={w.tSeasons} hint={w.tSeasonsHint} />}
               <Toggle on={f.locked} set={(v) => setF({ ...f, locked: v })} label={w.tLocked} />
@@ -162,7 +169,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
               <Toggle on={f.rated} set={(v) => setF({ ...f, rated: v })} label={w.tRated} hint={w.tRatedHint} />
               <Toggle on={withConditional} set={setWithConditional} label={w.tAutopay} />
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div id="meter" className="mt-3 flex scroll-mt-4 flex-wrap items-center gap-2">
               <MyMonths start={mine ?? yearFor(kwh, seasons, area)} active={!!mine}
                 onUse={(m) => { setMeter(null); setMine(m); setKwh(Math.max(200, Math.min(3000, average(m)))); }} onClear={() => { setMeter(null); setMine(null); }} lang={lang} />
               <MeterImport meter={meter} lang={lang}
@@ -190,7 +197,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
                     </span>
                   </Link>
                   {i > 0 && (
-                    <Link href={`/compare?a=${ranked[0].plan.id}&b=${r.plan.id}&${qs}`} className="ml-11 mt-1 inline-block rounded-sm px-2 py-0.5 text-xs font-semibold text-ink-2 hover:bg-tint hover:text-ink">
+                    <Link href={`/compare?a=${ranked[0].plan.id}&b=${r.plan.id}&${qs}`} className="ml-11 mt-0.5 inline-block rounded-sm px-2 py-1 text-xs font-semibold text-ink-2 hover:bg-tint hover:text-ink">
                       {w.compareWith1}<span className="sr-only">: {r.plan.planName}</span>
                     </Link>
                   )}
@@ -203,8 +210,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
           {ranked.length > 0 && <CurrentPlan plans={plans} best={ranked[0]} includeConditional={withConditional} kwh={kwh} seasons={seasons} qs={qs} mine={!!mine} meter={meter} city={AREAS[area].city} lang={lang} />}
 
           <JudgeQr />
-        </section>
-      )}
+      </section>
     </div>
   );
 }
@@ -289,7 +295,17 @@ function creditLine(r: Ranked): number | undefined {
   return c?.minKwh;
 }
 
-function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area, signup, efl }: { kwh: number; seasons: boolean; ranked: Ranked[]; pick: ClientPlan | null; locked: boolean; mine: boolean; qs: string; lang: Lang; area: Area; signup?: string; efl?: string }) {
+/** The 3-month honesty line, right under the gap: your #1's price only lasts its term, and the 12+ month-only gap. */
+export function ShortTermNote({ short, save, onLock, w }: { short: NonNullable<ReturnType<typeof lockedCompare>>; save: number; onLock?: () => void; w: Words }) {
+  return (
+    <p role="note" data-testid="short-term" className="mt-3 max-w-3xl rounded-2xl bg-tint/10 px-4 py-3 text-base leading-snug text-paper">
+      {w.shortTerm(short.term, money(save), short.gap >= 1 ? money(short.gap) : null)}{" "}
+      {onLock && <button type="button" onClick={onLock} className="font-semibold text-marker underline underline-offset-4">{w.showLocked}</button>}
+    </p>
+  );
+}
+
+function Reveal({ kwh, seasons, ranked, pick, locked, short, onLock, mine, qs, lang, area, signup, efl }: { kwh: number; seasons: boolean; ranked: Ranked[]; pick: ClientPlan | null; locked: boolean; short: ReturnType<typeof lockedCompare>; onLock: () => void; mine: boolean; qs: string; lang: Lang; area: Area; signup?: string; efl?: string }) {
   const w = words(lang, area);
   const best = ranked[0];
   const pickRow = pick ? ranked.find((r) => r.plan.id === pick.id) : undefined;
@@ -300,7 +316,7 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area, sign
   // the plan whose real yearly price is furthest above what its 1,000 kWh sticker price suggests
   const used = best.months.reduce((s, m) => s + m, 0);
   const surprise = [...ranked].map((r) => ({ r, over: r.annual - (r.plan.ptc.k1000 / 100) * used })).sort((a, b) => b.over - a.over)[0];
-  const shareText = pickRow && gap >= 1 ? w.shareGap(money(gap)) : w.shareBest;
+  const shareText = pickRow && gap >= 1 ? w.shareGap(money(gap), gapBasis(lang, kwh, seasons, mine)) : w.shareBest;
   const surpriseWhy = surprise ? whyLine(surprise.r.plan.pricing!, surprise.r.months, lang) : null;
   const sb = surprise ? w.surpriseBody(cents(surprise.r.plan.ptc.k1000), cents(surprise.r.avgCents), money(surprise.over)) : null;
 
@@ -314,11 +330,12 @@ function Reveal({ kwh, seasons, ranked, pick, locked, mine, qs, lang, area, sign
         {pickRow && gap >= 1 ? (
           <>
             <p className="display mt-3 text-[4.5rem] font-extrabold leading-[0.85] text-marker sm:text-[7rem] lg:text-[8.5rem]">
-              <span className="num tracking-tight"><CountUp value={gap} format={money} /></span>
+              <span className="num tracking-tight"><GapNumber value={gap} /></span>
             </p>
             <h2 className="display mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">
               {w.moreAYear(locked)}
             </h2>
+            {short && <ShortTermNote short={short} save={gap} onLock={onLock} w={w} />}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <PlanCard tone="bad" eyebrow={w.stateFirst(pickRank)} r={pickRow} sticker={pickRow.plan.ptc.k1000} w={w} />
               <PlanCard tone="good" eyebrow={w.yourFirst} r={best} sticker={best.plan.ptc.k1000} w={w} />
@@ -373,4 +390,15 @@ function PlanCard({ tone, eyebrow, r, sticker, w }: { tone: "good" | "bad"; eyeb
       </div>
     </div>
   );
+}
+
+/**
+ * The big gap number. The first paint already shows the real number (it comes from the server), so nobody sees "$0"
+ * while the page loads. Once the number changes (slider, toggles, your months) it counts to the new value.
+ */
+function GapNumber({ value }: { value: number }) {
+  const [initial] = useState(value);
+  const [moved, setMoved] = useState(false);
+  if (!moved && value !== initial) setMoved(true);
+  return moved ? <CountUp value={value} format={money} ms={GAP_COUNT_MS} /> : <>{money(value)}</>;
 }

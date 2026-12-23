@@ -192,6 +192,24 @@ export function reveal(plans: ClientPlan[], kwh: number, opts: RankOpts = {}) {
   return { ranked, best, pick, pickRank: pick ? ranked.indexOf(pick) + 1 : 0, gap, why: pick ? whyLine(pick.plan.pricing!, pick.months) : null };
 }
 
+/** A price locked this long counts as a full year (the 12+ month filter on /wall). */
+export const LOCKED_MONTHS = 12;
+
+/**
+ * The honesty check for the reveal: when your #1 is a short plan (price locked under 12 months), the same comparison
+ * among only plans locked 12+ months, using the exact '12+ months' filter. null when your #1 already lasts a year or
+ * that filter is already on. gap = what the state site's #1 costs over the best 12+ month plan (0 if it IS the best).
+ */
+export function lockedCompare(plans: ClientPlan[], kwh: number, opts: RankOpts = {}) {
+  if ((opts.minTermMonths ?? 0) >= LOCKED_MONTHS) return null;
+  const all = rank(plans, kwh, opts);
+  const term = all[0]?.plan.pricing?.termMonths ?? 0;
+  if (!all.length || term >= LOCKED_MONTHS) return null;
+  const locked = reveal(plans, kwh, { ...opts, minTermMonths: LOCKED_MONTHS });
+  if (!locked.best || !locked.pick) return null;
+  return { term, gap: locked.gap, best: locked.best, pick: locked.pick };
+}
+
 /** One plan's place among the ranked plans (share cards for plan links): position (1 = cheapest), out of how many,
  *  its yearly cost and how much more than the best. null when the plan isn't ranked (variable, prepaid, unverified). */
 export function standing(plans: ClientPlan[], id: string, kwh: number, opts: RankOpts = {}) {

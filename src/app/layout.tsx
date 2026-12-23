@@ -9,6 +9,7 @@ import { Suspense } from "react";
 import { areaInfo, labelCounts } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
 import { countBoth } from "@/lib/countWords";
+import { INTRO_WAIT_SCRIPT } from "@/lib/motion/introScript";
 import "./globals.css";
 
 // The facts-label type: Libre Franklin for label heads + UI, Source Serif 4 for fine print, DM Mono for every ¢ and kWh.
@@ -40,6 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* The layout is shared and static, so it ships lang="en". Fix it before anything paints on Spanish URLs. */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){var p=location.pathname;if(p==="/es"||p.indexOf("/es/")===0||new URLSearchParams(location.search).get("lang")==="es")document.documentElement.lang="es"})()` }} />
+        {/* Home only, wide screens: hold the headline + box until the load timeline shows them (2.6 s safety). */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
       </head>
       <body className="min-h-dvh flex flex-col bg-page text-ink">
         <Suspense fallback={<SkipView lang="en" />}><SkipLink /></Suspense>
@@ -49,12 +52,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span className="display text-xl font-extrabold sm:text-2xl">Wattch</span>
           </Link>
           <div className="flex items-center gap-1 max-sm:w-full max-sm:justify-between sm:gap-2">
-            <span className="hidden md:block"><FreshBadge /></span>
+            <span className="hidden lg:block"><FreshBadge /></span>
             <Suspense fallback={null}><LangSwitch /></Suspense>
             <Suspense fallback={<NavView lang="en" />}><Nav /></Suspense>
           </div>
         </header>
-        <div className="no-print mx-auto mt-2 w-full max-w-6xl px-5 md:hidden"><FreshBadge /></div>
+        <div className="no-print mx-auto mt-2 w-full max-w-6xl px-5 lg:hidden"><FreshBadge /></div>
         <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <footer className="no-print mx-auto w-full max-w-6xl px-5 py-10 text-sm text-ink-2">
           <Suspense fallback={<FooterView lang="en" />}><Footer /></Suspense>

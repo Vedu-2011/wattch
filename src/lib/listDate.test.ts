@@ -17,13 +17,13 @@ describe("'the state site's #1' is dated to the day Wattch read the list", () =>
   }
 
   it("no screen says the state site 'lists first' today", () => {
-    const all = JSON.stringify([WORDS.en.moreAYear(false), WORDS.en.moreAYear(true), WORDS.en.stateFirst(69), WORDS.en.shareGap("$378"),
+    const all = JSON.stringify([WORDS.en.moreAYear(false), WORDS.en.moreAYear(true), WORDS.en.stateFirst(69), WORDS.en.shareGap("$378", null),
       WORDS.en.bestBody("X", "$1"), CARD_WORDS.en.more]);
     expect(all).not.toMatch(/lists first/);
     expect(WORDS.en.moreAYear(false)).toContain(`listed first on ${LIST_DATE.en}`);
     expect(WORDS.en.stateFirst(69)).toContain(LIST_DATE.en);
     expect(CARD_WORDS.en.more).toContain(LIST_DATE.en);
-    const es = JSON.stringify([WORDS.es.moreAYear(false), WORDS.es.stateFirst(69), WORDS.es.shareGap("$378"), CARD_WORDS.es.more]);
+    const es = JSON.stringify([WORDS.es.moreAYear(false), WORDS.es.stateFirst(69), WORDS.es.shareGap("$378", null), CARD_WORDS.es.more]);
     expect(es).not.toMatch(/pone primero/);
     expect(WORDS.es.moreAYear(false)).toContain(`mostraba primero el ${LIST_DATE.es}`);
     expect(CARD_WORDS.es.more).toContain(LIST_DATE.es);

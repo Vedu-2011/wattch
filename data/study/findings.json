@@ -1,0 +1,197 @@
+{
+  "source": [
+    "public/data/wattch-efl-dec22-houston.csv",
+    "public/data/wattch-efl-dec22-dallas.csv"
+  ],
+  "stickerKwh": 1000,
+  "movePlaces": 20,
+  "areas": {
+    "houston": {
+      "plans": 172,
+      "verified": 157,
+      "ranked": 142,
+      "creditPlans": 11,
+      "feePlans": 1,
+      "creditSharePct": 7,
+      "creditProviders": 7,
+      "creditMinKwh": 999,
+      "rankedCredit": 11,
+      "cheapestRunCredit": 8,
+      "shortTerm": 46,
+      "sizes": {
+        "600": {
+          "gap": {
+            "plans": 142,
+            "median": 0.37,
+            "p90": 1.02,
+            "min": -0.04,
+            "max": 12.87
+          },
+          "gapCredit": {
+            "plans": 11,
+            "median": 12.83,
+            "p90": 12.87,
+            "min": 3.82,
+            "max": 12.87
+          },
+          "gapOther": {
+            "plans": 131,
+            "median": 0.37,
+            "p90": 0.7,
+            "min": -0.04,
+            "max": 9
+          },
+          "moved": 14,
+          "movedCredit": 9,
+          "movedMidRank": 16
+        },
+        "1100": {
+          "gap": {
+            "plans": 142,
+            "median": -0.05,
+            "p90": 0.05,
+            "min": -0.2,
+            "max": 6.81
+          },
+          "gapCredit": {
+            "plans": 11,
+            "median": 6.77,
+            "p90": 6.81,
+            "min": 1.85,
+            "max": 6.81
+          },
+          "gapOther": {
+            "plans": 131,
+            "median": -0.05,
+            "p90": 0,
+            "min": -0.2,
+            "max": 1.6
+          },
+          "moved": 11,
+          "movedCredit": 10,
+          "movedMidRank": 11
+        },
+        "2100": {
+          "gap": {
+            "plans": 142,
+            "median": -0.26,
+            "p90": 0.05,
+            "min": -0.75,
+            "max": 6.33
+          },
+          "gapCredit": {
+            "plans": 11,
+            "median": 6.29,
+            "p90": 6.33,
+            "min": 1.21,
+            "max": 6.33
+          },
+          "gapOther": {
+            "plans": 131,
+            "median": -0.28,
+            "p90": -0.03,
+            "min": -0.75,
+            "max": 0.26
+          },
+          "moved": 14,
+          "movedCredit": 10,
+          "movedMidRank": 14
+        }
+      }
+    },
+    "dallas": {
+      "plans": 170,
+      "verified": 152,
+      "ranked": 137,
+      "creditPlans": 10,
+      "feePlans": 0,
+      "creditSharePct": 6.6,
+      "creditProviders": 7,
+      "creditMinKwh": 999,
+      "rankedCredit": 10,
+      "cheapestRunCredit": 8,
+      "shortTerm": 43,
+      "sizes": {
+        "600": {
+          "gap": {
+            "plans": 137,
+            "median": 0.32,
+            "p90": 0.9,
+            "min": -0.07,
+            "max": 12.82
+          },
+          "gapCredit": {
+            "plans": 10,
+            "median": 12.77,
+            "p90": 12.82,
+            "min": 3.77,
+            "max": 12.82
+          },
+          "gapOther": {
+            "plans": 127,
+            "median": 0.31,
+            "p90": 0.61,
+            "min": -0.07,
+            "max": 9.5
+          },
+          "moved": 11,
+          "movedCredit": 8,
+          "movedMidRank": 16
+        },
+        "1100": {
+          "gap": {
+            "plans": 137,
+            "median": -0.06,
+            "p90": 0.06,
+            "min": -0.27,
+            "max": 7.77
+          },
+          "gapCredit": {
+            "plans": 10,
+            "median": 7.73,
+            "p90": 7.77,
+            "min": 2.13,
+            "max": 7.77
+          },
+          "gapOther": {
+            "plans": 127,
+            "median": -0.06,
+            "p90": 0.02,
+            "min": -0.27,
+            "max": 1.53
+          },
+          "moved": 9,
+          "movedCredit": 8,
+          "movedMidRank": 11
+        },
+        "2100": {
+          "gap": {
+            "plans": 137,
+            "median": -0.25,
+            "p90": 0.1,
+            "min": -0.76,
+            "max": 6.38
+          },
+          "gapCredit": {
+            "plans": 10,
+            "median": 6.34,
+            "p90": 6.38,
+            "min": 1.32,
+            "max": 6.38
+          },
+          "gapOther": {
+            "plans": 127,
+            "median": -0.25,
+            "p90": 0.06,
+            "min": -0.76,
+            "max": 0.76
+          },
+          "moved": 9,
+          "movedCredit": 8,
+          "movedMidRank": 12
+        }
+      }
+    }
+  },
+  "sharedPlans": 132
+}

@@ -12,7 +12,7 @@ import { realTouShares } from "@/lib/meter";
 import { billQs, parseWallParams, readKwh } from "@/lib/params";
 import { areaOf, planById } from "@/lib/plans/data";
 import { yearFor } from "@/lib/rank";
-import { clipText, contractEnd, endText, feeLine, signupUrl, trapLines } from "@/lib/switchKit";
+import { clipText, contractEnd, endText, feeLine, reminderEnd, signupUrl, trapLines } from "@/lib/switchKit";
 import { SWITCH_WORDS } from "@/lib/switchWords";
 
 /** Reads ?kwh= and ?kit= from the URL, so it renders per request. */
@@ -60,7 +60,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
   return (
     <div lang={lang} className="mx-auto max-w-3xl px-5 pt-6">
       <div className="no-print flex flex-wrap items-center justify-between gap-3">
-        <Link href={`/wall?${back}`} className="text-sm font-medium text-ink-2 hover:text-ink">{t.back}</Link>
+        <Link href={`/wall?${back}`} className="-my-3 inline-block py-3 text-sm font-medium text-ink-2 hover:text-ink">{t.back}</Link>
         <PrintButton lang={lang} />
       </div>
       <h1 className="display mt-3 text-3xl font-extrabold leading-tight sm:text-5xl">{t.h1(rec.meta.planName)}</h1>
@@ -72,7 +72,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
           <ul className="mt-2 space-y-1">
             <li>✓ {t.didOpen(who)}</li>
             <li>{copied ? `✓ ${t.didCopy}` : t.didNoCopy}</li>
-            <li>✓ {t.didIcs(endText(new Date(contractEnd(new Date(), p.termMonths).getTime() - 30 * 86400000), lang))}</li>
+            <li>✓ {t.didIcs(endText(new Date(reminderEnd(new Date(), p.termMonths).getTime() - 30 * 86400000), lang), p.termMonths)}</li>
           </ul>
           <p className="mt-2 text-sm text-ink-2">{t.didBlocked}</p>
         </section>

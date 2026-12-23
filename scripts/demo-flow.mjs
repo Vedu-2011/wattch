@@ -4,6 +4,7 @@
  *   npm run build && npx next start -p 3000   then   node scripts/demo-flow.mjs
  */
 import { chromium, devices } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { mkdirSync } from "node:fs";
@@ -17,19 +18,35 @@ const headlineOut = execSync("npx tsx scripts/headline.ts", { encoding: "utf8" }
 const gaps = [...headlineOut.matchAll(/HEADLINE[^\n]*\n[^\n]*\n[^\n]*gap \$(\d+)\/yr/g)].map((m) => m[1]);
 if (gaps.length < 2) { console.log("Couldn't read the two gaps from scripts/headline.ts"); process.exit(1); }
 const [GAP_HOUSTON, GAP_DALLAS] = gaps;
+// Answer first (job 020): "Check my plan" → the answer must show in under 2 s, never behind a loading animation.
+const ANSWER_LIMIT_MS = 2000;
+const BOX_PLAN = JSON.parse(execSync("npx tsx scripts/first-screen-data.ts", { encoding: "utf8" }).trim().split("\n").pop()).houston.planName;
 const delisted = JSON.parse(readFileSync("data/delisted.json", "utf8"));
 const delistedId = delisted.houston?.[0]?.id ?? delisted.houston?.[0] ?? null;
 const SIZES = process.env.DEMO_SIZES === "small"
   ? [["375", { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }], ["1440", { viewport: { width: 1440, height: 900 } }]]
   : [["iphone", { ...devices["iPhone 13"] }], ["ipad", { ...devices["iPad Mini"] }], ["1920", { viewport: { width: 1920, height: 1080 } }]];
 let failed = 0;
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const b = await chromium.launch({ executablePath: chromePath() });
 for (const [tag, ctxOpts] of SIZES) {
   const ctx = await b.newContext(ctxOpts); const pg = await ctx.newPage();
   const errs = []; pg.on("pageerror", (e) => errs.push(e.message)); pg.on("console", (m) => m.type() === "error" && errs.push(m.text() + " @ " + m.location().url + " on " + pg.url()));
   const t0 = Date.now(); pg.on("response", (r) => r.status() >= 400 && errs.push(`HTTP ${r.status()} ${r.url()}`)); const shot = async (n) => { await pg.screenshot({ path: `${D}/${tag}-${n}.png` }); console.log(tag, n, `${((Date.now() - t0) / 1000).toFixed(1)}s`); };
   const tap = (l) => (ctxOpts.hasTouch ? l.tap() : l.click());
   await pg.goto(BASE + "/", { waitUntil: "networkidle" }); await shot("1-home");
+  {
+    const box = pg.locator("#check");
+    await box.getByRole("combobox").fill(BOX_PLAN);
+    await tap(box.locator(".hx-list button", { hasText: BOX_PLAN }).first());
+    const ta = Date.now();
+    await tap(box.getByRole("button", { name: /Check my plan/ }));
+    await box.locator("[data-real]").waitFor({ state: "visible", timeout: 10000 });
+    const ms = Date.now() - ta;
+    console.log(tag, `Check my plan → answer in ${(ms / 1000).toFixed(2)} s`);
+    if (ms > ANSWER_LIMIT_MS) errs.push(`answer took ${ms} ms after Check my plan (limit ${ANSWER_LIMIT_MS})`);
+    await shot("1b-answer");
+    await pg.goto(BASE + "/", { waitUntil: "networkidle" });
+  }
   await tap(pg.getByRole("button", { name: /Average home/ }));
   await tap(pg.getByRole("button", { name: /Read every plan/ }));
   await pg.waitForURL(/wall/); await shot("2-reading");

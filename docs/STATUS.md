@@ -9,7 +9,7 @@ Source: `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/vi
 |---|---|---|
 | Houston labels verified / mismatch / unread | 141 / 4 / 27 | 157 / 2 / 13 |
 | Houston read / ranked / with a trap | 145 / 126 / 13 | 159 / 142 / 17 |
-| Houston reveal: state #1 | Simple Saver 3 (6.2¢), #61 of 126, $381/yr more | **Budget Power Prime 12 (6.1¢), #69 of 142, $372/yr more**; best plan Just Energy Sustainable Living Bundle - 3 ($1,331/yr; the state's #1 costs $1,703/yr) |
+| Houston reveal: state #1 | Simple Saver 3 (6.2¢), #61 of 126, $381/yr more | **Budget Power Prime 12 (6.1¢), #69 of 142, $372/yr more** (modeled for a home averaging 1,100 kWh a month); best plan Just Energy Sustainable Living Bundle - 3 ($1,331/yr; the state's #1 costs $1,703/yr) |
 | Dallas labels verified / mismatch / unread | 141 / 2 / 27 | 152 / 5 / 13 |
 | Dallas read / ranked / with a trap | 143 / 127 / 13 | 157 / 137 / 16 |
 | Dallas reveal | #99 of 127, $533 more | **SimpleSaver 12 (6.2¢), #105 of 137, $530 more**; best plan $1,309/yr |
@@ -18,7 +18,7 @@ Source: `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/vi
 | GridPlus 12 trap | Houston 6.9¢ → 13.7¢, +$899 | Houston 36117 6.9¢ → 13.7¢, +$899; Dallas 7¢ → 14.8¢, +$1,026 |
 **Plain read:** the finding held, and the plan on top changed: Power to Choose now lists Budget Power Prime 12 first in Houston, and it still costs a normal home hundreds more a year. Simple Saver 3 is still on the list, verified, 79th of 142.
 13 labels per city are unread because the providers' pages blocked or timed out (not Anakin credits; list in docs/SOURCES.md). They are never ranked and never priced from older data.
-A fresh Power to Choose page for ZIP 77002 shows 0 of the 143 listed prices changed since the read. Spend about $1.73 of the $5 cap. Recorded video, gallery screenshots and the live site still show the Nov 16 or Dec 19 numbers until this branch is merged and they are redone.
+A fresh Power to Choose page for ZIP 77002 shows 0 of the 143 listed prices changed since the read. Spend about $0.17 of the $5 cap (first logged as $1.73, at rates 10 times too high). Recorded video, gallery screenshots and the live site still show the Nov 16 or Dec 19 numbers until this branch is merged and they are redone.
 
 ## What changed since Nov 16 (Dec 19 2026 re-read, job wt2-010; branch data-dec20, not merged)
 Source: `npx tsx scripts/refresh-numbers.ts` (Dec 19) vs `--archive data/archive/2026-11-16` (Nov 16), plus the `scripts/refresh.ts` dry run before the re-read.
@@ -43,7 +43,7 @@ and its rank is still in the bottom half of the verified plans. The gap barely m
 Real label changes seen: Texas Instant 12 (35975) raised its base charge from $130 to $135 a month (label text, data/text/35975.txt); Houston's four hand-read labels from Nov 15 are no longer pinned to the same
 label text, so none is "hand-read" any more: 17267 and 35975 were re-read by the AI and verify, 17330 now mismatches, 36599 is unread (Anakin). Power Perks - 12 (24328, the $125-credit example in the explainer tests) and Express Energy Flash Value 12/18
 (7¢, earlier a top trap card) are unread right now, so they are not ranked or shown until the retry.
-Spend about $2.11 of the $5 cap. Nothing in src/ or messages was edited; hard-coded Nov 16 numbers there are listed in the handoff.
+Spend about $0.21 of the $5 cap (first logged as $2.11, at rates 10 times too high). Nothing in src/ or messages was edited; hard-coded Nov 16 numbers there are listed in the handoff.
 
 ## Nov 19–20 (final-1) — what changed and how to check it (5 minutes, on the live site)
 Main is merged (merges no longer wait for "merge", max one per ~2 h). Data: the Nov 16 read; 12 Houston + 13 Dallas plans
@@ -121,7 +121,7 @@ wait. For future overnight nights: push once per batch, or turn off previews for
 - Tonight's new Spanish re-read (results, plan, compare, traps, home): natural wording, "tú" everywhere (no "usted"
   forms), no missing accents (grep for pagina/energia/numero/ano: none).
 - Write-up numbers re-checked against the code at 06:40: axe list = 25 pages; 7 trap kinds; usage traps 18 Houston / 14
-  Dallas (real browser); Dallas read $1.149; Houston 172/171/154, #74, $378; Dallas 154 verified/137 ranked, #91, $530. All match.
+  Dallas (real browser); Dallas read about $0.11 (first logged as $1.149, at rates 10 times too high); Houston 172/171/154, #74, $378; Dallas 154 verified/137 ranked, #91, $530. All match.
 - Code hygiene at 06:40: no console.log in app code, no .only/.skip tests, no TODO/FIXME added tonight, npm audit 0,
   package.json only gained the `refresh` script (no new dependencies), no key-like strings in tracked files.
 - Dallas in Spanish (07:10): Lighthouse plan 94/100/100/91, compare 94/100/100/100; Dallas compare prints on 1 sheet.

@@ -13,11 +13,11 @@ shown as not verified and never ranked. Houston: 157 of 172 labels verified ⟲ 
 
 **2. Then what does the AI actually decide?**
 Nothing. It copies numbers off a messy PDF. The bill, the yearly cost, the ranking, the "why" sentence and the questions on each
-plan page are all plain code with tests (276 ⟲ tests). Same inputs, same answer, every time.
+plan page are all plain code with tests (462 ⟲ tests). Same inputs, same answer, every time.
 
 **3. Why Claude Haiku and not a bigger model?**
 The job is reading, not reasoning, and the code check catches mistakes either way. Haiku is fast and cheap enough to read
-every plan every night: the full Dallas–Fort Worth read (172 labels) cost $1.15, about 0.67¢ a label (PROGRESS.md, Nov 16).
+every plan every night: the full Dallas–Fort Worth read (172 labels) cost about $0.11, about 0.07¢ a label (Nov 16 token counts in PROGRESS.md, at Haiku 5.5's list price).
 Unchanged labels aren't re-read at all, because the label text's fingerprint (sha256) is compared first.
 
 **4. What if a provider changes its label tomorrow?**
@@ -26,7 +26,7 @@ the labels whose text changed. Every plan Wattch has read also has "Check this l
 re-runs the check.
 
 **5. What's the headline, exactly?**
-An average home (1,100 kWh a month), with Houston's real seasons from ERCOT grid data: the plan Power to Choose listed first when Wattch
+A modeled Houston home that averages 1,100 kWh a month over the year, with Houston's real seasons from ERCOT grid data: the plan Power to Choose listed first when Wattch
 read it (Dec 22), Budget Power Prime 12 at "6.1¢", ranks #69 of 142 ⟲ and costs $372 a year more ⟲ than the best plan (Nov 16 read: Simple Saver 3, rank 69 among 143, $378). Its $125 credit only applies in
 months above 999 kWh, so a normal home misses it 6 months a year. Dallas–Fort Worth: the plan listed first there, SimpleSaver 12 at "6.2¢", ranks #105 of 137 ⟲ and costs
 $530 more ⟲ (Nov 16: rank 82 among 125, $530).
@@ -43,12 +43,13 @@ credit line. That's where the money goes.
 
 **8. Who's it for?**
 Anyone in Houston or Dallas–Fort Worth choosing a plan, in English or Spanish. No account, no email, nothing saved.
-(Checked Nov 16: across 9 pages, no cookies, nothing in browser storage, no requests to any outside site.)
+(Checked Nov 16: across 9 pages, no cookies, no requests to any outside site. Since then the plan wall keeps one flag in the
+browser tab so its replay plays once; it holds nothing about you and goes away when the tab closes.)
 
 **9. How is this different from Power to Choose or comparison sites?**
 Power to Choose shows each label's 500 / 1,000 / 2,000 kWh prices and tells you to read the fact sheet yourself. The good
 comparison sites (EnergyBot, ComparePower, ElectricityPlans) already price plans at your usage — I checked their own pages
-on Nov 20, quotes in docs/SOURCES.md. What none of them show is the part Wattch is built on: every label read for you,
+on Nov 20, quotes in docs/SOURCES.md. What none of them show is the part Wattch is built on: every label it can open read for you,
 checked against the label's own printed prices, and every number on screen traced back to a line of fine print.
 
 **10. How would it make money?**
@@ -68,9 +69,9 @@ mattered most. (EnergyBot is a commercial comparison site; the survey size isn't
 **13. What doesn't it do yet?**
 Variable-rate and prepaid plans aren't ranked (their price can change, so a yearly cost would be a guess). Their plan pages still show
 today's-price math, with a note that it's only a rough guide. Taxes aren't
-included. Areas other than CenterPoint and Oncor (AEP, TNMP) aren't read yet. In Dallas, 16 labels ⟲ weren't read (15 because
-the scraping service's quota ran out or it was rate-limited mid-run, 1 with unreadable prices); they show as "not read" and
-aren't ranked.
+included. Areas other than CenterPoint and Oncor (AEP, TNMP) aren't read yet. On the Dec 22 read, 13 labels in each area
+couldn't be read (they wouldn't open or weren't readable), and 2 in Houston and 5 in Dallas–Fort Worth didn't add up. They show
+as not verified on /how and aren't ranked.
 
 **14. What was the hardest part?**
 Labels that don't add up at first: delivery charges folded into other prices, credits written as "1,000.01 kWh", prices hidden
@@ -93,7 +94,7 @@ Many plans roll onto a month-to-month rate if you don't pick a new one. The remi
 reminder 30 days before your end date. Nothing is saved on Wattch: no account, no email.
 
 **18. How do you catch your own mistakes?**
-Three ways: the three-price check on every label, 276 ⟲ automated tests (including one that rebuilds every verified label and
+Three ways: the three-price check on every label, 462 ⟲ automated tests (including one that rebuilds every verified label and
 one that checks every English sentence has a Spanish one), and a second AI reviewer (Codex) reading each batch of changes before
 it's merged. Example: a review caught that Dallas plans were saying their delivery charges came from CenterPoint instead of
 Oncor. The math was right; the wording was wrong, and it's fixed.
@@ -128,7 +129,7 @@ tiered prices and setup fees. In Houston, 17 ⟲ of the 142 ranked plans have a 
 16 ⟲ of 137), the home page's count. The trap guide (/traps) shows a real plan for each kind and what it costs at three usages.
 
 **23. Is Simple Saver 3 still the state site's #1 today?**
-Honest answer: no. On my Dec 22 re-read the plan Power to Choose lists first in Houston is Budget Power Prime 12 (6.1¢), and in Dallas–Fort Worth it is SimpleSaver 12 (6.2¢). Simple Saver 3 was first on Nov 16; prices moved after I read the labels then. That's why the app and I say "listed first on Nov 16", never "lists first" today. The
+Honest answer: no. On my Dec 22 re-read the plan Power to Choose lists first in Houston is Budget Power Prime 12 (6.1¢), and in Dallas–Fort Worth it is SimpleSaver 12 (6.2¢). Simple Saver 3 was first on Nov 16; prices moved after I read the labels then. That's why the plan wall's answer names the day I read the list ("listed first on Dec 22"). The
 point doesn't change: a plan sorted to the top by its 1,000 kWh price can cost a normal home hundreds more over a year,
 and Wattch shows it with the label's own numbers. Plans that leave the state's list are marked on their page and never
 ranked (checked free from the state's own export, docs/SOURCES.md).

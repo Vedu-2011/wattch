@@ -1,15 +1,16 @@
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
-// node scripts/gallery.mjs [7,8]  (run from the repo root, app on :3000, Google Chrome installed; numbers = only those shots)
+import { chromePath } from "./browser.mjs";
+// node scripts/gallery.mjs [7,8]  (run from the repo root, app on :3000, Playwright's Chromium installed; numbers = only those shots)
 const out = fileURLToPath(new URL("../docs/gallery", import.meta.url));
 const B = "http://localhost:3000";
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const b = await chromium.launch({ executablePath: chromePath() });
 const pg = await b.newPage({ viewport: { width: 1920, height: 1080 } });
 const only = process.argv[2]?.split(",");
 const want = (n) => !only || only.includes(n.split("-")[0]);
 const shot = (n) => pg.screenshot({ path: `${out}/${n}.png` });
 if (!only || only.some((n) => Number(n) <= 6)) {
-await pg.goto(B + "/"); await pg.waitForTimeout(1500); await shot("1-home");
+// 1-home.png comes from docs/cards/raw-new-home.mjs: it waits for the 3D label to finish its flip
 await pg.goto(B + "/wall?kwh=1100"); await pg.waitForTimeout(4000); await shot("2-reading-every-plan");
 await pg.waitForTimeout(9000);
 const reveal = pg.locator("text=more a year").first();

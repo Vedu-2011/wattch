@@ -1,0 +1,148 @@
+{
+ "areas": [
+  {
+   "area": "houston",
+   "city": "Houston",
+   "builtAt": "2026-12-22T06:01:30.714Z",
+   "listed": 172,
+   "withPrices": 159,
+   "found": [
+    {
+     "id": "35975",
+     "provider": "Texans Choice Power LLC",
+     "planName": "Texas Instant 12",
+     "termMonths": 12,
+     "status": "verified",
+     "feeDollars": 135,
+     "includedKwh": 1000,
+     "overCents": 14,
+     "years": [
+      {
+       "kwh": 600,
+       "annual": 1620,
+       "avgCents": 22.5,
+       "place": 142,
+       "of": 142,
+       "best": {
+        "id": "35859",
+        "provider": "Octopus Energy",
+        "planName": "Octo Simple 3",
+        "termMonths": 3,
+        "annual": 743.41
+       },
+       "overBest": 876.59,
+       "overBestLocked": 767.35,
+       "monthsOver": 0
+      },
+      {
+       "kwh": 1100,
+       "annual": 1992.96,
+       "avgCents": 15.1,
+       "place": 137,
+       "of": 142,
+       "best": {
+        "id": "17287",
+        "provider": "JUST ENERGY",
+        "planName": "Sustainable Living Bundle - 3",
+        "termMonths": 3,
+        "annual": 1331.16
+       },
+       "overBest": 661.8,
+       "overBestLocked": 435.93,
+       "monthsOver": 6
+      },
+      {
+       "kwh": 2100,
+       "annual": 3467.86,
+       "avgCents": 13.8,
+       "place": 123,
+       "of": 142,
+       "best": {
+        "id": "17287",
+        "provider": "JUST ENERGY",
+        "planName": "Sustainable Living Bundle - 3",
+        "termMonths": 3,
+        "annual": 2442.49
+       },
+       "overBest": 1025.37,
+       "overBestLocked": 556.95,
+       "monthsOver": 12
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "area": "dallas",
+   "city": "Dallas–Fort Worth",
+   "builtAt": "2026-12-22T06:08:44.088Z",
+   "listed": 170,
+   "withPrices": 157,
+   "found": [
+    {
+     "id": "35979",
+     "provider": "Texans Choice Power LLC",
+     "planName": "Texas Instant 12",
+     "termMonths": 12,
+     "status": "verified",
+     "feeDollars": 135,
+     "includedKwh": 1000,
+     "overCents": 14,
+     "years": [
+      {
+       "kwh": 600,
+       "annual": 1620,
+       "avgCents": 22.5,
+       "place": 137,
+       "of": 137,
+       "best": {
+        "id": "37960",
+        "provider": "Companion Energy",
+        "planName": "Companion Pro + Perks 3",
+        "termMonths": 3,
+        "annual": 749.89
+       },
+       "overBest": 870.11,
+       "overBestLocked": 756.85,
+       "monthsOver": 0
+      },
+      {
+       "kwh": 1100,
+       "annual": 1918.2,
+       "avgCents": 14.5,
+       "place": 122,
+       "of": 137,
+       "best": {
+        "id": "17283",
+        "provider": "JUST ENERGY",
+        "planName": "Sustainable Living Bundle - 3",
+        "termMonths": 3,
+        "annual": 1308.99
+       },
+       "overBest": 609.21,
+       "overBestLocked": 333.13,
+       "monthsOver": 5
+      },
+      {
+       "kwh": 2100,
+       "annual": 3468.28,
+       "avgCents": 13.8,
+       "place": 116,
+       "of": 137,
+       "best": {
+        "id": "17283",
+        "provider": "JUST ENERGY",
+        "planName": "Sustainable Living Bundle - 3",
+        "termMonths": 3,
+        "annual": 2409.05
+       },
+       "overBest": 1059.23,
+       "overBestLocked": 571.83,
+       "monthsOver": 12
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

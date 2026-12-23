@@ -6,6 +6,7 @@ import { CountUp } from "@/components/CountUp";
 import { JudgeQr } from "@/components/JudgeQr";
 import { Kapi } from "@/components/Kapi";
 import { YearBars } from "@/components/YearBars";
+import { WORDS } from "@/lib/i18n";
 import { LIST_DATE } from "@/lib/listDate";
 
 type P = { id: string; name: string; provider: string; sticker: number; annual: number; real: number };
@@ -41,7 +42,7 @@ export function Demo({ d, speed = "normal" }: { d: DemoData; speed?: keyof typeo
       </div>
       <p className="mt-6 max-w-3xl text-xl text-paper/80 sm:text-3xl">AI read every plan&apos;s fine-print label. Then plain code rebuilt the label&apos;s own prices to about a tenth of a cent — so I know the reading is right.</p>
     </Scene>,
-    <Scene key="d" eyebrow={`A Houston home using ${d.kwh.toLocaleString("en-US")} kWh a month`}>
+    <Scene key="d" eyebrow={WORDS.en.atUsage(d.kwh, true, false)}>
       <Kapi pose="surprised" className="float-right h-20 w-20 sm:h-36 sm:w-36" />
       <p className="display text-[5rem] font-extrabold leading-[0.85] text-marker sm:text-[11rem]"><span className="num"><CountUp value={d.gap} format={money} /></span></p>
       <h2 className="display mt-4 text-3xl font-extrabold leading-tight sm:text-6xl">more a year on the state site&apos;s #1 ({LIST_DATE.en}).</h2>

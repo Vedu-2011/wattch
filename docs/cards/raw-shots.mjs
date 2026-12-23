@@ -1,9 +1,10 @@
 // Takes the raw screens the cards are built from. App on :3012 (npx next dev -p 3012). node docs/cards/raw-shots.mjs
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { chromePath } from "../../scripts/browser.mjs";
 const out = fileURLToPath(new URL("./raw", import.meta.url));
 const B = "http://localhost:3012";
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const b = await chromium.launch({ executablePath: chromePath() });
 const init = () => { document.addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = "nextjs-portal{display:none!important}"; document.head.appendChild(s); }); };
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }); await ctx.addInitScript(init);
 const pg = await ctx.newPage();

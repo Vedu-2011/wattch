@@ -1,10 +1,11 @@
 import { chromium } from "playwright-core";
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+import { chromePath } from "../../scripts/browser.mjs";
+const b = await chromium.launch({ executablePath: chromePath() });
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 await ctx.addInitScript(() => { document.addEventListener("DOMContentLoaded", () => { const s = document.createElement("style"); s.textContent = "nextjs-portal{display:none!important}"; document.head.appendChild(s); }); });
 const pg = await ctx.newPage();
 await pg.goto("http://localhost:3012/wall?kwh=1100"); await pg.waitForTimeout(16000);
-await pg.fill("#cur-q", "Simple Saver"); await pg.waitForTimeout(800);
+await pg.fill("#cur-q", "Budget Power Prime"); await pg.waitForTimeout(800);
 await pg.locator("#cur-q").locator("xpath=..").locator("button").first().click().catch(()=>{});
 await pg.waitForTimeout(1200);
 const box = pg.locator("#cur-q");

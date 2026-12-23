@@ -1,8 +1,9 @@
 // Builds the GenHacks gallery cards (1600x1000 PNG) from docs/cards/raw/*.png. node docs/cards/build-cards.mjs [only,numbers]
-// Numbers are from scripts/headline.ts + refresh-numbers.ts (Dec 19 re-read). Palette + fonts = the live site (globals.css, layout.tsx).
+// Numbers are from scripts/headline.ts + refresh-numbers.ts (Dec 22 re-read). Palette + fonts = the live site (globals.css, layout.tsx).
 import { fileURLToPath } from "node:url";
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { chromePath } from "../../scripts/browser.mjs";
 const here = fileURLToPath(new URL(".", import.meta.url));
 const OUT = fileURLToPath(new URL("../gallery-cards/", import.meta.url));
 mkdirSync(OUT, { recursive: true });
@@ -10,10 +11,10 @@ const raw = (n) => "data:image/png;base64," + readFileSync(`${here}raw/${n}.png`
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">`;
 const CSS = `*{box-sizing:border-box;margin:0}body{width:1600px;height:1000px;overflow:hidden;font-family:Inter,sans-serif;color:#1b1611}
 .card{position:relative;width:1600px;height:1000px;background:#f5efe3;overflow:hidden}.card.dark{background:#1b1611;color:#f5efe3}
-.cap{position:absolute;left:84px;top:96px;width:560px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:74px;line-height:1.02;letter-spacing:-0.025em}
-.sub{position:absolute;left:84px;width:540px;font-size:24px;line-height:1.4;color:#5b5247}
+.cap{position:absolute;left:160px;top:98px;width:500px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:62px;line-height:1.02;letter-spacing:-0.025em}
+.sub{position:absolute;left:160px;width:500px;font-size:24px;line-height:1.4;color:#5b5247}
 .dark .sub{color:#cfc6b6}
-.foot{position:absolute;left:84px;bottom:56px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:28px;display:flex;gap:18px;align-items:center}
+.foot{position:absolute;left:160px;bottom:90px;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:28px;display:flex;gap:18px;align-items:center}
 .foot i{font-style:normal;font-family:'JetBrains Mono',monospace;font-weight:400;font-size:20px;color:#8a7f70}
 .dot{width:16px;height:16px;border-radius:50%;background:#ffcf2e;display:inline-block}
 .shot{position:absolute;overflow:hidden;border-radius:28px;box-shadow:0 2px 4px rgba(27,22,17,.08),0 28px 60px -16px rgba(27,22,17,.34);background:#fffaf0}
@@ -26,37 +27,58 @@ function shot(name, [cx, cy, cw, ch], w, left, top) {
 }
 const foot = (n) => `<div class="foot"><span class="dot"></span>Wattch<i>${n ? String(n).padStart(2, "0") + " / 10" : "extra"}</i></div>`;
 const std = (n, cap, sub, body, subTop = 500) => `<div class="card"><div class="cap">${cap}</div>${sub ? `<div class="sub" style="top:${subTop}px">${sub}</div>` : ""}${body}${foot(n)}</div>`;
-const wide = (n, cap, body) => `<div class="card"><div class="cap" style="width:1432px;font-size:70px;top:84px">${cap}</div>${body}${foot(n)}</div>`;
+const wide = (n, cap, body) => `<div class="card"><div class="cap" style="width:1280px;font-size:62px;top:98px">${cap}</div>${body}${foot(n)}</div>`;
 const cards = {
-  "card-01-hook": `<div class="card dark"><div class="sub" style="left:96px;top:110px;font-size:30px;color:#ffcf2e;width:1000px">A typical 1,100 kWh Houston home</div>
-    <div style="position:absolute;left:84px;top:150px;font-family:'Bricolage Grotesque';font-weight:800;font-size:520px;line-height:1;letter-spacing:-0.04em" class="volt">$381</div>
-    <div class="cap" style="left:96px;top:700px;width:1450px;font-size:68px;color:#f5efe3">more a year on the plan Texas lists first.</div>
-    <div class="sub" style="left:96px;top:880px;width:1300px;font-size:24px">Simple Saver 3 ranks #61 of 126 plans I could check. Fine print read Dec 19.</div>
-    <div class="foot" style="left:auto;right:84px;color:#f5efe3"><span class="dot"></span>Wattch<i>01 / 10</i></div></div>`,
-  "card-02-usage": std(2, "Pick your usage. Wattch has read every Houston plan.", "172 plans listed. One button: Read every plan.", shot("home", [777, 365, 500, 365], 860, 690)),
-  "card-03-wall": std(3, "Every tile is a real plan's fine print being checked.", "A ✓ means my code rebuilt the label's own three prices.", shot("wall-done", [164, 70, 760, 700], 800, 740)),
-  "card-04-proof": std(4, "Hover a bill line. The exact fine print lights up.", "The $125 credit is on the label. Here is where.", shot("proof", [766, 512, 382, 115], 800, 720, 270) + shot("proof", [308, 682, 820, 213], 800, 716, 540)),
-  "card-05-check": std(5, "The AI reads. My code must rebuild the label's prices.", "Three prices per label: 500, 1,000 and 2,000 kWh.", shot("proof", [292, 221, 458, 390], 640, 880)),
-  "card-06-how": `<div class="card"><div class="cap" style="width:1432px;font-size:78px">AI reads. Code decides. Nothing ranks unless it checks out.</div>
-    <div style="position:absolute;left:84px;top:380px;width:1432px;display:flex;gap:26px;align-items:stretch">
+  "card-01-hook": `<div class="card dark"><div class="sub" style="left:160px;top:90px;font-size:30px;color:#ffcf2e;width:1000px">A modeled Houston home that averages 1,100 kWh a month</div>
+    <div style="position:absolute;left:160px;top:142px;font-family:'Bricolage Grotesque';font-weight:800;font-size:520px;line-height:1;letter-spacing:-0.04em" class="volt">$372</div>
+    <div class="cap" style="left:160px;top:690px;width:1280px;font-size:56px;color:#f5efe3">more a year on the plan Texas lists first.</div>
+    <div class="sub" style="left:160px;top:770px;width:1280px;font-size:24px">Budget Power Prime 12 ranks #69 of 142 plans I could check. Fine print read Dec 22.</div>
+    <!-- honesty line: the best plan at 1,100 kWh is a 3-month plan. $146 = lockedCompare() in src/lib/rank.ts on the Dec 22 read
+         (state's #1 Prime 12 $1,703 vs True Value 12 $1,557, only plans locked 12+ months); pinned in src/lib/lockedCompare.test.ts -->
+    <div class="sub" style="left:160px;top:814px;width:1280px;font-size:24px;color:#ffcf2e">Best plan here is a 3-month deal. 12-month plans only: $146 more.</div>
+    <div class="foot" style="color:#f5efe3"><span class="dot"></span>Wattch<i>01 / 10</i></div></div>`,
+  // Cards 2 + 9: new home (redesign), shot by raw-new-home.mjs. Card 2's box is a 1504x666 element shot; 3px trimmed top and bottom, border redrawn like the app's.
+  "card-02-usage": wide(2, "Pick your usage. Wattch checked 157 of 172 Houston plans.", `<div class="sub" style="top:240px;width:1280px;font-size:26px">172 plans listed. One button: Check my plan.</div>
+    <div class="shot" style="left:160px;top:304px;width:1220px;height:544px;border-radius:0;border:5px solid #11110f;background:#fff;box-shadow:12px 12px 0 #11110f"><img src="${raw("check-box")}" style="width:1210px;left:0;top:-2px"></div>`),
+  "card-03-wall": std(3, "Every tile is a real plan's fine print being checked.", "A ✓ means my code rebuilt the label's own three prices.", shot("wall-done", [164, 70, 760, 700], 700, 740)),
+  "card-04-proof": std(4, "Hover a bill line. The exact fine print lights up.", "The $125 credit is on the label. Here is where.", shot("proof", [766, 512, 382, 115], 700, 740, 270) + shot("proof", [290, 725, 860, 175], 700, 740, 540)),
+  "card-05-check": std(5, "The AI reads. My code must rebuild the label's prices.", "Three prices per label: 500, 1,000 and 2,000 kWh.", shot("proof", [292, 221, 458, 390], 640, 780)),
+  "card-06-how": `<div class="card"><div class="cap" style="width:1280px;font-size:62px;top:98px">AI reads. Code decides. Nothing ranks unless it checks out.</div>
+    <div style="position:absolute;left:160px;top:330px;width:1280px;display:flex;gap:20px;align-items:stretch">
     ${[["1", "Power to Choose list", "172 Houston plans"], ["2", "Label PDF", "each plan's fine print"], ["3", "Claude reads it", "pulls out every price and fee"], ["4", "Code checks it", "rebuilds the 3 printed prices to 0.1¢"], ["5", "Rank", "only plans that check out"]].map(([n, t, d], i) =>
-      `<div style="flex:1;background:${i === 3 ? "#1b1611" : "#fffaf0"};color:${i === 3 ? "#f5efe3" : "#1b1611"};border-radius:28px;padding:30px 26px;box-shadow:0 2px 4px rgba(27,22,17,.08),0 18px 40px -14px rgba(27,22,17,.28);min-height:330px"><div style="font-family:'JetBrains Mono';font-size:26px;color:${i === 3 ? "#ffcf2e" : "#8a7f70"}">${n}</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:38px;line-height:1.05;margin-top:46px;letter-spacing:-0.02em">${t}</div><div style="font-size:22px;line-height:1.35;margin-top:16px;color:${i === 3 ? "#cfc6b6" : "#5b5247"}">${d}</div></div>`).join("")}</div>
-    <div class="sub" style="left:84px;top:760px;width:1432px;font-size:28px">141 of 172 Houston labels passed on the Dec 19 read. 4 did not add up. 27 would not open, so they are not ranked.</div>${foot(6)}</div>`,
-  "card-extra-bars": std(0, "Six months a year this home misses the credit.", "The credit needs 1,000 kWh. Red months fall short. $750 gone.", shot("reveal", [196, 625, 1048, 265], 880, 660)),
-  "card-09-phone": std(9, "The whole answer fits on a phone.", "Built at 375 px first. Every page also works in Spanish.", `<div class="shot" style="left:1010px;top:70px;width:410px;height:860px;border-radius:58px;border:12px solid #1b1611"><img src="${raw("phone")}" style="width:386px;left:0;top:0"></div>`),
-  "card-10-action": wide(10, "Already on a plan? Wattch says switch or wait.", shot("current", [184, 505, 1072, 307], 1432, 84, 350)),
+      `<div style="flex:1;background:${i === 3 ? "#1b1611" : "#fffaf0"};color:${i === 3 ? "#f5efe3" : "#1b1611"};border-radius:28px;padding:28px 20px;box-shadow:0 2px 4px rgba(27,22,17,.08),0 18px 40px -14px rgba(27,22,17,.28);min-height:330px"><div style="font-family:'JetBrains Mono';font-size:26px;color:${i === 3 ? "#ffcf2e" : "#8a7f70"}">${n}</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:32px;line-height:1.05;margin-top:40px;letter-spacing:-0.02em">${t}</div><div style="font-size:22px;line-height:1.35;margin-top:16px;color:${i === 3 ? "#cfc6b6" : "#5b5247"}">${d}</div></div>`).join("")}</div>
+    <div class="sub" style="left:160px;top:720px;width:1280px;font-size:26px">157 of 172 Houston labels passed on the Dec 22 read. 2 did not add up. 13 would not open, so they are not ranked.</div>${foot(6)}</div>`,
+  "card-extra-bars": std(0, "Six months a year this home misses the credit.", "The credit needs 999 kWh. Red months fall short. $750 gone.", shot("reveal", [196, 625, 1048, 265], 740, 700)),
+  "card-09-phone": std(9, "Your plan's real price, on your phone.", "Prime 12, modeled for a home averaging 1,100 kWh a month. Every page also works in Spanish.", `<div class="shot" style="left:1000px;top:90px;width:392px;height:820px;border-radius:44px;border:12px solid #1b1611"><img src="${raw("phone-result")}" style="width:368px;left:0;top:0"></div>`, 310),
+  "card-10-action": wide(10, "Already on a plan? Wattch says switch or wait.", shot("current", [184, 505, 1072, 322], 1280, 160, 330)),
 };
-// Cards 07 + 08 come from the LIVE site (docs/gallery/live-dec20, shot Dec 20 after the release merge).
-cards["card-07-switch-kit"] = std(7, "Wattch ends with a switch, not just a number.", "\"Switch for me\" opens the provider's sign-up page and gives you a checklist, so you sign up for the plan you saw.", shot("switch-live", [354, 120, 734, 780], 640, 900, 90));
-cards["card-08-extension"] = std(8, "Wattch lives on the state's site too.", "A free Chrome extension puts each plan's true monthly cost under the sticker price on Power to Choose.", shot("extension-live", [290, 370, 860, 530], 860, 690));
+// Cards 07 + 08: raw-pages.mjs (switch page) + scripts/ext-live.mjs (extension on live powertochoose.org), both retaken Dec 22.
+cards["card-07-switch-kit"] = std(7, "Wattch ends with a switch, not just a number.", "Opens the sign-up page and gives you a checklist.", shot("switch-live", [354, 120, 734, 780], 600, 820, 150));
+cards["card-08-extension"] = std(8, "Wattch lives on the state's site too.", "A free Chrome extension adds true monthly cost to Power to Choose.", shot("ext-results-dec22", [437, 140, 760, 640], 640, 800));
 const only = process.argv[2]?.split(",");
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const b = await chromium.launch({ executablePath: chromePath() });
 const pg = await b.newPage({ viewport: { width: 1600, height: 1000 } });
 for (const [name, body] of Object.entries(cards)) {
   if (only && !only.some((o) => name.includes(o))) continue;
   await pg.setContent(`<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${CSS}</style></head><body>${body}</body></html>`, { waitUntil: "networkidle" });
   await pg.evaluate(() => document.fonts.ready);
   await pg.screenshot({ path: `${OUT}${name}.png` });
-  console.log("wrote", name);
+  // Safe-area proof: every text node and image box must sit inside x 160-1440, y 90-910.
+  const bad = await pg.evaluate(() => {
+    const out = [], r = document.createRange();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode()); ) {
+      if (!n.textContent.trim()) continue;
+      r.selectNodeContents(n);
+      for (const b of r.getClientRects()) if (b.width && (b.left < 159.5 || b.right > 1440.5 || b.top < 89.5 || b.bottom > 910.5)) out.push(`${n.textContent.trim().slice(0, 30)} [${Math.round(b.left)},${Math.round(b.top)} → ${Math.round(b.right)},${Math.round(b.bottom)}]`);
+    }
+    for (const e of document.querySelectorAll(".shot")) { const b = e.getBoundingClientRect(); if (b.left < 159.5 || b.right > 1440.5 || b.top < 89.5 || b.bottom > 910.5) out.push(`shot [${Math.round(b.left)},${Math.round(b.top)} → ${Math.round(b.right)},${Math.round(b.bottom)}]`); }
+    return out;
+  });
+  console.log("wrote", name, bad.length ? "OUTSIDE SAFE BOX: " + bad.join(" | ") : "safe ok");
+  if (name === "card-01-hook") {
+    await pg.evaluate(() => { const d = document.createElement("div"); d.style.cssText = "position:absolute;left:160px;top:90px;width:1280px;height:820px;outline:4px dashed #ff2d95;z-index:9"; document.body.appendChild(d); });
+    await pg.screenshot({ path: `${OUT}_safe-check.png` });
+  }
 }
 await b.close();

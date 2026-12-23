@@ -5,6 +5,7 @@ import { areaOf, clientPlans, labelCounts, planById } from "@/lib/plans/data";
 import { countShort } from "@/lib/countWords";
 import { realTouShares } from "@/lib/meter";
 import { anyFilter, filterOpts, parseWallParams } from "@/lib/params";
+import { modeledLine } from "@/lib/modeledWords";
 import { AREAS } from "@/lib/plans/ptc";
 import { reveal, standing, whyLine, yearFor } from "@/lib/rank";
 import { providerTitle } from "@/lib/names";
@@ -17,6 +18,8 @@ export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams;
   const { kwh, seasons, months, meter, filters, withConditional, area, lang } = parseWallParams((k) => sp.get(k));
   const t = W[lang];
+  // what the plan and compare cards' yearly dollars were priced on, in the corner of the card
+  const basis = months ? t.mine : modeledLine(lang, kwh, seasons);
   const opts = { seasons, months, meter, area, includeConditional: withConditional, ...filterOpts(filters) };
   // ?plan=<id> (plan pages): that plan's real cost and rank, when it's ranked; otherwise the general card below
   const planId = sp.get("plan");
@@ -27,9 +30,9 @@ export async function GET(req: Request) {
   if (!planId && pa?.pricing && pb?.pricing && !notFirm(pa) && !notFirm(pb) && areaOf(pa.meta.id) === areaOf(pb.meta.id)) {
     const ar = areaOf(pa.meta.id) ?? "houston";
     const c = compareYear(pa.pricing, pb.pricing, months ?? yearFor(kwh, seasons, ar), { includeConditional: withConditional, sharesA: realTouShares(pa.meta.id, pa.pricing, meter), sharesB: realTouShares(pb.meta.id, pb.pricing, meter) });
-    return compareCard(c, pa.meta.planName, pb.meta.planName, t, `${months ? t.mine : t.perMonth(kwh.toLocaleString("en-US"))} · ${AREAS[ar].city}`);
+    return compareCard(c, pa.meta.planName, pb.meta.planName, t, `${basis} · ${AREAS[ar].city}`);
   }
-  if (st) return planCard(st, t, `${months ? t.mine : t.perMonth(kwh.toLocaleString("en-US"))} · ${AREAS[area].city}${anyFilter(filters) ? t.filtered : ""}`);
+  if (st) return planCard(st, t, `${basis} · ${AREAS[area].city}${anyFilter(filters) ? t.filtered : ""}`);
   // the general card: the state site's #1 vs your best (only computed when no plan/compare card was returned)
   const r = reveal(clientPlans(area), kwh, opts);
   const big = r.pick && r.gap >= 1;
@@ -39,13 +42,14 @@ export async function GET(req: Request) {
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111110", color: "#ffffff", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>⚡ Wattch</div>
-          <div style={{ display: "flex", fontSize: 26, color: "#ffe500" }}>{months ? t.mine : t.perMonth(kwh.toLocaleString("en-US"))} · {AREAS[area].city}{anyFilter(filters) ? t.filtered : ""}</div>
+          <div style={{ display: "flex", fontSize: 26, color: "#ffe500" }}>{months ? `${t.mine} · ` : big ? "" : `${t.perMonth(kwh.toLocaleString("en-US"))} · `}{AREAS[area].city}{anyFilter(filters) ? t.filtered : ""}</div>
         </div>
         {big ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", fontSize: 168, fontWeight: 800, color: "#ffe500", lineHeight: 1 }}>{money(r.gap)}</div>
-            <div style={{ display: "flex", fontSize: 44, fontWeight: 700, marginTop: 12 }}>{t.more}</div>
-            {why && <div style={{ display: "flex", fontSize: 28, marginTop: 18, color: "#d4d5d0" }}>{why}</div>}
+            <div style={{ display: "flex", fontSize: 148, fontWeight: 800, color: "#ffe500", lineHeight: 1 }}>{money(r.gap)}</div>
+            <div style={{ display: "flex", fontSize: 42, fontWeight: 700, lineHeight: 1.15, marginTop: 8 }}>{t.more}</div>
+            {!months && <div style={{ display: "flex", fontSize: 32, fontWeight: 700, marginTop: 10, color: "#ffe500" }}>{modeledLine(lang, kwh, seasons)}</div>}
+            {why && <div style={{ display: "flex", fontSize: 26, marginTop: 14, color: "#d4d5d0" }}>{why}</div>}
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column" }}>
@@ -76,7 +80,7 @@ function planCard(st: NonNullable<ReturnType<typeof standing>>, t: (typeof W)["e
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111110", color: "#ffffff", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>⚡ Wattch</div>
-          <div style={{ display: "flex", fontSize: 26, color: "#ffe500" }}>{top}</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#ffe500" }}>{top}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 800, lineHeight: 1.05 }}>{me.plan.planName}</div>
@@ -112,7 +116,7 @@ function compareCard(c: ReturnType<typeof compareYear>, nameA: string, nameB: st
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111110", color: "#ffffff", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>⚡ Wattch</div>
-          <div style={{ display: "flex", fontSize: 26, color: "#ffe500" }}>{top}</div>
+          <div style={{ display: "flex", fontSize: 24, color: "#ffe500" }}>{top}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           {d >= 1

@@ -1,0 +1,23 @@
+[
+ {
+  "endedAt": "2026-12-23T07:39:19.111Z",
+  "outDir": "/tmp/wt2-study/runs",
+  "calls": 8,
+  "dollars": 0.00508,
+  "price": {
+   "inputPerM": 0.1,
+   "outputPerM": 0.5
+  },
+  "note": "4-label smoke test (1 run), copied from /tmp/wt2-study/cost-log.json"
+ },
+ {
+  "endedAt": "2026-12-23T07:46:28.751Z",
+  "outDir": "data/study/runs",
+  "calls": 1149,
+  "dollars": 0.75641,
+  "price": {
+   "inputPerM": 0.1,
+   "outputPerM": 0.5
+  }
+ }
+]

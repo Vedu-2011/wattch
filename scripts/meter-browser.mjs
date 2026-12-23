@@ -3,13 +3,14 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 
 const require = createRequire(import.meta.url);
 const axeSrc = readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 const base = process.argv[2] ?? "http://localhost:3123";
 const out = "docs/screenshots/smt";
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const browser = await chromium.launch({ executablePath: chromePath() });
 let bad = 0;
 const check = (ok, msg) => { console.log(ok ? "ok  " : "FAIL", msg); if (!ok) bad++; };
 const axe = async (page, label) => {

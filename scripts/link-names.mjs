@@ -4,17 +4,17 @@
 // - <html lang> matches the page's language (so Spanish is read with a Spanish voice).
 // Needs the app on :3000. Exits 1 on any problem.
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
-const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const pages = [
   "/", "/es", "/wall?kwh=1100", "/wall?kwh=1100&lang=es", "/wall?kwh=1100&area=dallas",
   "/plan/33633?kwh=1100", "/plan/39294?kwh=1100&lang=es", "/plan/33633?kwh=1100&lang=es", "/plan/31967?area=dallas&kwh=1100",
   "/compare?a=37797&b=33633&kwh=1100", "/compare?a=37797&b=33633&kwh=1100&lang=es",
-  "/traps", "/traps?lang=es", "/traps?area=dallas", "/how", "/how?lang=es", "/sources", "/sources?lang=es", "/remind", "/remind?lang=es",
+  "/traps", "/traps?lang=es", "/traps?area=dallas", "/how", "/how?lang=es", "/sources", "/sources?lang=es", "/research", "/es/research", "/remind", "/remind?lang=es",
 ];
 
-const b = await chromium.launch({ executablePath: CHROME });
+const b = await chromium.launch({ executablePath: chromePath() });
 const pg = await b.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
 let bad = 0;
 for (const u of pages) {

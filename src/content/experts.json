@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "name": "Ross Baldick",
+    "role": "Professor, Electrical and Computer Engineering",
+    "roleEs": "Profesor, Ingeniería Eléctrica y de Computación",
+    "org": "UT Austin",
+    "date": "2026-12-20",
+    "said": [
+      "I do not think the 1000kWh is a real threshold. In any case, monthly consumption varies over the year as your example shows.",
+      "I am not an expert on retail tariff design and analysis, but have used comparison websites as a \"consumer.\" As you suggest, they can be very misleading!",
+      "From my own experience, the most useful thing would be to take my actual historical consumption (eg with hourly or finer scale consumption data) from the most recent year or two and check the total annual cost."
+    ],
+    "saidEs": [
+      "No creo que los 1000 kWh sean un umbral real. En todo caso, el consumo mensual varía a lo largo del año, como muestra tu ejemplo.",
+      "No soy experto en el diseño y análisis de tarifas para hogares, pero he usado sitios de comparación como \"consumidor\". Como sugieres, ¡pueden ser muy engañosos!",
+      "Por mi propia experiencia, lo más útil sería tomar mi consumo histórico real (por ejemplo, con datos por hora o más detallados) del último año o dos y revisar el costo anual total."
+    ],
+    "quoteOk": true,
+    "changes": [
+      {
+        "en": "Prof. Baldick suggested checking a home's real usage history, so I built the Smart Meter Texas upload: load your own meter file and Wattch prices every plan with your real months, and time-of-use plans with your real hours.",
+        "es": "El Prof. Baldick sugirió revisar el historial real de consumo de una casa, así que hice la carga de Smart Meter Texas: carga tu archivo del medidor y Wattch calcula cada plan con tus meses reales, y los planes por horario con tus horas reales.",
+        "link": { "href": "/wall#meter", "en": "Try the meter upload", "es": "Probar la carga del medidor" }
+      },
+      {
+        "en": "Prof. Baldick asked how time-of-use plans are priced, so each time-of-use plan's page now says the label's own split of hours is used every month unless you upload meter data.",
+        "es": "El Prof. Baldick preguntó cómo se calculan los planes por horario, así que la página de cada plan por horario ahora dice que se usa el reparto de horas de la propia etiqueta cada mes, a menos que cargues datos del medidor."
+      }
+    ]
+  }
+]

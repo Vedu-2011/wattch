@@ -1,7 +1,7 @@
-import { Suspense } from "react";
 import { texasDay } from "@/lib/when";
-import { type AreaHero, HomeHero, HomeHeroFromUrl } from "@/components/HomeHero";
+import { type AreaHero, HomeHero } from "@/components/HomeHero";
 import { StickyCta } from "@/components/StickyCta";
+import { actionBox } from "@/components/home/actionData";
 import { HEADLINE_KWH } from "@/lib/headline";
 import { heroStats } from "@/lib/hero";
 import { heroLabel } from "@/lib/heroLabel";
@@ -24,10 +24,11 @@ export function HomeView({ lang }: { lang: Lang }) {
     };
   };
   const heroes = { houston: heroFor("houston"), dallas: heroFor("dallas") };
+  const boxes = { houston: actionBox("houston"), dallas: actionBox("dallas") };
   return (
-    <div lang={lang} className="mx-auto max-w-6xl px-5 pt-8 sm:pt-14">
-      <Suspense fallback={<HomeHero lang={lang} heroes={heroes} />}><HomeHeroFromUrl lang={lang} heroes={heroes} /></Suspense>
-      <StickyCta label={w.stickyCta} />
+    <div lang={lang} className="hx-page">
+      <HomeHero lang={lang} heroes={heroes} boxes={boxes} />
+      <StickyCta label={w.stickyCta} targetId="check" />
     </div>
   );
 }

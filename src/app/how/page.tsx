@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
 import { ExpertNotes } from "@/components/ExpertNotes";
+import { AccuracyBox } from "@/components/AccuracyBox";
 import { Kapi } from "@/components/Kapi";
 import { EXPERTS } from "@/lib/experts";
+import { FixedFeeNote } from "./FixedFeeNote";
 import { Pipeline } from "@/components/Pipeline";
 import { UnrankedList } from "@/components/UnrankedList";
 import { countBoth, countLine } from "@/lib/countWords";
 import { HOW_WORDS } from "@/lib/howWords";
 import { asLang } from "@/lib/i18n";
+import { LABEL_SUMMARY } from "@/lib/labelWords";
 import { areaInfo, labelCounts, pipelineCounts, unrankedPlans } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
 
@@ -44,6 +47,7 @@ export default async function How({ searchParams }: PageProps<"/how">) {
           </li>
         ))}
       </ol>
+      <p id="label-summary" className="mt-6 max-w-prose rounded-2xl bg-marker-2 px-4 py-3 font-medium">{LABEL_SUMMARY[lang]}</p>
       <div className="mt-8 flex items-center gap-4 rounded-3xl bg-ok-2 p-5">
         <Kapi reading className="h-14 w-14 shrink-0" />
         <div className="space-y-1">
@@ -55,6 +59,8 @@ export default async function How({ searchParams }: PageProps<"/how">) {
           <p>{t.reader(areaInfo("houston").model)}</p>
         </div>
       </div>
+      <AccuracyBox lang={lang} />
+      <FixedFeeNote lang={lang} />
       <section id="not-verified" aria-labelledby="not-verified-h" className="mt-12 scroll-mt-6">
         <h2 id="not-verified-h" className="display text-3xl">{t.unrankedH}</h2>
         <p className="mt-2 max-w-prose text-ink-2">{t.unrankedIntro}</p>
@@ -64,6 +70,9 @@ export default async function How({ searchParams }: PageProps<"/how">) {
           ))}
         </div>
       </section>
+      <p className="mt-10">
+        <a className="font-semibold underline decoration-marker decoration-2 underline-offset-4 hover:bg-marker-2" href={lang === "es" ? "/es/research" : "/research"}>{t.dataLink} →</a>
+      </p>
       <ExpertNotes experts={EXPERTS} lang={lang} />
     </div>
   );

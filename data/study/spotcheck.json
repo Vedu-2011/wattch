@@ -1,0 +1,1132 @@
+{
+ "seed": 20261222,
+ "sampleSize": 40,
+ "poolSize": 256,
+ "pool": "labels verified in run 1 (Houston + Dallas), sorted by area:id, shuffled with mulberry32(seed)",
+ "method": "Reader's run-1 numbers vs. numbers found by plain regex in the saved label text (src/lib/study/stats.ts). 'code: null' = the regex found nothing to compare, not a disagreement. Credit check only runs when the reader saw an unconditional usage credit.",
+ "tally": {
+  "contractLength": {
+   "checked": 38,
+   "agree": 38,
+   "codeNotFound": 2
+  },
+  "earlyExitFee": {
+   "checked": 38,
+   "agree": 38,
+   "codeNotFound": 2
+  },
+  "creditThreshold": {
+   "checked": 6,
+   "agree": 6,
+   "codeNotFound": 34
+  }
+ },
+ "disagreements": [],
+ "rows": [
+  {
+   "area": "dallas",
+   "id": "33352",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "TrueClassic 24",
+   "contractLength": {
+    "reader": 24,
+    "code": null,
+    "agree": null
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "code": null,
+    "agree": null
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "33794",
+   "provider": "INFUSE ENERGY",
+   "planName": "PTC Green Infusion Flex",
+   "contractLength": {
+    "reader": 1,
+    "code": 1,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "36171",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "36 Month Usage Bill Credit",
+   "contractLength": {
+    "reader": 36,
+    "code": 36,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [
+     1000,
+     2000
+    ],
+    "codeKwhNearCredit": [
+     1000,
+     2000
+    ],
+    "agree": true
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "37305",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Sure Saver 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [
+     1000
+    ],
+    "codeKwhNearCredit": [
+     1000
+    ],
+    "agree": true
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "22159",
+   "provider": "TARA ENERGY",
+   "planName": "Sustainable Home Bundle - 3",
+   "contractLength": {
+    "reader": 3,
+    "code": 3,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "34749",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Bright Nights 36",
+   "contractLength": {
+    "reader": 36,
+    "code": 36,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "27829",
+   "provider": "CleanSky Energy",
+   "planName": "Embrace Green 12 - New Customer Special",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "36117",
+   "provider": "CHARIOT ENERGY",
+   "planName": "GridPlus 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [
+     1000
+    ],
+    "codeKwhNearCredit": [
+     1000
+    ],
+    "agree": true
+   }
+  },
+  {
+   "area": "houston",
+   "id": "36340",
+   "provider": "SMARTENERGY HOLDINGS LLC",
+   "planName": "SmartGreen 9 $200 Bill Credit",
+   "contractLength": {
+    "reader": 9,
+    "code": 9,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "35926",
+   "provider": "VARSITY ENERGY LLC",
+   "planName": "TOUCHDOWN 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "27821",
+   "provider": "CleanSky Energy",
+   "planName": "Embrace Green 12 - New Customer Special",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "37960",
+   "provider": "Companion Energy",
+   "planName": "Companion Pro + Perks 3",
+   "contractLength": {
+    "reader": 3,
+    "code": 3,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "30509",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 24",
+   "contractLength": {
+    "reader": 24,
+    "code": 24,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "31716",
+   "provider": "GEXA ENERGY",
+   "planName": "Gexa Eco Choice 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "34397",
+   "provider": "Budget Power",
+   "planName": "No Gimmicks 36",
+   "contractLength": {
+    "reader": 36,
+    "code": 36,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "33799",
+   "provider": "INFUSE ENERGY",
+   "planName": "PTC Infusion Flex",
+   "contractLength": {
+    "reader": 1,
+    "code": 1,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "37972",
+   "provider": "FRONTIER UTILITIES",
+   "planName": "Frontier Power Saver 3",
+   "contractLength": {
+    "reader": 3,
+    "code": 3,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "24540",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 24 Choice",
+   "contractLength": {
+    "reader": 24,
+    "code": 24,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "35902",
+   "provider": "BKV Energy",
+   "planName": "Daisy 6",
+   "contractLength": {
+    "reader": 6,
+    "code": 6,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "22141",
+   "provider": "AMIGO ENERGY",
+   "planName": "Sustainable Lifestyle - 3",
+   "contractLength": {
+    "reader": 3,
+    "code": 3,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "35818",
+   "provider": "RHYTHM",
+   "planName": "Digital Choice 36",
+   "contractLength": {
+    "reader": 36,
+    "code": 36,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "30600",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 36",
+   "contractLength": {
+    "reader": 36,
+    "code": 36,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 375,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 375,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "34727",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Bright Nights 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "35104",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "14 Month Usage Bill Credit",
+   "contractLength": {
+    "reader": 14,
+    "code": 14,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [
+     1000,
+     2000
+    ],
+    "codeKwhNearCredit": [
+     1000,
+     2000
+    ],
+    "agree": true
+   }
+  },
+  {
+   "area": "houston",
+   "id": "29410",
+   "provider": "BKV Energy",
+   "planName": "Daisy 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "37292",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 6",
+   "contractLength": {
+    "reader": 6,
+    "code": 6,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "39576",
+   "provider": "RELIANT",
+   "planName": "Reliant Power On 7 Plan",
+   "contractLength": {
+    "reader": 7,
+    "code": 7,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "29208",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Choose 6",
+   "contractLength": {
+    "reader": 6,
+    "code": 6,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "35975",
+   "provider": "Texans Choice Power LLC",
+   "planName": "Texas Instant 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [
+     1000,
+     2000
+    ],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "35882",
+   "provider": "FRONTIER UTILITIES",
+   "planName": "Frontier Power Saver 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "30390",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "33364",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "SimpleSaver 12",
+   "contractLength": {
+    "reader": 12,
+    "code": null,
+    "agree": null
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": null,
+    "agree": null
+   },
+   "creditThreshold": {
+    "reader": [
+     1000
+    ],
+    "codeKwhNearCredit": [
+     1000
+    ],
+    "agree": true
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "38013",
+   "provider": "VARSITY ENERGY LLC",
+   "planName": "TOUCHDOWN 24",
+   "contractLength": {
+    "reader": 24,
+    "code": 24,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "24328",
+   "provider": "AMIGO ENERGY",
+   "planName": "Power Perks - 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [
+     1000
+    ],
+    "codeKwhNearCredit": [
+     1000
+    ],
+    "agree": true
+   }
+  },
+  {
+   "area": "houston",
+   "id": "30429",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 18",
+   "contractLength": {
+    "reader": 18,
+    "code": 18,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 250,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 250,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "houston",
+   "id": "30181",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes Green Flex",
+   "contractLength": {
+    "reader": 1,
+    "code": 1,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "29439",
+   "provider": "BKV Energy",
+   "planName": "Daisy 12",
+   "contractLength": {
+    "reader": 12,
+    "code": 12,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "34683",
+   "provider": "BKV Energy",
+   "planName": "Daisy 13",
+   "contractLength": {
+    "reader": 13,
+    "code": 13,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "35895",
+   "provider": "FRONTIER UTILITIES",
+   "planName": "Frontier Power Saver 6",
+   "contractLength": {
+    "reader": 6,
+    "code": 6,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "code": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  },
+  {
+   "area": "dallas",
+   "id": "34636",
+   "provider": "AE TEXAS",
+   "planName": "Smart Secure 36",
+   "contractLength": {
+    "reader": 36,
+    "code": 36,
+    "agree": true
+   },
+   "earlyExitFee": {
+    "reader": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "code": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "agree": true
+   },
+   "creditThreshold": {
+    "reader": [],
+    "codeKwhNearCredit": [],
+    "agree": null
+   }
+  }
+ ]
+}

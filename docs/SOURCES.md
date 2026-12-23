@@ -43,6 +43,9 @@ month partly reflects the month before; real homes vary (a home with gas heat ha
 ## Outside stats — checked Nov 15–16 2026 (overnight-2, Claude Code)
 
 ### VERIFIED — OK to use, with the wording below
+- **Akilah Scott-Amos, Spring, Texas (Griddy, Feb 2021)** — https://www.fox7austin.com/news/i-need-help-texans-grapple-with-thousand-dollar-electric-bills
+  (FOX 7 Austin, Feb 22 2021; opened Dec 20 2026). "Her daily statements started as $1.64 on February 10 and jumped to $1,089.72 by February 19, according to screenshots provided by Scott-Amos."
+  A wholesale-price plan, not a bill-credit plan: say so if asked.
 - **EnergyBot "98%"** — page "Electricity Plan Study: Comparing Promised vs. Real Rates", https://energybot.com/electricity-plan-study.html
   (opened Nov 16 2026 ~00:05 PT; page shows no date, only "Copyright © 2026"). Exact quotes:
   - "A 2024 survey conducted in the Dallas and Houston areas…"
@@ -96,7 +99,7 @@ Read with a web-fetch tool on Nov 20 (Power to Choose pages with curl, because i
   census.gov/quickfacts/houstoncitytexas in a normal browser and copy the exact figures here before using them anywhere.
 
 ### Our own numbers are the headline anyway
-The strongest stat is ours and is reproducible from the repo (`npx tsx scripts/headline.ts`): at 1,100 kWh/month with Houston seasons,
+The strongest stat is ours and is reproducible from the repo (`npx tsx scripts/headline.ts`): modeled for a home averaging 1,100 kWh a month with Houston seasons,
 the plan Power to Choose lists first (Budget Power Prime 12, 6.1¢; re-read Dec 22 2026, Houston) ranks #69 of 142 and costs $372/yr more than the best plan
 (Dallas–Fort Worth: SimpleSaver 12, #105 of 137, $530). On the Nov 16 read it was Simple Saver 3, rank 69 among 143 and $378 (Dallas rank 82 among 125, $530). The Dec 22 counts are provisional: 13 labels per city
 could not be opened (the provider's page blocked the download or timed out; see the Dec 22 section) and are unranked.
@@ -107,17 +110,17 @@ could not be opened (the provider's page blocked the download or timed out; see 
 Same Power to Choose CSV export, downloaded Dec 19 2026 (Houston labels last read 11:04 PM CT, Dallas 11:09 PM CT, Dec 19 in Texas time, which is what the plan pages show) by `scripts/refresh.ts --area all --apply`
 (label downloads direct; Claude Haiku reads; prices rebuilt from the label's own 500/1,000/2,000 prices). Snapshots: `data/plans.json` (built 2026-12-20T05:04Z), `data/plans-dallas.json`
 (2026-12-20T05:09Z). The Nov 16 snapshot is kept in `data/archive/2026-11-16/`. Every number above comes from `npx tsx scripts/refresh-numbers.ts`
-(and `--archive data/archive/2026-11-16` for the Nov 16 side). AI spend about $2.11 (Houston $1.07 + Dallas $1.04, script's Haiku list-price estimate).
+(and `--archive data/archive/2026-11-16` for the Nov 16 side). AI spend about $0.21 (Haiku 5.5 list price, $0.10 / $0.50 per million tokens; the script's own estimate said $2.11 because its rates were 10 times too high).
 Houston 172 listed → 141 verified / 4 mismatch / 27 unread; Dallas 170 listed → 141 / 2 / 27. All 54 unread are "Anakin.io couldn't open this page" (out of reads or HTTP 429), none because a label was unreadable.
 `data/delisted.json` was rebuilt against the new list: 0 plans no longer listed (the snapshot now is the current list).
 
 ### Dec 22 2026 re-read (job wt1-060)
 Same Power to Choose CSV export, downloaded Dec 22 2026 by `scripts/refresh.ts --area all --apply` (Houston first, then Dallas; label downloads direct, Anakin.io fallback, Claude Haiku reads; prices rebuilt from the label's own 500/1,000/2,000 prices).
 Snapshots: `data/plans.json` (built 2026-12-22T06:01Z = 12:01 AM CT Dec 22), `data/plans-dallas.json` (06:08Z). Earlier snapshots kept in `data/archive/2026-11-16/` and `data/archive/2026-12-19/`. Every number comes from `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/video-facts.ts` and `node scripts/archive-diff.mjs <date>`.
-AI spend about $1.73 (Houston $0.86 + Dallas $0.87, the script's Haiku list-price estimate); cap was $5.
+AI spend about $0.17 (Haiku 5.5 list price, $0.10 / $0.50 per million tokens; the script's own estimate said $1.73 because its rates were 10 times too high); cap was $5.
 Houston 172 listed → 157 verified / 2 mismatch / 13 unread (159 read: 153 direct, 6 through Anakin.io; median 3.5 s a label); Dallas 170 → 152 / 5 / 13 (157 read: 151 direct, 6 Anakin.io).
 The state site's first plan is now Budget Power Prime 12 in Houston (it was Simple Saver 3) and SimpleSaver 12 in Dallas. Simple Saver 3 is still verified and ranks 79th among the 142 ranked in Houston.
 Against Nov 16 (same plan id kept, price compared): Houston 28 new, 28 gone, 111 prices changed, 33 same; Dallas 25 new, 27 gone, 103 changed, 42 same. Against Dec 19: Houston 8 new, 8 gone, 12 changed, 152 same; Dallas 8 / 8 / 6 / 156.
 The 13 unread Houston labels (Dallas has 13 too): Amigo Basics PTC-24 (31969), Basics PTC-36 (24621), Power Perks-12 (24328); Green Mountain e-Plus 12 (22013), 13 (39488), 18 (28131), 24 (24540), 7 (39675); Just Energy Basics PTC-60 (31957), Smart Choice-12 (24644); Tara Basics PTC-24 (31979), Basics PTC-36 (27803), Value Choice-12 (24340).
-Why: Green Mountain's label address answers with a small bot-check page (Incapsula), even in a real Chrome; the Amigo, Tara and Just Energy label pages time out (curl got HTTP 522 from Just Energy). They stay "unread", are never priced, and the app says so. Their `data/text/<id>.txt` files are the old Dec 19 text and are not used for any number.
+Why: Green Mountain's label address answers with a small bot-check page (Incapsula), even in a real Chrome; the Amigo, Tara and Just Energy label pages time out (curl got HTTP 522 from Just Energy). They stay "unread", are never priced, and the app says so. Their `data/text/<id>.txt` files are text saved on an earlier read (git: Nov 15 for the Houston ones checked). No price or rank uses them; the accuracy study (docs/ACCURACY.md) did read them.
 `data/delisted.json` rebuilt: 0 plans gone in either city. A fresh saved Power to Choose page for ZIP 77002 (143 rows, 2026-12-22) is in `test-data/ptc/results-77002.html`; `scripts/ext-check.mjs` measured 0 of 143 listed prices changed since the read (130 same, 13 unread).

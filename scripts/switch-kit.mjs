@@ -1,12 +1,13 @@
 /**
  * "Switch for me", end to end in a real browser (EN + ES, 375 + 1440):
- * result page → one click → the provider's sign-up page opens in a new tab (a real https URL from the data),
+ * result page, and a plan's own page → one click → the provider's sign-up page opens in a new tab (a real https URL from the data),
  * the plan name + ID land on the clipboard, a valid .ics downloads, and the printable /switch checklist shows.
  * Outside sites are blocked, so nothing is ever sent to a provider.
  *   npm run build && npx next start -p 3122   then   BASE=http://localhost:3122 node scripts/switch-kit.mjs
  */
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 
 const BASE = process.env.BASE ?? "http://localhost:3000";
 const enrollFromData = new Set(["data/plans.json", "data/plans-dallas.json"].flatMap((f) => JSON.parse(readFileSync(f, "utf8")).plans.map((p) => p.meta.enrollUrl.replace(/^http:\/\//i, "https://"))));
@@ -27,18 +28,19 @@ function icsProblems(ics) {
   return out;
 }
 
-const b = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
-for (const [lang, width] of [["en", 1440], ["en", 375], ["es", 375]]) {
-  const tag = `${lang}@${width}`;
+const b = await chromium.launch({ executablePath: chromePath() });
+// a ranked plan's page gets the same button; plan pages Wattch doesn't rank (month to month, prepaid, not verified) don't
+const PLAN = process.env.PLAN ?? "37797";
+const RUNS = [["wall", "en", 1440], ["wall", "en", 375], ["wall", "es", 375], ["plan", "en", 1440], ["plan", "en", 375], ["plan", "es", 375]];
+for (const [from, lang, width] of RUNS) {
+  const tag = `${from} ${lang}@${width}`;
   const ctx = await b.newContext({ viewport: { width, height: 900 }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"] });
   // never reach a real provider: any outside page is answered with a local stub (so the tab still shows its URL)
   await ctx.route((u) => !u.href.startsWith(BASE), (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<p>stub: outside site not loaded in tests</p>" }));
   const pg = await ctx.newPage();
   const errs = [];
   pg.on("pageerror", (e) => errs.push(e.message));
-  await pg.goto(`${BASE}/wall?kwh=1100${lang === "es" ? "&lang=es" : ""}&replay=0`, { waitUntil: "networkidle" });
-  const skip = pg.getByRole("button", { name: /Skip|Saltar/ });
-  if (await skip.isVisible().catch(() => false)) await skip.click();
+  await pg.goto(`${BASE}/${from === "plan" ? `plan/${PLAN}` : "wall"}?kwh=1100${lang === "es" ? "&lang=es" : ""}&replay=0`, { waitUntil: "networkidle" });
   const btn = pg.getByRole("button", { name: lang === "es" ? "Cámbiame de plan" : "Switch for me" });
   await btn.waitFor({ timeout: 30000 });
   const expected = await btn.getAttribute("data-signup");
@@ -65,8 +67,21 @@ for (const [lang, width] of [["en", 1440], ["en", 375], ["es", 375]]) {
   const efl = await pg.locator("main a[href^='http']").filter({ hasNotText: /sign-up|registro/ }).last().getAttribute("href");
   check(/^https?:\/\//.test(efl ?? ""), `${tag} sheet links the plan's label (${efl?.slice(0, 60)}…)`);
   check(errs.length === 0, `${tag} no page errors${errs.length ? `: ${errs.join(" | ")}` : ""}`);
-  if (width === 1440) await pg.screenshot({ path: "docs/gallery/switch-sheet.png", fullPage: true });
+  if (from === "plan") check(new URL(pg.url()).pathname === `/switch/${PLAN}` && new URL(pg.url()).searchParams.get("kwh") === "1100", `${tag} went to this plan's own sheet, same usage (${pg.url().replace(BASE, "")})`);
+  if (from === "wall" && width === 1440) await pg.screenshot({ path: "docs/gallery/switch-sheet.png", fullPage: true });
   await ctx.close();
+}
+{
+  const pg = await b.newPage();
+  for (const [q, button] of [["", "Switch for me"], ["?lang=es", "Cámbiame de plan"]]) {
+    await pg.goto(`${BASE}/plan/619${q}`, { waitUntil: "networkidle" });
+    check((await pg.locator("h1").count()) === 1 && (await pg.getByRole("button", { name: button }).count()) === 0, `/plan/619${q} (variable, not ranked) has no switch button`);
+    for (const path of ["plan", "switch"]) {
+      await pg.goto(`${BASE}/${path}/619${q}`, { waitUntil: "networkidle" });
+      const body = await pg.innerText("main");
+      check(/month to month|mes a mes/.test(body) && !/\b0[- ](month|mes)/i.test(body), `/${path}/619${q} says month to month, never 0 months`);
+    }
+  }
 }
 await b.close();
 console.log(failed ? `${failed} FAILED` : "ALL PASS");

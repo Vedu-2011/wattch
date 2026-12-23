@@ -55,6 +55,19 @@ describe("explainBill", () => {
   });
 });
 
+describe("a label whose only energy price starts above 0 kWh (Texas Instant 12, Dallas, 35979)", () => {
+  const dallas = (JSON.parse(readFileSync("data/plans-dallas.json", "utf8")).plans as unknown[]).map((p) => PlanRecord.parse(p));
+  const p = dallas.find((r) => r.meta.id === "35979")!.pricing!;
+  const energy = (kwh: number, lang: "en" | "es") => explainBill(p, kwh, { lang }).find((w) => w.key === "energy")!.text;
+  it("says the free block first, and never prices every kWh at the later rate", () => {
+    expect(p.energyTiers).toEqual([{ fromKwh: 1000, cents: 14 }]);
+    expect(energy(1100, "en")).toBe("This plan changes price as you use more: the first 1,000 kWh at 0¢, then the next 100 kWh at 14¢.");
+    expect(energy(1100, "es")).toBe("Este plan cambia de precio mientras más usas: los primeros 1,000 kWh a 0¢, luego los siguientes 100 kWh a 14¢.");
+    expect(energy(800, "en")).toBe("This plan changes price as you use more: the first 800 kWh at 0¢.");
+    expect(billLines(p, 1100).find((l) => l.key === "energy")!.dollars).toBeCloseTo(14, 6);
+  });
+});
+
 describe("Spanish bill sentences", () => {
   it("every line and the missed credit are in Spanish with the same numbers", () => {
     const es = text("33633", 900, { lang: "es" });

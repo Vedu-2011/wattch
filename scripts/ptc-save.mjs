@@ -6,13 +6,14 @@
  * `node scripts/ext-check.mjs`, which reads that file and prints how many plans changed price.
  */
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const ZIP = process.argv[2] ?? "77002";
 const OUT = process.argv[3] ?? join(ROOT, `test-data/ptc/results-${ZIP}.html`);
-const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME ?? chromePath();
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });

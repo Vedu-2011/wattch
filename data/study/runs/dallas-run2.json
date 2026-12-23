@@ -1,0 +1,7928 @@
+{
+ "area": "dallas",
+ "run": 2,
+ "model": "claude-haiku-5-5",
+ "rows": [
+  {
+   "id": "34636",
+   "provider": "AE TEXAS",
+   "planName": "Smart Secure 36",
+   "at": "2026-12-23T07:43:03.570Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.09
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 14.4,
+     "k2000": 14.2
+    },
+    "notes": [
+     "Early termination fee is $20 per month remaining.",
+     "Price can change for TDU charges and regulatory or administrative fees.",
+     "Averages exclude taxes, underground TDU fees, and relocation fees.",
+     "Non-recurring fees are not included in the price."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3853,
+     "outputTokens": 476,
+     "dollars": 0.0006232999999999999
+    }
+   ]
+  },
+  {
+   "id": "40065",
+   "provider": "Abundance Energy",
+   "planName": "Straight Forward 12",
+   "at": "2026-12-23T07:43:03.570Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.26
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.9,
+     "k1000": 13,
+     "k2000": 12.6
+    },
+    "notes": [
+     "Termination fee $200, waived if you move with proof",
+     "Price can change during contract for TDSP and regulatory charges",
+     "Renewable content 25.5%, below statewide average 37.2%",
+     "Average prices exclude taxes, TDU underground fees, and municipal charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3932,
+     "outputTokens": 489,
+     "dollars": 0.0006377
+    }
+   ]
+  },
+  {
+   "id": "40069",
+   "provider": "Abundance Energy",
+   "planName": "Straight Forward 36",
+   "at": "2026-12-23T07:43:03.570Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.14
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 13.9,
+     "k2000": 13.5
+    },
+    "notes": [
+     "Termination fee $200; waived only if you move with proof.",
+     "Price can change during contract for TDSP and regulatory charges.",
+     "Delivery charges are passed through from Oncor and may change.",
+     "Averages exclude taxes, underground fees, and municipal relocation charges."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3932,
+     "outputTokens": 489,
+     "dollars": 0.0006377
+    }
+   ]
+  },
+  {
+   "id": "40063",
+   "provider": "Abundance Energy",
+   "planName": "Confident Renter 12",
+   "at": "2026-12-23T07:43:03.570Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.66
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
+    },
+    "notes": [
+     "Termination fee $200, waived only if you move with proof.",
+     "Price can change during contract for TDSP and regulatory charges.",
+     "Base charge $0; delivery charges are passed through and variable.",
+     "Averages exclude taxes and TDU fees for underground service."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3932,
+     "outputTokens": 479,
+     "dollars": 0.0006327
+    }
+   ]
+  },
+  {
+   "id": "40061",
+   "provider": "Abundance Energy",
+   "planName": "Confident Renter 3",
+   "at": "2026-12-23T07:43:03.569Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.53
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.2,
+     "k1000": 11.8,
+     "k2000": 11.6
+    },
+    "notes": [
+     "Flat $200 termination fee; waived only if you move",
+     "Price can change during contract for TDSP and regulatory fee changes",
+     "Average prices exclude taxes and TDU underground or relocation fees",
+     "Renewable content 25.5%, below statewide average 37.2%"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3932,
+     "outputTokens": 489,
+     "dollars": 0.0006377
+    }
+   ]
+  },
+  {
+   "id": "31967",
+   "provider": "AMIGO ENERGY",
+   "planName": "Basics PTC - 24",
+   "at": "2026-12-23T07:43:05.668Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "24338",
+   "provider": "AMIGO ENERGY",
+   "planName": "Basics PTC - 36",
+   "at": "2026-12-23T07:43:05.668Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "22774",
+   "provider": "AMIGO ENERGY",
+   "planName": "Power Perks - 12",
+   "at": "2026-12-23T07:43:05.668Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "40067",
+   "provider": "Abundance Energy",
+   "planName": "Straight Forward 24",
+   "at": "2026-12-23T07:43:03.571Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.76
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.4,
+     "k1000": 13.5,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Price can change for TDSP charge changes and regulatory fees.",
+     "$200 termination fee; waived if you move with proof.",
+     "Renewable content 25.5%, below statewide average 37.2%.",
+     "Averages exclude taxes, TDU fees for underground service, and municipal charges."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3932,
+     "outputTokens": 494,
+     "dollars": 0.0006402000000000001
+    }
+   ]
+  },
+  {
+   "id": "35658",
+   "provider": "AE TEXAS",
+   "planName": "Smart Secure 6",
+   "at": "2026-12-23T07:43:05.564Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.79
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.5,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "Early termination fee is $20 per month remaining in term.",
+     "Price can change for TDU charges and regulatory or admin fees.",
+     "Non-recurring fees are not included in the average price.",
+     "Averages exclude taxes, underground service fees, and municipal charges."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3853,
+     "outputTokens": 485,
+     "dollars": 0.0006278
+    }
+   ]
+  },
+  {
+   "id": "33453",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "True Classic 14",
+   "at": "2026-12-23T07:43:05.777Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.727
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 14,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
+    },
+    "notes": [
+     "Fixed rate for 14 months; price may change for TDSP and regulatory fees",
+     "Early termination fee is $175 flat",
+     "Delivery charges are passed through: 6.8673¢/kWh plus $4.06 monthly",
+     "Average prices include delivery charges and PUC assessment"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3816,
+     "outputTokens": 496,
+     "dollars": 0.0006296
+    }
+   ]
+  },
+  {
+   "id": "33631",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "Simple Saver 3",
+   "at": "2026-12-23T07:43:05.670Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 11.427
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "$125 credit when usage is >= 1,000 kWh in a billing cycle",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 19.1,
+     "k1000": 6.2,
+     "k2000": 12.2
+    },
+    "notes": [
+     "Price can change for TDSP charges and regulatory fee changes",
+     "$125 credit only applies at 1,000+ kWh per billing cycle",
+     "Early termination fee is $150 flat",
+     "Averages look low because the $125 credit is included"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3848,
+     "outputTokens": 544,
+     "dollars": 0.0006567999999999999
+    }
+   ]
+  },
+  {
+   "id": "33364",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "SimpleSaver 12",
+   "at": "2026-12-23T07:43:05.671Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 3848,
+     "outputTokens": 558,
+     "dollars": 0.0006638
+    }
+   ]
+  },
+  {
+   "id": "22141",
+   "provider": "AMIGO ENERGY",
+   "planName": "Sustainable Lifestyle - 3",
+   "at": "2026-12-23T07:43:05.669Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.4
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [
+     {
+      "dollars": 49.99,
+      "months": 12,
+      "label": "GoodBundle setup and carbon offset purchase"
+     }
+    ],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.9,
+     "k1000": 10.1,
+     "k2000": 9.7
+    },
+    "notes": [
+     "One-time $49.99 GoodBundle setup fee required to enroll",
+     "Exit fee is $175 per ESI ID",
+     "Averages exclude JustGreen charge and sales taxes",
+     "Possible city underground facilities charge not included in averages"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4004,
+     "outputTokens": 513,
+     "dollars": 0.0006569000000000001
+    }
+   ]
+  },
+  {
+   "id": "33210",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "TrueClassic 12",
+   "at": "2026-12-23T07:43:07.446Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.427
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 125,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.1,
+     "k1000": 12.7,
+     "k2000": 12.5
+    },
+    "notes": [
+     "Fixed rate for 12 months; termination fee $125.00",
+     "Price may change for TDSP charges, ERCOT fees, or law changes",
+     "Delivery charges are passed through and included in averages",
+     "Averages exclude sales tax and Gross Receipts Reimbursement"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3816,
+     "outputTokens": 491,
+     "dollars": 0.0006271
+    }
+   ]
+  },
+  {
+   "id": "33352",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "TrueClassic 24",
+   "at": "2026-12-23T07:43:07.765Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.227
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.9,
+     "k1000": 13.5,
+     "k2000": 13.3
+    },
+    "notes": [
+     "Fixed rate 24 months; early termination fee $175",
+     "Price may change for TDSP charges, ERCOT fees, or laws",
+     "Average prices include delivery charges, not just energy rate",
+     "Prices exclude sales tax and Gross Receipts Reimbursement"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3816,
+     "outputTokens": 490,
+     "dollars": 0.0006266
+    }
+   ]
+  },
+  {
+   "id": "36186",
+   "provider": "Atlantex Power",
+   "planName": "Luminous 36",
+   "at": "2026-12-23T07:43:07.846Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 9.09
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 16.8,
+     "k1000": 16.4,
+     "k2000": 16.2
+    },
+    "notes": [
+     "Early termination fee is $20 per month remaining in term.",
+     "Price can change with TDU charges and other pass-through fees.",
+     "Non-recurring fees are not included in the average price.",
+     "Taxes and TDU underground or municipal fees are extra."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3870,
+     "outputTokens": 480,
+     "dollars": 0.000627
+    }
+   ]
+  },
+  {
+   "id": "36180",
+   "provider": "Atlantex Power",
+   "planName": "Luminous 6",
+   "at": "2026-12-23T07:43:07.866Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.79
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 14.1,
+     "k2000": 13.9
+    },
+    "notes": [
+     "Early termination fee: $20 per month remaining in term.",
+     "Price can change for TDU charge and regulatory fee changes.",
+     "Non-recurring charges are not included in the price.",
+     "Average price excludes taxes, underground fees, and municipal charges."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3870,
+     "outputTokens": 476,
+     "dollars": 0.000625
+    }
+   ]
+  },
+  {
+   "id": "29439",
+   "provider": "BKV Energy",
+   "planName": "Daisy 12",
+   "at": "2026-12-23T07:43:07.921Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.251
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14,
+     "k1000": 13.6,
+     "k2000": 13.4
+    },
+    "notes": [
+     "Fixed 12-month plan; renewable content 29%, below statewide average.",
+     "Early termination fee: $20 per whole month remaining.",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees.",
+     "Oncor delivery charges are passed through and can change."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 501,
+     "dollars": 0.0006521000000000001
+    }
+   ]
+  },
+  {
+   "id": "17326",
+   "provider": "AMIGO ENERGY",
+   "planName": "Sustainable Simply Days - 3",
+   "at": "2026-12-23T07:43:05.670Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.6
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [
+     {
+      "dollars": 49.99,
+      "months": 12,
+      "label": "One-time GoodBundle setup and carbon offset purchase"
+     }
+    ],
+    "touPeriods": [
+     {
+      "label": "Day Hours (9:00 AM - 4:00 PM) credit",
+      "share": 0.33,
+      "cents": -3.6
+     }
+    ],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.9,
+     "k1000": 10.1,
+     "k2000": 9.7
+    },
+    "notes": [
+     "Day Hours 9am-4pm energy gets a credit, lowering averages",
+     "One-time $49.99 setup fee spread into averages over 12 months",
+     "Averages assume 33% of usage during Day Hours",
+     "Exit fee $175 per ESI ID; price can change with TDU/fee changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4267,
+     "outputTokens": 782,
+     "dollars": 0.0008177000000000001
+    },
+    {
+     "inputTokens": 4407,
+     "outputTokens": 588,
+     "dollars": 0.0007347
+    }
+   ]
+  },
+  {
+   "id": "34683",
+   "provider": "BKV Energy",
+   "planName": "Daisy 13",
+   "at": "2026-12-23T07:43:09.420Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.267
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14,
+     "k1000": 13.6,
+     "k2000": 13.4
+    },
+    "notes": [
+     "Early termination fee: $20 per remaining month.",
+     "Renewable content 29%, below 37.2% statewide average.",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect/reconnect fees.",
+     "Oncor delivery charges are passed through and may change."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 494,
+     "dollars": 0.0006486
+    }
+   ]
+  },
+  {
+   "id": "34399",
+   "provider": "Budget Power",
+   "planName": "No Gimmicks 12",
+   "at": "2026-12-23T07:43:09.880Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.871
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.6,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "Price can change with TDSP charge or regulatory changes.",
+     "Early termination fee is $75 flat.",
+     "Renewable content is 23.8%, below statewide average.",
+     "Prices exclude state and local taxes and gross receipts tax."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3727,
+     "outputTokens": 478,
+     "dollars": 0.0006117000000000001
+    }
+   ]
+  },
+  {
+   "id": "29443",
+   "provider": "BKV Energy",
+   "planName": "Daisy 24",
+   "at": "2026-12-23T07:43:09.738Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.716
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 14.1,
+     "k2000": 13.9
+    },
+    "notes": [
+     "Early termination fee: $20 per whole month remaining",
+     "Monthly Oncor delivery charge of $4.06 plus 6.97¢ per kWh",
+     "Renewable content 29%, below statewide average of 37.2%",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect/reconnect fees"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 574,
+     "dollars": 0.0006886
+    }
+   ]
+  },
+  {
+   "id": "34783",
+   "provider": "BKV Energy",
+   "planName": "Daisy 18",
+   "at": "2026-12-23T07:43:09.646Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.283
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14.1,
+     "k1000": 13.7,
+     "k2000": 13.5
+    },
+    "notes": [
+     "Early termination fee: $20 per whole month remaining.",
+     "Renewable content 29%, below 37.2% statewide average.",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees.",
+     "Prices exclude sales tax and Gross Receipts Reimbursement."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 695,
+     "dollars": 0.0007491
+    }
+   ]
+  },
+  {
+   "id": "35902",
+   "provider": "BKV Energy",
+   "planName": "Daisy 6",
+   "at": "2026-12-23T07:43:09.766Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.12
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.9,
+     "k1000": 12.5,
+     "k2000": 12.3
+    },
+    "notes": [
+     "Early termination fee: $20 per whole month remaining.",
+     "Renewable content 29% versus 37.2% statewide average.",
+     "Late payment penalty 5%; $30 NSF fee; $50 disconnect and reconnect fees.",
+     "Prices exclude sales tax and Gross Receipts Reimbursement."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 663,
+     "dollars": 0.0007331
+    }
+   ]
+  },
+  {
+   "id": "34396",
+   "provider": "Budget Power",
+   "planName": "No Gimmicks 18",
+   "at": "2026-12-23T07:43:10.909Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.871
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.6,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "Price can change with TDSP charges and regulatory fees.",
+     "Early termination fee is a flat $75.00.",
+     "Monthly Oncor charges of $4.06 apply on every bill.",
+     "Product is 23.8% renewable; statewide average is 37.2%."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3727,
+     "outputTokens": 487,
+     "dollars": 0.0006162
+    }
+   ]
+  },
+  {
+   "id": "34398",
+   "provider": "Budget Power",
+   "planName": "No Gimmicks 24",
+   "at": "2026-12-23T07:43:11.563Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.464
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 125,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.1,
+     "k1000": 12.7,
+     "k2000": 12.5
+    },
+    "notes": [
+     "Price can change with TDSP charge or regulatory changes.",
+     "Early termination fee is $125 flat.",
+     "Renewable content is 23.8%, below statewide average.",
+     "Taxes and gross receipts tax are not included in prices."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3727,
+     "outputTokens": 476,
+     "dollars": 0.0006107
+    }
+   ]
+  },
+  {
+   "id": "34397",
+   "provider": "Budget Power",
+   "planName": "No Gimmicks 36",
+   "at": "2026-12-23T07:43:11.736Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.764
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
+    },
+    "notes": [
+     "Price can change with TDSP charge or regulatory changes",
+     "Early termination fee is $150 flat",
+     "Product is 23.8% renewable, below 37.2% statewide average",
+     "Delivery charges are passed through from Oncor and may change"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3727,
+     "outputTokens": 478,
+     "dollars": 0.0006117000000000001
+    }
+   ]
+  },
+  {
+   "id": "16515",
+   "provider": "CHAMPION ENERGY SERVICES LLC",
+   "planName": "Champ Saver-12",
+   "at": "2026-12-23T07:43:12.082Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.7
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.4,
+     "k1000": 14,
+     "k2000": 13.8
+    },
+    "notes": [
+     "Fixed rate for 12 months; price may change with TDU charges",
+     "Early termination fee $150 if you leave before term ends",
+     "Oncor delivery charges passed through; $4.06 monthly plus 6.8673¢/kWh",
+     "Solar Buyback may be available; check addendum before signing"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3955,
+     "outputTokens": 498,
+     "dollars": 0.0006445
+    }
+   ]
+  },
+  {
+   "id": "36373",
+   "provider": "Budget Power",
+   "planName": "Prime 12",
+   "at": "2026-12-23T07:43:11.956Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 11.4624
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Bill credit if usage exceeds 999 kWh per billing cycle",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 19.1,
+     "k1000": 6.2,
+     "k2000": 12.3
+    },
+    "notes": [
+     "Bill credit of $125 applies only above 999 kWh per billing cycle",
+     "Early termination fee is $75 flat",
+     "Price can change with TDSP charge or regulatory changes",
+     "Oncor delivery charges are passed through and may change"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3750,
+     "outputTokens": 544,
+     "dollars": 0.000647
+    }
+   ]
+  },
+  {
+   "id": "16517",
+   "provider": "CHAMPION ENERGY SERVICES LLC",
+   "planName": "Champ Saver-24",
+   "at": "2026-12-23T07:43:12.286Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.8
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 250,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.5,
+     "k1000": 15.1,
+     "k2000": 14.9
+    },
+    "notes": [
+     "Fixed rate for 24 months; early termination fee $250.",
+     "Oncor delivery charges are passed through and may change.",
+     "Price may change with TDU charges or regulatory fees.",
+     "Solar buyback may be available; contact Champion for details."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3955,
+     "outputTokens": 480,
+     "dollars": 0.0006355
+    }
+   ]
+  },
+  {
+   "id": "34727",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Bright Nights 12",
+   "at": "2026-12-23T07:43:12.793Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 9.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.09
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [
+     {
+      "label": "Daytime (6:00 AM-11:00 PM)",
+      "share": 0.65,
+      "cents": 6.09
+     },
+     {
+      "label": "Bright Nights (11:00 PM-6:00 AM)",
+      "share": 0.35,
+      "cents": 0
+     }
+    ],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 12.2,
+     "k2000": 11.5
+    },
+    "notes": [
+     "Bright Nights free hours 11PM-6AM; price assumes 35% usage then",
+     "$5 processing fee each month without Auto-Pay enrollment",
+     "Early termination: $15 times months remaining on term",
+     "Prices may change for Oncor charge changes and regulatory actions"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4670,
+     "outputTokens": 580,
+     "dollars": 0.000757
+    }
+   ]
+  },
+  {
+   "id": "35755",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Bright Nights 6",
+   "at": "2026-12-23T07:43:13.410Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 9.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.02
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [
+     {
+      "label": "Daytime (6 AM-11 PM)",
+      "share": 0.65,
+      "cents": 5.02
+     },
+     {
+      "label": "Bright Nights (11 PM-6 AM)",
+      "share": 0.35,
+      "cents": 0
+     }
+    ],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.9,
+     "k1000": 11.5,
+     "k2000": 10.8
+    },
+    "notes": [
+     "Free Bright Nights energy (11 PM-6 AM) assumes 35% of usage",
+     "Auto-Pay and e-Bill required; otherwise $5 processing fee each bill",
+     "Early termination: $15 per month remaining on contract",
+     "Price can change for Oncor charges and regulatory fees"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4670,
+     "outputTokens": 580,
+     "dollars": 0.000757
+    }
+   ]
+  },
+  {
+   "id": "21694",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Chariot Choice 24",
+   "at": "2026-12-23T07:43:13.593Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.87
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 99,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.5,
+     "k1000": 13.1,
+     "k2000": 12.9
+    },
+    "notes": [
+     "Oncor delivery charges are passed through and included in averages",
+     "Early termination fee is $99 flat",
+     "Price may change with Oncor charges or regulatory fee changes",
+     "Oncor underground facilities charge may apply, not included in price",
+     "Late payment penalty 5% of past due balances; disconnect fees apply"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4200,
+     "outputTokens": 503,
+     "dollars": 0.0006715
+    }
+   ]
+  },
+  {
+   "id": "24982",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Chariot Freedom",
+   "at": "2026-12-23T07:43:14.081Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 10.17
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 17.8,
+     "k1000": 17.4,
+     "k2000": 17.2
+    },
+    "notes": [
+     "Variable rate; price can change at Chariot Energy's discretion.",
+     "Oncor delivery charges included: $4.06 monthly plus 6.8673¢ per kWh.",
+     "Oncor underground facilities charge may apply, not included in price.",
+     "Disconnect, insufficient funds, and late payment fees apply, not included."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4292,
+     "outputTokens": 508,
+     "dollars": 0.0006832
+    }
+   ]
+  },
+  {
+   "id": "21502",
+   "provider": "CHARIOT ENERGY",
+   "planName": "Chariot Choice 36",
+   "at": "2026-12-23T07:43:14.077Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.27
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 99,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.9,
+     "k1000": 13.5,
+     "k2000": 13.3
+    },
+    "notes": [
+     "Oncor delivery charges are passed through and added to the price",
+     "Early termination fee is $99 flat",
+     "Oncor underground facilities charge not included in price in some cities",
+     "Disconnect, insufficient funds, and late payment fees not included"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4200,
+     "outputTokens": 478,
+     "dollars": 0.000659
+    }
+   ]
+  },
+  {
+   "id": "36119",
+   "provider": "CHARIOT ENERGY",
+   "planName": "GridPlus 12",
+   "at": "2026-12-23T07:43:14.087Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 12.27
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Chariot Energy Residential Usage Credit",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 15,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 19.9,
+     "k1000": 7,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$125 credit applies only when usage is at least 1,000 kWh",
+     "Early termination: $15 per month remaining on contract",
+     "Oncor delivery charges are passed through and included in price",
+     "Disconnect, insufficient funds, and late payment fees not included"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4230,
+     "outputTokens": 540,
+     "dollars": 0.000693
+    }
+   ]
+  },
+  {
+   "id": "27829",
+   "provider": "CleanSky Energy",
+   "planName": "Embrace Green 12 - New Customer Special",
+   "at": "2026-12-23T07:43:16.245Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.7,
+     "k1000": 13.3,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$75 flat termination fee; waived if you move and provide proof",
+     "Price can change for Oncor, ERCOT, PUCT, or legal/regulatory cost changes",
+     "Autopay required per label",
+     "Averages exclude taxes, GRT, PUC assessment, and possible Oncor city underground charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3787,
+     "outputTokens": 499,
+     "dollars": 0.0006282000000000001
+    }
+   ]
+  },
+  {
+   "id": "18367",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 12",
+   "at": "2026-12-23T07:43:15.103Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.2,
+     "k2000": 12.9
+    },
+    "notes": [
+     "TDSP delivery charges are passed through and not printed on this label",
+     "$150 termination fee; waived only if customer moves with proof",
+     "Price may change for TDSP, ERCOT, and legal/regulatory cost changes",
+     "Label excludes possible special city charges for underground facilities"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3926,
+     "outputTokens": 485,
+     "dollars": 0.0006351
+    },
+    {
+     "inputTokens": 4066,
+     "outputTokens": 488,
+     "dollars": 0.0006506
+    }
+   ]
+  },
+  {
+   "id": "39418",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 13",
+   "at": "2026-12-23T07:43:15.759Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.7796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.5,
+     "k1000": 13.1,
+     "k2000": 12.8
+    },
+    "notes": [
+     "Energy charge is 5.7796¢; TDSP delivery charges are passed through, not printed",
+     "Label averages (13.1¢–13.5¢) far exceed the energy charge alone",
+     "$150 early termination fee; waived only if customer moves",
+     "Price may change for TDSP, ERCOT and regulatory-driven fee changes",
+     "22% renewable content"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3926,
+     "outputTokens": 487,
+     "dollars": 0.0006361
+    },
+    {
+     "inputTokens": 4066,
+     "outputTokens": 515,
+     "dollars": 0.0006641
+    }
+   ]
+  },
+  {
+   "id": "17380",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 18",
+   "at": "2026-12-23T07:43:15.895Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 180,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.2,
+     "k2000": 12.9
+    },
+    "notes": [
+     "Oncor TDSP delivery charges are passed through, amounts not printed on label",
+     "$180 early termination fee; waived if customer moves with proof",
+     "Price may change for TDSP, ERCOT fees, and new laws",
+     "Label averages are higher than energy charge; delivery charges account for the gap"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3926,
+     "outputTokens": 489,
+     "dollars": 0.0006371
+    },
+    {
+     "inputTokens": 4066,
+     "outputTokens": 494,
+     "dollars": 0.0006536000000000001
+    }
+   ]
+  },
+  {
+   "id": "18366",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 24",
+   "at": "2026-12-23T07:43:15.998Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.1796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.9,
+     "k1000": 13.5,
+     "k2000": 13.2
+    },
+    "notes": [
+     "Oncor TDSP delivery charges are passed through; amounts not printed on label",
+     "$295 early termination fee applies through end of contract",
+     "Price may change for TDSP, ERCOT, and regulatory cost changes",
+     "Renewable sell-back credits available only on eligible renewable product"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3939,
+     "outputTokens": 472,
+     "dollars": 0.0006299000000000001
+    },
+    {
+     "inputTokens": 4079,
+     "outputTokens": 490,
+     "dollars": 0.0006529000000000001
+    }
+   ]
+  },
+  {
+   "id": "27831",
+   "provider": "CleanSky Energy",
+   "planName": "Embrace Green 24 - New Customer Special",
+   "at": "2026-12-23T07:43:18.327Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.4
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.1,
+     "k1000": 13.7,
+     "k2000": 13.5
+    },
+    "notes": [
+     "Flat $150 early termination fee; waived if you move.",
+     "Price can change for Oncor charges and new fees/laws.",
+     "Autopay required for this plan.",
+     "Average prices exclude taxes, GRR, PUC assessment, and city underground charges."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3789,
+     "outputTokens": 483,
+     "dollars": 0.0006204000000000001
+    }
+   ]
+  },
+  {
+   "id": "39661",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 7",
+   "at": "2026-12-23T07:43:15.999Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 7,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.8,
+     "k1000": 12.4,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Label does not print TDSP delivery charge amounts; passed through separately",
+     "Early termination fee $75; waived only if customer moves",
+     "Price may change for TDSP, ERCOT and regulatory changes",
+     "Special local charges for some cities are excluded from averages"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3925,
+     "outputTokens": 475,
+     "dollars": 0.00063
+    },
+    {
+     "inputTokens": 4065,
+     "outputTokens": 482,
+     "dollars": 0.0006475
+    }
+   ]
+  },
+  {
+   "id": "35942",
+   "provider": "Companion Energy",
+   "planName": "Companion + Perks 6",
+   "at": "2026-12-23T07:43:19.869Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.77
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.4,
+     "k1000": 11,
+     "k2000": 10.8
+    },
+    "notes": [
+     "Paperless product; valid email address required or fees may apply",
+     "Price can change for TDU charge and regulatory cost changes",
+     "$150 early termination fee applies before contract end",
+     "TDU Underground Facilities charge in some cities is not included"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3969,
+     "outputTokens": 477,
+     "dollars": 0.0006354
+    }
+   ]
+  },
+  {
+   "id": "38164",
+   "provider": "CleanSky Energy",
+   "planName": "Embrace Green 6 - New Customer Special",
+   "at": "2026-12-23T07:43:19.599Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.7
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 50,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
+    },
+    "notes": [
+     "$50 flat termination fee; waived if you move and provide proof.",
+     "Autopay required to get the stated price.",
+     "Price may change for Oncor, ERCOT, PUCT, or law-driven charges.",
+     "Averages exclude taxes, GRR, PUC assessment, and city underground charges."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3789,
+     "outputTokens": 497,
+     "dollars": 0.0006274000000000001
+    }
+   ]
+  },
+  {
+   "id": "35775",
+   "provider": "Companion Energy",
+   "planName": "Companion + Perks 12",
+   "at": "2026-12-23T07:43:19.858Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.07
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Flat fixed rate for 12 months; early termination fee $150.",
+     "Oncor TDU delivery charges included: $4.06 monthly plus 6.8673¢ per kWh.",
+     "Paperless plan: a valid email address must be maintained.",
+     "Price may change for TDU charges and government-imposed fees."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3968,
+     "outputTokens": 503,
+     "dollars": 0.0006483
+    }
+   ]
+  },
+  {
+   "id": "37960",
+   "provider": "Companion Energy",
+   "planName": "Companion Pro + Perks 3",
+   "at": "2026-12-23T07:43:19.973Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.87
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.5,
+     "k1000": 10.1,
+     "k2000": 9.9
+    },
+    "notes": [
+     "Flat energy charge 2.87¢ plus Oncor delivery charges",
+     "$4.06 monthly TDU delivery charge plus 6.8673¢ per kWh",
+     "$150 early termination fee if you leave before term ends",
+     "Paperless product; a valid email address is required"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3973,
+     "outputTokens": 492,
+     "dollars": 0.0006433
+    }
+   ]
+  },
+  {
+   "id": "18418",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "12 Month A/C Protect Plus for 2 Units",
+   "at": "2026-12-23T07:43:20.196Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 12.02
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 35,
+      "label": "Residential Usage Credit (usage >= 1000 kWh)",
+      "conditional": false
+     },
+     {
+      "minKwh": 2000,
+      "maxKwh": null,
+      "dollars": 15,
+      "label": "Additional Residential Usage Credit (usage >= 2000 kWh)",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 19.7,
+     "k1000": 15.8,
+     "k2000": 16.6
+    },
+    "notes": [
+     "Monthly credits apply only at 1,000 kWh and above",
+     "Additional $15 credit requires 2,000 kWh or more usage",
+     "Early termination fee is $150 flat",
+     "Price may change for TDU charge or regulatory cost changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4166,
+     "outputTokens": 596,
+     "dollars": 0.0007146
+    }
+   ]
+  },
+  {
+   "id": "36172",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "36 Month Usage Bill Credit",
+   "at": "2026-12-23T07:43:20.501Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 10.22
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": 1999.999,
+      "dollars": 35,
+      "label": "Residential Usage Credit",
+      "conditional": false
+     },
+     {
+      "minKwh": 2000,
+      "maxKwh": null,
+      "dollars": 50,
+      "label": "Residential Usage Credit plus Additional Residential Usage Credit",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 17.9,
+     "k1000": 14,
+     "k2000": 14.8
+    },
+    "notes": [
+     "$35 monthly credit only if usage is at least 1,000 kWh",
+     "Additional $15 monthly credit only if usage is at least 2,000 kWh",
+     "Termination fee $150 flat",
+     "Price may change for TDU charge or regulatory cost changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4022,
+     "outputTokens": 603,
+     "dollars": 0.0007037
+    }
+   ]
+  },
+  {
+   "id": "27787",
+   "provider": "DIRECT ENERGY",
+   "planName": "Autopay Texas 12",
+   "at": "2026-12-23T07:43:21.679Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8321
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.6,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Autopay required; $5.00 breakage fee if autopay fails",
+     "Price may change for TDSP and regulatory charges",
+     "$150 early termination fee through end of term",
+     "Only 22% renewable content"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 470,
+     "dollars": 0.0006366
+    }
+   ]
+  },
+  {
+   "id": "38506",
+   "provider": "DIRECT ENERGY",
+   "planName": "Autopay Texas 13",
+   "at": "2026-12-23T07:43:21.826Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8321
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.6,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Requires automatic payments; $5.00 autopay breakage fee per cycle",
+     "Early termination fee $150 through end of contract",
+     "Price may change for TDSP and regulatory charges",
+     "Sales taxes and Gross Receipts Reimbursement excluded from averages"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 493,
+     "dollars": 0.0006481
+    }
+   ]
+  },
+  {
+   "id": "26031",
+   "provider": "DIRECT ENERGY",
+   "planName": "Autopay Texas 18",
+   "at": "2026-12-23T07:43:22.085Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8321
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 180,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.6,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Autopay required; $5.00 breakage fee if autopay fails",
+     "Early termination fee $180 through end of term",
+     "Price may change for TDSP and regulatory charges",
+     "Plan requires web enrollment and automatic payments"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 478,
+     "dollars": 0.0006406000000000001
+    }
+   ]
+  },
+  {
+   "id": "26874",
+   "provider": "DIRECT ENERGY",
+   "planName": "Autopay Texas 24",
+   "at": "2026-12-23T07:43:22.653Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.1321
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 13.9,
+     "k2000": 13.4
+    },
+    "notes": [
+     "Autopay required; otherwise $5.00 breakage fee per billing cycle.",
+     "Early termination fee $295 through end of contract term.",
+     "Price may change for TDSP and regulatory fee changes.",
+     "Base charge $4.95 monthly plus Oncor delivery charges $4.06 monthly."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 504,
+     "dollars": 0.0006536000000000001
+    }
+   ]
+  },
+  {
+   "id": "39570",
+   "provider": "DIRECT ENERGY",
+   "planName": "Autopay Texas 7",
+   "at": "2026-12-23T07:43:22.787Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0321
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 7,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.7,
+     "k1000": 12.8,
+     "k2000": 12.3
+    },
+    "notes": [
+     "Requires automatic payments; $5 autopay breakage fee per cycle",
+     "Early termination fee $75 through end of contract term",
+     "Price may change for TDSP and regulatory charges",
+     "Prices exclude state and local sales taxes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4016,
+     "outputTokens": 480,
+     "dollars": 0.0006416
+    }
+   ]
+  },
+  {
+   "id": "26358",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "Simple Switch 7",
+   "at": "2026-12-23T07:43:21.670Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.82
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 999,
+      "dollars": 0,
+      "label": "Minimum usage fee of $0 if usage is less than or equal to 999 kWh"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 7,
+    "earlyTerminationFee": {
+     "dollars": 50,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.5,
+     "k1000": 13.1,
+     "k2000": 12.9
+    },
+    "notes": [
+     "Label averages assume a 5.82¢ energy charge; TDU delivery charges are not printed amounts",
+     "Early termination fee is $50 flat",
+     "Price may change for TDU charges and regulatory cost changes",
+     "Some locations may have extra TDU underground facilities charge not included"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4018,
+     "outputTokens": 535,
+     "dollars": 0.0006693
+    },
+    {
+     "inputTokens": 4158,
+     "outputTokens": 533,
+     "dollars": 0.0006822999999999999
+    }
+   ]
+  },
+  {
+   "id": "21516",
+   "provider": "Discount Power",
+   "planName": "Saver 12",
+   "at": "2026-12-23T07:43:23.591Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.2,
+     "k2000": 12.9
+    },
+    "notes": [
+     "Energy charge is 5.8796¢; TDSP delivery charges are passed through, not printed",
+     "Label averages (13.6/13.2/12.9¢) exceed energy charge because delivery charges are not printed",
+     "$150 early termination fee; waived only if customer moves",
+     "Price may change for TDSP, ERCOT, and regulatory cost changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3922,
+     "outputTokens": 485,
+     "dollars": 0.0006347000000000001
+    },
+    {
+     "inputTokens": 4062,
+     "outputTokens": 513,
+     "dollars": 0.0006627
+    }
+   ]
+  },
+  {
+   "id": "34904",
+   "provider": "Energy Texas",
+   "planName": "No Bull 12",
+   "at": "2026-12-23T07:43:26.124Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.276
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12,
+     "k1000": 12,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Fixed 12-month plan; $20 per whole month remaining if terminated early.",
+     "$5 monthly credit requires Auto Pay and paperless billing.",
+     "Credit lost if autopay fails or email is invalid.",
+     "Oncor delivery charges are passed through and can change anytime."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4261,
+     "outputTokens": 550,
+     "dollars": 0.0007011000000000001
+    }
+   ]
+  },
+  {
+   "id": "39466",
+   "provider": "Discount Power",
+   "planName": "Saver 13",
+   "at": "2026-12-23T07:43:24.076Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.7796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.5,
+     "k1000": 13.1,
+     "k2000": 12.8
+    },
+    "notes": [
+     "Delivery (TDSP) charges are passed through and not printed on this label",
+     "$150 early termination fee; waived only if customer moves",
+     "Price may change for TDSP, ERCOT fee, and regulatory changes",
+     "Label averages (13.5¢ to 12.8¢) are well above the 5.78¢ energy charge; delivery charges are excluded from the energy charge shown"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3922,
+     "outputTokens": 488,
+     "dollars": 0.0006362000000000001
+    },
+    {
+     "inputTokens": 4062,
+     "outputTokens": 521,
+     "dollars": 0.0006667
+    }
+   ]
+  },
+  {
+   "id": "16206",
+   "provider": "Discount Power",
+   "planName": "Saver 18",
+   "at": "2026-12-23T07:43:24.237Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 180,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.2,
+     "k2000": 12.9
+    },
+    "notes": [
+     "Label energy charge is 5.8796¢/kWh; averages are much higher.",
+     "TDSP delivery charges are passed through and not printed as amounts.",
+     "$180 early termination fee applies through end of term.",
+     "Price may change for TDSP, ERCOT and regulatory changes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3935,
+     "outputTokens": 498,
+     "dollars": 0.0006425
+    },
+    {
+     "inputTokens": 4075,
+     "outputTokens": 489,
+     "dollars": 0.000652
+    }
+   ]
+  },
+  {
+   "id": "39649",
+   "provider": "Discount Power",
+   "planName": "Saver 7",
+   "at": "2026-12-23T07:43:24.643Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 7,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.8,
+     "k1000": 12.4,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Delivery (TDSP) charges are passed through and not printed on this label",
+     "$75 early termination fee; waived only if customer moves",
+     "Price may change for TDSP, ERCOT, and regulatory changes",
+     "Only 22% renewable versus 37% statewide average"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3922,
+     "outputTokens": 491,
+     "dollars": 0.0006377
+    },
+    {
+     "inputTokens": 4062,
+     "outputTokens": 484,
+     "dollars": 0.0006482
+    }
+   ]
+  },
+  {
+   "id": "21786",
+   "provider": "Discount Power",
+   "planName": "Saver 24",
+   "at": "2026-12-23T07:43:24.638Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.1796
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.9,
+     "k1000": 13.5,
+     "k2000": 13.2
+    },
+    "notes": [
+     "Label averages exclude TDSP delivery charges, which are passed through and not printed.",
+     "$295 early termination fee applies through end of 24-month term.",
+     "Price may change for TDSP, ERCOT, and regulatory fee changes.",
+     "Renewable sell-back credits apply only to enrolled renewable sell-back customers."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3935,
+     "outputTokens": 488,
+     "dollars": 0.0006375
+    },
+    {
+     "inputTokens": 4075,
+     "outputTokens": 503,
+     "dollars": 0.000659
+    }
+   ]
+  },
+  {
+   "id": "38333",
+   "provider": "Energy Texas",
+   "planName": "No Bull 3",
+   "at": "2026-12-23T07:43:28.286Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.276
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 11,
+     "k1000": 11,
+     "k2000": 11.1
+    },
+    "notes": [
+     "$5 monthly credit requires Auto Pay and paperless billing",
+     "Credit lost if autopay fails or email becomes invalid",
+     "$20 early termination fee per whole month remaining",
+     "Oncor delivery charges are passed through and can change"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4261,
+     "outputTokens": 535,
+     "dollars": 0.0006936
+    }
+   ]
+  },
+  {
+   "id": "34914",
+   "provider": "Energy Texas",
+   "planName": "No Bull 24",
+   "at": "2026-12-23T07:43:28.204Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.876
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.6,
+     "k2000": 13.7
+    },
+    "notes": [
+     "Auto Pay & Paperless credit of $5 lost if autopay or paperless stops",
+     "Early termination fee is $20 per month remaining in contract",
+     "Oncor delivery charges are passed through and can change anytime",
+     "Prices may change with TDSP charge or ERCOT fee changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4261,
+     "outputTokens": 540,
+     "dollars": 0.0006961000000000001
+    }
+   ]
+  },
+  {
+   "id": "38343",
+   "provider": "Energy Texas",
+   "planName": "No Bull 6",
+   "at": "2026-12-23T07:43:28.473Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.176
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 10.9,
+     "k1000": 10.9,
+     "k2000": 11
+    },
+    "notes": [
+     "$5 monthly credit requires Auto Pay and paperless billing",
+     "Credit lost if Auto Pay fails or email is missing",
+     "Early termination fee is $20 per remaining month",
+     "Oncor delivery charges can change at any time"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4261,
+     "outputTokens": 533,
+     "dollars": 0.0006926
+    }
+   ]
+  },
+  {
+   "id": "34924",
+   "provider": "Energy Texas",
+   "planName": "No Bull 36",
+   "at": "2026-12-23T07:43:28.409Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.776
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 14.5,
+     "k2000": 14.6
+    },
+    "notes": [
+     "$5 monthly credit requires Auto Pay and paperless billing",
+     "Credit lost if autopay fails or email is invalid",
+     "Early termination fee is $20 per month remaining",
+     "Oncor delivery charges are passed through and can change"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4261,
+     "outputTokens": 533,
+     "dollars": 0.0006926
+    }
+   ]
+  },
+  {
+   "id": "35882",
+   "provider": "FRONTIER UTILITIES",
+   "planName": "Frontier Power Saver 12",
+   "at": "2026-12-23T07:43:30.818Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.07
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Early termination fee is $150 flat before contract end.",
+     "Price may change with TDU charge changes and regulatory actions.",
+     "Paperless plan: a valid email address must be maintained.",
+     "Some cities charge TDU Underground Facilities fee not included above."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3978,
+     "outputTokens": 484,
+     "dollars": 0.0006397999999999999
+    }
+   ]
+  },
+  {
+   "id": "36618",
+   "provider": "Express Energy",
+   "planName": "Flash Value 12",
+   "at": "2026-12-23T07:43:28.542Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 12.3267
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [
+     {
+      "minKwh": 999,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Monthly Bill Credit when usage is above 999 kWh",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 20,
+     "k1000": 7.1,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$125 monthly bill credit applies only above 999 kWh",
+     "Oncor TDU delivery charges are passed through, not printed on label",
+     "Early termination: $20 per month remaining on term",
+     "Price can change with TDU charges and regulatory fees",
+     "Paperless product; valid email required or fees apply"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3975,
+     "outputTokens": 560,
+     "dollars": 0.0006775
+    },
+    {
+     "inputTokens": 4113,
+     "outputTokens": 555,
+     "dollars": 0.0006887999999999999
+    }
+   ]
+  },
+  {
+   "id": "39519",
+   "provider": "Express Energy",
+   "planName": "Flash Value 18",
+   "at": "2026-12-23T07:43:28.581Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 12.3267
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [
+     {
+      "minKwh": 999,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Monthly Bill Credit when usage is above 999 kWh",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 20,
+     "k1000": 7.1,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$125 monthly bill credit applies only above 999 kWh",
+     "TDU delivery charges are passed through and not printed; not included here",
+     "Early termination fee is $20 per month remaining on contract",
+     "Price can change with TDU charge or regulatory fee changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3975,
+     "outputTokens": 558,
+     "dollars": 0.0006765
+    },
+    {
+     "inputTokens": 4113,
+     "outputTokens": 541,
+     "dollars": 0.0006818
+    }
+   ]
+  },
+  {
+   "id": "37972",
+   "provider": "FRONTIER UTILITIES",
+   "planName": "Frontier Power Saver 3",
+   "at": "2026-12-23T07:43:31.485Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.87
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.5,
+     "k1000": 10.1,
+     "k2000": 9.9
+    },
+    "notes": [
+     "Early termination fee is $150 flat, waived only if you move.",
+     "Price can change with TDU charge changes and new fees.",
+     "Paperless plan: a valid email address is required or fees may apply.",
+     "Excludes TDU underground facilities charge some cities authorize."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3978,
+     "outputTokens": 486,
+     "dollars": 0.0006408
+    }
+   ]
+  },
+  {
+   "id": "38982",
+   "provider": "Express Energy",
+   "planName": "Speedy 13",
+   "at": "2026-12-23T07:43:30.291Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0297
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "TDU delivery charges are passed through and not included in energy price",
+     "Paperless product; valid email required or e-Docs Breakage Fee applies",
+     "Early termination: $20 per month remaining on the term",
+     "Renewable content only 3% unless upgraded during enrollment"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3944,
+     "outputTokens": 477,
+     "dollars": 0.0006329
+    },
+    {
+     "inputTokens": 4078,
+     "outputTokens": 484,
+     "dollars": 0.0006498
+    }
+   ]
+  },
+  {
+   "id": "21211",
+   "provider": "Express Energy",
+   "planName": "Speedy 12",
+   "at": "2026-12-23T07:43:30.290Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.8297
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.5,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "Energy charge is 4.8297¢ per kWh; TDU delivery charges passed through separately, not printed as amounts.",
+     "Early termination fee: $20 per month remaining on the term.",
+     "Renewable content only 3% by default; upgrade option available at enrollment.",
+     "Price can change with TDU charges and regulatory or fee changes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3944,
+     "outputTokens": 510,
+     "dollars": 0.0006494000000000001
+    },
+    {
+     "inputTokens": 4084,
+     "outputTokens": 508,
+     "dollars": 0.0006624000000000001
+    }
+   ]
+  },
+  {
+   "id": "35895",
+   "provider": "FRONTIER UTILITIES",
+   "planName": "Frontier Power Saver 6",
+   "at": "2026-12-23T07:43:32.758Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.77
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.4,
+     "k1000": 11,
+     "k2000": 10.8
+    },
+    "notes": [
+     "Flat 3.77¢ energy charge plus Oncor delivery charges passed through.",
+     "$4.06 monthly TDU delivery charge applies on every bill.",
+     "$150 early termination fee if you leave before term ends.",
+     "Price may change for TDU charge and regulatory fee changes.",
+     "Paperless only; valid email required or fees may apply."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3978,
+     "outputTokens": 515,
+     "dollars": 0.0006552999999999999
+    }
+   ]
+  },
+  {
+   "id": "39486",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 13 Choice",
+   "at": "2026-12-23T07:43:34.815Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "28133",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 18 Choice",
+   "at": "2026-12-23T07:43:34.816Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "31714",
+   "provider": "GEXA ENERGY",
+   "planName": "Gexa Eco Choice 12",
+   "at": "2026-12-23T07:43:32.995Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.06,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.07
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Paperless product; a valid email address is required",
+     "Early termination fee is $150 flat; waived on moving",
+     "Price may change with TDU charge changes and regulatory fees",
+     "Average prices exclude possible city underground facilities charge"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4075,
+     "outputTokens": 475,
+     "dollars": 0.000645
+    }
+   ]
+  },
+  {
+   "id": "39673",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 7 Choice",
+   "at": "2026-12-23T07:43:34.891Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "39910",
+   "provider": "GEXA ENERGY",
+   "planName": "Gexa Choice Plus 12",
+   "at": "2026-12-23T07:43:32.990Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 11.57
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Usage Credit for usage at or above 1000 kWh",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 19.2,
+     "k1000": 6.3,
+     "k2000": 12.4
+    },
+    "notes": [
+     "$125 usage credit applies only when usage is 1000 kWh or more",
+     "Paperless billing required; email must be maintained or fees may apply",
+     "Price may change with TDU charge changes and regulatory actions",
+     "Early termination fee $150 flat if you leave before term ends"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4188,
+     "outputTokens": 548,
+     "dollars": 0.0006927999999999999
+    }
+   ]
+  },
+  {
+   "id": "28046",
+   "provider": "GEXA ENERGY",
+   "planName": "Gexa Eco Choice 3",
+   "at": "2026-12-23T07:43:33.673Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.06,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.87
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.5,
+     "k1000": 10.1,
+     "k2000": 9.9
+    },
+    "notes": [
+     "Paperless product only; email address required or fees apply.",
+     "$4.06 monthly TDU delivery charge plus 6.8673¢ per kWh.",
+     "Early termination fee $150 flat if you leave before term ends.",
+     "Price may change with TDU charges and government-imposed fees."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4075,
+     "outputTokens": 493,
+     "dollars": 0.000654
+    }
+   ]
+  },
+  {
+   "id": "35918",
+   "provider": "GEXA ENERGY",
+   "planName": "Gexa Eco Choice 6",
+   "at": "2026-12-23T07:43:34.053Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.77
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.4,
+     "k1000": 11,
+     "k2000": 10.8
+    },
+    "notes": [
+     "Paperless product: email address required or fees may apply.",
+     "$150 early termination fee if you leave before term ends.",
+     "Price may change with TDU charges and fees or legal changes.",
+     "Averages exclude possible city TDU underground facilities charge."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4075,
+     "outputTokens": 473,
+     "dollars": 0.000644
+    }
+   ]
+  },
+  {
+   "id": "22010",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 12 Choice",
+   "at": "2026-12-23T07:43:34.559Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.7296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 16.4,
+     "k1000": 15.5,
+     "k2000": 15
+    },
+    "notes": [
+     "Price may change for TDSP charge changes and regulatory actions",
+     "$150 early termination fee applies through contract end",
+     "Fee waived if customer moves with forwarding address",
+     "Renewable content is not electricity from a specific facility"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4368,
+     "outputTokens": 475,
+     "dollars": 0.0006743
+    }
+   ]
+  },
+  {
+   "id": "24534",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 24 Choice",
+   "at": "2026-12-23T07:43:34.817Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.8296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 16.5,
+     "k1000": 15.6,
+     "k2000": 15.1
+    },
+    "notes": [
+     "Early termination fee $295 applies through end of term",
+     "Price may change for TDSP and regulatory fee changes",
+     "Special city charges may apply and are not included in averages",
+     "Renewable Rewards buy-back credits require specific product eligibility"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4368,
+     "outputTokens": 473,
+     "dollars": 0.0006732999999999999
+    }
+   ]
+  },
+  {
+   "id": "33934",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion 12",
+   "at": "2026-12-23T07:43:34.892Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.603
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.7,
+     "k1000": 13.1,
+     "k2000": 12.8
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "$200 early termination fee before contract end",
+     "Price can change for Oncor charge and regulatory changes",
+     "Promotional plan cannot be combined with promo or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3899,
+     "outputTokens": 474,
+     "dollars": 0.0006269000000000001
+    }
+   ]
+  },
+  {
+   "id": "34026",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion 24",
+   "at": "2026-12-23T07:43:35.047Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.191
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.3,
+     "k1000": 13.7,
+     "k2000": 13.4
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "$2.00 base charge applies every billing cycle",
+     "$300 early termination fee; waived with proof of move-out",
+     "Price may change for Oncor and ERCOT-related charges during contract",
+     "Promotional plan cannot be combined with promo or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3899,
+     "outputTokens": 508,
+     "dollars": 0.0006439000000000001
+    }
+   ]
+  },
+  {
+   "id": "33814",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion 3",
+   "at": "2026-12-23T07:43:35.671Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.201
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.3,
+     "k1000": 12.7,
+     "k2000": 12.4
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "$100 early termination fee; none with proof of move-out",
+     "Price may change with Oncor charges and regulatory fees",
+     "Promotional plan cannot be combined with promo or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3899,
+     "outputTokens": 479,
+     "dollars": 0.0006294000000000001
+    }
+   ]
+  },
+  {
+   "id": "34109",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion 36",
+   "at": "2026-12-23T07:43:36.062Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.541
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 375,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.6,
+     "k1000": 14,
+     "k2000": 13.7
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "$375 early termination fee, flat, unless proof of move-out",
+     "Price can change during contract for Oncor and regulatory charges",
+     "Not eligible with promotional or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3899,
+     "outputTokens": 478,
+     "dollars": 0.0006289
+    }
+   ]
+  },
+  {
+   "id": "33854",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion 6",
+   "at": "2026-12-23T07:43:36.575Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.023
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.1,
+     "k1000": 12.5,
+     "k2000": 12.2
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "$2.00 base charge plus Oncor delivery charges per month",
+     "Price may change with Oncor charges and regulatory changes",
+     "Promotional plan cannot be combined with promo or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3899,
+     "outputTokens": 489,
+     "dollars": 0.0006344000000000001
+    }
+   ]
+  },
+  {
+   "id": "33784",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion Flex",
+   "at": "2026-12-23T07:43:36.669Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.355
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.4,
+     "k1000": 10.8,
+     "k2000": 10.5
+    },
+    "notes": [
+     "$5.00 per billing period fee if not enrolled in Autopay.",
+     "Price may change monthly at provider's sole discretion.",
+     "Promotional plan; cannot combine with promotional or referral codes.",
+     "Oncor delivery charges are passed through at cost, plus $4.06 monthly."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3868,
+     "outputTokens": 499,
+     "dollars": 0.0006362999999999999
+    }
+   ]
+  },
+  {
+   "id": "33789",
+   "provider": "INFUSE ENERGY",
+   "planName": "Essential Infusion Green Flex",
+   "at": "2026-12-23T07:43:36.832Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.446
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.5,
+     "k1000": 10.9,
+     "k2000": 10.6
+    },
+    "notes": [
+     "$5.00 per billing period fee if not enrolled in Autopay.",
+     "Price may change monthly at Infuse Energy's discretion.",
+     "Promotional plan; cannot be combined with promo or referral codes.",
+     "Base charge $2.00 plus Oncor delivery $4.06 monthly apply."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3871,
+     "outputTokens": 503,
+     "dollars": 0.0006386
+    }
+   ]
+  },
+  {
+   "id": "33794",
+   "provider": "INFUSE ENERGY",
+   "planName": "PTC Green Infusion Flex",
+   "at": "2026-12-23T07:43:37.246Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.146
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.8,
+     "k1000": 10.9,
+     "k2000": 10.5
+    },
+    "notes": [
+     "$5.00 monthly fee if not enrolled in Autopay.",
+     "Base charge $5.00 per billing cycle plus Oncor charges.",
+     "Price may change at provider's discretion; check rate history.",
+     "Promotional plan cannot be combined with promo or referral codes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3870,
+     "outputTokens": 491,
+     "dollars": 0.0006325
+    }
+   ]
+  },
+  {
+   "id": "33799",
+   "provider": "INFUSE ENERGY",
+   "planName": "PTC Infusion Flex",
+   "at": "2026-12-23T07:43:37.518Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.055
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.7,
+     "k1000": 10.8,
+     "k2000": 10.4
+    },
+    "notes": [
+     "$5.00 per month fee if not enrolled in Autopay",
+     "Price may change monthly at provider's discretion",
+     "Not eligible with promotional or referral codes",
+     "Oncor delivery charges passed through at cost, plus $4.06 monthly"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3867,
+     "outputTokens": 484,
+     "dollars": 0.0006287
+    }
+   ]
+  },
+  {
+   "id": "33606",
+   "provider": "JUST ENERGY",
+   "planName": "Basics PTC - 24",
+   "at": "2026-12-23T07:43:38.146Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 8.2
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.9,
+     "k1000": 15.5,
+     "k2000": 15.3
+    },
+    "notes": [
+     "Exit fee is $175 per ESI ID",
+     "Price excludes JustGreen charge and sales taxes",
+     "Price excludes Underground Facilities charge in some cities",
+     "Renewable content is 22%, below statewide average"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3814,
+     "outputTokens": 474,
+     "dollars": 0.0006184000000000001
+    }
+   ]
+  },
+  {
+   "id": "31955",
+   "provider": "JUST ENERGY",
+   "planName": "Basics PTC - 60",
+   "at": "2026-12-23T07:43:38.495Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 8.2
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 60,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.9,
+     "k1000": 15.5,
+     "k2000": 15.3
+    },
+    "notes": [
+     "Average price excludes JustGreen charge and sales taxes.",
+     "Exit fee is $175 per ESIID.",
+     "Price can change for TDU/TDSP and government fee changes.",
+     "Some cities may add TDSP underground facilities charge."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3808,
+     "outputTokens": 471,
+     "dollars": 0.0006163
+    }
+   ]
+  },
+  {
+   "id": "24642",
+   "provider": "JUST ENERGY",
+   "planName": "Smart Choice - 12",
+   "at": "2026-12-23T07:43:38.705Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 15.5
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 125,
+      "label": "Smart Choice Credit",
+      "conditional": false
+     }
+    ],
+    "usageFees": [
+     {
+      "belowKwh": 400,
+      "dollars": 4.99,
+      "label": "Minimum Usage Fee"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 23.2,
+     "k1000": 10.3,
+     "k2000": 16.3
+    },
+    "notes": [
+     "$125 credit only if usage is at least 1,000 kWh per bill",
+     "Minimum usage fee $4.99 applies below 400 kWh",
+     "Exit fee $175 per ESIID",
+     "Excludes JustGreen charge, taxes, and city underground charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4013,
+     "outputTokens": 563,
+     "dollars": 0.0006828
+    }
+   ]
+  },
+  {
+   "id": "17283",
+   "provider": "JUST ENERGY",
+   "planName": "Sustainable Living Bundle - 3",
+   "at": "2026-12-23T07:43:39.282Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.3
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [
+     {
+      "dollars": 49.99,
+      "months": 12,
+      "label": "GoodBundle set up and carbon offset purchase"
+     }
+    ],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.8,
+     "k1000": 10,
+     "k2000": 9.6
+    },
+    "notes": [
+     "Average prices exclude JustGreen charge and sales taxes",
+     "One-time $49.99 GoodBundle setup fee required to enroll",
+     "Exit fee is $175 per ESI ID",
+     "Price can change for TDU/TDSP and government fee changes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3995,
+     "outputTokens": 525,
+     "dollars": 0.000662
+    }
+   ]
+  },
+  {
+   "id": "31423",
+   "provider": "NEC Co-op Energy",
+   "planName": "Residential Electricity... Plain and simple.",
+   "at": "2026-12-23T07:43:39.368Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 7.5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.18
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 0,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 16.4,
+     "k1000": 15.2,
+     "k2000": 14.6
+    },
+    "notes": [
+     "Month-to-month term; no termination fee shown on label.",
+     "Price can change at any time at provider's discretion.",
+     "$15 membership fee, refundable if you terminate service.",
+     "Active Duty and Veterans credits available; call for details."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 5462,
+     "outputTokens": 478,
+     "dollars": 0.0007852
+    }
+   ]
+  },
+  {
+   "id": "24636",
+   "provider": "JUST ENERGY",
+   "planName": "Sustainable Days Bundle - 3",
+   "at": "2026-12-23T07:43:38.929Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.4
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [
+     {
+      "dollars": 49.99,
+      "months": 12,
+      "label": "One-time GoodBundle setup and carbon offset purchase"
+     }
+    ],
+    "touPeriods": [
+     {
+      "label": "Day Hours (9 AM-4 PM) credit",
+      "share": 0.33,
+      "cents": 0
+     },
+     {
+      "label": "Other hours",
+      "share": 0.67,
+      "cents": 3.4
+     }
+    ],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.8,
+     "k1000": 10,
+     "k2000": 9.6
+    },
+    "notes": [
+     "Day Hours (9AM-4PM) energy is credited, so usage then costs nothing.",
+     "Setup fee $49.99 is spread into averages; one-time, required to enroll.",
+     "Exit fee $175 per ESI ID if you terminate early.",
+     "Averages exclude JustGreen charge, taxes, and TDSP pass-through charges shown separately."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4303,
+     "outputTokens": 694,
+     "dollars": 0.0007773
+    }
+   ]
+  },
+  {
+   "id": "35727",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 14",
+   "at": "2026-12-23T07:43:40.377Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.346
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount (first invoice automatic; later invoices require valid card enrollment)",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 14,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.1,
+     "k1000": 12.2,
+     "k2000": 12.3
+    },
+    "notes": [
+     "$5 autopay credit requires valid card enrollment before second invoice",
+     "ACH bank payments not supported for initial setup",
+     "Credit card processing fee 2% per transaction",
+     "Termination fee $200; TDU charges passed through and itemised separately"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4316,
+     "outputTokens": 539,
+     "dollars": 0.0007011000000000001
+    }
+   ]
+  },
+  {
+   "id": "35740",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 18",
+   "at": "2026-12-23T07:43:40.870Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.832
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount (requires valid card enrollment; first invoice only automatically)",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.7,
+     "k2000": 13.8
+    },
+    "notes": [
+     "$5 autopay credit needs valid card on file before second invoice",
+     "ACH bank payments not supported for initial setup",
+     "Octopus energy charge and ONC charge are separate per-kWh prices",
+     "Credit card processing fee 2% per transaction"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4316,
+     "outputTokens": 537,
+     "dollars": 0.0007001
+    }
+   ]
+  },
+  {
+   "id": "35861",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 3",
+   "at": "2026-12-23T07:43:41.291Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.3778
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount $5.00 per billing cycle (valid card enrollment required)",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.2,
+     "k1000": 11.3,
+     "k2000": 11.3
+    },
+    "notes": [
+     "$5 autopay credit requires valid card enrollment before second invoice",
+     "Initial $5 credit on first invoice is a courtesy, not ongoing",
+     "Bank ACH autopay not supported for initial setup",
+     "Taxes and other Octopus and TDU fees not included in averages"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4316,
+     "outputTokens": 559,
+     "dollars": 0.0007111
+    }
+   ]
+  },
+  {
+   "id": "37292",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 6",
+   "at": "2026-12-23T07:43:41.517Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.5382
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Autopay discount (first invoice; later only with valid card enrollment)",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.3,
+     "k1000": 11.4,
+     "k2000": 11.5
+    },
+    "notes": [
+     "$5 autopay credit lasts only if card is registered before second invoice",
+     "ACH bank payments not supported for initial setup, so no credit",
+     "Termination fee $150 flat",
+     "Average prices exclude taxes and some TDU fees"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4316,
+     "outputTokens": 539,
+     "dollars": 0.0007011000000000001
+    }
+   ]
+  },
+  {
+   "id": "31355",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 12",
+   "at": "2026-12-23T07:43:40.024Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.3117
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.1,
+     "k1000": 12.2,
+     "k2000": 12.2
+    },
+    "notes": [
+     "$5 autopay credit applies only with valid card enrollment before second invoice.",
+     "New accounts get $5 credit on first invoice only as grace period.",
+     "ACH bank payments not supported for initial setup; card required.",
+     "Credit card processing fee 2% per transaction; $35 NSF fee."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4316,
+     "outputTokens": 575,
+     "dollars": 0.0007191
+    },
+    {
+     "inputTokens": 4456,
+     "outputTokens": 497,
+     "dollars": 0.0006941
+    }
+   ]
+  },
+  {
+   "id": "31825",
+   "provider": "PAYLESS POWER",
+   "planName": "PTC 12 Month - Postpaid",
+   "at": "2026-12-23T07:43:41.815Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.5
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 199,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.2,
+     "k1000": 14.8,
+     "k2000": 14.6
+    },
+    "notes": [
+     "Price may change at provider's sole discretion during contract.",
+     "Early termination fee is $199.00.",
+     "Excludes sales tax, government charges, and non-recurring fees.",
+     "Possible city TDSP underground facilities charge not included."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3696,
+     "outputTokens": 476,
+     "dollars": 0.0006076
+    }
+   ]
+  },
+  {
+   "id": "20187",
+   "provider": "PAYLESS POWER",
+   "planName": "PTC 12 Month - Prepaid",
+   "at": "2026-12-23T07:43:42.518Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 10
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 17.7,
+     "k1000": 17.3,
+     "k2000": 17.1
+    },
+    "notes": [
+     "Prepaid product; not a standard billed contract.",
+     "Early termination fee amount is blank on the label.",
+     "Price excludes sales taxes, fees, and city underground charges.",
+     "Delivery charges are passed through and added on top."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3715,
+     "outputTokens": 474,
+     "dollars": 0.0006085
+    }
+   ]
+  },
+  {
+   "id": "31829",
+   "provider": "PAYLESS POWER",
+   "planName": "PTC 3 Month - Postpaid",
+   "at": "2026-12-23T07:43:43.017Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.4
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 99,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.1,
+     "k1000": 11.7,
+     "k2000": 11.5
+    },
+    "notes": [
+     "Early termination fee is $99.00 flat.",
+     "Price may change at provider's sole discretion.",
+     "Price excludes sales taxes and other government charges.",
+     "Some locations may have extra TDSP underground facilities charge."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3696,
+     "outputTokens": 472,
+     "dollars": 0.0006056
+    }
+   ]
+  },
+  {
+   "id": "20186",
+   "provider": "PAYLESS POWER",
+   "planName": "PTC 6 Month - Prepaid",
+   "at": "2026-12-23T07:43:43.791Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 9.6
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 17.3,
+     "k1000": 16.9,
+     "k2000": 16.7
+    },
+    "notes": [
+     "Prepaid product; termination fee amount not printed on label.",
+     "Price may change at provider's sole discretion.",
+     "Excludes taxes, government charges, and non-recurring fees.",
+     "Some cities add TDSP underground facilities charge not included."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3715,
+     "outputTokens": 480,
+     "dollars": 0.0006115
+    }
+   ]
+  },
+  {
+   "id": "31827",
+   "provider": "PAYLESS POWER",
+   "planName": "PTC 6 Month - Postpaid",
+   "at": "2026-12-23T07:43:43.534Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.1
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 149,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 14.4,
+     "k2000": 14.2
+    },
+    "notes": [
+     "Price may change at provider's discretion during the contract.",
+     "Early termination fee is $149.00 flat.",
+     "Excludes sales taxes, government charges, and non-recurring fees.",
+     "Some cities add TDSP Underground Facilities charge not in averages."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3696,
+     "outputTokens": 484,
+     "dollars": 0.0006116
+    }
+   ]
+  },
+  {
+   "id": "29287",
+   "provider": "Ranchero Power",
+   "planName": "No Contract Advantage",
+   "at": "2026-12-23T07:43:45.146Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4011,
+     "outputTokens": 478,
+     "dollars": 0.0006401
+    }
+   ]
+  },
+  {
+   "id": "29272",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Cheapskate - 3",
+   "at": "2026-12-23T07:43:45.799Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4047,
+     "outputTokens": 496,
+     "dollars": 0.0006527000000000001
+    }
+   ]
+  },
+  {
+   "id": "29230",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Fixed Prime - 48",
+   "at": "2026-12-23T07:43:46.537Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 3993,
+     "outputTokens": 479,
+     "dollars": 0.0006387999999999999
+    }
+   ]
+  },
+  {
+   "id": "33671",
+   "provider": "PRONTO POWER",
+   "planName": "Power To Choose",
+   "at": "2026-12-23T07:43:44.439Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 17
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 26,
+      "dollars": 0.5,
+      "label": "Fee if billing period usage is less than 26 kWh"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 0,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 17,
+     "k1000": 18.6,
+     "k2000": 17
+    },
+    "notes": [
+     "Daily customer fee of $0.39 per day applies on top of the energy price",
+     "Fee of $0.50 if a billing period uses less than 26 kWh",
+     "Month-to-month term, no early termination fee",
+     "Pre-pay/pay-as-you-go product; no promotional credits offered"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3820,
+     "outputTokens": 547,
+     "dollars": 0.0006555
+    },
+    {
+     "inputTokens": 3952,
+     "outputTokens": 535,
+     "dollars": 0.0006627
+    }
+   ]
+  },
+  {
+   "id": "36329",
+   "provider": "PRONTO POWER",
+   "planName": "Pronto Saver One",
+   "at": "2026-12-23T07:43:44.746Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 18.63
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 0,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 21,
+     "k1000": 19.8,
+     "k2000": 19.2
+    },
+    "notes": [
+     "Daily customer fee $0.39/day ($11.70 per 30 days) applies.",
+     "Recurring TDSP delivery charges are included in the bundled price.",
+     "Month-to-month variable price; no termination fee.",
+     "No promotional credits currently offered; pre-pay product."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3736,
+     "outputTokens": 506,
+     "dollars": 0.0006266
+    },
+    {
+     "inputTokens": 3874,
+     "outputTokens": 480,
+     "dollars": 0.0006274000000000001
+    }
+   ]
+  },
+  {
+   "id": "29265",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero No Worries - 6",
+   "at": "2026-12-23T07:43:47.234Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4038,
+     "outputTokens": 480,
+     "dollars": 0.0006437999999999999
+    }
+   ]
+  },
+  {
+   "id": "36762",
+   "provider": "PRONTO POWER",
+   "planName": "Pronto Fall 2026",
+   "at": "2026-12-23T07:43:44.696Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 11.7,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 8.0567
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 26,
+      "dollars": 0.5,
+      "label": "Fee if billing-period usage is less than 26 kWh"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 50,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 16.6,
+     "k1000": 18.2,
+     "k2000": 16.6
+    },
+    "notes": [
+     "Daily customer fee $0.39/day ($11.70 per 30 days) is a base charge",
+     "Usage under 26 kWh in a billing period incurs $0.50 fee",
+     "Oncor delivery: $4.06 monthly plus 6.97¢ per kWh",
+     "Early termination fee $50 on 3-month fixed term"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3930,
+     "outputTokens": 548,
+     "dollars": 0.000667
+    },
+    {
+     "inputTokens": 4070,
+     "outputTokens": 622,
+     "dollars": 0.000718
+    }
+   ]
+  },
+  {
+   "id": "29277",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Smart & Fixed -12",
+   "at": "2026-12-23T07:43:47.820Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4044,
+     "outputTokens": 472,
+     "dollars": 0.0006404000000000001
+    }
+   ]
+  },
+  {
+   "id": "25238",
+   "provider": "RELIANT",
+   "planName": "Reliant Power On 12 Plan",
+   "at": "2026-12-23T07:43:48.661Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.6,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Fixed rate for 12 months; price may change for TDSP or regulatory charges",
+     "$150 early termination fee applies through end of contract",
+     "Does not apply if customer moves with forwarding address",
+     "Product is 22% renewable versus 37% statewide average"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3859,
+     "outputTokens": 485,
+     "dollars": 0.0006284000000000001
+    }
+   ]
+  },
+  {
+   "id": "29282",
+   "provider": "Ranchero Power",
+   "planName": "Smart & Fixed - 36",
+   "at": "2026-12-23T07:43:48.626Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 3996,
+     "outputTokens": 478,
+     "dollars": 0.0006386
+    }
+   ]
+  },
+  {
+   "id": "38518",
+   "provider": "RELIANT",
+   "planName": "Reliant Power On 13",
+   "at": "2026-12-23T07:43:48.969Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 13,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.6,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Flat $150 early termination fee; waived if customer moves",
+     "Price may change for TDSP and regulatory fee changes",
+     "Oncor delivery charges are passed through and may change",
+     "Special city charges may apply and are not included in averages"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3859,
+     "outputTokens": 477,
+     "dollars": 0.0006244000000000001
+    }
+   ]
+  },
+  {
+   "id": "28114",
+   "provider": "RELIANT",
+   "planName": "Reliant Power On 18",
+   "at": "2026-12-23T07:43:49.178Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.8296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 180,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.6,
+     "k2000": 13.1
+    },
+    "notes": [
+     "Early termination fee $180 through end of term; waived if moving.",
+     "Price may change for TDSP charge and regulatory cost changes.",
+     "Base charge $5.00 per billing cycle plus TDU delivery charges.",
+     "Only 22% renewable content; statewide average is 37%."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3859,
+     "outputTokens": 494,
+     "dollars": 0.0006329
+    }
+   ]
+  },
+  {
+   "id": "24818",
+   "provider": "RELIANT",
+   "planName": "Reliant Power On 24 Plan",
+   "at": "2026-12-23T07:43:49.574Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.1296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 295,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 13.9,
+     "k2000": 13.4
+    },
+    "notes": [
+     "Early termination fee of $295 applies through contract end.",
+     "Fee waived if customer moves with forwarding address.",
+     "Price may change for TDSP, ERCOT, or regulatory fee changes.",
+     "Oncor delivery charges are passed through and can change."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3859,
+     "outputTokens": 479,
+     "dollars": 0.0006254000000000001
+    }
+   ]
+  },
+  {
+   "id": "39574",
+   "provider": "RELIANT",
+   "planName": "Reliant Power On 7 Plan",
+   "at": "2026-12-23T07:43:49.771Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 5,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0296
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 7,
+    "earlyTerminationFee": {
+     "dollars": 75,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.7,
+     "k1000": 12.8,
+     "k2000": 12.3
+    },
+    "notes": [
+     "$75 early termination fee through end of contract",
+     "Price may change for TDSP and regulatory charges",
+     "$5 base charge plus $4.06 Oncor monthly delivery charge",
+     "Excess solar buy-back requires a separate Payback product"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3859,
+     "outputTokens": 475,
+     "dollars": 0.0006234000000000001
+    }
+   ]
+  },
+  {
+   "id": "31153",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Liberty Bell Green Flex",
+   "at": "2026-12-23T07:43:50.569Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.346
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.6,
+     "k1000": 10.9,
+     "k2000": 10.6
+    },
+    "notes": [
+     "Price can change monthly at provider's sole discretion.",
+     "$5.00 per billing period fee if not enrolled in Autopay.",
+     "Promotional plan; cannot combine with promo or referral codes.",
+     "Oncor delivery charges are passed through and may change."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3875,
+     "outputTokens": 481,
+     "dollars": 0.000628
+    }
+   ]
+  },
+  {
+   "id": "31144",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Liberty Bell Flex",
+   "at": "2026-12-23T07:43:50.520Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 2.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.255
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.5,
+     "k1000": 10.8,
+     "k2000": 10.5
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay.",
+     "Price may change monthly at provider's discretion.",
+     "Promotional plan; not usable with promotional or referral codes.",
+     "Oncor delivery charges passed through at cost; $4.06 monthly plus 6.8673¢/kWh."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3872,
+     "outputTokens": 503,
+     "dollars": 0.0006387000000000001
+    }
+   ]
+  },
+  {
+   "id": "30390",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 12",
+   "at": "2026-12-23T07:43:50.827Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.403
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.9,
+     "k1000": 13.1,
+     "k2000": 12.7
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay.",
+     "$200 early termination fee; no fee with proof of move-out.",
+     "Price can change during contract for Oncor and regulatory charges.",
+     "Promotional plan cannot be combined with promo or referral codes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3905,
+     "outputTokens": 489,
+     "dollars": 0.000635
+    }
+   ]
+  },
+  {
+   "id": "30430",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 18",
+   "at": "2026-12-23T07:43:51.243Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.845
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 18,
+    "earlyTerminationFee": {
+     "dollars": 250,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.3,
+     "k1000": 13.5,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay.",
+     "Price may change with Oncor charges and regulatory actions.",
+     "Promotional plan cannot be combined with promo or referral codes.",
+     "$250 early termination fee; no fee with proof of move-out."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3905,
+     "outputTokens": 488,
+     "dollars": 0.0006345
+    }
+   ]
+  },
+  {
+   "id": "30509",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 24",
+   "at": "2026-12-23T07:43:51.404Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.991
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 13.7,
+     "k2000": 13.3
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "Base charge $4.00 per billing cycle plus Oncor charges",
+     "Price may change during contract for Oncor and regulatory changes",
+     "Promotional plan cannot be combined with promo or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3905,
+     "outputTokens": 490,
+     "dollars": 0.0006355
+    }
+   ]
+  },
+  {
+   "id": "30600",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 36",
+   "at": "2026-12-23T07:43:51.672Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.341
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 375,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.8,
+     "k1000": 14,
+     "k2000": 13.6
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay",
+     "$375 early termination fee, flat, not per month",
+     "Price can change for Oncor charges and new fees",
+     "Promotional plan cannot combine with promo or referral codes"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3905,
+     "outputTokens": 471,
+     "dollars": 0.000626
+    }
+   ]
+  },
+  {
+   "id": "30350",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes 9",
+   "at": "2026-12-23T07:43:52.410Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.804
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 9,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 14.3,
+     "k1000": 13.5,
+     "k2000": 13.1
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay.",
+     "$175 early termination fee; no fee with proof of move-out.",
+     "Price may change with Oncor charges and regulatory fee changes.",
+     "Promotional plan cannot be combined with promotional or referral codes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3905,
+     "outputTokens": 487,
+     "dollars": 0.000634
+    }
+   ]
+  },
+  {
+   "id": "30173",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes Flex",
+   "at": "2026-12-23T07:43:52.465Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.155
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.6,
+     "k1000": 10.8,
+     "k2000": 10.4
+    },
+    "notes": [
+     "$5.00 per billing period if not enrolled in Autopay.",
+     "Price may change monthly at provider's discretion.",
+     "Base charge $4.00 per billing cycle plus Oncor charges.",
+     "Promotional plan; not usable with promo or referral codes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3874,
+     "outputTokens": 486,
+     "dollars": 0.0006304000000000001
+    }
+   ]
+  },
+  {
+   "id": "30183",
+   "provider": "REVOLUTION ENERGY LLC",
+   "planName": "Stars and Stripes Green Flex",
+   "at": "2026-12-23T07:43:53.065Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.246
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 1,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.7,
+     "k1000": 10.9,
+     "k2000": 10.5
+    },
+    "notes": [
+     "Price may change monthly at provider's sole discretion.",
+     "$5.00 per billing period fee if not enrolled in Autopay.",
+     "Base charge $4.00 per billing cycle plus Oncor delivery charges.",
+     "Promotional codes cannot be used with this plan."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3877,
+     "outputTokens": 486,
+     "dollars": 0.0006307000000000001
+    }
+   ]
+  },
+  {
+   "id": "35061",
+   "provider": "RHYTHM",
+   "planName": "Digital Choice 12",
+   "at": "2026-12-23T07:43:53.120Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.276
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12,
+     "k1000": 12,
+     "k2000": 12.1
+    },
+    "notes": [
+     "$5 monthly credit requires Auto Pay and paperless billing",
+     "Credit lost if autopay fails or email becomes invalid",
+     "$20 early termination fee per whole month remaining",
+     "Oncor delivery charges can change at any time"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4322,
+     "outputTokens": 533,
+     "dollars": 0.0006987
+    }
+   ]
+  },
+  {
+   "id": "35815",
+   "provider": "RHYTHM",
+   "planName": "Digital Choice 24",
+   "at": "2026-12-23T07:43:53.359Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.876
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.6,
+     "k2000": 13.7
+    },
+    "notes": [
+     "$5 monthly credit requires Auto Pay and paperless billing",
+     "Early termination fee is $20 per remaining month",
+     "Oncor delivery charges are passed through and can change",
+     "Paperless plan: bills arrive by email only"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4322,
+     "outputTokens": 531,
+     "dollars": 0.0006977000000000001
+    }
+   ]
+  },
+  {
+   "id": "38313",
+   "provider": "RHYTHM",
+   "planName": "Digital Choice 3",
+   "at": "2026-12-23T07:43:53.573Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.276
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 11,
+     "k1000": 11,
+     "k2000": 11.1
+    },
+    "notes": [
+     "$5 monthly credit requires Auto Pay and paperless billing",
+     "Credit lost if autopay fails or email is missing",
+     "Early termination fee: $20 per month remaining",
+     "Oncor delivery charges can change at any time",
+     "Plan is 100% renewable; price may change with TDSP charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4322,
+     "outputTokens": 542,
+     "dollars": 0.0007032000000000001
+    }
+   ]
+  },
+  {
+   "id": "35820",
+   "provider": "RHYTHM",
+   "planName": "Digital Choice 36",
+   "at": "2026-12-23T07:43:54.252Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.776
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 14.5,
+     "k1000": 14.5,
+     "k2000": 14.6
+    },
+    "notes": [
+     "Auto Pay and paperless credit of $5 monthly is conditional",
+     "Credit lost if autopay or paperless opted out, or email missing",
+     "Early termination fee $20 per remaining month",
+     "Oncor delivery charges are passed through and can change"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4322,
+     "outputTokens": 537,
+     "dollars": 0.0007007000000000001
+    }
+   ]
+  },
+  {
+   "id": "38323",
+   "provider": "RHYTHM",
+   "planName": "Digital Choice 6",
+   "at": "2026-12-23T07:43:54.385Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.176
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 0,
+      "maxKwh": null,
+      "dollars": 5,
+      "label": "Auto Pay & Paperless Credit",
+      "conditional": true
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 10.9,
+     "k1000": 10.9,
+     "k2000": 11
+    },
+    "notes": [
+     "Auto Pay and paperless credit of $5 is lost if autopay or paperless stops",
+     "Paperless billing required; paper bills by mail do not void credit",
+     "Early termination fee $20 per remaining month",
+     "Oncor delivery charges are passed through and can change"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4322,
+     "outputTokens": 531,
+     "dollars": 0.0006977000000000001
+    }
+   ]
+  },
+  {
+   "id": "36344",
+   "provider": "SMARTENERGY HOLDINGS LLC",
+   "planName": "SmartGreen 12 $200 Bill Credit",
+   "at": "2026-12-23T07:43:54.949Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.5
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 15.3,
+     "k1000": 14.4,
+     "k2000": 13.9
+    },
+    "notes": [
+     "$100 rebate requires claiming by phone or email",
+     "Second $100 credit requires redemption form after 6 months",
+     "Credits forfeited if contract terminated early or plan changed",
+     "Early termination fee $20 per month remaining"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4295,
+     "outputTokens": 476,
+     "dollars": 0.0006675
+    }
+   ]
+  },
+  {
+   "id": "36345",
+   "provider": "SMARTENERGY HOLDINGS LLC",
+   "planName": "SmartGreen 24 $200 Bill Credit",
+   "at": "2026-12-23T07:43:55.168Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 15.8,
+     "k1000": 14.9,
+     "k2000": 14.4
+    },
+    "notes": [
+     "$200 total bill credit, but only $100 paid after claiming",
+     "Early termination fee $20 per month remaining",
+     "Price may change for TDU charge changes and new fees",
+     "After 24 months, switches to variable renewable default product"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4295,
+     "outputTokens": 475,
+     "dollars": 0.000667
+    }
+   ]
+  },
+  {
+   "id": "37798",
+   "provider": "SMARTENERGY HOLDINGS LLC",
+   "planName": "SmartGreen 3",
+   "at": "2026-12-23T07:43:55.491Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.23
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11,
+     "k1000": 10.1,
+     "k2000": 9.7
+    },
+    "notes": [
+     "Price switches to a variable renewable default after the 3-month term.",
+     "Late payment fee is 5% of past-due balance.",
+     "Insufficient funds fee $40; disconnection notice fee $25.",
+     "Average prices exclude taxes and PUC assessment, passed through to you."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3960,
+     "outputTokens": 492,
+     "dollars": 0.000642
+    }
+   ]
+  },
+  {
+   "id": "36343",
+   "provider": "SMARTENERGY HOLDINGS LLC",
+   "planName": "SmartGreen 9 $200 Bill Credit",
+   "at": "2026-12-23T07:43:55.670Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.4
+     }
+    ],
+    "tduCentsPerKwh": 6.97,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 9,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 15.2,
+     "k1000": 14.3,
+     "k2000": 13.8
+    },
+    "notes": [
+     "$200 total bill credit requires claiming; $100 after 6 months",
+     "Early termination: $20 per month remaining in term",
+     "Delivery charges are Oncor pass-through, may change",
+     "Average prices exclude taxes and PUC assessment"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4295,
+     "outputTokens": 481,
+     "dollars": 0.00067
+    }
+   ]
+  },
+  {
+   "id": "29302",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Better Rate - 18",
+   "at": "2026-12-23T07:43:56.267Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4074,
+     "outputTokens": 478,
+     "dollars": 0.0006464000000000001
+    }
+   ]
+  },
+  {
+   "id": "29339",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Better Rate - 36",
+   "at": "2026-12-23T07:43:56.488Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4025,
+     "outputTokens": 487,
+     "dollars": 0.000646
+    }
+   ]
+  },
+  {
+   "id": "29295",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Digital Saver Plus - 12",
+   "at": "2026-12-23T07:43:56.753Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4077,
+     "outputTokens": 504,
+     "dollars": 0.0006597
+    }
+   ]
+  },
+  {
+   "id": "29354",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Easy Out Fixed - 6",
+   "at": "2026-12-23T07:43:57.402Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4073,
+     "outputTokens": 472,
+     "dollars": 0.0006433
+    }
+   ]
+  },
+  {
+   "id": "29322",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Try Us Out - 3",
+   "at": "2026-12-23T07:43:57.430Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4064,
+     "outputTokens": 475,
+     "dollars": 0.0006439000000000001
+    }
+   ]
+  },
+  {
+   "id": "29361",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "Variable Advantage",
+   "at": "2026-12-23T07:43:57.646Z",
+   "verdict": "unreadable",
+   "attempts": 1,
+   "firstVerdict": "unreadable",
+   "message": "The label's prices aren't readable in this copy of the fine print.",
+   "pricing": null,
+   "calls": [
+    {
+     "inputTokens": 4040,
+     "outputTokens": 472,
+     "dollars": 0.00064
+    }
+   ]
+  },
+  {
+   "id": "26333",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Choose 12",
+   "at": "2026-12-23T07:43:58.294Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.69
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.4,
+     "k1000": 13,
+     "k2000": 12.8
+    },
+    "notes": [
+     "Residential price shown; small commercial demand/non-demand rates differ.",
+     "Fee waived if you move and provide forwarding address.",
+     "Other fees: insufficient funds $30, DNP notice $9.99, disconnection $50.",
+     "Price can change for TDSP, ERCOT/TRE fee, or law changes."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4498,
+     "outputTokens": 499,
+     "dollars": 0.0006992999999999999
+    }
+   ]
+  },
+  {
+   "id": "31977",
+   "provider": "TARA ENERGY",
+   "planName": "Basics PTC - 24",
+   "at": "2026-12-23T07:44:00.339Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "24348",
+   "provider": "TARA ENERGY",
+   "planName": "Basics PTC - 36",
+   "at": "2026-12-23T07:44:00.343Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "26338",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Choose 15",
+   "at": "2026-12-23T07:43:58.622Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.89
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 15,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.6,
+     "k1000": 13.2,
+     "k2000": 13
+    },
+    "notes": [
+     "Price can change for TDSP, ERCOT, or regulatory charge changes.",
+     "Fees not in price: insufficient funds $30, DNP notice $9.99, disconnection $50.",
+     "$100 termination fee; waived if you move with proof.",
+     "Averages exclude taxes and other fees; small commercial rates not used."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4498,
+     "outputTokens": 500,
+     "dollars": 0.0006998
+    }
+   ]
+  },
+  {
+   "id": "22764",
+   "provider": "TARA ENERGY",
+   "planName": "Value Choice - 12",
+   "at": "2026-12-23T07:44:00.681Z",
+   "verdict": "unreadable",
+   "firstVerdict": "unreadable",
+   "attempts": 0,
+   "message": "No label text saved (the PDF had no readable text).",
+   "pricing": null,
+   "calls": []
+  },
+  {
+   "id": "29213",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Choose 6",
+   "at": "2026-12-23T07:43:59.381Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.09
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 1000,
+      "dollars": 0,
+      "label": "Minimum Usage Fee (listed as $0.00 if usage < 1000 kWh)"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.8,
+     "k1000": 12.4,
+     "k2000": 12.2
+    },
+    "notes": [
+     "Price can change for TDSP, ERCOT, or regulatory fee changes",
+     "$100 early termination fee; waived if moving with forwarding address",
+     "Fees not in price: insufficient funds $30, disconnection $50, DNP notice $9.99",
+     "Averages exclude taxes and fees; 37.2% renewable content"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4498,
+     "outputTokens": 564,
+     "dollars": 0.0007318
+    }
+   ]
+  },
+  {
+   "id": "37305",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Sure Saver 12",
+   "at": "2026-12-23T07:43:59.463Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 10.29
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [
+     {
+      "minKwh": 1000,
+      "maxKwh": null,
+      "dollars": 100,
+      "label": "$100 monthly service fee credit if usage greater than 1,000 kWh",
+      "conditional": false
+     }
+    ],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 18,
+     "k1000": 7.6,
+     "k2000": 12.4
+    },
+    "notes": [
+     "$100 monthly credit applies only when usage exceeds 1,000 kWh",
+     "Price can change for TDSP, ERCOT, and regulatory charges",
+     "Early termination fee $100; waived if you move",
+     "Insufficient funds $30, disconnection $50, DNP notice $9.99 extra"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4540,
+     "outputTokens": 565,
+     "dollars": 0.0007365
+    }
+   ]
+  },
+  {
+   "id": "35848",
+   "provider": "SPARK ENERGY LLC",
+   "planName": "Choose 3",
+   "at": "2026-12-23T07:43:58.713Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.79
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 1000,
+      "dollars": 0,
+      "label": "Minimum Usage Fee $0.00 if usage < 1000 kWh"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.5,
+     "k1000": 11.1,
+     "k2000": 10.9
+    },
+    "notes": [
+     "Residential prices include Oncor delivery charges; taxes excluded",
+     "Early termination fee $100; waived if you move with proof",
+     "Price may change for TDSP, ERCOT, or regulatory charges",
+     "Insufficient funds $30; disconnection $50; DNP notice $9.99"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4498,
+     "outputTokens": 548,
+     "dollars": 0.0007237999999999999
+    }
+   ]
+  },
+  {
+   "id": "22159",
+   "provider": "TARA ENERGY",
+   "planName": "Sustainable Home Bundle - 3",
+   "at": "2026-12-23T07:44:00.345Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.4
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [
+     {
+      "dollars": 49.99,
+      "months": 12,
+      "label": "GoodBundle set up and carbon offset purchase"
+     }
+    ],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.9,
+     "k1000": 10.1,
+     "k2000": 9.7
+    },
+    "notes": [
+     "One-time $49.99 GoodBundle setup fee required to enroll",
+     "Average prices exclude JustGreen charge and sales taxes",
+     "Exit fee is $175 per ESI ID",
+     "Price can change for TDU/TDSP and certain regulatory charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3988,
+     "outputTokens": 528,
+     "dollars": 0.0006628
+    }
+   ]
+  },
+  {
+   "id": "35960",
+   "provider": "Texans Choice Power LLC",
+   "planName": "Choose 12",
+   "at": "2026-12-23T07:44:00.684Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.59
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
+    },
+    "notes": [
+     "Price can change for TDSP, ERCOT, and regulatory fee changes",
+     "Fees not in price: insufficient funds $30, DNP notice $9.99, disconnection $50",
+     "Termination fee $100; waived if you move with forwarding address",
+     "Averages exclude taxes and gross receipts tax reimbursement"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4501,
+     "outputTokens": 664,
+     "dollars": 0.0007821
+    }
+   ]
+  },
+  {
+   "id": "35990",
+   "provider": "Texans Choice Power LLC",
+   "planName": "Choose 6",
+   "at": "2026-12-23T07:44:01.592Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.99
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 1000,
+      "dollars": 0,
+      "label": "Minimum Usage Fee (none listed; $0.00 if usage < 1000 kWh)"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 6,
+    "earlyTerminationFee": {
+     "dollars": 100,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "Price can change for TDSP, ERCOT, and government-driven charges.",
+     "Early termination fee $100; waived if moving with forwarding address.",
+     "Other fees: insufficient funds $30, DNP notice $9.99, disconnection $50.",
+     "Averages exclude taxes and fees; the label's 1000 kWh minimum-usage fee is $0.00."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4501,
+     "outputTokens": 578,
+     "dollars": 0.0007391
+    }
+   ]
+  },
+  {
+   "id": "34445",
+   "provider": "Think Energy",
+   "planName": "Think Basic 3",
+   "at": "2026-12-23T07:44:01.962Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 2.43
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 0,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 11.1,
+     "k1000": 10.2,
+     "k2000": 9.7
+    },
+    "notes": [
+     "Base charge $4.95 per billing cycle plus TDU charges apply",
+     "Product change fee of $29.95 if you change plan rate",
+     "Automatic payment authorization required; price may change during term",
+     "Averages exclude taxes, TDU underground fees, and municipal charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4008,
+     "outputTokens": 492,
+     "dollars": 0.0006468
+    }
+   ]
+  },
+  {
+   "id": "17263",
+   "provider": "TARA ENERGY",
+   "planName": "Balanced Days Bundle - 3",
+   "at": "2026-12-23T07:43:59.629Z",
+   "verdict": "verified",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 3.6
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [
+     {
+      "dollars": 49.99,
+      "months": 12,
+      "label": "GoodBundle setup and carbon offset (1/12 included)"
+     }
+    ],
+    "touPeriods": [
+     {
+      "label": "Day Hours (9 AM-4 PM) credit",
+      "share": 0.33,
+      "cents": 0
+     },
+     {
+      "label": "Other hours",
+      "share": 0.67,
+      "cents": 3.6
+     }
+    ],
+    "termMonths": 3,
+    "earlyTerminationFee": {
+     "dollars": 175,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 10.9,
+     "k1000": 10.1,
+     "k2000": 9.7
+    },
+    "notes": [
+     "Day Hours energy (9AM-4PM) is credited, so it costs nothing",
+     "Averages assume 33% of usage falls in Day Hours",
+     "$49.99 setup fee is spread into averages; one-time cost",
+     "Exit fee $175 per ESI ID if you leave early"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4252,
+     "outputTokens": 566,
+     "dollars": 0.0007082000000000001
+    },
+    {
+     "inputTokens": 4392,
+     "outputTokens": 605,
+     "dollars": 0.0007417000000000001
+    }
+   ]
+  },
+  {
+   "id": "34475",
+   "provider": "Think Energy",
+   "planName": "Think Clean 12",
+   "at": "2026-12-23T07:44:02.469Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.64
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.3,
+     "k1000": 14.4,
+     "k2000": 14
+    },
+    "notes": [
+     "Price can change with TDSP charges and government-driven fees.",
+     "Product change fee of $29.95 to adjust plan rate.",
+     "Early termination fee is $200 flat.",
+     "Average prices exclude taxes and TDU underground or relocation fees."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3900,
+     "outputTokens": 484,
+     "dollars": 0.000632
+    }
+   ]
+  },
+  {
+   "id": "34491",
+   "provider": "Think Energy",
+   "planName": "Think Clean 24",
+   "at": "2026-12-23T07:44:03.184Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 7.3
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 16,
+     "k1000": 15.1,
+     "k2000": 14.6
+    },
+    "notes": [
+     "Product change fee of $29.95 to adjust plan rate",
+     "Automatic payment authorization required; enrollment depends on it",
+     "Price can change for TDSP, ERCOT, or regulatory fee changes",
+     "Base charge $4.95 per billing cycle plus TDU delivery charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3970,
+     "outputTokens": 498,
+     "dollars": 0.000646
+    }
+   ]
+  },
+  {
+   "id": "31494",
+   "provider": "TRIEAGLE ENERGY LP",
+   "planName": "Simple Savings 12",
+   "at": "2026-12-23T07:44:03.901Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 4.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 14.7
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 15.7,
+     "k1000": 15.2,
+     "k2000": 14.9
+    },
+    "notes": [
+     "Early cancellation fee: $20 per month remaining in term.",
+     "Price may change if TDU charges or fees change.",
+     "Average prices exclude municipal fees and relocation charges.",
+     "Delivery charges not printed on label; passed through separately."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3691,
+     "outputTokens": 476,
+     "dollars": 0.0006071000000000001
+    }
+   ]
+  },
+  {
+   "id": "35979",
+   "provider": "Texans Choice Power LLC",
+   "planName": "Texas Instant 12",
+   "at": "2026-12-23T07:44:01.726Z",
+   "verdict": "verified",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 135,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 0
+     },
+     {
+      "fromKwh": 1000,
+      "cents": 14
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [
+     {
+      "belowKwh": 1000,
+      "dollars": 0,
+      "label": "Minimum Usage Fee"
+     }
+    ],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 200,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 27,
+     "k1000": 13.5,
+     "k2000": 13.8
+    },
+    "notes": [
+     "Energy charge applies only to usage above 1000 kWh",
+     "TDU delivery charges are bundled into base charge and energy rate",
+     "Base charge $135 monthly regardless of usage",
+     "$200 early termination fee; waived only if moving"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 4239,
+     "outputTokens": 525,
+     "dollars": 0.0006864000000000001
+    },
+    {
+     "inputTokens": 4375,
+     "outputTokens": 528,
+     "dollars": 0.0007015
+    }
+   ]
+  },
+  {
+   "id": "39370",
+   "provider": "TRUE POWER",
+   "planName": "True Value 12",
+   "at": "2026-12-23T07:44:04.260Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.77
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.4,
+     "k1000": 12,
+     "k2000": 11.8
+    },
+    "notes": [
+     "Price can change during the contract for TDSP and regulatory charges",
+     "Early termination fee is $300 flat",
+     "Only 15% renewable content",
+     "Oncor delivery charges are included in the average prices"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3681,
+     "outputTokens": 465,
+     "dollars": 0.0006006000000000001
+    }
+   ]
+  },
+  {
+   "id": "40089",
+   "provider": "TRUE POWER",
+   "planName": "True Value 24",
+   "at": "2026-12-23T07:44:04.360Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.31
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13,
+     "k1000": 12.6,
+     "k2000": 12.4
+    },
+    "notes": [
+     "Price can change during contract for TDSP and regulatory charges",
+     "Early termination fee is $300 flat",
+     "Only 15% renewable content",
+     "Some areas have extra TDU underground facilities charges not included"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3682,
+     "outputTokens": 467,
+     "dollars": 0.0006017
+    }
+   ]
+  },
+  {
+   "id": "40091",
+   "provider": "TRUE POWER",
+   "planName": "True Value 36",
+   "at": "2026-12-23T07:44:04.449Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.65
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 36,
+    "earlyTerminationFee": {
+     "dollars": 300,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.3,
+     "k1000": 12.9,
+     "k2000": 12.7
+    },
+    "notes": [
+     "Price can change during contract for TDSP and regulatory charges.",
+     "Early termination fee is $300 flat.",
+     "Some areas pay extra TDU Underground Facilities charges, not included.",
+     "Only 15% renewable content."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3682,
+     "outputTokens": 474,
+     "dollars": 0.0006052000000000001
+    }
+   ]
+  },
+  {
+   "id": "38013",
+   "provider": "VARSITY ENERGY LLC",
+   "planName": "TOUCHDOWN 24",
+   "at": "2026-12-23T07:44:05.933Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.5
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 24,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 13.2,
+     "k1000": 12.8,
+     "k2000": 12.6
+    },
+    "notes": [
+     "Requires enrollment in electronic delivery and auto-payment",
+     "Early termination fee is $150 one time",
+     "Price can change with TDU charge changes and regulatory actions",
+     "Average prices exclude taxes and TDSP non-recurring charges"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3797,
+     "outputTokens": 481,
+     "dollars": 0.0006202
+    }
+   ]
+  },
+  {
+   "id": "35926",
+   "provider": "VARSITY ENERGY LLC",
+   "planName": "TOUCHDOWN 12",
+   "at": "2026-12-23T07:44:05.931Z",
+   "verdict": "verified",
+   "attempts": 1,
+   "firstVerdict": "verified",
+   "message": "All 3 label averages match.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.8
+     }
+    ],
+    "tduCentsPerKwh": 6.8673,
+    "tduMonthlyDollars": 4.06,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 12.5,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "Requires enrollment in electronic delivery and auto-payment.",
+     "Early termination fee is $150 one time.",
+     "Price can change with TDU charges and regulatory fee changes.",
+     "Average prices exclude taxes and gross receipts reimbursements."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3797,
+     "outputTokens": 483,
+     "dollars": 0.0006212
+    }
+   ]
+  },
+  {
+   "id": "36601",
+   "provider": "TXU ENERGY",
+   "planName": "Simple Value 12",
+   "at": "2026-12-23T07:44:05.113Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 9.95,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 6.2
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 150,
+     "perMonthRemaining": false
+    },
+    "labelAvg": {
+     "k500": 15.9,
+     "k1000": 14.5,
+     "k2000": 13.8
+    },
+    "notes": [
+     "TDU delivery charges are passed through and not printed on this label.",
+     "Early cancellation fee of $150 applies if you terminate early.",
+     "Averages exclude TDU delivery charges, facility relocation fees, and municipal charges.",
+     "Taxes and state miscellaneous gross receipts tax billed in addition."
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3856,
+     "outputTokens": 497,
+     "dollars": 0.0006341000000000001
+    },
+    {
+     "inputTokens": 3996,
+     "outputTokens": 500,
+     "dollars": 0.0006496000000000001
+    }
+   ]
+  },
+  {
+   "id": "36629",
+   "provider": "Veteran Energy",
+   "planName": "Basic 12",
+   "at": "2026-12-23T07:44:06.216Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 4.8297
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 12,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.5,
+     "k1000": 12.1,
+     "k2000": 11.9
+    },
+    "notes": [
+     "TDU delivery charges are passed through and not printed on the label",
+     "Average prices exclude municipal fees and facility relocation charges",
+     "Paperless product; a valid email address is required or fees apply",
+     "Early termination fee is $20 per month remaining on the term"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3963,
+     "outputTokens": 480,
+     "dollars": 0.0006362999999999999
+    },
+    {
+     "inputTokens": 4103,
+     "outputTokens": 479,
+     "dollars": 0.0006498
+    }
+   ]
+  },
+  {
+   "id": "38993",
+   "provider": "Veteran Energy",
+   "planName": "Basic 11",
+   "at": "2026-12-23T07:44:06.215Z",
+   "verdict": "mismatch",
+   "attempts": 2,
+   "firstVerdict": "mismatch",
+   "message": "Our math didn't match the label.",
+   "pricing": {
+    "baseChargeDollars": 0,
+    "energyTiers": [
+     {
+      "fromKwh": 0,
+      "cents": 5.0297
+     }
+    ],
+    "tduCentsPerKwh": 0,
+    "tduMonthlyDollars": 0,
+    "credits": [],
+    "usageFees": [],
+    "amortizedFees": [],
+    "touPeriods": [],
+    "termMonths": 11,
+    "earlyTerminationFee": {
+     "dollars": 20,
+     "perMonthRemaining": true
+    },
+    "labelAvg": {
+     "k500": 12.7,
+     "k1000": 12.3,
+     "k2000": 12.1
+    },
+    "notes": [
+     "TDU delivery charges are passed through and not printed on the label",
+     "Energy charge is 5.0297¢ per kWh; averages include TDU charges",
+     "Early termination fee is $20 per month remaining on term",
+     "Paperless billing required; e-Docs Breakage Fee applies if no valid email"
+    ]
+   },
+   "calls": [
+    {
+     "inputTokens": 3963,
+     "outputTokens": 485,
+     "dollars": 0.0006387999999999999
+    },
+    {
+     "inputTokens": 4097,
+     "outputTokens": 494,
+     "dollars": 0.0006567000000000001
+    }
+   ]
+  }
+ ]
+}

@@ -89,6 +89,14 @@ describe("kitIcs", () => {
     for (const k of ["VCALENDAR", "VEVENT", "VALARM"]) expect(ics.split(`BEGIN:${k}`).length).toBe(ics.split(`END:${k}`).length);
     expect(ics).not.toMatch(/[^\r]\n/);
   });
+  it("a month-to-month plan's reminder comes about a month later and never says the contract ends", () => {
+    for (const lang of ["en", "es"] as const) {
+      const text = kitIcs({ plan: { id: "619", provider: "A", planName: "Plain" }, pricing: { ...base, termMonths: 0 }, now, siteUrl: "https://getwattch.vercel.app/", lang }).ics.replace(/\r\n /g, "");
+      expect(text).toContain("DTSTART;VALUE=DATE:20270121");
+      expect(text).toMatch(/month to month|mes a mes/);
+      expect(text).not.toMatch(/\bends\b|termina/);
+    }
+  });
   it("lands 30 days before the contract would end and lists the traps", () => {
     const remind = new Date(end.getTime() - 30 * 86400000).toISOString().slice(0, 10).replace(/-/g, "");
     expect(unfolded).toContain(`DTSTART;VALUE=DATE:${remind}`);

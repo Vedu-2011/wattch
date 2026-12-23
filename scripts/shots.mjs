@@ -1,7 +1,8 @@
-// Full-page screenshots of every page at phone / laptop / projector widths, using the installed Google Chrome.
+// Full-page screenshots of every page at phone / laptop / projector widths, using Playwright's own Chromium.
 // Usage: node scripts/shots.mjs <folder under docs/screenshots> [base url]
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { chromePath } from "./browser.mjs";
 
 const out = `docs/screenshots/${process.argv[2] ?? "latest"}`;
 const base = process.argv[3] ?? "http://localhost:3000";
@@ -10,7 +11,7 @@ const pages = {
   "plan-txu": "/plan/36599?kwh=1100", how: "/how", sources: "/sources",
 };
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const browser = await chromium.launch({ executablePath: chromePath() });
 for (const w of [375, 1440, 1920]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: w === 375 ? 812 : 1000 }, reducedMotion: "reduce", deviceScaleFactor: w === 375 ? 2 : 1 });
   const page = await ctx.newPage();
