@@ -1,5 +1,11 @@
 # Wattch: design direction (redesign-ui, Dec 19 2026)
 
+> **Dec 24 2026, branch `winner-pattern` (wins over anything older below).** First screen, in this order: the headline
+> number, one plain sentence, one button that checks the headline's own plan as a sample, and that plan's real label as the
+> picture. Your own plan is one scroll down. Everything is flat: no glow, no 3D, no pinned or sideways scrolling, no
+> count-ups, no smooth-scroll library. The one moving thing is the marker stroke crossing the costly line of the label.
+> The label, the marker yellow, the fonts and every number are unchanged.
+
 Source: `~/Hackathons/_coord/design/DESIGN-GUIDE.md` (section 6, row "Wattch"). This file refines it; it does not replace it.
 
 ## The artifact

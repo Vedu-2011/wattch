@@ -22,7 +22,7 @@ export function YearBars({ months, line, lineLabel, dark = false, lang = "en" }:
           {months.map((m, i) => (
             <div key={i} className="flex h-full flex-1 flex-col justify-end">
               <div
-                className={`rounded-t-md transition-[height] duration-500 ${below(m) ? "bg-loss" : dark ? "bg-tint/85" : "bg-ink/80"}`}
+                className={`rounded-t-md ${below(m) ? "bg-loss" : dark ? "bg-tint/85" : "bg-ink/80"}`}
                 style={{ height: `${(m / max) * 100}%` }}
                 title={`${MONTHS[i]}: ${m.toLocaleString("en-US")} kWh`}
               />

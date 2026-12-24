@@ -9,7 +9,6 @@ import { Suspense } from "react";
 import { areaInfo, labelCounts } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
 import { countBoth } from "@/lib/countWords";
-import { INTRO_WAIT_SCRIPT } from "@/lib/motion/introScript";
 import "./globals.css";
 
 // The facts-label type: Libre Franklin for label heads + UI, Source Serif 4 for fine print, DM Mono for every ¢ and kWh.
@@ -41,8 +40,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* The layout is shared and static, so it ships lang="en". Fix it before anything paints on Spanish URLs. */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){var p=location.pathname;if(p==="/es"||p.indexOf("/es/")===0||new URLSearchParams(location.search).get("lang")==="es")document.documentElement.lang="es"})()` }} />
-        {/* Home only, wide screens: hold the headline + box until the load timeline shows them (2.6 s safety). */}
-        <script dangerouslySetInnerHTML={{ __html: INTRO_WAIT_SCRIPT }} />
       </head>
       <body className="min-h-dvh flex flex-col bg-page text-ink">
         <Suspense fallback={<SkipView lang="en" />}><SkipLink /></Suspense>

@@ -51,7 +51,7 @@ export default async function Remind({ searchParams }: PageProps<"/remind">) {
       </form>
 
       {ok && (
-        <section className="pop mt-6 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-label)] sm:p-6">
+        <section className="mt-6 rounded-3xl bg-ink p-5 text-paper shadow-[var(--shadow-label)] sm:p-6">
           <p className="text-sm font-semibold text-marker">{t.ends(plan, dayText(end, lang))}</p>
           <p className="display mt-2 text-2xl font-extrabold leading-tight sm:text-3xl">{t.when(dayText(reminderDay(end, new Date()), lang, false))}</p>
           <p className="mt-2 text-paper/80">{t.how}</p>

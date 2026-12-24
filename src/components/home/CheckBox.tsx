@@ -13,11 +13,11 @@ import { searchPlans } from "@/lib/search";
 import { switchMath } from "@/lib/switching";
 
 /** The chips, in the order of BOX_KWH (actionData.ts). 1,100 kWh = the headline's usage, picked first. */
-const CHIPS = [600, 1100, 2100] as const;
-const DEFAULT_CHIP = 1;
+export const CHIPS = [600, 1100, 2100] as const;
+export const DEFAULT_CHIP = 1;
 const AREAS = ["houston", "dallas"] as const;
 /** Same starting guess as the "Already on a plan?" tool (CurrentPlan.tsx). */
-const DEFAULT_MONTHS_LEFT = 6;
+export const DEFAULT_MONTHS_LEFT = 6;
 const MAX_MONTHS_LEFT = 36;
 
 const money = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
@@ -55,7 +55,7 @@ function waitMonth(monthsLeft: number, lang: Lang): string {
 type Props = { boxes: Record<Area, AreaBox>; area: Area; onArea: (a: Area) => void; lang: Lang };
 
 /**
- * The first screen's action: "What plan are you on?" + usage chips + area → "Check my plan".
+ * The box for your own plan, one scroll under the first screen: "What plan are you on?" + usage chips + area → "Check my plan".
  * The result shows on the same screen: what your plan really costs, the best plan for you, and switch now or wait
  * (switchMath with your plan's own exit fee), with "Switch for me" ready. Numbers come from actionBox() on the server.
  */
@@ -150,7 +150,7 @@ export function CheckBox({ boxes, area, onArea, lang }: Props) {
                   aria-describedby={needPlan ? `${ids}-need` : undefined}
                   className="hx-input w-full min-w-0 bg-tint px-4 outline-none placeholder:text-ink-2 disabled:bg-ok-2 disabled:placeholder:text-ink"
                 />
-                <button type="button" onClick={toggleShopping} aria-pressed={shopping} className={`${seg} shrink-0 whitespace-nowrap ${shopping ? on : off}`}>
+                <button type="button" onClick={toggleShopping} aria-pressed={shopping} className={`${seg} hx-shop shrink-0 whitespace-nowrap ${shopping ? on : off}`}>
                   {t.shopping}
                 </button>
                 {showList && (
@@ -214,7 +214,7 @@ export function CheckBox({ boxes, area, onArea, lang }: Props) {
 
 type ResultProps = {
   plan: BoxPlan | null; best: BoxBest; kwh: number; city: string; area: Area; lang: Lang;
-  left: number; setLeft: (n: number) => void;
+  left: number; setLeft: (n: number) => void; sample?: string;
 };
 
 /** The wall's honesty line (same words, same lockedCompare() numbers) when the best plan is locked under 12 months.
@@ -229,8 +229,9 @@ export function BoxShortNote({ short, save, qs, lang, area }: { short: BoxShort;
   );
 }
 
-/** The result card: real price, best plan, switch or wait, "Switch for me". */
-function Result({ plan, best, kwh, city, area, lang, left, setLeft }: ResultProps) {
+/** The result card: real price, best plan, switch or wait, "Switch for me". `sample` = the line that says whose plan this is
+ *  when the visitor pressed "Try it" (TryIt.tsx) instead of naming their own. */
+export function Result({ plan, best, kwh, city, area, lang, left, setLeft, sample }: ResultProps) {
   const t = ACTION_WORDS[lang];
   const at = plan?.at[CHIPS.indexOf(kwh as (typeof CHIPS)[number])] ?? null;
   const qs = `kwh=${kwh}${area === "dallas" ? "&area=dallas" : ""}${lang === "es" ? "&lang=es" : ""}`;
@@ -241,7 +242,8 @@ function Result({ plan, best, kwh, city, area, lang, left, setLeft }: ResultProp
   const bestName = providerTitle(best.provider);
 
   return (
-    <section aria-label={t.resultTitle} className="hx-result mt-4 bg-paper p-5 sm:p-7" data-result>
+    <section aria-label={t.resultTitle} className={`hx-result bg-paper p-5 ${sample ? "" : "mt-4 sm:p-7"}`} data-result>
+      {sample && <p className="mb-4 bg-marker-2 px-3 py-2 font-semibold leading-snug" data-sample>{sample}</p>}
       {plan && at && (
         <>
           <div className="hx-big" aria-hidden="true">

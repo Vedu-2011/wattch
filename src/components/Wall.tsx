@@ -12,7 +12,6 @@ import { type MeterProfile, profileToParam } from "@/lib/meter";
 import { average, monthsToParam } from "@/lib/months";
 import { FILTER_KEYS, NO_FILTERS, type WallFilters, anyFilter, billQs, filterOpts as toOpts } from "@/lib/params";
 import { gapBasis } from "@/lib/modeledWords";
-import { CountUp } from "@/components/CountUp";
 import { type Lang, TRAP_LABELS, type Words, words } from "@/lib/i18n";
 import { AREAS, type Area } from "@/lib/plans/ptc";
 import { ShareButton } from "@/components/ShareButton";
@@ -28,14 +27,12 @@ const cents = (n: number) => `${n.toFixed(1)}¢`;
 /**
  * The answer shows first; the wall replays the real reads underneath it: faster reads finish first. Pace is by order
  * (not raw time), so one very slow label doesn't leave the wall sitting still.
- * Timing budget (all motion done by 1.5 s): the last tile starts its flip at LAST_TILE_MS, the flip takes 600 ms and
- * the ✓ stamp lands 800 ms after its tile (globals.css .flip-inner / .stamp), so 700 + 800 = 1500 ms.
+ * A tile switches from "waiting" to "read" at once, with no animation of its own; the last one switches at LAST_TILE_MS.
  */
 const SEEN_KEY = "wattch-wall-seen";
 export const LAST_TILE_MS = 700;
-export const GAP_COUNT_MS = 600;
 
-/** When each tile flips, in ms after the page shows: fastest real read first, the last one at lastMs. */
+/** When each tile turns to "read", in ms after the page shows: fastest real read first, the last one at lastMs. */
 export function revealOrder(plans: Pick<ClientPlan, "id" | "readMs">[], lastMs = LAST_TILE_MS) {
   const sorted = [...plans].sort((a, b) => (a.readMs || 0) - (b.readMs || 0));
   const n = Math.max(sorted.length - 1, 1);
@@ -124,7 +121,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
       </div>
 
       {/* the answer first, straight away: the numbers are ready on the server, so nobody waits for the wall to replay */}
-      <section id="answer" tabIndex={-1} className="pop mt-5 scroll-mt-4 outline-none">
+      <section id="answer" tabIndex={-1} className="mt-5 scroll-mt-4 outline-none">
         {ranked.length > 0 ? (
           <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} tied={tied} locked={filtered} short={short} onLock={() => { setF({ ...f, locked: true }); requestAnimationFrame(() => document.getElementById("answer")?.focus()); }} mine={!!mine} qs={qs} lang={lang} area={area} signup={signup[ranked[0].plan.id]?.signup} efl={signup[ranked[0].plan.id]?.efl} />
         ) : (
@@ -148,7 +145,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
           </div>
         </div>
 
-        <Walker progress={readIds.size / Math.max(plans.length, 1)} done={done} label={w.progressName} valueText={w.progressOf(readIds.size, plans.length)} />
+        <ReadBar progress={readIds.size / Math.max(plans.length, 1)} label={w.progressName} valueText={w.progressOf(readIds.size, plans.length)} />
 
         <div className="mt-4 grid grid-cols-10 gap-1 sm:grid-cols-8 sm:gap-2 lg:grid-cols-12">
           {plans.map((p) => <Tile key={p.id} p={p} read={readIds.has(p.id)} w={w} />)}
@@ -236,17 +233,12 @@ function Counter({ label, value, of, tone }: { label: string; value: number; of?
   );
 }
 
-/** Kapi walks along a track as the plans get read, then sits at the end. */
-function Walker({ progress, done, label, valueText }: { progress: number; done: boolean; label: string; valueText: string }) {
+/** How many plans are read so far, as one bar. */
+function ReadBar({ progress, label, valueText }: { progress: number; label: string; valueText: string }) {
   const pct = Math.min(1, progress) * 100;
   return (
-    <div className="relative mt-5 h-12" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-valuetext={valueText}>
-      <div className="absolute inset-x-0 bottom-1 h-2 overflow-hidden rounded-sm bg-tint">
-        <div className="h-full rounded-sm bg-marker transition-[width] duration-150 ease-linear" style={{ width: `${pct}%` }} />
-      </div>
-      <div className="absolute bottom-2 transition-[left] duration-150 ease-linear" style={{ left: `calc(${pct}% - ${pct / 100} * 2.5rem)` }}>
-        <Kapi reading className={`h-10 w-10 ${done ? "" : "walk"}`} />
-      </div>
+    <div className="mt-5 h-2 overflow-hidden rounded-sm bg-tint" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)} aria-valuetext={valueText}>
+      <div className="h-full bg-marker" style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -257,16 +249,16 @@ function Tile({ p, read, w }: { p: ClientPlan; read: boolean; w: Words }) {
   const gone = ok && p.listed === false;
   const back = gone ? "bg-tint" : ok ? "bg-ok-2" : p.status === "mismatch" ? "bg-marker-2" : "bg-tint";
   return (
-    <div className={`flip ${read ? "is-read" : ""} h-8 sm:h-20`} title={`${p.provider} — ${p.planName}${p.listed === false ? ` (${w.tileGone})` : ""}`}>
-      <div className="flip-inner h-full">
-        <div className="flip-face relative flex h-full items-center justify-center overflow-hidden rounded-md bg-paper shadow-[var(--shadow-rule)] sm:block sm:rounded-xl sm:p-2">
-          <div className="scanline pointer-events-none absolute inset-x-0 h-1/2 bg-gradient-to-b from-transparent via-marker-2 to-transparent opacity-70" />
-          <Kapi reading className="relative h-5 w-5 sm:h-6 sm:w-6" />
-          <p className="relative mt-1 hidden text-[0.6875rem] leading-tight text-ink-2 [overflow-wrap:anywhere] sm:line-clamp-2">{title(p.provider)}</p>
+    <div className="h-8 sm:h-20" title={`${p.provider} — ${p.planName}${p.listed === false ? ` (${w.tileGone})` : ""}`}>
+      {!read ? (
+        <div className="flex h-full items-center justify-center overflow-hidden rounded-md bg-paper shadow-[var(--shadow-rule)] sm:block sm:p-2">
+          <Kapi reading className="h-5 w-5 sm:h-6 sm:w-6" />
+          <p className="mt-1 hidden text-[0.6875rem] leading-tight text-ink-2 [overflow-wrap:anywhere] sm:line-clamp-2">{title(p.provider)}</p>
         </div>
-        <div className={`flip-face flip-back flex h-full items-center justify-center rounded-md shadow-[var(--shadow-rule)] sm:block sm:rounded-xl sm:p-2 sm:pr-7 ${back}`}>
+      ) : (
+        <div className={`relative flex h-full items-center justify-center overflow-hidden rounded-md shadow-[var(--shadow-rule)] sm:block sm:p-2 sm:pr-7 ${back}`}>
           <span aria-hidden className={`text-sm font-bold sm:hidden ${ok && !gone ? "text-ok" : "text-ink-2"}`}>{gone ? "–" : ok ? "✓" : p.status === "mismatch" ? "?" : "–"}</span>
-          {ok && !gone && read && <span aria-hidden className="stamp absolute right-1.5 top-1.5 hidden h-5 w-5 items-center justify-center rounded-full bg-ok text-[0.6875rem] font-bold text-paper sm:flex">✓</span>}
+          {ok && !gone && <span aria-hidden className="absolute right-1.5 top-1.5 hidden h-5 w-5 items-center justify-center rounded-full bg-ok text-[0.6875rem] font-bold text-paper sm:flex">✓</span>}
           <p className="hidden text-[0.6875rem] font-semibold leading-tight [overflow-wrap:anywhere] sm:line-clamp-2">{p.planName}</p>
           {gone ? (
             // read and checked, but no longer on Power to Choose (data/delisted.json): not ranked, so no price here
@@ -280,7 +272,7 @@ function Tile({ p, read, w }: { p: ClientPlan; read: boolean; w: Words }) {
             <p className="mt-1 hidden text-[0.6875rem] leading-tight text-ink-2 sm:block">{p.status === "mismatch" ? w.tileMismatch : w.tileUnread}</p>
           )}
         </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -330,7 +322,7 @@ function Reveal({ kwh, seasons, ranked, pick, tied, locked, short, onLock, mine,
         {pickRow && gap >= 1 ? (
           <>
             <p className="display mt-3 text-[4.5rem] font-extrabold leading-[0.85] text-marker sm:text-[7rem] lg:text-[8.5rem]">
-              <span className="num tracking-tight"><GapNumber value={gap} /></span>
+              <span className="num tracking-tight">{money(gap)}</span>
             </p>
             <h2 className="display mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">
               {w.moreAYear(locked, tied)}
@@ -390,15 +382,4 @@ function PlanCard({ tone, eyebrow, r, sticker, w }: { tone: "good" | "bad"; eyeb
       </div>
     </div>
   );
-}
-
-/**
- * The big gap number. The first paint already shows the real number (it comes from the server), so nobody sees "$0"
- * while the page loads. Once the number changes (slider, toggles, your months) it counts to the new value.
- */
-function GapNumber({ value }: { value: number }) {
-  const [initial] = useState(value);
-  const [moved, setMoved] = useState(false);
-  if (!moved && value !== initial) setMoved(true);
-  return moved ? <CountUp value={value} format={money} ms={GAP_COUNT_MS} /> : <>{money(value)}</>;
 }

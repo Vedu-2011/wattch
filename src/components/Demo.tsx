@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CountUp } from "@/components/CountUp";
 import { JudgeQr } from "@/components/JudgeQr";
 import { Kapi } from "@/components/Kapi";
 import { YearBars } from "@/components/YearBars";
@@ -38,13 +37,13 @@ export function Demo({ d, speed = "normal" }: { d: DemoData; speed?: keyof typeo
     </Scene>,
     <Scene key="c" eyebrow="AI reads, code checks">
       <div className="flex items-end gap-4"><Kapi reading className="h-20 w-20 sm:h-28 sm:w-28" />
-        <h2 className="display text-4xl font-extrabold leading-tight sm:text-7xl"><span className="num text-marker"><CountUp value={d.verified} format={(n) => String(Math.round(n))} ms={1800} /></span> of {d.total} labels check out.</h2>
+        <h2 className="display text-4xl font-extrabold leading-tight sm:text-7xl"><span className="num text-marker">{d.verified}</span> of {d.total} labels check out.</h2>
       </div>
       <p className="mt-6 max-w-3xl text-xl text-paper/80 sm:text-3xl">AI read every plan&apos;s fine-print label. Then plain code rebuilt the label&apos;s own prices to about a tenth of a cent — so I know the reading is right.</p>
     </Scene>,
     <Scene key="d" eyebrow={WORDS.en.atUsage(d.kwh, true, false)}>
       <Kapi pose="surprised" className="float-right h-20 w-20 sm:h-36 sm:w-36" />
-      <p className="display text-[5rem] font-extrabold leading-[0.85] text-marker sm:text-[11rem]"><span className="num"><CountUp value={d.gap} format={money} /></span></p>
+      <p className="display text-[5rem] font-extrabold leading-[0.85] text-marker sm:text-[11rem]"><span className="num">{money(d.gap)}</span></p>
       <h2 className="display mt-4 text-3xl font-extrabold leading-tight sm:text-6xl">more a year on the plan with the lowest advertised price.</h2>
       <p className="mt-4 text-xl text-paper/80 sm:text-3xl">Over a real Houston year it ranks <b className="num text-marker">#{d.pickRank}</b> of {d.ranked}.</p>
     </Scene>,
@@ -118,7 +117,7 @@ export function Demo({ d, speed = "normal" }: { d: DemoData; speed?: keyof typeo
 
 function Scene({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
   return (
-    <div className="fade-in">
+    <div>
       <p className="mb-4 text-base font-bold text-marker sm:text-base">{eyebrow}</p>
       {children}
     </div>

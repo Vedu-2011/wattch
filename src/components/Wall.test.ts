@@ -1,15 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { GAP_COUNT_MS, LAST_TILE_MS, revealOrder } from "./Wall";
-
-const css = readFileSync(path.resolve(__dirname, "../app/globals.css"), "utf8");
-const ms = (re: RegExp) => Number(css.match(re)?.[1]);
+import { LAST_TILE_MS, revealOrder } from "./Wall";
 
 describe("wall reveal timing", () => {
   const plans = Array.from({ length: 172 }, (_, i) => ({ id: `p${i}`, readMs: (i * 7919) % 5000 }));
 
-  it("flips the fastest real read first and the slowest last", () => {
+  it("turns the fastest real read first and the slowest last", () => {
     const order = revealOrder(plans);
     expect(order[0].id).toBe(plans.reduce((a, b) => (b.readMs < a.readMs ? b : a)).id);
     expect(order.at(-1)!.id).toBe(plans.reduce((a, b) => (b.readMs > a.readMs ? b : a)).id);
@@ -22,14 +19,14 @@ describe("wall reveal timing", () => {
     expect(order.at(-1)!.at).toBeCloseTo(LAST_TILE_MS);
   });
 
-  it("finishes every animation (last flip + its ✓ stamp, and the count-up) within 1.5 s", () => {
-    const flip = ms(/\.flip-inner \{ transition: transform (\d+)ms/);
-    const stampDur = ms(/\.stamp \{ animation: stamp (\d+)ms/);
-    const stampDelay = ms(/\.stamp \{ animation: stamp \d+ms (\d+)ms/);
-    expect(flip).toBeGreaterThan(0);
-    expect(stampDur).toBeGreaterThan(0);
-    expect(LAST_TILE_MS + Math.max(flip, stampDelay + stampDur)).toBeLessThanOrEqual(1500);
-    expect(GAP_COUNT_MS).toBeLessThanOrEqual(1500);
+  it("is done within 1.5 s, and nothing on the wall is animated on its own (no flips, stamps or scan lines)", () => {
+    expect(LAST_TILE_MS).toBeLessThanOrEqual(1500);
+    const css = readFileSync(path.resolve(__dirname, "../app/globals.css"), "utf8");
+    const wall = readFileSync(path.resolve(__dirname, "Wall.tsx"), "utf8");
+    for (const gone of ["flip-inner", "stamp", "scanline", "walk"]) {
+      expect(css).not.toContain(`.${gone}`);
+      expect(wall).not.toMatch(new RegExp(`className=[^>]*\\b${gone}\\b`));
+    }
   });
 
   it("copes with one plan and none", () => {
