@@ -39,9 +39,9 @@ export function TryIt({ box, label, area, lang }: Props) {
   };
 
   return (
-    <section id="try" aria-labelledby="home-title" className="hx-hero" data-hero>
+    <section aria-labelledby="home-title" className="hx-hero" data-hero>
       <div className="hx-say">
-        <h1 id="home-title" className="hx-head display">
+        <h1 id="home-title" className="display">
           <span className="hx-line-1"><span className="hx-num">{t.headNumber(head.gap)}</span></span>{" "}
           <span className="hx-line-2">{t.headRest(head.city, head.tied)}</span>
         </h1>
@@ -64,6 +64,7 @@ export function TryIt({ box, label, area, lang }: Props) {
             <p className="hx-answer display">
               {w.advertised} <span className="num">{plan.sticker.toFixed(1)}¢</span>, {w.really} <span className="num text-loss">{at.cents.toFixed(1)}¢</span>
             </p>
+            <p className="hx-at">{w.heroAt(head.kwh)}</p>
           </>
         ) : null}
       </div>

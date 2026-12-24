@@ -29,7 +29,7 @@ export function HomeView({ lang }: { lang: Lang }) {
   };
   const heroes = { houston: heroFor("houston"), dallas: heroFor("dallas") };
   return (
-    <div lang={lang} className="hx-page">
+    <div lang={lang}>
       <HomeHero lang={lang} heroes={heroes} boxes={boxes} />
       <StickyCta label={w.stickyCta} targetId="check" />
     </div>

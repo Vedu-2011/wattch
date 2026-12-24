@@ -63,8 +63,8 @@ export function HomeHero({ lang, heroes, boxes, initial = "houston" }: Props) {
 
   return (
     <>
-      {/* FIRST SCREEN. Keyed by area: the other city starts with its own plan and its own label */}
-      <TryIt key={area} box={boxes[area]} label={h.sample} area={area} lang={lang} />
+      {/* FIRST SCREEN. Keyed by area: the other city starts with its own plan and its own label. #try stays outside the key: StickyCta watches it */}
+      <div id="try"><TryIt key={area} box={boxes[area]} label={h.sample} area={area} lang={lang} /></div>
 
       {/* your own plan */}
       <section className="hx-check" aria-labelledby="check-title">

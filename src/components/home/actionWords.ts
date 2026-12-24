@@ -12,7 +12,7 @@ export const ACTION_WORDS = {
     /** the page's two dollar numbers compare different things; both come from the data (hero card + headline) */
     twoGaps: (over: number, gap: number, tied = false) => `${usd(over)} is this plan against its own advertised price. The ${usd(gap)} up top is ${tied ? "a plan tied for" : "the plan with"} the lowest advertised price against the best plan.`,
     headSub: (kwh: number, city: string) => `Compared with the best ${city} plan, ${MODELED.en(kwh, true)}.`,
-    what: (city: string) => `For anyone picking a power plan in ${city}: Wattch reads the fine print and shows what each plan really costs you.`,
+    what: (city: string) => `For anyone picking a power plan in ${city}: Wattch reads the fine print and shows what a plan really costs you.`,
     tryIt: "Try it on this plan",
     ownPlan: "or check your own plan",
     sample: (name: string, who: string) => `Sample: say you're on ${name} from ${who}.`,
@@ -59,7 +59,7 @@ export const ACTION_WORDS = {
     headRest: (city: string, tied = false) => tied ? `con un plan de ${city} empatado con el precio anunciado más bajo.` : `con el plan de ${city} que anuncia el precio más bajo.`,
     twoGaps: (over: number, gap: number, tied = false) => `Los ${usd(over)} comparan este plan con su propio precio anunciado. Los ${usd(gap)} de arriba comparan ${tied ? "un plan empatado con el precio anunciado más bajo" : "el plan que anuncia el precio más bajo"} con el mejor plan.`,
     headSub: (kwh: number, city: string) => `Comparado con el mejor plan de ${city}. Cálculo ${MODELED.es(kwh, true)}.`,
-    what: (city: string) => `Para quien elige un plan de luz en ${city}: Wattch lee la letra pequeña y muestra cuánto te cuesta de verdad cada plan.`,
+    what: (city: string) => `Para quien elige un plan de luz en ${city}: Wattch lee la letra pequeña y muestra cuánto te cuesta de verdad un plan.`,
     tryIt: "Pruébalo con este plan",
     ownPlan: "o revisa tu propio plan",
     sample: (name: string, who: string) => `Ejemplo: digamos que tienes ${name} de ${who}.`,

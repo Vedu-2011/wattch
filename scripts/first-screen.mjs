@@ -72,6 +72,9 @@ for (const [tag, opts] of SIZES) {
     }
     const pic = await first.locator(".hx-show").boundingBox();
     if (!pic || (opts.hasTouch ? pic.y > height - 200 : pic.y + pic.height > height)) fail(`${where}: the label is too low (top ${pic && Math.round(pic.y)}px)`);
+    // phones: the bottom button must not cover the first screen while its own button is there
+    await pg.waitForTimeout(300);
+    if (await pg.locator(".fixed.bottom-0 button").count()) fail(`${where}: the sticky button covers the first screen`);
     const h1 = await first.locator("h1").innerText();
     if (!h1.includes(usd(w.gap))) fail(`${where}: headline "${h1}" has no ${usd(w.gap)}`);
 

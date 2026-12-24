@@ -143,6 +143,7 @@ input[type="range"] { accent-color: var(--ink); }
 @media (min-width: 640px) { .hx-sub { margin-top: 1.5rem; } }
 .hx-show { min-width: 0; scroll-margin: 1rem; }
 .hx-answer { margin-top: 1rem; font-size: clamp(1.5rem, 6.4vw, 2.1rem); line-height: 1.05; text-wrap: balance; }
+.hx-at { margin-top: 0.4rem; font-weight: 600; }
 .hx-answer .num, .hx-title .num { letter-spacing: -0.07em; }
 
 /* a section heading, one size everywhere */
@@ -204,4 +205,4 @@ input[type="range"] { accent-color: var(--ink); }
 @media (min-width: 1024px) { .hx-close { padding: 2rem 0 6rem; } }
 
 /* keyboard focus in the box: a thick ink ring (inputs drop the browser outline) */
-.hx-box :is(input, button, a):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.hx-box :is(input, button, a):focus-visible, .hx-show :is(input, button, a):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
