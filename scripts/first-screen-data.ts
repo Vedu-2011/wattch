@@ -20,7 +20,7 @@ for (const area of Object.keys(AREAS) as Area[]) {
   // the honesty line the result card must show when the best plan is under 12 months (null when it lasts a year)
   const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
   const short = lockedCompare(plans, h.kwh, { ...HEADLINE_OPTS, area });
-  const line = (lang: "en" | "es", save: string | null) => short && words(lang, area).shortTerm(short.term, save, short.gap >= 1 ? usd(short.gap) : null).trim();
+  const line = (lang: "en" | "es", save: string | null) => short && words(lang, area).shortTerm(short.term, save, short.gap >= 1 ? usd(short.gap) : null, short.tied).trim();
   out[area] = {
     note: { en: line("en", usd(h.gap)), es: line("es", usd(h.gap)) },
     shopNote: { en: line("en", null), es: line("es", null) },

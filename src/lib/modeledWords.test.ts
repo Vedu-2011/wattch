@@ -34,7 +34,7 @@ describe("the yearly gap always says what it was modeled for", () => {
   });
   it("the wall and /demo take the line from here (the cards: card/words.test.ts)", () => {
     const src = (f: string) => readFileSync(f, "utf8");
-    expect(src("src/components/Wall.tsx")).toMatch(/w\.atUsage\(kwh, seasons, mine\)[\s\S]*<GapNumber value=\{gap\}/);
+    expect(src("src/components/Wall.tsx")).toMatch(/w\.atUsage\(kwh, seasons, mine\)[\s\S]*<span className="num tracking-tight">\{money\(gap\)\}/);
     expect(src("src/components/Wall.tsx")).toContain("gapBasis(lang, kwh, seasons, mine)");
     expect(src("src/components/Demo.tsx")).toContain("atUsage(d.kwh, true, false)");
   });

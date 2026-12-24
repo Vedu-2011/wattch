@@ -62,6 +62,8 @@ for (const [tag, opts] of SIZES) {
     // the whole ask is on the first screen, no scrolling, and the plan's own label is in view next to it (phones: its top)
     const first = pg.locator("#try");
     const go = first.getByRole("button", { name: run.tryIt });
+    // ?area=dallas is read in the browser: wait for that city's headline before measuring
+    await first.locator("h1", { hasText: usd(w.gap) }).waitFor({ state: "visible", timeout: 5000 });
     await go.waitFor({ state: "visible" });
     const height = opts.viewport.height;
     for (const [what, l] of [["headline", first.locator("h1")], ["sentence", first.locator(".hx-what")], ["button", go], ["basis line", first.locator(".hx-sub")]]) {
