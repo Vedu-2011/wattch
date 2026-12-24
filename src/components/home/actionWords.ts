@@ -7,9 +7,10 @@ const kwhText = (n: number) => n.toLocaleString("en-US");
 export const ACTION_WORDS = {
   en: {
     headNumber: (gap: number) => `${usd(gap)} more a year`,
-    headRest: "on the plan Texas lists first.",
+    /** tied = other plans share that lowest price (Dallas on Dec 22: three at 6.2¢) */
+    headRest: (city: string, tied = false) => tied ? `on a ${city} plan tied for the lowest advertised price.` : `on the ${city} plan with the lowest advertised price.`,
     /** the page's two dollar numbers compare different things; both come from the data (hero card + headline) */
-    twoGaps: (over: number, gap: number) => `${usd(over)} is this plan against its own advertised price. The ${usd(gap)} up top is the plan Texas lists first against the best plan.`,
+    twoGaps: (over: number, gap: number, tied = false) => `${usd(over)} is this plan against its own advertised price. The ${usd(gap)} up top is ${tied ? "a plan tied for" : "the plan with"} the lowest advertised price against the best plan.`,
     headSub: (kwh: number, city: string) => `Compared with the best ${city} plan, ${MODELED.en(kwh, true)}.`,
     boxTitle: "Check your plan",
     planQ: "What plan are you on?",
@@ -57,8 +58,8 @@ export const ACTION_WORDS = {
   },
   es: {
     headNumber: (gap: number) => `${usd(gap)} más al año`,
-    headRest: "con el plan que Texas pone primero.",
-    twoGaps: (over: number, gap: number) => `Los ${usd(over)} comparan este plan con su propio precio anunciado. Los ${usd(gap)} de arriba comparan el plan que Texas pone primero con el mejor plan.`,
+    headRest: (city: string, tied = false) => tied ? `con un plan de ${city} empatado con el precio anunciado más bajo.` : `con el plan de ${city} que anuncia el precio más bajo.`,
+    twoGaps: (over: number, gap: number, tied = false) => `Los ${usd(over)} comparan este plan con su propio precio anunciado. Los ${usd(gap)} de arriba comparan ${tied ? "un plan empatado con el precio anunciado más bajo" : "el plan que anuncia el precio más bajo"} con el mejor plan.`,
     headSub: (kwh: number, city: string) => `Comparado con el mejor plan de ${city}. Cálculo ${MODELED.es(kwh, true)}.`,
     boxTitle: "Revisa tu plan",
     planQ: "¿Qué plan tienes?",

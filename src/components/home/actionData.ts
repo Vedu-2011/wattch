@@ -27,14 +27,14 @@ export type BoxPlan = {
 };
 
 /** The honesty line's numbers when the best plan is locked under 12 months (lockedCompare(), same as /wall):
- *  its term, and what the state's #1 costs over the best plan among only 12+ month ones. */
-export type BoxShort = { term: number; gap: number };
+ *  its term, and what the lowest-advertised plan costs over the best plan among only 12+ month ones. */
+export type BoxShort = { term: number; gap: number; tied: boolean };
 
 /** The cheapest plan at one chip, with what "Switch for me" needs (sign-up link, label link, pricing for the reminder). */
 export type BoxBest = BoxCost & { id: string; name: string; provider: string; sticker: number; signup: string | null; efl: string | null; pricing: PlanPricing; short: BoxShort | null };
 
-/** The headline: the plan Texas lists first costs `gap` more a year than the best plan at 1,100 kWh. */
-export type BoxHeadline = { gap: number; kwh: number; city: string; pickId: string | null };
+/** The headline: the plan with the lowest advertised price costs `gap` more a year than the best plan at 1,100 kWh. tied = other plans share that price. */
+export type BoxHeadline = { gap: number; kwh: number; city: string; tied: boolean; pickId: string | null };
 
 export type AreaBox = { plans: BoxPlan[]; best: BoxBest[]; headline: BoxHeadline };
 
@@ -68,9 +68,9 @@ export function actionBox(area: Area): AreaBox {
       id: b.plan.id, name: b.plan.planName, provider: b.plan.provider, sticker: b.plan.ptc.k1000,
       annual: b.annual, cents: b.avgCents,
       signup: links[b.plan.id]?.signup ?? null, efl: links[b.plan.id]?.efl ?? null, pricing: b.plan.pricing!,
-      short: short && { term: short.term, gap: short.gap },
+      short: short && { term: short.term, gap: short.gap, tied: short.tied },
     };
   });
   const h = headline(plans, area);
-  return { plans: boxPlans, best, headline: { gap: Math.round(h.gap), kwh: h.kwh, city: AREAS[area].city, pickId: h.pick?.plan.id ?? null } };
+  return { plans: boxPlans, best, headline: { gap: Math.round(h.gap), kwh: h.kwh, city: AREAS[area].city, tied: h.tied, pickId: h.pick?.plan.id ?? null } };
 }

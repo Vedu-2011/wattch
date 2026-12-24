@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MONTHS_BY_LANG, TRAP_LABELS, WORDS, asLang } from "./i18n";
+import { MONTHS_BY_LANG, TRAP_LABELS, WORDS, asLang, words } from "./i18n";
 import { whyLine } from "./rank";
 import type { PlanPricing } from "./plans/schema";
 
@@ -41,5 +41,17 @@ describe("whyLine in Spanish uses the same numbers", () => {
     const p = { ...base, credits: [], usageFees: [{ belowKwh: 800, dollars: 9.95, label: "fee" }] };
     expect(whyLine(p, year, "es")).toBe("Cobra $10 cualquier mes con menos de 800 kWh. Para ti son 5 meses al año.");
     expect(whyLine(p, year.map((m, i) => (i === 0 ? 700 : 900)), "es")).toMatch(/Para ti es 1 mes al año/);
+  });
+});
+
+describe("never claims Wattch read every plan: some labels can't be opened", () => {
+  it.each(["houston", "dallas"] as const)("%s: every 'reads the fine print' sentence says 'it can open'", (area) => {
+    for (const [lang, limit] of [["en", /it (can|could) open/], ["es", /que (puede|pudo) abrir/]] as const) {
+      const w = words(lang, area);
+      for (const s of [w.heroBody, w.wallIntro("Dec 22"), w.shareGap("$1", null), w.shareBest]) expect(s).toMatch(limit);
+      expect(w.wallDone).not.toMatch(/every|todos/i);
+      // these two count all the tiles, unread ones too
+      for (const s of [w.counterRead, w.progressName]) expect(s).not.toMatch(/read|leíd/i);
+    }
   });
 });

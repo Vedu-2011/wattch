@@ -23,7 +23,7 @@ for (const area of Object.keys(AREAS) as Area[]) {
   console.log(`\n=== ${AREAS[area].city} · ${file(area)} · built ${snap.builtAt}`);
   console.log(`listed ${snap.plans.length} · counts ${JSON.stringify(snap.counts)} · read ${hs.read} · ranked ${rankable(plans).length} · with a usage trap ${hs.withTrap}`);
   console.log(`headline @${HEADLINE_KWH}: best ${h.best?.plan.provider} — ${h.best?.plan.planName} $${h.best?.annual}/yr`);
-  console.log(`  state #1 ${h.pick?.plan.provider} — ${h.pick?.plan.planName} (ptc ${h.pick?.plan.ptc.k1000}¢ at 1,000 kWh) ranks #${h.pickRank} of ${h.ranked.length}, $${h.pick?.annual}/yr, avg ${h.pick?.avgCents}¢, gap $${Math.round(h.gap)}/yr`);
+  console.log(`  lowest advertised${h.tied ? " (tied)" : ""} ${h.pick?.plan.provider} — ${h.pick?.plan.planName} (ptc ${h.pick?.plan.ptc.k1000}¢ at 1,000 kWh) ranks #${h.pickRank} of ${h.ranked.length}, $${h.pick?.annual}/yr, avg ${h.pick?.avgCents}¢, gap $${Math.round(h.gap)}/yr`);
   console.log(`  top trap cards: ${hs.cards.map((c) => `${c.provider} ${c.planName} (sticker ${c.sticker}¢ → real ${c.real.toFixed(1)}¢, +$${c.over})`).join(" | ")}`);
   const kinds: Record<string, number> = {};
   for (const p of rankable(plans)) for (const k of new Set(traps(p.pricing!).map((t) => t.key))) kinds[k] = (kinds[k] ?? 0) + 1;

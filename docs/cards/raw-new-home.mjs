@@ -24,7 +24,7 @@ async function open(opts) {
   await pg.locator("#home-title", { hasText: gap }).waitFor({ timeout: 15000 });
   return pg;
 }
-/** Picks the plan Texas lists first, at the default 1,100 kWh. */
+/** Picks the plan with the lowest advertised price, at the default 1,100 kWh. */
 async function pickPlan(pg) {
   const box = pg.locator("#check");
   await box.locator("input").first().pressSequentially(want.planName, { delay: 15 });

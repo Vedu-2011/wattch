@@ -21,7 +21,7 @@ describe("the honesty line in the home 'Check my plan' result", () => {
         const term = rank(plans, BOX_KWH[i], opts)[0].plan.pricing!.termMonths ?? 0;
         const want = lockedCompare(plans, BOX_KWH[i], opts);
         expect(b.short !== null).toBe(term < LOCKED_MONTHS);
-        expect(b.short).toEqual(want && { term: want.term, gap: want.gap });
+        expect(b.short).toEqual(want && { term: want.term, gap: want.gap, tied: want.tied });
       });
     });
 
@@ -38,8 +38,8 @@ describe("the honesty line in the home 'Check my plan' result", () => {
   }
 
   it("with no saving on the card (just shopping, already on the best plan) it leaves the saving out, and links to the 12+ filter", () => {
-    const html = renderToStaticMarkup(BoxShortNote({ short: { term: 3, gap: 146.2 }, save: null, qs: "kwh=1100", lang: "en", area: "houston" }));
-    expect(text(html)).toBe("Your #1 here is a 3-month plan, so its price can change after 3 months. Comparing only plans locked for 12 months or more, the state's #1 costs $146 more a year. Show only plans locked 12+ months");
+    const html = renderToStaticMarkup(BoxShortNote({ short: { term: 3, gap: 146.2, tied: false }, save: null, qs: "kwh=1100", lang: "en", area: "houston" }));
+    expect(text(html)).toBe("Your #1 here is a 3-month plan, so its price can change after 3 months. Comparing only plans locked for 12 months or more, the one with the lowest advertised price costs $146 more a year. Show only plans locked 12+ months");
     expect(html).toContain("/wall?kwh=1100&amp;lock=1");
   });
 });

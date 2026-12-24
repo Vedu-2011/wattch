@@ -94,10 +94,22 @@ export function rank(plans: ClientPlan[], kwh: number, opts: RankOpts = {}): Ran
     .sort((a, b) => a.annual - b.annual || a.plan.provider.localeCompare(b.plan.provider) || a.plan.id.localeCompare(b.plan.id));
 }
 
-/** What Power to Choose puts first: lowest printed average at 1,000 kWh (its default view). */
+/**
+ * The plan with the lowest advertised price: lowest printed average at 1,000 kWh on the state's FULL list.
+ * This is not what Power to Choose shows first: its default page hides bill-credit plans (see defaultPage.ts).
+ */
 export function ptcTopPick(plans: ClientPlan[]): ClientPlan | null {
+  return lowestAdvertised(plans).pick;
+}
+
+/**
+ * The same pick, plus whether other plans are tied at that price. When your best plan is one of the tied ones, it is the pick:
+ * then the lowest advertised price costs you nothing extra, and saying it does would be wrong.
+ */
+export function lowestAdvertised(plans: ClientPlan[], bestId?: string): { pick: ClientPlan | null; tied: boolean } {
   const r = rankable(plans).sort((a, b) => a.ptc.k1000 - b.ptc.k1000 || a.ptc.k500 - b.ptc.k500 || a.id.localeCompare(b.id));
-  return r[0] ?? null;
+  const same = r.filter((p) => p.ptc.k1000 === r[0].ptc.k1000);
+  return { pick: same.find((p) => p.id === bestId) ?? same[0] ?? null, tied: same.length > 1 };
 }
 
 /** Where a plan stops being the cheapest one, scanning usage in 10 kWh steps. */
@@ -116,19 +128,35 @@ const kwhs = (n: number) => `${n.toLocaleString("en-US")} kWh`;
 const times = (n: number) => (n === 1 ? "1 month" : `${n} months`);
 
 /**
+ * The plan's biggest usage credit (the one the year chart draws its line at), the months that miss it, and what they add up to.
+ * Some plans pay a smaller credit from a lower level: `step` is that one, with the missed months that still get it.
+ */
+function mainCredit(p: PlanPricing, months: number[]) {
+  const credits = p.credits.filter((c) => !c.conditional && c.minKwh > 0).sort((a, b) => b.dollars - a.dollars);
+  const credit = credits[0];
+  if (!credit) return null;
+  const applies = (c: (typeof credits)[number], kwh: number) => kwh >= c.minKwh && (c.maxKwh === null || kwh <= c.maxKwh);
+  const missed = months.filter((m) => !applies(credit, m));
+  const lost = missed.length * credit.dollars; // same count as questions(); the smaller step is said separately
+  const lower = credits.find((c) => c.minKwh < credit.minKwh);
+  const stepMonths = lower ? missed.filter((m) => applies(lower, m)).length : 0;
+  return { credit, missed, lost, step: lower && stepMonths ? { ...lower, months: stepMonths } : null };
+}
+
+/**
  * One plain-English line on why a plan costs what it does over YOUR year. Every number comes from the parsed
  * label and the bill math, never from the AI's notes. Returns null when there's nothing surprising to say.
  */
 export function whyLine(p: PlanPricing, months: number[], lang: Lang = "en"): string | null {
   if (lang === "es") return whyLineEs(p, months);
-  const credit = p.credits.filter((c) => !c.conditional && c.minKwh > 0).sort((a, b) => b.dollars - a.dollars)[0];
-  if (credit) {
-    const missed = months.filter((m) => m < credit.minKwh || (credit.maxKwh !== null && m > credit.maxKwh));
-    const lost = missed.length * credit.dollars;
+  const main = mainCredit(p, months);
+  if (main) {
+    const { credit, missed, lost, step } = main;
+    const still = step ? ` From ${kwhs(step.minKwh)} you'd still get ${usd(step.dollars)}, ${times(step.months)} a year.` : "";
     if (missed.length === 0) return `Its ${usd(credit.dollars)} credit needs ${kwhs(credit.minKwh)} a month — you'd get it every month.`;
-    if (missed.length === 12) return `Its ${usd(credit.dollars)} credit needs ${kwhs(credit.minKwh)} a month. You'd never get it.`;
-    const range = credit.maxKwh !== null && months.some((m) => m > credit.maxKwh!) ? `between ${kwhs(credit.minKwh)} and ${kwhs(credit.maxKwh)}` : `${kwhs(credit.minKwh)}`;
-    return `Its ${usd(credit.dollars)} credit only kicks in at ${range}. You'd miss it ${times(missed.length)} a year — ${usd(lost)} gone.`;
+    if (missed.length === 12) return `Its ${usd(credit.dollars)} credit needs ${kwhs(credit.minKwh)} a month. You'd never get it.${still}`;
+    const range = credit.maxKwh !== null && missed.some((m) => m > credit.maxKwh!) ? `between ${kwhs(credit.minKwh)} and ${kwhs(credit.maxKwh)}` : `${kwhs(credit.minKwh)}`;
+    return `Its ${usd(credit.dollars)} credit only kicks in at ${range}. You'd miss it ${times(missed.length)} a year — ${usd(lost)} gone.${still}`;
   }
   const fee = [...p.usageFees].sort((a, b) => b.dollars - a.dollars)[0];
   if (fee) {
@@ -153,14 +181,14 @@ const timesEs = (n: number) => (n === 1 ? "1 mes" : `${n} meses`);
 
 /** Same rules and numbers as whyLine, in Spanish. */
 function whyLineEs(p: PlanPricing, months: number[]): string | null {
-  const credit = p.credits.filter((c) => !c.conditional && c.minKwh > 0).sort((a, b) => b.dollars - a.dollars)[0];
-  if (credit) {
-    const missed = months.filter((m) => m < credit.minKwh || (credit.maxKwh !== null && m > credit.maxKwh));
-    const lost = missed.length * credit.dollars;
+  const main = mainCredit(p, months);
+  if (main) {
+    const { credit, missed, lost, step } = main;
+    const still = step ? ` Desde ${kwhs(step.minKwh)} sí recibirías ${usd(step.dollars)}, ${timesEs(step.months)} al año.` : "";
     if (missed.length === 0) return `Su crédito de ${usd(credit.dollars)} pide ${kwhs(credit.minKwh)} al mes — lo recibirías todos los meses.`;
-    if (missed.length === 12) return `Su crédito de ${usd(credit.dollars)} pide ${kwhs(credit.minKwh)} al mes. Nunca lo recibirías.`;
-    const range = credit.maxKwh !== null && months.some((m) => m > credit.maxKwh!) ? `entre ${kwhs(credit.minKwh)} y ${kwhs(credit.maxKwh)}` : `${kwhs(credit.minKwh)}`;
-    return `Su crédito de ${usd(credit.dollars)} solo llega a partir de ${range}. Te lo perderías ${timesEs(missed.length)} al año — ${usd(lost)} perdidos.`;
+    if (missed.length === 12) return `Su crédito de ${usd(credit.dollars)} pide ${kwhs(credit.minKwh)} al mes. Nunca lo recibirías.${still}`;
+    const range = credit.maxKwh !== null && missed.some((m) => m > credit.maxKwh!) ? `entre ${kwhs(credit.minKwh)} y ${kwhs(credit.maxKwh)}` : `${kwhs(credit.minKwh)}`;
+    return `Su crédito de ${usd(credit.dollars)} solo llega a partir de ${range}. Te lo perderías ${timesEs(missed.length)} al año — ${usd(lost)} perdidos.${still}`;
   }
   const fee = [...p.usageFees].sort((a, b) => b.dollars - a.dollars)[0];
   if (fee) {
@@ -181,15 +209,15 @@ function whyLineEs(p: PlanPricing, months: number[]): string | null {
   return null;
 }
 
-/** The reveal in one object: your best plan, the state site's #1, and what picking #1 costs you a year. */
+/** The reveal in one object: your best plan, the plan with the lowest advertised price, and what picking that one costs you a year. */
 export function reveal(plans: ClientPlan[], kwh: number, opts: RankOpts = {}) {
   const ranked = rank(plans, kwh, opts);
   const best = ranked[0] ?? null;
-  // the state site's #1 among the plans that pass the same filters
-  const top = ptcTopPick(plans.filter((p) => p.pricing && passesFilters(p, opts)));
+  // the lowest advertised price among the plans that pass the same filters
+  const { pick: top, tied } = lowestAdvertised(plans.filter((p) => p.pricing && passesFilters(p, opts)), best?.plan.id);
   const pick = top ? ranked.find((r) => r.plan.id === top.id) ?? null : null;
   const gap = best && pick ? Math.round((pick.annual - best.annual) * 100) / 100 : 0;
-  return { ranked, best, pick, pickRank: pick ? ranked.indexOf(pick) + 1 : 0, gap, why: pick ? whyLine(pick.plan.pricing!, pick.months) : null };
+  return { ranked, best, pick, tied, pickRank: pick ? ranked.indexOf(pick) + 1 : 0, gap, why: pick ? whyLine(pick.plan.pricing!, pick.months) : null };
 }
 
 /** A price locked this long counts as a full year (the 12+ month filter on /wall). */
@@ -198,7 +226,7 @@ export const LOCKED_MONTHS = 12;
 /**
  * The honesty check for the reveal: when your #1 is a short plan (price locked under 12 months), the same comparison
  * among only plans locked 12+ months, using the exact '12+ months' filter. null when your #1 already lasts a year or
- * that filter is already on. gap = what the state site's #1 costs over the best 12+ month plan (0 if it IS the best).
+ * that filter is already on. gap = what the lowest-advertised plan costs over the best 12+ month plan (0 if it IS the best).
  */
 export function lockedCompare(plans: ClientPlan[], kwh: number, opts: RankOpts = {}) {
   if ((opts.minTermMonths ?? 0) >= LOCKED_MONTHS) return null;
@@ -207,7 +235,7 @@ export function lockedCompare(plans: ClientPlan[], kwh: number, opts: RankOpts =
   if (!all.length || term >= LOCKED_MONTHS) return null;
   const locked = reveal(plans, kwh, { ...opts, minTermMonths: LOCKED_MONTHS });
   if (!locked.best || !locked.pick) return null;
-  return { term, gap: locked.gap, best: locked.best, pick: locked.pick };
+  return { term, gap: locked.gap, tied: locked.tied, best: locked.best, pick: locked.pick };
 }
 
 /** One plan's place among the ranked plans (share cards for plan links): position (1 = cheapest), out of how many,

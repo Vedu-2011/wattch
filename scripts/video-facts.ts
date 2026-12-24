@@ -22,7 +22,7 @@ for (const c of CITIES) {
   console.log(`\n=== ${c.name}`);
   console.log(`headline: #${all.pickRank} of ${all.ranked.length}, gap $${all.gap} (${all.pick?.plan.provider} ${all.pick?.plan.planName})`);
   console.log(
-    `scene 6 "Price locked 12+ months": gap $${locked.gap}, #${locked.pickRank} of ${locked.ranked.length} (state's #1 among them: ${locked.pick?.plan.provider} ${locked.pick?.plan.planName})`,
+    `scene 6 "Price locked 12+ months": gap $${locked.gap}, #${locked.pickRank} of ${locked.ranked.length} (lowest advertised price among them: ${locked.pick?.plan.provider} ${locked.pick?.plan.planName})`,
   );
   const cur = plans.find((p: { id: string }) => p.id === c.scene9);
   if (!cur || !all.best) {

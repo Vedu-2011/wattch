@@ -33,6 +33,9 @@ describe("one headline, everywhere", () => {
   });
   it("Dallas–Fort Worth: state #1 ranks #105 of 137, $530 a year more (Dec 22 read)", () => {
     const h = headline(load("dallas"), "dallas");
+    // several Dallas plans share the lowest advertised price, so the page must say "tied"; Houston's is alone
+    expect(h.tied).toBe(true);
+    expect(headline(load("houston")).tied).toBe(false);
     expect(Math.round(h.gap)).toBe(530);
     expect(h.pickRank).toBe(105);
     expect(h.ranked.length).toBe(137);

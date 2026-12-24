@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PlanPricing } from "@/lib/plans/schema";
 import { cheapestRange, type ClientPlan, ptcTopPick, rank, rankable, reveal, traps, whyLine } from "./rank";
+import { questions } from "./questions";
 import { SEASON_SHAPE, TEXAS_AVG_KWH, seasonalYear } from "./seasons";
 
 const pricing = (over: Partial<PlanPricing> = {}): PlanPricing => ({
@@ -72,7 +73,7 @@ describe("ranking", () => {
 });
 
 describe("the reveal", () => {
-  it("says what the state site's #1 costs you a year, and why", () => {
+  it("says what the lowest advertised price costs you a year, and why", () => {
     const plans = [plan("flat", flat11), plan("ap", apGas, { ptc: { k500: 19.2, k1000: 6.2, k2000: 12.2 } })];
     const r = reveal(plans, 1100);
     expect(r.best?.plan.id).toBe("flat");
@@ -84,7 +85,46 @@ describe("the reveal", () => {
   });
 });
 
+describe("plans tied for the lowest advertised price", () => {
+  const ptc = { k500: 19.2, k1000: 6.2, k2000: 12.2 };
+  it("when your best plan is one of them, the lowest advertised price costs you nothing extra", () => {
+    // "a" would win the tie by its id; the best plan has to be the pick instead
+    const r = reveal([plan("a", apGas, { ptc }), plan("flat", flat11, { ptc })], 1100);
+    expect(r.best?.plan.id).toBe("flat");
+    expect(r.pick?.plan.id).toBe("flat");
+    expect(r.gap).toBe(0);
+    expect(r.tied).toBe(true);
+  });
+  it("when none of them is your best plan, the gap stays and the tie is flagged", () => {
+    const r = reveal([plan("flat", flat11), plan("a", apGas, { ptc }), plan("b", apGas, { ptc })], 1100);
+    expect(r.pick?.plan.id).toBe("a");
+    expect(r.gap).toBeGreaterThan(0);
+    expect(r.tied).toBe(true);
+    expect(reveal([plan("flat", flat11), plan("a", apGas, { ptc })], 1100).tied).toBe(false);
+  });
+});
+
 describe("whyLine — every number comes from the label and the math", () => {
+  it("stepped credits ($35 at 1,000, $50 at 2,000): the big one, as in the chart, plus what the smaller step still pays", () => {
+    const p: PlanPricing = { ...apGas, credits: [
+      { minKwh: 1000, maxKwh: 1999.999, dollars: 35, label: "credit", conditional: false },
+      { minKwh: 2000, maxKwh: null, dollars: 50, label: "both credits", conditional: false },
+    ] };
+    const flat = (k: number) => Array.from({ length: 12 }, () => k);
+    expect(whyLine(p, flat(1500))).toBe("Its $50 credit needs 2,000 kWh a month. You'd never get it. From 1,000 kWh you'd still get $35, 12 months a year.");
+    expect(whyLine(p, flat(2500))).toBe("Its $50 credit needs 2,000 kWh a month — you'd get it every month.");
+    expect(whyLine(p, flat(900))).toBe("Its $50 credit needs 2,000 kWh a month. You'd never get it.");
+    // 2 months get nothing, 4 get $35, 6 get $50
+    const mixed = [900, 900, 1500, 1500, 1500, 1500, ...flat(2500).slice(6)];
+    expect(whyLine(p, mixed)).toBe("Its $50 credit only kicks in at 2,000 kWh. You'd miss it 6 months a year — $300 gone. From 1,000 kWh you'd still get $35, 4 months a year.");
+    expect(questions(p, mixed)[0].why).toContain("$300"); // the questions list on the same page counts it the same way
+    expect(whyLine(p, mixed, "es")).toBe("Su crédito de $50 solo llega a partir de 2,000 kWh. Te lo perderías 6 meses al año — $300 perdidos. Desde 1,000 kWh sí recibirías $35, 4 meses al año.");
+  });
+  it("a credit that stops at a top limit still says so", () => {
+    const p: PlanPricing = { ...apGas, credits: [{ minKwh: 1000, maxKwh: 2000, dollars: 50, label: "credit", conditional: false }] };
+    const months = [2500, ...Array.from({ length: 11 }, () => 1500)];
+    expect(whyLine(p, months)).toBe("Its $50 credit only kicks in at between 1,000 kWh and 2,000 kWh. You'd miss it 1 month a year — $50 gone.");
+  });
   it("credit you'd always get", () => {
     expect(whyLine(apGas, seasonalYear(1600))).toMatch(/you'd get it every month/);
   });

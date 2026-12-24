@@ -25,8 +25,8 @@ describe("month wording", () => {
       }
       for (const l of lines(lang, 1)) expect(l).not.toMatch(/\b1 (months|meses)/);
     }
-    expect(WORDS.en.shortTerm(0, "$523", "$10")).toBe("Your #1 here is a month-to-month plan, so its price can change every month. To keep the full $523 saving, you'd have to switch plans again if the price goes up. Comparing only plans locked for 12 months or more, the state's #1 costs $10 more a year.");
-    expect(WORDS.es.shortTerm(0, null, null)).toBe("Tu #1 aquí es un plan mes a mes, así que su precio puede cambiar cada mes. Comparando solo planes con precio fijo por 12 meses o más, el #1 del estado es el más barato.");
+    expect(WORDS.en.shortTerm(0, "$523", "$10")).toBe("Your #1 here is a month-to-month plan, so its price can change every month. To keep the full $523 saving, you'd have to switch plans again if the price goes up. Comparing only plans locked for 12 months or more, the one with the lowest advertised price costs $10 more a year.");
+    expect(WORDS.es.shortTerm(0, null, null)).toBe("Tu #1 aquí es un plan mes a mes, así que su precio puede cambiar cada mes. Comparando solo planes con precio fijo por 12 meses o más, el que anuncia el precio más bajo también es el más barato.");
     expect(SWITCH_WORDS.en.sub("A", "9", 0)).toContain("month to month");
     expect(SWITCH_WORDS.es.sub("A", "9", 0)).toContain("mes a mes");
   });

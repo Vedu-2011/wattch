@@ -56,16 +56,16 @@ describe("the 3-month honesty line", () => {
     const h = headline(plans, "houston");
     const short = lockedCompare(plans, HEADLINE_KWH, { ...HEADLINE_OPTS, area: "houston" })!;
     const en = text(renderToStaticMarkup(ShortTermNote({ short, save: h.gap, onLock: () => {}, w: words("en", "houston") })));
-    expect(en).toBe("Your #1 here is a 3-month plan, so its price can change after 3 months. To keep the full $372 saving, you'd have to switch plans again after 3 months. Comparing only plans locked for 12 months or more, the state's #1 costs $146 more a year. Show only plans locked 12+ months");
+    expect(en).toBe("Your #1 here is a 3-month plan, so its price can change after 3 months. To keep the full $372 saving, you'd have to switch plans again after 3 months. Comparing only plans locked for 12 months or more, the one with the lowest advertised price costs $146 more a year. Show only plans locked 12+ months");
     const es = text(renderToStaticMarkup(ShortTermNote({ short, save: h.gap, onLock: () => {}, w: words("es", "houston") })));
-    expect(es).toBe("Tu #1 aquí es un plan de 3 meses, así que su precio puede cambiar después de 3 meses. Para conservar todo el ahorro de $372, tendrías que cambiar de plan otra vez después de 3 meses. Comparando solo planes con precio fijo por 12 meses o más, el #1 del estado cuesta $146 más al año. Mostrar solo planes con precio fijo 12+ meses");
+    expect(es).toBe("Tu #1 aquí es un plan de 3 meses, así que su precio puede cambiar después de 3 meses. Para conservar todo el ahorro de $372, tendrías que cambiar de plan otra vez después de 3 meses. Comparando solo planes con precio fijo por 12 meses o más, el que anuncia el precio más bajo cuesta $146 más al año. Mostrar solo planes con precio fijo 12+ meses");
   });
 
-  it("when the state's #1 is also the best 12+ month plan, it says so instead of a $0 gap", () => {
+  it("when the lowest advertised price is also the best 12+ month plan, it says so instead of a $0 gap", () => {
     const plans = load("houston");
     const short = lockedCompare(plans, HEADLINE_KWH, { ...HEADLINE_OPTS, area: "houston" })!;
     const out = text(renderToStaticMarkup(ShortTermNote({ short: { ...short, gap: 0 }, save: 372, w: words("en", "houston") })));
-    expect(out).toContain("the state's #1 is the cheapest.");
+    expect(out).toContain("the one with the lowest advertised price is the cheapest.");
     expect(out).not.toContain("$0");
   });
 });

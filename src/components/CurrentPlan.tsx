@@ -39,13 +39,13 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
           <input
             id="cur-q" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off"
             placeholder={t.placeholder}
-            className="mt-3 w-full rounded-2xl bg-tint px-4 py-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-marker"
+            className="mt-3 w-full rounded-2xl bg-tint px-4 py-3 text-base"
           />
           {matches.length > 0 && (
             <ul className="mt-2 space-y-1">
               {matches.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => setId(p.id)} className="w-full rounded-xl px-3 py-2 text-left hover:bg-marker-2 focus-visible:bg-marker-2 focus-visible:outline-none">
+                  <button type="button" onClick={() => setId(p.id)} className="w-full rounded-xl px-3 py-2 text-left hover:bg-marker-2 focus-visible:bg-marker-2">
                     <span className="font-semibold">{p.planName}</span> <span className="text-sm text-ink-2">· {tidy(p.provider)}</span>
                   </button>
                 </li>
@@ -63,7 +63,7 @@ export function CurrentPlan({ plans, best, includeConditional, kwh, seasons, qs,
           <label className="flex flex-wrap items-center gap-3 text-sm">
             <span>{t.left}</span>
             <input type="number" min={0} max={36} value={left} onChange={(e) => setLeft(Math.max(0, Math.min(36, Math.round(Number(e.target.value) || 0))))}
-              className="num w-20 rounded-xl bg-tint px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-marker" />
+              className="num w-20 rounded-xl bg-tint px-3 py-2 text-base" />
           </label>
           {unsure && (
             <p className="rounded-2xl bg-marker-2 p-4 text-sm">

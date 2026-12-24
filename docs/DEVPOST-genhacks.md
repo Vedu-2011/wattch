@@ -22,7 +22,7 @@ Recommended: option 1 — it has the number the judge feels.
 **New action (live Dec 20):** "Switch for me" opens the provider's sign-up page with a checklist and a reminder file (the switch kit), and a free Chrome extension puts each plan's true monthly cost under the sticker price on powertochoose.org. The answer ends with a switch, not just a number.
 
 ## Opener (first paragraph of the write-up; options in docs/OPENER-OPTIONS.md)
-In February 2021, Akilah Scott-Amos of Spring, Texas, saw her daily Griddy statement go from $1.64 to $1,089.72 in nine days. I built Wattch because the real price of a Texas power plan is in the fine print, and a modeled Houston home that averages 1,100 kWh a month over the year pays about $372 ⟲ more a year on the plan the state site listed first (Dec 22 read).
+In February 2021, Akilah Scott-Amos of Spring, Texas, saw her daily Griddy statement go from $1.64 to $1,089.72 in nine days. I built Wattch because the real price of a Texas power plan is in the fine print, and a modeled Houston home that averages 1,100 kWh a month over the year pays about $372 ⟲ more a year on the Houston plan with the lowest advertised price (Dec 22 read).
 [VEDHANTH: 1–2 sentences, why you built this]
 
 ## Awards line (top of the write-up)
@@ -32,8 +32,8 @@ In February 2021, Akilah Scott-Amos of Spring, Texas, saw her daily Griddy state
 ## Try it in 60 seconds
 1. Open **https://getwattch.vercel.app** (no login).
 2. Leave "Average home" (1,100 kWh) selected and press **Read every plan**.
-3. Look at the big number: the plan the state site lists first (read Dec 22) costs **$372 ⟲ more a year** than the best plan (modeled for a home averaging 1,100 kWh a month).
-4. Click **Open the state site's #1 fine print**, hover the **$125 credit** line, and watch the number light up in the label text.
+3. Look at the big number: the Houston plan with the lowest advertised price (read Dec 22) costs **$372 ⟲ more a year** than the best plan (modeled for a home averaging 1,100 kWh a month).
+4. Click **Open the fine print of Budget Power Prime 12**, hover the **$125 credit** line, and watch the number light up in the label text.
 5. Tap **Español** in the header to see the same page in Spanish.
 6. On the result, press **Switch for me** to see the switch kit: the provider's sign-up link and a check-before-you-submit list (https://getwattch.vercel.app/switch/37797 shows one).
 7. Open **https://getwattch.vercel.app/extension**, download the zip and load it in Chrome (Extensions → Developer mode → Load unpacked) to see Wattch's cost under each plan on powertochoose.org.
@@ -44,15 +44,15 @@ Code: https://github.com/Vedu-2011/wattch
 | What I measured | Result | Baseline |
 |---|---|---|
 | Houston labels rebuilt from the AI's reading to 0.1¢ at 500, 1,000, 2,000 kWh | **157 of 172 ⟲** on the Dec 22 re-read (2 don't add up, 13 couldn't be opened; 171 of 172 on Nov 16) | each label's own three printed prices |
-| The plan the state site listed first (Budget Power Prime 12, 6.1¢), modeled for a home averaging 1,100 kWh a month | **#69 of 142 ⟲, $372 ⟲ a year more** (Nov 16: #69 of 143, $378) | the best plan |
-| Dallas–Fort Worth, same method | 152 of 170 ⟲ verified, the plan listed first there (SimpleSaver 12, 6.2¢) #105 of 137 and $530 ⟲ more (Dec 22) | |
+| The Houston plan with the lowest advertised price (Budget Power Prime 12, 6.1¢), modeled for a home averaging 1,100 kWh a month | **#69 of 142 ⟲, $372 ⟲ a year more** (Nov 16: #69 of 143, $378) | the best plan |
+| Dallas–Fort Worth, same method | 152 of 170 ⟲ verified, a plan tied for the lowest advertised price there (SimpleSaver 12, 6.2¢) #105 of 137 and $530 ⟲ more (Dec 22) | |
 | Shoppers who picked the cheapest plan (EnergyBot 2024 survey, Dallas + Houston) | **2%** (98% didn't, though 87% said cost mattered most) | their own goal |
 
 ## Judge's map — where to see each score
 | GenHacks lines | Where to look |
 |---|---|
 | **Impact** (25%) | The $372 reveal on the results page (modeled for a home averaging 1,100 kWh a month); the EnergyBot survey; Spanish page for Houston homes who read Spanish; free, no account. |
-| **Technical execution** (25%) | The three-price check table on any plan page; the "How I built it" section; 462 tests; axe 0 issues; the refresh script that only re-reads labels that changed. |
+| **Technical execution** (25%) | The three-price check table on any plan page; the "How I built it" section; 475 tests; axe 0 issues; the refresh script that only re-reads labels that changed. |
 | **Creativity** (25%) | "AI reads, code decides": hover a bill line and its number lights up in the fine print; the wall where every tile is a real plan being stamped. |
 | **Presentation** (25%) | The 2:45 video, the 10 gallery cards, and this page. |
 
@@ -71,7 +71,7 @@ I wanted a tool that reads every label so nobody has to, prices a real Houston y
 ## What it does
 - **Reads every Houston plan it can open.** It pulls the plan list from Power to Choose, opens each plan's fine-print label, and reads it.
 - **Your real year, not one number.** Pick a usage, or type 12 months from your bill. ERCOT's grid data shapes the year (an August bill is about 2.6× a February one) and every plan is priced month by month.
-- **The reveal.** The plan the state site lists first (Budget Power Prime 12, "6.1¢"; read Dec 22. On Nov 16 and Dec 19 it was Simple Saver 3, "6.2¢") ranks **#69 of 142 ⟲** and costs **$372 ⟲ a year more** (modeled for a home averaging 1,100 kWh a month) than the best plan. A bar chart shows the months that miss the 999 kWh credit.
+- **The reveal.** The Houston plan with the lowest advertised price (Budget Power Prime 12, "6.1¢"; read Dec 22. On Nov 16 and Dec 19 it was Simple Saver 3, "6.2¢") ranks **#69 of 142 ⟲** and costs **$372 ⟲ a year more** (modeled for a home averaging 1,100 kWh a month) than the best plan. A bar chart shows the months that miss the 999 kWh credit.
 - **Proof for every number.** Each plan page shows the label text the AI read, with every number the math used highlighted.
 - **It helps you act.** "Already on a plan?" does the switching math with your real exit fee and says switch now or wait; a calendar reminder fires 30 days before your contract ends; every result is a share link with your own number on a card.
 - **Dallas–Fort Worth and Spanish.** Same pipeline, ERCOT's North Central profile; every page works in Spanish (Español in the header).
@@ -83,7 +83,7 @@ I wanted a tool that reads every label so nobody has to, prices a real Houston y
 - **Reading:** Anthropic's Claude Haiku 5.5 reads each label into a strict JSON shape (prices, tiers, delivery charges, credits, minimum-use fees, exit fee), checked with zod.
 - **Checking:** Texas requires every label to print its average price at 500, 1,000 and 2,000 kWh. TypeScript rebuilds those three prices from what the AI read; all three must match within about a tenth of a cent or the plan is never ranked. A failed read gets one retry with the exact mismatch.
 - **Seasons:** ERCOT's 15-minute residential load profiles for the Coast zone (2023–2025), mixed by CenterPoint's home types.
-- **Deciding:** bill math, yearly cost, ranking, price cliffs, switching math and every "why" sentence are plain code with 462 tests.
+- **Deciding:** bill math, yearly cost, ranking, price cliffs, switching math and every "why" sentence are plain code with 475 tests.
 - **Staying fresh:** `npm run refresh` downloads the state's list free and re-reads only labels whose text changed; a free script marks plans that have left the list.
 
 ## Challenges I ran into
@@ -109,7 +109,7 @@ How Texas electricity labels work, how to make an AI useful without trusting it 
 (filled by the planner only from real replies in docs/FEEDBACK.md)
 
 ## Resumen en español
-Wattch lee la letra pequeña de los planes de luz de Houston que puede abrir y calcula lo que cuesta cada uno en un año real, mes por mes. El plan que el sitio del estado mostró primero el 22 de dic. (6.1¢) cuesta unos $372 ⟲ más al año que el mejor plan (calculado para una casa que usa en promedio 1,100 kWh al mes), porque su crédito de $125 solo llega si usas más de 999 kWh. Una IA lee cada etiqueta y el código revisa los números: si no coinciden con los tres precios que la etiqueta imprime, el plan no se clasifica. Toda la página funciona en español (botón Español).
+Wattch lee la letra pequeña de los planes de luz de Houston que puede abrir y calcula lo que cuesta cada uno en un año real, mes por mes. El plan de Houston con el precio anunciado más bajo el 22 de dic. (6.1¢) cuesta unos $372 ⟲ más al año que el mejor plan (calculado para una casa que usa en promedio 1,100 kWh al mes), porque su crédito de $125 solo llega si usas más de 999 kWh. Una IA lee cada etiqueta y el código revisa los números: si no coinciden con los tres precios que la etiqueta imprime, el plan no se clasifica. Toda la página funciona en español (botón Español).
 
 ## Built with (every library, API, template and AI tool)
 **Libraries:** next.js 16 · react 19 · typescript · tailwindcss · zod · unpdf · qrcode.react · server-only · vitest · playwright-core · axe-core · eslint · tsx

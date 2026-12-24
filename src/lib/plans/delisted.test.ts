@@ -14,7 +14,7 @@ describe("plans that left Power to Choose (data/delisted.json)", () => {
     expect(Number.isNaN(Date.parse(DELISTED.checkedAt))).toBe(false);
   });
   for (const area of ["houston", "dallas"] as const) {
-    it(`${area}: never ranked, never the state site's #1, but still have their page data`, () => {
+    it(`${area}: never ranked, never the lowest advertised price, but still have their page data`, () => {
       const plans = clientPlans(area);
       const gone = plans.filter((p) => !isListed(p.id));
       expect(gone.length).toBe(raw[area].length);

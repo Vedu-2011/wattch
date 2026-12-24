@@ -32,7 +32,7 @@ const en = {
   badge: (total: number, date: string) => `${total} Houston plans · fine print read ${date}`,
   award: "Honorable Mention, STEM2Connect AI Hackathon 2026",
   heroTitle: "Your power plan's real price is in the fine print.",
-  heroBody: "Texas lets you pick your electricity plan, then hides the real price in a PDF. Wattch reads every Houston plan's fine print, checks its own work against the label, and does the honest math at your usage.",
+  heroBody: "Texas lets you pick your electricity plan, then hides the real price in a PDF. Wattch reads the fine print of every Houston plan it can open, checks its own work against the label, and does the honest math at your usage.",
   methodStrip: "AI reads each label. Plain code does all the money math, and checks the AI against the 3 prices the label prints. If they don't match, the plan isn't ranked.",
   methodLink: (n: number) => `See the ${n} plans Wattch couldn't verify`,
   statTrap: "with a usage trap",
@@ -56,11 +56,11 @@ const en = {
   areaQ: "Where do you live?", areaHouston: "Houston (CenterPoint)", areaDallas: "Dallas–Fort Worth (Oncor)",
   // wall
   wallReading: "Reading the fine print…",
-  progressName: "Plans read",
+  progressName: "Plans shown",
   progressOf: (n: number, total: number) => `${n} of ${total}`,
-  wallDone: "Every plan, read.",
-  wallIntro: (when: string) => `Each tile is one real Houston plan's fine-print label, read on ${when}. ✓ means our math rebuilt the label's own prices to about a tenth of a cent.`,
-  counterRead: "read",
+  wallDone: "Fine print, read.",
+  wallIntro: (when: string) => `Each tile is one real Houston plan. Wattch read every label it could open on ${when}. ✓ means our math rebuilt the label's own prices to about a tenth of a cent.`,
+  counterRead: "plans",
   counterChecked: "checked ✓",
   tileTou: "time-of-use",
   tileCliff: "cliff",
@@ -85,32 +85,34 @@ const en = {
   atUsage: (kwh: number, seasons: boolean, mine: boolean) => mine
     ? `With your own 12 months (about ${n(kwh, "en")} kWh a month)`
     : `${modeledLine("en", kwh, seasons)}${seasons ? ", with real Houston seasons" : ""}`,
-  moreAYear: (filtered: boolean) => `more a year — if you pick the plan the state site listed first on ${LIST_DATE.en}${filtered ? " (among plans that pass your filters)" : ""}.`,
-  stateFirst: (rank: number) => `State site's #1, ${LIST_DATE.en} · #${rank}\u00a0for\u00a0you`,
+  /** tied (here and below) = other plans share that lowest price, so it is "a plan tied for", not "the plan with" */
+  moreAYear: (filtered: boolean, tied = false) => `more a year — if you pick ${tied ? "a plan tied for" : "the plan with"} the lowest advertised price on the state's ${LIST_DATE.en} list${filtered ? " (among the plans Wattch ranks that pass your filters)" : ""}.`,
+  stateFirst: (rank: number, tied = false) => `${tied ? "Tied for lowest" : "Lowest sticker"}, ${LIST_DATE.en} · #${rank}\u00a0for\u00a0you`,
   yourFirst: "Your #1",
   /** under the gap when your #1 is a short plan: plain about needing to switch again, then the 12+ month-only number
    *  (save = null when there is no saving to keep, e.g. "Just shopping" on the home page: that sentence is left out) */
-  shortTerm: (term: number, save: string | null, lockedGap: string | null) => {
+  shortTerm: (term: number, save: string | null, lockedGap: string | null, tied = false) => {
     const after = term <= 0 ? "" : term === 1 ? " after 1 month" : ` after ${term} months`;
     return (term <= 0 ? "Your #1 here is a month-to-month plan, so its price can change every month. " : `Your #1 here is a ${term}-month plan, so its price can change${after}. `) +
     (save ? `To keep the full ${save} saving, you'd have to switch plans again${after || " if the price goes up"}. ` : "") +
-    (lockedGap ? `Comparing only plans locked for 12 months or more, the state's #1 costs ${lockedGap} more a year.` : "Comparing only plans locked for 12 months or more, the state's #1 is the cheapest.");
+    (lockedGap ? `Comparing only plans locked for 12 months or more, ${tied ? "one tied for" : "the one with"} the lowest advertised price costs ${lockedGap} more a year.` : `Comparing only plans locked for 12 months or more, ${tied ? "one tied for" : "the one with"} the lowest advertised price is the cheapest.`);
   },
   showLocked: "Show only plans locked 12+ months",
   why: "Why?",
   creditNeeds: (kwh: number) => `credit needs ${n(kwh, "en")} kWh`,
   bestTitle: "Your best plan: ",
-  bestBody: (provider: string, annual: string) => `${provider} · ${annual} a year. Here it matches the plan the state site listed first on ${LIST_DATE.en} — drag the slider to see where that stops being true.`,
+  /** same = your best plan IS the lowest-priced one; false = another plan is, and it costs under $1 a year more */
+  bestBody: (provider: string, annual: string, tied = false, filtered = false, same = true) => `${provider} · ${annual} a year. ${same ? "Here it is also " : ""}${tied ? (same ? "a plan tied for" : "A plan tied for") : same ? "the plan with" : "The plan with"} the lowest advertised price on the state's ${LIST_DATE.en} list${filtered ? " (among the plans Wattch ranks that pass your filters)" : ""}${same ? "" : " costs less than $1 a year more here"} — drag the slider to see where that stops being true.`,
   seeMath: "See the math",
-  openFirst: "Open the state site's #1 fine print",
+  openFirst: (name: string) => `Open the fine print of ${name}`,
   sideBySide: "Side by side",
   surpriseEyebrow: "Biggest gap between sticker and real price",
   surpriseBody: (sticker: string, real: string, over: string): Parts => [`Advertised at `, sticker, ` per kWh. Over your year you'd really pay `, real, ` — `, over, ` more than the sticker price suggests.`],
   showWhy: "Show me why",
   sticker: "sticker", real: "real",
   /** basis = what the gap was modeled for (MODELED), or null when it was priced with the visitor's own 12 months */
-  shareGap: (gap: string, basis: string | null) => `The power plan the state site listed first on ${LIST_DATE.en} would cost me ${gap} more a year than my best plan${basis ? ` (${basis})` : ""}. Wattch read the fine print on every Houston plan:`,
-  shareBest: "Wattch read the fine print on every Houston power plan and found my best one:",
+  shareGap: (gap: string, basis: string | null, tied = false, filtered = false) => `${tied ? "A power plan tied for" : "The power plan with"} the lowest advertised price on the state's ${LIST_DATE.en} list${filtered ? " (among the plans Wattch ranks that pass my filters)" : ""} would cost me ${gap} more a year than my best plan${basis ? ` (${basis})` : ""}. Wattch read the fine print of every Houston plan it could open:`,
+  shareBest: "Wattch read the fine print of every Houston power plan it could open and found my best one:",
   shareMine: "Share my result", shareCard: "Share card", linkCopied: "Link copied",
   shareFailed: "Couldn't share — copy the address bar instead",
   usageByMonth: "Your usage by month",
@@ -124,7 +126,7 @@ const es: Words = {
   badge: (total, date) => `${total} planes de Houston · letra pequeña leída el ${date}`,
   award: "Mención honorífica, STEM2Connect AI Hackathon 2026",
   heroTitle: "El precio real de tu plan de luz está en la letra pequeña.",
-  heroBody: "Texas te deja escoger tu plan de electricidad, pero esconde el precio real en un PDF. Wattch lee la letra pequeña de cada plan de Houston, revisa su propio trabajo contra la etiqueta y hace las cuentas honestas con tu consumo.",
+  heroBody: "Texas te deja escoger tu plan de electricidad, pero esconde el precio real en un PDF. Wattch lee la letra pequeña de cada plan de Houston que puede abrir, revisa su propio trabajo contra la etiqueta y hace las cuentas honestas con tu consumo.",
   methodStrip: "La IA lee cada etiqueta. Un código sencillo hace todas las cuentas de dinero y revisa a la IA contra los 3 precios que imprime la etiqueta. Si no coinciden, el plan no entra en la lista.",
   methodLink: (n) => `Ver los ${n} planes que Wattch no pudo verificar`,
   statTrap: "con una trampa de consumo",
@@ -146,11 +148,11 @@ const es: Words = {
   pickerBad: "Escoge un número entre 100 y 5,000.",
   areaQ: "¿Dónde vives?", areaHouston: "Houston (CenterPoint)", areaDallas: "Dallas–Fort Worth (Oncor)",
   wallReading: "Leyendo la letra pequeña…",
-  progressName: "Planes leídos",
+  progressName: "Planes mostrados",
   progressOf: (n, total) => `${n} de ${total}`,
-  wallDone: "Todos los planes, leídos.",
-  wallIntro: (when) => `Cada cuadro es la etiqueta de un plan real de Houston, leída el ${when}. ✓ quiere decir que nuestras cuentas reconstruyeron los precios de la propia etiqueta, con cerca de una décima de centavo de diferencia o menos.`,
-  counterRead: "leídos",
+  wallDone: "Letra pequeña, leída.",
+  wallIntro: (when) => `Cada cuadro es un plan real de Houston. Wattch leyó cada etiqueta que pudo abrir el ${when}. ✓ quiere decir que nuestras cuentas reconstruyeron los precios de la propia etiqueta, con cerca de una décima de centavo de diferencia o menos.`,
+  counterRead: "planes",
   counterChecked: "revisados ✓",
   tileTou: "por horario",
   tileCliff: "trampa",
@@ -174,29 +176,29 @@ const es: Words = {
   atUsage: (kwh, seasons, mine) => mine
     ? `Con tus propios 12 meses (unos ${n(kwh, "es")} kWh al mes)`
     : `${modeledLine("es", kwh, seasons)}${seasons ? ", con las temporadas reales de Houston" : ""}`,
-  moreAYear: (filtered) => `más al año — si escoges el plan que el sitio del estado mostraba primero el ${LIST_DATE.es}${filtered ? " (entre los planes que pasan tus filtros)" : ""}.`,
-  stateFirst: (rank) => `#1 del estado el ${LIST_DATE.es} · #${rank}\u00a0para\u00a0ti`,
+  moreAYear: (filtered, tied = false) => `más al año — si escoges ${tied ? "un plan empatado con" : "el plan con"} el precio anunciado más bajo en la lista del estado del ${LIST_DATE.es}${filtered ? " (entre los planes que Wattch ordena por costo y que pasan tus filtros)" : ""}.`,
+  stateFirst: (rank, tied = false) => `${tied ? "Menor (empatado)" : "Menor anunciado"}, ${LIST_DATE.es} · #${rank}\u00a0para\u00a0ti`,
   yourFirst: "Tu #1",
-  shortTerm: (term, save, lockedGap) => {
+  shortTerm: (term, save, lockedGap, tied = false) => {
     const after = term <= 0 ? "" : term === 1 ? " después de 1 mes" : ` después de ${term} meses`;
     return (term <= 0 ? "Tu #1 aquí es un plan mes a mes, así que su precio puede cambiar cada mes. " : `Tu #1 aquí es un plan de ${term === 1 ? "1 mes" : `${term} meses`}, así que su precio puede cambiar${after}. `) +
     (save ? `Para conservar todo el ahorro de ${save}, tendrías que cambiar de plan otra vez${after || " si el precio sube"}. ` : "") +
-    (lockedGap ? `Comparando solo planes con precio fijo por 12 meses o más, el #1 del estado cuesta ${lockedGap} más al año.` : "Comparando solo planes con precio fijo por 12 meses o más, el #1 del estado es el más barato.");
+    (lockedGap ? `Comparando solo planes con precio fijo por 12 meses o más, ${tied ? "uno empatado con el precio anunciado más bajo" : "el que anuncia el precio más bajo"} cuesta ${lockedGap} más al año.` : `Comparando solo planes con precio fijo por 12 meses o más, ${tied ? "uno empatado con el precio anunciado más bajo" : "el que anuncia el precio más bajo"} también es el más barato.`);
   },
   showLocked: "Mostrar solo planes con precio fijo 12+ meses",
   why: "¿Por qué?",
   creditNeeds: (kwh) => `el crédito pide ${n(kwh, "es")} kWh`,
   bestTitle: "Tu mejor plan: ",
-  bestBody: (provider, annual) => `${provider} · ${annual} al año. Aquí coincide con el plan que el sitio del estado mostraba primero el ${LIST_DATE.es} — mueve la barra para ver dónde deja de ser cierto.`,
+  bestBody: (provider, annual, tied = false, filtered = false, same = true) => `${provider} · ${annual} al año. ${same ? "Aquí también es " : ""}${tied ? (same ? "un plan empatado con" : "Un plan empatado con") : same ? "el plan con" : "El plan con"} el precio anunciado más bajo en la lista del estado del ${LIST_DATE.es}${filtered ? " (entre los planes que Wattch ordena por costo y que pasan tus filtros)" : ""}${same ? "" : " cuesta aquí menos de $1 más al año"} — mueve la barra para ver dónde deja de ser cierto.`,
   seeMath: "Ver las cuentas",
-  openFirst: "Abrir la letra pequeña del #1 del estado",
+  openFirst: (name) => `Abrir la letra pequeña de ${name}`,
   sideBySide: "Lado a lado",
   surpriseEyebrow: "La mayor diferencia entre el precio anunciado y el real",
   surpriseBody: (sticker, real, over) => [`Anunciado a `, sticker, ` por kWh. En tu año pagarías en realidad `, real, ` — `, over, ` más de lo que sugiere el precio anunciado.`],
   showWhy: "Muéstrame por qué",
   sticker: "anunciado", real: "real",
-  shareGap: (gap, basis) => `El plan que el sitio del estado mostraba primero el ${LIST_DATE.es} me costaría ${gap} más al año que mi mejor plan${basis ? ` (${basis})` : ""}. Wattch leyó la letra pequeña de cada plan de Houston:`,
-  shareBest: "Wattch leyó la letra pequeña de cada plan de luz de Houston y encontró el mejor para mí:",
+  shareGap: (gap, basis, tied = false, filtered = false) => `${tied ? "Un plan empatado con" : "El plan con"} el precio anunciado más bajo en la lista del estado del ${LIST_DATE.es}${filtered ? " (entre los planes que Wattch ordena por costo y que pasan mis filtros)" : ""} me costaría ${gap} más al año que mi mejor plan${basis ? ` (${basis})` : ""}. Wattch leyó la letra pequeña de cada plan de Houston que pudo abrir:`,
+  shareBest: "Wattch leyó la letra pequeña de cada plan de luz de Houston que pudo abrir y encontró el mejor para mí:",
   shareMine: "Compartir mi resultado", shareCard: "Tarjeta para compartir", linkCopied: "Enlace copiado",
   shareFailed: "No se pudo compartir — copia la dirección de la barra",
   usageByMonth: "Tu consumo por mes",

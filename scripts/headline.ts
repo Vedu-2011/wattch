@@ -25,7 +25,7 @@ for (const area of Object.keys(AREAS) as Area[]) {
   for (const { name, r } of runs) {
     console.log(`\n${kwh} kWh · ${name} · ${r.ranked.length} ranked`);
     console.log(`  best: ${r.best?.plan.provider} — ${r.best?.plan.planName} $${r.best?.annual}/yr`);
-    console.log(`  state site's #1: ${r.pick?.plan.provider} — ${r.pick?.plan.planName} ranks #${r.pickRank}, $${r.pick?.annual}/yr, gap $${Math.round(r.gap)}/yr`);
+    console.log(`  lowest advertised price: ${r.pick?.plan.provider} — ${r.pick?.plan.planName} ranks #${r.pickRank}, $${r.pick?.annual}/yr, gap $${Math.round(r.gap)}/yr`);
     console.log(`  why: ${r.why}`);
   }
 }

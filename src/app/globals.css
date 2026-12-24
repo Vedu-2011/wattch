@@ -201,7 +201,7 @@ input[type="range"] { accent-color: var(--ink); }
 
 /* the label card: lit and tilted; tap to flip (CSS on phones / reduced motion; WebGL lays over it on wide screens) */
 .hx-card { position: relative; width: min(100%, 22rem); margin-inline: auto; aspect-ratio: 3 / 4; }
-@media (min-width: 1024px) { .hx-card { width: 100%; margin-top: 2.25rem; } }
+@media (min-width: 1024px) { .hx-card { width: 100%; margin-top: 3.75rem; } } /* clears the headline's descenders */
 .hx-card::after { content: ""; position: absolute; z-index: -1; left: 8%; right: 8%; bottom: -6%; height: 12%; border-radius: 50%;
   background: radial-gradient(closest-side, rgb(90 60 0 / 0.28), transparent); }
 .hx-card-flip { display: block; width: 100%; height: 100%; perspective: 1400px; cursor: pointer; text-align: left; }

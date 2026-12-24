@@ -17,7 +17,7 @@ no cursor). Every clip starts and ends with 1.5 s of stillness to cut on. Clips 
 | `03-pick-usage` | 11 s | 3 (0:50–1:10) | Click **Average home** → **Read every plan** |
 | `04-05-wall-reveal` | 20 s | 4 + 5 (1:10–2:20) | Tiles stamp as Kapi walks (9 s), then the **$378** reveal and the year bars |
 | `06-locked-12` | 21 s | 6 (2:20–2:35) | Toggle **Price locked 12+ months**; the number changes |
-| `07b-pick-plan-page` | 15 s | 7 (2:35–3:15) | The state site's #1 (Simple Saver 3): hover each bill line down to the **$125 credit** line |
+| `07b-pick-plan-page` | 15 s | 7 (2:35–3:15) | The lowest advertised price on Nov 16 (Simple Saver 3): hover each bill line down to the **$125 credit** line |
 | `07-plan-page` | 16 s | 7 (alt) | Wattch's #1 (SmartGreen 3): hover each bill line (no credit on this plan) |
 | `08-live-check` | 11 s | 8 (3:15–3:35) | **Check this label again now** → "Same label, word for word" (live fetch from the provider) |
 | `09-current-plan` | 24 s | 9 (3:35–4:05) | **Already on a plan?** → type `simple saver` → Simple Saver 3 → switch / wait answer |
@@ -37,6 +37,6 @@ Optional lines in SCRIPT.md → clip
 Notes
 - Recorded Nov 20 ~9:15 AM PT against the Nov 16 data (with the 12 Houston + 13 Dallas plans that have since left
   Power to Choose marked and unranked). If the data is refreshed, re-record: the numbers in the clips come straight from the data.
-- `06-locked-12` shows **SimpleSaver 12** as the state site's #1 among 12-month plans (#38 for this home, $208 a year
+- `06-locked-12` shows **SimpleSaver 12** as the lowest advertised price among 12-month plans (#38 for this home, $208 a year
   more than the best 12-month plan). That's correct for the Nov 16 list.
 - Clip lengths are real time. Slow a clip down in the editor rather than re-recording when the narration runs long.

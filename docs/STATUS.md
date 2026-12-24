@@ -9,14 +9,14 @@ Source: `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/vi
 |---|---|---|
 | Houston labels verified / mismatch / unread | 141 / 4 / 27 | 157 / 2 / 13 |
 | Houston read / ranked / with a trap | 145 / 126 / 13 | 159 / 142 / 17 |
-| Houston reveal: state #1 | Simple Saver 3 (6.2¢), #61 of 126, $381/yr more | **Budget Power Prime 12 (6.1¢), #69 of 142, $372/yr more** (modeled for a home averaging 1,100 kWh a month); best plan Just Energy Sustainable Living Bundle - 3 ($1,331/yr; the state's #1 costs $1,703/yr) |
+| Houston reveal: lowest advertised price | Simple Saver 3 (6.2¢), #61 of 126, $381/yr more | **Budget Power Prime 12 (6.1¢), #69 of 142, $372/yr more** (modeled for a home averaging 1,100 kWh a month); best plan Just Energy Sustainable Living Bundle - 3 ($1,331/yr; the lowest-advertised plan costs $1,703/yr) |
 | Dallas labels verified / mismatch / unread | 141 / 2 / 27 | 152 / 5 / 13 |
 | Dallas read / ranked / with a trap | 143 / 127 / 13 | 157 / 137 / 16 |
 | Dallas reveal | #99 of 127, $533 more | **SimpleSaver 12 (6.2¢), #105 of 137, $530 more**; best plan $1,309/yr |
 | Houston list vs Dec 19 | | 8 new, 8 gone, 12 prices changed, 152 same |
 | Houston list vs Nov 16 | | 28 new, 28 gone, 111 prices changed, 33 same |
 | GridPlus 12 trap | Houston 6.9¢ → 13.7¢, +$899 | Houston 36117 6.9¢ → 13.7¢, +$899; Dallas 7¢ → 14.8¢, +$1,026 |
-**Plain read:** the finding held, and the plan on top changed: Power to Choose now lists Budget Power Prime 12 first in Houston, and it still costs a normal home hundreds more a year. Simple Saver 3 is still on the list, verified, 79th of 142.
+**Plain read:** the finding held, and the plan with the lowest advertised price changed: it is now Budget Power Prime 12 in Houston (on the full list; the default page hides it), and it still costs a normal home hundreds more a year. Simple Saver 3 is still on the list, verified, 79th of 142.
 13 labels per city are unread because the providers' pages blocked or timed out (not Anakin credits; list in docs/SOURCES.md). They are never ranked and never priced from older data.
 A fresh Power to Choose page for ZIP 77002 shows 0 of the 143 listed prices changed since the read. Spend about $0.17 of the $5 cap (first logged as $1.73, at rates 10 times too high). Recorded video, gallery screenshots and the live site still show the Nov 16 or Dec 19 numbers until this branch is merged and they are redone.
 
@@ -28,7 +28,7 @@ Source: `npx tsx scripts/refresh-numbers.ts` (Dec 19) vs `--archive data/archive
 | Houston labels verified / mismatch / unread | 171 / 1 / 0 | 141 / 4 / 27 |
 | Houston ranked (verified, listed) | 154 (143 after the Nov 20 departures) | 126 |
 | Houston plans with a usage trap (home-page count) | 18 (17 of 143 after departures) | 13 |
-| Houston reveal: state #1 | Simple Saver 3 (6.2¢), #74 of 154 (#69 of 143 after departures), $378/yr more | Simple Saver 3 (6.2¢), **#61 of 126, $381/yr more**; best plan now Just Energy Sustainable Living Bundle - 3 ($1,331/yr) |
+| Houston reveal: lowest advertised price | Simple Saver 3 (6.2¢), #74 of 154 (#69 of 143 after departures), $378/yr more | Simple Saver 3 (6.2¢), **#61 of 126, $381/yr more**; best plan now Just Energy Sustainable Living Bundle - 3 ($1,331/yr) |
 | Dallas–Fort Worth plans listed | 172 | 170 (26 new, 28 gone; 102 prices changed; 81 links moved) |
 | Dallas labels verified / mismatch / unread | 154 / 2 / 16 | 141 / 2 / 27 |
 | Dallas ranked / traps | 137 (125 after departures) / 14 | 127 / 13 |
@@ -79,7 +79,7 @@ the skip link, noindex, wording fixes, unread/mismatch plan pages and previews, 
 wait. For future overnight nights: push once per batch, or turn off previews for the `overnight` branch.
 
 ## Day 2 (Nov 16, ~10 AM, prompts/day-2.md) — planner decisions applied
-- **Vercel:** vercel.json turns off builds for the `overnight` branch (`git.deploymentEnabled.overnight: false`).
+- **Vercel:** only `main` deploys; vercel.json turns off builds for other branches (`git.deploymentEnabled`).
   Production still builds after "merge".
 - **Repo:** `.codex/` and `docs/screenshots/overnight-2/` (52 MB) are no longer tracked (still on disk, now in
   .gitignore). Older notes below that point at docs/screenshots/overnight-2 mean the files on this computer.
@@ -258,7 +258,7 @@ and scripts/link-names.mjs in check-all (same-name links, heading levels, <html 
   its printed charges give 18.2/17.1/16.5¢ but the label prints 17.6/15.9/15.1¢; the plan page explains this.
   The 8 that couldn't be opened last night (Express ×4, Veteran ×2, TriEagle, Octopus 14) are now read and verified.
 - Ranked = verified, not prepaid, not variable-rate → **154 ranked**.
-- **Typical home, 1,100 kWh/month, Houston seasons on:** the plan Power to Choose lists first (AP Gas Simple Saver 3)
+- **Typical home, 1,100 kWh/month, Houston seasons on:** the plan with the lowest advertised price (AP Gas Simple Saver 3)
   ranks **#74 of 154** and costs **$378/yr more** than the best plan (SmartGreen 3, $1,334/yr vs $1,712/yr).
   Why: its $125 credit needs 1,000 kWh; that home is under 1,000 kWh **6 months a year** ($750 of credits missed).
   With the same usage every month (seasons off) it really is #1 — the trap is the seasons.

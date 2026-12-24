@@ -25,6 +25,6 @@ describe("the home line that tells the page's two dollar numbers apart", () => {
   it("Houston on the Dec 22 read: $899 and $372, in plain words", () => {
     const top = heroStats(clientPlans("houston"), 1100).cards[0];
     expect(ACTION_WORDS.en.twoGaps(top.over, actionBox("houston").headline.gap))
-      .toBe("$899 is this plan against its own advertised price. The $372 up top is the plan Texas lists first against the best plan.");
+      .toBe("$899 is this plan against its own advertised price. The $372 up top is the plan with the lowest advertised price against the best plan.");
   });
 });

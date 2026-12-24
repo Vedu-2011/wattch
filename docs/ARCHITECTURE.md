@@ -81,7 +81,7 @@ Rocket Money ($7–14/mo, doesn't do Texas power plans). Ask: $25k pre-seed or a
 - EFL layouts vary → validator auto-excludes bad reads; hand-check the 20 most common plans in test-data/.
 - Blocked/slow fetches → Anakin browser mode + cache; demo replays real cached reads with timestamps.
 - Claude credit (~$8) → parse once, cache by hash, Haiku only, log $; Anakin does fetch/extract.
-- "Isn't this a comparison site?" → lead with the self-check + cliff chart + YOUR usage, which nobody shows.
+- "Isn't this a comparison site?" → lead with the measured AI reader + the bill lines that light up in the label. RateKit and Kilowhiz already do the three-price check; say so.
 - Not financial advice: footer "Wattch shows the math. Always read the EFL before you switch."
 
 ## Builders split (both every day, never the same files)

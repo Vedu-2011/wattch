@@ -223,7 +223,7 @@ export function BoxShortNote({ short, save, qs, lang, area }: { short: BoxShort;
   const w = words(lang, area);
   return (
     <p role="note" data-testid="short-term" className="mt-3 max-w-3xl bg-marker-2 px-4 py-3 text-base leading-snug text-ink">
-      {w.shortTerm(short.term, save === null ? null : money(save), short.gap >= 1 ? money(short.gap) : null)}{" "}
+      {w.shortTerm(short.term, save === null ? null : money(save), short.gap >= 1 ? money(short.gap) : null, short.tied)}{" "}
       <Link href={`/wall?${qs}&${FILTER_KEYS.locked}=1`} className="font-semibold underline decoration-2 underline-offset-4">{w.showLocked}</Link>
     </p>
   );

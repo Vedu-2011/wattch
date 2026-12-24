@@ -13,11 +13,11 @@ shown as not verified and never ranked. Houston: 157 of 172 labels verified ⟲ 
 
 **2. Then what does the AI actually decide?**
 Nothing. It copies numbers off a messy PDF. The bill, the yearly cost, the ranking, the "why" sentence and the questions on each
-plan page are all plain code with tests (462 ⟲ tests). Same inputs, same answer, every time.
+plan page are all plain code with tests (475 ⟲ tests). Same inputs, same answer, every time.
 
 **3. Why Claude Haiku and not a bigger model?**
 The job is reading, not reasoning, and the code check catches mistakes either way. Haiku is fast and cheap enough to read
-every plan every night: the full Dallas–Fort Worth read (172 labels) cost about $0.11, about 0.07¢ a label (Nov 16 token counts in PROGRESS.md, at Haiku 5.5's list price).
+every label it can open every night: the full Dallas–Fort Worth read (172 labels) cost about $0.11, about 0.07¢ a label (Nov 16 token counts in PROGRESS.md, at Haiku 5.5's list price).
 Unchanged labels aren't re-read at all, because the label text's fingerprint (sha256) is compared first.
 
 **4. What if a provider changes its label tomorrow?**
@@ -26,14 +26,14 @@ the labels whose text changed. Every plan Wattch has read also has "Check this l
 re-runs the check.
 
 **5. What's the headline, exactly?**
-A modeled Houston home that averages 1,100 kWh a month over the year, with Houston's real seasons from ERCOT grid data: the plan Power to Choose listed first when Wattch
-read it (Dec 22), Budget Power Prime 12 at "6.1¢", ranks #69 of 142 ⟲ and costs $372 a year more ⟲ than the best plan (Nov 16 read: Simple Saver 3, rank 69 among 143, $378). Its $125 credit only applies in
-months above 999 kWh, so a normal home misses it 6 months a year. Dallas–Fort Worth: the plan listed first there, SimpleSaver 12 at "6.2¢", ranks #105 of 137 ⟲ and costs
+A modeled Houston home that averages 1,100 kWh a month over the year, with Houston's real seasons from ERCOT grid data: the Houston plan with the lowest
+advertised price on Power to Choose's full list (Dec 22), Budget Power Prime 12 at "6.1¢", ranks #69 of 142 ⟲ and costs $372 a year more ⟲ than the best plan (Nov 16 read: Simple Saver 3, rank 69 among 143, $378). Its $125 credit only applies in
+months above 999 kWh, so a normal home misses it 6 months a year. Dallas–Fort Worth: the lowest advertised price there is 6.2¢ (three plans tie); SimpleSaver 12, one of them, ranks #105 of 137 ⟲ and costs
 $530 more ⟲ (Nov 16: rank 82 among 125, $530).
 
 **6. Isn't 1,100 kWh cherry-picked?**
 It's close to the EIA's Texas average (1,117 kWh a month, 2023–2025, docs/SOURCES.md). The slider goes from 200 to 3,000 and
-you can type your own 12 months. At some usages the state's #1 really is cheap, and Wattch says so — the gap is computed,
+you can type your own 12 months. At some usages the plan with the lowest advertised price really is cheap, and Wattch says so — the gap is computed,
 not assumed.
 
 **7. Why does the season shape matter?**
@@ -47,15 +47,23 @@ Anyone in Houston or Dallas–Fort Worth choosing a plan, in English or Spanish.
 browser tab so its replay plays once; it holds nothing about you and goes away when the tab closes.)
 
 **9. How is this different from Power to Choose or comparison sites?**
-Power to Choose shows each label's 500 / 1,000 / 2,000 kWh prices and tells you to read the fact sheet yourself. The good
-comparison sites (EnergyBot, ComparePower, ElectricityPlans) already price plans at your usage — I checked their own pages
-on Nov 20, quotes in docs/SOURCES.md. What none of them show is the part Wattch is built on: every label it can open read for you,
-checked against the label's own printed prices, and every number on screen traced back to a line of fine print.
+Power to Choose shows each label's 500 / 1,000 / 2,000 kWh prices and tells you to read the fact sheet yourself. Comparison
+sites (EnergyBot, ComparePower, ElectricityPlans) already price plans at your usage. I checked their own pages on Nov 20;
+quotes are in docs/SOURCES.md. Two go further and do the same kind of check as Wattch. RateKit
+(github.com/jacobsaenger/ratekit), the open code behind the Your Real Rate iPhone app, never ranks a plan unless the label's
+terms rebuild all three prices it advertises on Power to Choose; its GitHub repo was created on Oct 24, 2026, before I started.
+Kilowhiz (kilowhiz.com), a broker's website, won't price a plan if it can't rebuild the label's three prices. I found both on Dec 23.
+What Wattch adds, and I didn't see on the pages of theirs I read: a published test of how often the AI reader is right, bill
+lines that light up their words in the label, and a Chrome extension on the state's plan site.
+
+**9b. Isn't this Your Real Rate, or Kilowhiz?**
+They do the same kind of check. RateKit's repo is older than mine. I found both on Dec 23, after I built Wattch. The parts
+I added are in the answer above, and Wattch is a free website with nothing to install.
 
 **10. How would it make money?**
 Free for families. The plan: a referral fee when someone switches through Wattch, shown on the page, and computed after the
 ranking so money can't change the order. EnergyBot, ComparePower and ElectricityPlans all say on their own sites that
-providers pay them when someone enrolls (docs/SOURCES.md). None of them shows the fee size, so I don't give a dollar figure.
+providers pay them when someone enrolls (docs/SOURCES.md). I didn't see a fee size on those three sites on Nov 20, so I don't give a dollar figure.
 
 **11. How big is the market?**
 ERCOT counts about 2.5 million CenterPoint homes (2,519,376 residential meters in the Nov 2 2026 profile counts) and about
@@ -94,7 +102,7 @@ Many plans roll onto a month-to-month rate if you don't pick a new one. The remi
 reminder 30 days before your end date. Nothing is saved on Wattch: no account, no email.
 
 **18. How do you catch your own mistakes?**
-Three ways: the three-price check on every label, 462 ⟲ automated tests (including one that rebuilds every verified label and
+Three ways: the three-price check on every label, 475 ⟲ automated tests (including one that rebuilds every verified label and
 one that checks every English sentence has a Spanish one), and a second AI reviewer (Codex) reading each batch of changes before
 it's merged. Example: a review caught that Dallas plans were saying their delivery charges came from CenterPoint instead of
 Oncor. The math was right; the wording was wrong, and it's fixed.
@@ -118,7 +126,7 @@ plans Wattch couldn't read previewing as "the fine print, checked".
 
 **21. What does someone see when I send them a Wattch link?**
 A preview card made from the same code as the page, in the page's language and city. A results link shows the gap
-between the state site's #1 and your best plan; a plan link shows that plan's advertised price, its real yearly cost
+between the plan with the lowest advertised price and your best plan; a plan link shows that plan's advertised price, its real yearly cost
 and its rank (Budget Power Prime 12: 6.1¢ advertised, $1,703 a year, #69 of 142 ⟲); a compare link shows which plan saves how
 much. A test checks the card's rank and gap match the results page.
 
@@ -128,8 +136,8 @@ Seven, each found by code from the label's own numbers (src/lib/rank.ts `traps`)
 tiered prices and setup fees. In Houston, 17 ⟲ of the 142 ranked plans have a usage trap (a credit cliff or minimum-use fee; Dallas:
 16 ⟲ of 137), the home page's count. The trap guide (/traps) shows a real plan for each kind and what it costs at three usages.
 
-**23. Is Simple Saver 3 still the state site's #1 today?**
-Honest answer: no. On my Dec 22 re-read the plan Power to Choose lists first in Houston is Budget Power Prime 12 (6.1¢), and in Dallas–Fort Worth it is SimpleSaver 12 (6.2¢). Simple Saver 3 was first on Nov 16; prices moved after I read the labels then. That's why the plan wall's answer names the day I read the list ("listed first on Dec 22"). The
+**23. Does Simple Saver 3 still have the lowest advertised price?**
+Honest answer: no. On my Dec 22 re-read the lowest advertised price in Houston is Budget Power Prime 12 (6.1¢). In Dallas–Fort Worth three plans tie at 6.2¢, and Simple Saver 3 is one of them. In Houston, Simple Saver 3 was the lowest on Nov 16; prices moved after I read the labels then. That's why the plan wall's answer names the day I read the list ("the state's Dec 22 list"). The
 point doesn't change: a plan sorted to the top by its 1,000 kWh price can cost a normal home hundreds more over a year,
 and Wattch shows it with the label's own numbers. Plans that leave the state's list are marked on their page and never
 ranked (checked free from the state's own export, docs/SOURCES.md).

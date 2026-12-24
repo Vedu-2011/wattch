@@ -30,11 +30,11 @@ const std = (n, cap, sub, body, subTop = 500) => `<div class="card"><div class="
 const wide = (n, cap, body) => `<div class="card"><div class="cap" style="width:1280px;font-size:62px;top:98px">${cap}</div>${body}${foot(n)}</div>`;
 const cards = {
   "card-01-hook": `<div class="card dark"><div class="sub" style="left:160px;top:90px;font-size:30px;color:#ffcf2e;width:1000px">A modeled Houston home that averages 1,100 kWh a month</div>
-    <div style="position:absolute;left:160px;top:142px;font-family:'Bricolage Grotesque';font-weight:800;font-size:520px;line-height:1;letter-spacing:-0.04em" class="volt">$372</div>
-    <div class="cap" style="left:160px;top:690px;width:1280px;font-size:56px;color:#f5efe3">more a year on the plan Texas lists first.</div>
+    <div style="position:absolute;left:160px;top:139px;font-family:'Bricolage Grotesque';font-weight:800;font-size:476px;line-height:1;letter-spacing:-0.04em" class="volt">$372</div>
+    <div class="cap" style="left:160px;top:630px;width:1280px;font-size:56px;color:#f5efe3">more a year on the Houston plan<br>with the lowest advertised price.</div>
     <div class="sub" style="left:160px;top:770px;width:1280px;font-size:24px">Budget Power Prime 12 ranks #69 of 142 plans I could check. Fine print read Dec 22.</div>
     <!-- honesty line: the best plan at 1,100 kWh is a 3-month plan. $146 = lockedCompare() in src/lib/rank.ts on the Dec 22 read
-         (state's #1 Prime 12 $1,703 vs True Value 12 $1,557, only plans locked 12+ months); pinned in src/lib/lockedCompare.test.ts -->
+         (lowest advertised price, Prime 12, $1,703 vs True Value 12 $1,557, only plans locked 12+ months); pinned in src/lib/lockedCompare.test.ts -->
     <div class="sub" style="left:160px;top:814px;width:1280px;font-size:24px;color:#ffcf2e">Best plan here is a 3-month deal. 12-month plans only: $146 more.</div>
     <div class="foot" style="color:#f5efe3"><span class="dot"></span>Wattch<i>01 / 10</i></div></div>`,
   // Cards 2 + 9: new home (redesign), shot by raw-new-home.mjs. Card 2's box is a 1504x666 element shot; 3px trimmed top and bottom, border redrawn like the app's.

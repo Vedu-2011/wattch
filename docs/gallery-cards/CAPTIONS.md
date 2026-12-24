@@ -4,7 +4,7 @@ All 1600x1000 PNG (3:2), each under 400 KB. Built by `node docs/cards/build-card
 
 | Upload # | File | Caption (≤12 words) |
 |---|---|---|
-| 1 | card-01-hook.png | $372 more a year on the plan Texas lists first. |
+| 1 | card-01-hook.png | $372 more a year on the Houston plan with the lowest advertised price. |
 | 2 | card-02-usage.png | Pick your usage. Wattch checked 157 of 172 Houston plans. |
 | 3 | card-03-wall.png | Every tile is a real plan's fine print being checked. |
 | 4 | card-04-proof.png | Hover a bill line. The exact fine print lights up. |

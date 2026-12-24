@@ -9,7 +9,7 @@ Existing raw shots (docs/gallery/, docs/gallery-final/) are only the source, not
 
 | # | Shows | Caption (≤12 words) | Source page |
 |---|---|---|---|
-| 1 | HOOK: huge "$372 ⟲ more a year" with the #69 plan name (Budget Power Prime 12) under it | The plan Texas lists first costs $372 more a year. (Small line: modeled for a home averaging 1,100 kWh a month) | /results (the reveal) |
+| 1 | HOOK: huge "$372 ⟲ more a year" with the #69 plan name (Budget Power Prime 12) under it | The Houston plan with the lowest advertised price costs $372 more a year. (Small line: modeled for a home averaging 1,100 kWh a month) | /results (the reveal) |
 | 2 | The first screen: pick your plan and usage, "Check my plan" | Pick your usage. Wattch checked 157 of 172 Houston plans. | / |
 | 3 | The wall: tiles stamped ✓ one by one | Every tile is a real plan's fine print being checked. | /wall |
 | 4 | Proof: hover the $125 credit, number lights up in the label text | Hover a bill line. The exact fine print lights up. | /plan/33633 |
@@ -20,7 +20,7 @@ Existing raw shots (docs/gallery/, docs/gallery-final/) are only the source, not
 | 9 | Action: "Already on a plan?" → switch now / wait | Already on a plan? Wattch says switch or wait. | /results#current-plan |
 | 10 | Expert line slot (only if a real, quote-approved reply exists); otherwise swap for Español card: "más al año" | [Expert by role] or: Every page works in Spanish. | /how or ?lang=es |
 
-Optional if time: Dallas–Fort Worth card ("State's first plan, $530 ⟲ more in Dallas") as card 11.
+Optional if time: Dallas–Fort Worth card ("Lowest advertised price, $530 ⟲ more in Dallas") as card 11.
 
 ## Thumbnail idea (video + Devpost cover)
 Dark/solid field, the words "$372 more a year?" huge on the left with "modeled for a home averaging 1,100 kWh a month" small under it, the year bars cropped on the right with the 1,000 kWh line, small "Wattch" mark

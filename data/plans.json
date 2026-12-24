@@ -2226,7 +2226,7 @@
     "tduMonthlyDollars": 4.9,
     "credits": [
      {
-      "minKwh": 999,
+      "minKwh": 1000,
       "maxKwh": null,
       "dollars": 125,
       "label": "Bill credit if usage exceeds 999 kWh per billing cycle",
@@ -5770,7 +5770,7 @@
     "tduMonthlyDollars": 4.9,
     "credits": [
      {
-      "minKwh": 999,
+      "minKwh": 1000,
       "maxKwh": null,
       "dollars": 125,
       "label": "Monthly Bill Credit over 999 kWh",
@@ -5862,7 +5862,7 @@
     "tduMonthlyDollars": 4.9,
     "credits": [
      {
-      "minKwh": 999,
+      "minKwh": 1000,
       "maxKwh": null,
       "dollars": 125,
       "label": "Monthly Bill Credit over 999 kWh",

@@ -11,7 +11,7 @@ npx tsx --env-file=.env.local scripts/ingest.ts --redo-failed --force
 npx tsx scripts/recheck.ts [--area dallas]  # free: second chances for plans that didn't add up (no network, no AI)
 npx tsx scripts/research-findings.ts  # free: the 'What the data shows' numbers on /research, from public/data/*.csv → data/study/findings.json
 npx tsx scripts/top.ts          # quick look at the top plans
-npx tsx scripts/headline.ts     # the headline numbers (state site's #1 vs best, gap, rank) — use before any deck/video
+npx tsx scripts/headline.ts     # the headline numbers (lowest advertised price vs best, gap, rank) — use before any deck/video
 python3 -I scripts/houston_seasons.py <xlsx 2023> <xlsx 2024> <xlsx 2025>   # rebuild data/seasons-houston.json from ERCOT's
                                      # yearly profile workbooks (download: docs/SOURCES.md); stops if none are given
 python3 scripts/seasons.py data/sources/eia861m-texas.csv    # old statewide model (data/seasons.json)
@@ -26,6 +26,7 @@ node scripts/shots.mjs <folder> # screenshots at 375 / 1440 / 1920 (needs the de
 node scripts/gallery.mjs        # the 8 Devpost gallery images, 1920×1080, into docs/gallery (app on :3000)
 node scripts/demo-flow.mjs      # the demo flow on iPhone + 1920 (home → reveal → plan → compare → Español → Dallas), docs/gallery-final
 node scripts/video-shots.mjs    # raw 1920×1080 clips for the demo video into video/raw (list: docs/SHOTS.md)
+npx tsx scripts/default-page.ts # free: the gap on Power to Choose's default page (bill-credit plans hidden) next to the full-list gap
 npx tsx scripts/delisted.ts     # free: which read plans have left Power to Choose → data/delisted.json
 npx tsx scripts/delisted.ts --dry   # same check, only prints what changed
 # Before recording or presenting: run the --dry check; if plans left, run it without --dry, then `npm test` —

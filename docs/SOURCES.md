@@ -4,7 +4,7 @@ Rule: a stat goes here (with a working link, checked) BEFORE it appears in the U
 
 | What | Source | Link | Checked | Used for |
 |---|---|---|---|---|
-| Every Houston plan + its label link + the state site's 3 prices | Power to Choose CSV export (PUCT) | https://www.powertochoose.org/en-us/Plan/ExportToCsv | Nov 15 2026 (ingest) | the plan list; "the state site's #1" = lowest printed price at 1,000 kWh |
+| Every Houston plan + its label link + the state site's 3 prices | Power to Choose CSV export (PUCT) | https://www.powertochoose.org/en-us/Plan/ExportToCsv | Nov 15 2026 (ingest) | the plan list; "lowest advertised price" = lowest printed price at 1,000 kWh on the full list, bill-credit plans included |
 | Why every label prints 500 / 1,000 / 2,000 kWh averages | 16 Tex. Admin. Code § 25.475 (via Cornell LII) | https://www.law.cornell.edu/regulations/texas/16-Tex-Admin-Code-SS-25-475 | planner, Nov 14 — re-check the exact wording before the deck | the self-check |
 | Texas seasons (monthly shape) | EIA Form 861M, `sales_revenue.xlsx`, Texas residential sales (MWh) ÷ customers, 2023–2025 (final data) | https://www.eia.gov/electricity/data/eia861m/ (file: https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx) | Nov 15 2026, downloaded by Claude Code | `data/seasons.json`; raw rows kept in `data/sources/eia861m-texas.csv`; built by `scripts/seasons.py` |
 | Houston seasons (monthly shape) — USED SINCE Nov 15 overnight-2 | ERCOT Backcasted (Actual) Load Profiles 2023, 2024, 2025 (yearly zips → xlsx, one sheet per month, 15-min kWh per profile per day); profiles RESLOWR_COAST + RESHIWR_COAST | https://www.ercot.com/mktinfo/loadprofile/alp | Nov 15 2026, downloaded by Claude Code (zip sha256 2023 742d599d…, 2024 07cf7f8c…, 2025 fe2b962f…) | `data/seasons-houston.json`, monthly extract `data/sources/ercot-coast-residential-monthly.csv`, built by `scripts/houston_seasons.py` |
@@ -72,14 +72,34 @@ Read with a web-fetch tool on Nov 20 (Power to Choose pages with curl, because i
   details to find the fine print and hidden fees in each electricity plan"; proof: "we show you all the details of how
   your bill is calculated"; money: "We earn compensation from the electricity provider you select when you enroll through
   our platform." / "Consumers like you never pay a fee to use our site." — https://electricityplans.com/faq/
+- **RateKit / Your Real Rate** (read Dec 23, 2026) — public GitHub repo created 2026-10-24T03:19:17Z, last push 2026-11-11, MIT. Its README:
+  "The pricing engine behind Your Real Rate, a free iPhone app"; "a plan is **verified** only if the terms read from its label
+  reproduce all three average prices it advertises on Power to Choose (500, 1,000 and 2,000 kWh) within 0.1¢ per kWh"; "Plans that
+  miss are marked **estimated**. They are never ranked."; "each verified plan is priced month by month for the household's own 12
+  months of usage"; "When a provider pays a referral fee, the app says so on that provider's plans." It does have a
+  test on saved labels: "A fixture test reads every label in the fixtures and fails if any label that used to verify stops verifying."
+  The README doesn't mention AI, a published accuracy rate for a reader, label words lit up or a browser extension. The app itself was not opened. — https://github.com/jacobsaenger/ratekit
+- **Kilowhiz** (read Dec 23, 2026; pages say "Updated December 22, 2026") — check: "from what we read, we work out the EFL's own prices at 500, 1,000
+  and 2,000 kilowatt-hours (kWh) again." / "If they don't match, we don't price the plan." / "Your assessment cites the exact
+  document it priced." — https://kilowhiz.com/methodology · broker: "registered with the Public Utility Commission of Texas as an
+  electricity broker, No. BR260211"; founded August 2026; "Each provider's EFL is read by code written for that provider, and a
+  model reads only the ones that code can't."; "The math was checked against the bills of real Texas homes." (no rate given) —
+  https://kilowhiz.com/about · money: "an unlock fee of $5 + tax, once per home per
+  30-day shopping window" and "Some electricity providers pay Kilowhiz when you enroll in one of their plans through our partner
+  link." — https://kilowhiz.com/how-we-make-money · usage: "15-minute, daily and monthly meter readings, up to 24 months back" —
+  https://kilowhiz.com/your-data. A published accuracy rate for its reader, label words lit up per bill line and a browser extension:
+  not seen on the 7 pages read (its signed-in pages and answers section were not read). When it added the check: unknown.
 - **Rocket Money** — doesn't compare electricity plans; bill negotiation covers "cable and satellite tv subscriptions,
   internet service providers, cell phone and wireless plans, and home security systems" and is "included in Rocket
   Money's Premium+ tier, which costs $15 per month." — https://www.rocketmoney.com/faq
 - **Power to Choose** — "you may use this feature to filter out those plans that feature minimum usage fees/credits and
   tiered rates" and "it is critical that you click the FACT SHEET link and spend time carefully reading the document" —
   https://www.powertochoose.org/en-us/Content/UserGuide · "This website is available to all electric providers to list
-  their offers for free." — https://www.powertochoose.org/en-us . Its pages don't state the default sort order; "the
-  state site's #1" in Wattch means the lowest printed 1,000 kWh price on its CSV export (row 1 of the table above).
+  their offers for free." — https://www.powertochoose.org/en-us . The results page
+  opens sorted by "PRICE/kWh" (`price_kwh1000_sort`, the 1,000 kWh price) and with "Plans without a minimum usage fee/credit and
+  plans without tiered pricing" ticked, so bill-credit plans are hidden until you pick "Show All Plans" (saved copy:
+  test-data/ptc/results-77002.html, read Dec 22 Texas time). "The lowest advertised price" in Wattch means the lowest printed
+  1,000 kWh price on its full CSV export (row 1 of the table above), not the first plan on that default page.
 - **16 TAC §25.475(g)(2)(C)** — average prices "must be expressed in cents per kilowatt hour, rounded to the nearest
   one-tenth of one cent"; (g)(2)(C)(i) "For residential customers, 500, 1,000 and 2,000 kilowatt hours per month".
   (c)(4)(A): a provider's website "must prominently display the EFL for any products offered without a person having to
@@ -100,7 +120,7 @@ Read with a web-fetch tool on Nov 20 (Power to Choose pages with curl, because i
 
 ### Our own numbers are the headline anyway
 The strongest stat is ours and is reproducible from the repo (`npx tsx scripts/headline.ts`): modeled for a home averaging 1,100 kWh a month with Houston seasons,
-the plan Power to Choose lists first (Budget Power Prime 12, 6.1¢; re-read Dec 22 2026, Houston) ranks #69 of 142 and costs $372/yr more than the best plan
+the Houston plan with the lowest advertised price on Power to Choose's full list (Budget Power Prime 12, 6.1¢; re-read Dec 22 2026, Houston) ranks #69 of 142 and costs $372/yr more than the best plan
 (Dallas–Fort Worth: SimpleSaver 12, #105 of 137, $530). On the Nov 16 read it was Simple Saver 3, rank 69 among 143 and $378 (Dallas rank 82 among 125, $530). The Dec 22 counts are provisional: 13 labels per city
 could not be opened (the provider's page blocked the download or timed out; see the Dec 22 section) and are unranked.
 
@@ -119,7 +139,7 @@ Same Power to Choose CSV export, downloaded Dec 22 2026 by `scripts/refresh.ts -
 Snapshots: `data/plans.json` (built 2026-12-22T06:01Z = 12:01 AM CT Dec 22), `data/plans-dallas.json` (06:08Z). Earlier snapshots kept in `data/archive/2026-11-16/` and `data/archive/2026-12-19/`. Every number comes from `npx tsx scripts/refresh-numbers.ts`, `scripts/headline.ts`, `scripts/video-facts.ts` and `node scripts/archive-diff.mjs <date>`.
 AI spend about $0.17 (Haiku 5.5 list price, $0.10 / $0.50 per million tokens; the script's own estimate said $1.73 because its rates were 10 times too high); cap was $5.
 Houston 172 listed → 157 verified / 2 mismatch / 13 unread (159 read: 153 direct, 6 through Anakin.io; median 3.5 s a label); Dallas 170 → 152 / 5 / 13 (157 read: 151 direct, 6 Anakin.io).
-The state site's first plan is now Budget Power Prime 12 in Houston (it was Simple Saver 3) and SimpleSaver 12 in Dallas. Simple Saver 3 is still verified and ranks 79th among the 142 ranked in Houston.
+The lowest advertised price is now Budget Power Prime 12 in Houston (it was Simple Saver 3); in Dallas SimpleSaver 12, Simple Saver 3 and Budget Power Prime 12 tie at 6.2¢. Simple Saver 3 is still verified and ranks 79th among the 142 ranked in Houston.
 Against Nov 16 (same plan id kept, price compared): Houston 28 new, 28 gone, 111 prices changed, 33 same; Dallas 25 new, 27 gone, 103 changed, 42 same. Against Dec 19: Houston 8 new, 8 gone, 12 changed, 152 same; Dallas 8 / 8 / 6 / 156.
 The 13 unread Houston labels (Dallas has 13 too): Amigo Basics PTC-24 (31969), Basics PTC-36 (24621), Power Perks-12 (24328); Green Mountain e-Plus 12 (22013), 13 (39488), 18 (28131), 24 (24540), 7 (39675); Just Energy Basics PTC-60 (31957), Smart Choice-12 (24644); Tara Basics PTC-24 (31979), Basics PTC-36 (27803), Value Choice-12 (24340).
 Why: Green Mountain's label address answers with a small bot-check page (Incapsula), even in a real Chrome; the Amigo, Tara and Just Energy label pages time out (curl got HTTP 522 from Just Energy). They stay "unread", are never priced, and the app says so. Their `data/text/<id>.txt` files are text saved on an earlier read (git: Nov 15 for the Houston ones checked). No price or rank uses them; the accuracy study (docs/ACCURACY.md) did read them.

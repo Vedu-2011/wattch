@@ -1,6 +1,6 @@
 /**
  * Prints (as JSON) the numbers the first-screen e2e check expects, from the same code + data files the home page uses:
- * the plan Texas lists first at the headline usage, its real ¢/kWh, its sticker, and the gap to the best plan.
+ * the plan with the lowest advertised price at the headline usage, its real ¢/kWh, its sticker, and the gap to the best plan.
  * Used by scripts/first-screen.mjs so no number in that check is typed by hand.
  */
 import { readFileSync } from "node:fs";

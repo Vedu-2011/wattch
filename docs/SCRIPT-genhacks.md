@@ -2,7 +2,7 @@
 
 wt2 job 020, Dec 19 2026. GenHacks: video ≤ 3:00 on YouTube or Vimeo. No AI voice (Vedhanth's standing rule, Dec 22 2026): his own
 recorded voice, or captions only. The live video (1:58, his voice) is https://youtu.be/Tq39I4gHmR8.
-Numbers marked ⟲ are from the Dec 22 re-read (`npx tsx scripts/refresh-numbers.ts`; provisional: 13 labels per city unread). The clips in video/raw still show the Nov 16 numbers ($378, #69 of 143, Simple Saver 3 as the first plan): re-record after fresh-dec22 is live, or say "Nov 16" on those shots.
+Numbers marked ⟲ are from the Dec 22 re-read (`npx tsx scripts/refresh-numbers.ts`; provisional: 13 labels per city unread). The clips in video/raw still show the Nov 16 numbers ($378, #69 of 143, Simple Saver 3 as the lowest advertised price): re-record after fresh-dec22 is live, or say "Nov 16" on those shots.
 Narration ≈ 360 words (~2:35 at 140 wpm) + pauses = 2:45. Captions on every line (P3). Music bed low, free, credited.
 
 ## Hook (the person + the number)
@@ -11,12 +11,12 @@ This script's hook uses the checked survey and a modeled home that averages 1,10
 ## Script
 | # | Time | On screen | Narration | Re-record after redesign? |
 |---|---|---|---|---|
-| 1 | 0:00–0:15 | **Number card first**: "$372 ⟲ more a year" in huge type with "modeled for a home averaging 1,100 kWh a month" under it, then cut to the results page with the $ counting up (04-05-wall-reveal) | "The plan Texas listed first costs $372 more a year than the best plan, for a modeled Houston home averaging 1,100 kilowatt-hours a month. I built Wattch to show why." | YES (results page restyled) |
+| 1 | 0:00–0:15 | **Number card first**: "$372 ⟲ more a year" in huge type with "modeled for a home averaging 1,100 kWh a month" under it, then cut to the results page with the $ counting up (04-05-wall-reveal) | "The Houston plan with the lowest advertised price costs $372 more a year than the best plan, for a modeled Houston home averaging 1,100 kilowatt-hours a month. I built Wattch to show why." | YES (results page restyled) |
 | 2 | 0:15–0:35 | Home page, scroll the stat tiles | "In Houston you pick your own power plan. The state site sorts plans by one number: the price if you use exactly 1,000 kilowatt-hours. In a 2024 survey of Dallas and Houston shoppers, 98 percent didn't pick the cheapest plan, even though 87 percent said cost mattered most." | YES |
 | 3 | 0:35–0:50 | Average home → **Read every plan** → the wall, tiles stamping | "Wattch opens every fine-print label it can and reads it. An AI reads. But I don't trust the AI." | YES |
 | 4 | 0:50–1:15 | Wall, then zoom on the three-price check (plan page table) | "Texas makes every label print its price at three usages. My code rebuilds those three prices from what the AI read, and they must match to a tenth of a cent. 157 of 172 check out ⟲ on my Dec 22 re-read. The 13 I couldn't open say so, and only the ones that check out get ranked." | YES |
-| 5 | 1:15–1:45 | Reveal: the year bars; point at the months under the 1,000 line | "That first plan, 6.1 cents, ranks number 69 of 142 ⟲. Its 125-dollar credit needs more than 999 kilowatt-hours. This home misses it six months a year, so the credit never comes." | YES |
-| 6 | 1:45–2:10 | Open the state site's #1 fine print → hover the energy line and the **$125 credit** so the number lights in the label | "Every number is provable. Hover a bill line and the exact number lights up in the real label." | YES |
+| 5 | 1:15–1:45 | Reveal: the year bars; point at the months under the 1,000 line | "That plan, 6.1 cents, ranks number 69 of 142 ⟲. Its 125-dollar credit needs more than 999 kilowatt-hours. This home misses it six months a year, so the credit never comes." | YES |
+| 6 | 1:45–2:10 | Press **Open the fine print of Budget Power Prime 12** → hover the energy line and the **$125 credit** so the number lights in the label | "Every number is provable. Hover a bill line and the exact number lights up in the real label." | YES |
 | 7 | 2:10–2:25 | **Already on a plan?** → `simple saver` → switch/wait answer | "And if you're on a plan, Wattch does the switching math with your real exit fee and says switch now or wait." (This is the action: it finishes the job.) | YES |
 | 8 | 2:25–2:35 | Tap **Español**; the reveal reads "más al año" | "Everything works in Spanish too. Same math, same check." | YES |
 | 9 | 2:35–2:42 | Expert line slot, only if a real, quote-approved reply exists in docs/FEEDBACK.md; otherwise skip | "[Planner fills from a real reply, by role unless written permission.]" | n/a (text card) |

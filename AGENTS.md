@@ -1,8 +1,8 @@
 # AGENTS.md — READ THIS FIRST, Codex
 You are one of TWO builders (Codex + Claude Code) and the other may be working at the same time. Files are the memory.
 Before ANY task, read fully, in order:
-1. /Users/mellamputi_vedhanth/Hackathons/CLAUDE.md  (all rules; esp. "Two builders" + "Handoff")
-2. /Users/mellamputi_vedhanth/Hackathons/_coord/BOARD.md + newest files in _coord/handoffs/
+1. ~/Hackathons/CLAUDE.md  (all rules; esp. "Two builders" + "Handoff")
+2. ~/Hackathons/_coord/BOARD.md + newest files in _coord/handoffs/
 3. ./CLAUDE.md (this event's rules), then everything in docs/
 4. `git status` + `git log --oneline -5`
 Where those files say "Claude Code" generically, that means you.

@@ -5,7 +5,7 @@
  *   npx tsx scripts/delisted.ts --dry    → only prints what changed since the file was written
  *
  * A plan in that file keeps its page (people may have its link), says plainly that it's no longer listed, and is never
- * ranked or picked as "the plan the state site lists first". A full refresh (scripts/refresh.ts --apply) replaces the
+ * ranked or picked as "the plan with the lowest advertised price". A full refresh (scripts/refresh.ts --apply) replaces the
  * snapshot, after which this file should be rebuilt.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

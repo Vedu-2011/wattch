@@ -1,6 +1,6 @@
 /**
  * First-screen check (home "Check my plan" box), at 375 and 1440, in English and Spanish, plus Dallas–Fort Worth:
- * type the plan Texas lists first, pick it at 1,100 kWh, press "Check my plan" and expect, on the same page,
+ * type the plan with the lowest advertised price, pick it at 1,100 kWh, press "Check my plan" and expect, on the same page,
  * its real ¢/kWh, its sticker, "about $<gap>" a year more, and a "Switch for me" button. Also checks "Just shopping".
  * Every expected value comes from scripts/first-screen-data.ts (same code + data as the site), never typed here.
  * Prints the time from opening the page to the result card (target: under 10 s). Fails on console errors or 4xx/5xx.

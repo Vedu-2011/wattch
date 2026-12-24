@@ -85,7 +85,7 @@ describe("the real expert list", () => {
     expect(named.map((e) => e.name)).toEqual(["Ross Baldick"]);
     const b = named[0];
     expect(b.quoteOk).toBe(true);
-    expect(b.role).toBe("Professor, Electrical and Computer Engineering");
+    expect(b.role).toBe("Professor Emeritus, Electrical and Computer Engineering");
     expect(b.org).toBe("UT Austin");
     expect(b.date).toBe("2026-12-20");
     expect(b.said).toEqual(BALDICK);
@@ -105,7 +105,7 @@ describe("the real expert list", () => {
       expect(en).toContain(`“${q}”`);
       expect(es).toContain(`“${q}”`);
     }
-    expect(en).toContain("Ross Baldick, Professor, Electrical and Computer Engineering, UT Austin");
+    expect(en).toContain("Ross Baldick, Professor Emeritus, Electrical and Computer Engineering, UT Austin");
     expect(en).toContain("Smart Meter Texas upload");
     expect(en).toContain("unless you upload meter data");
     expect(html(EXPERTS)).toContain('href="/wall#meter"');

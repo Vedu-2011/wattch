@@ -1,6 +1,6 @@
 /**
  * Answer-first timing for the home "Check my plan" box, at 375 and 1440, English + Spanish.
- * A fast visitor: open the page, the moment the box can be used pick the plan Texas lists first, press "Check my plan".
+ * A fast visitor: open the page, the moment the box can be used pick the plan with the lowest advertised price, press "Check my plan".
  * Prints three times and fails if any is over its limit:
  *   box   = page open → box visible AND answering input (React running; no load animation may hold it back)  (limit 1.5 s)
  *   press = "Check my plan" pressed → the answer ("really costs X¢") visible                                 (limit 2 s)

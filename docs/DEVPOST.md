@@ -49,7 +49,7 @@ for a number that was never real.
 - **Ask yourself before you sign.** Each plan page writes up to 4 questions from that plan's own label and your months:
   "Will I use 1,000 kWh or more every single month? With your usage you'd miss it 6 months a year, $750 in all."
 - **Dallas–Fort Worth too.** The same pipeline read all 170 ⟲ Oncor plans (152 ⟲ verified on Dec 22) with its own seasons from
-  ERCOT's North Central zone. The plan Power to Choose lists first there (AP Gas & Electric SimpleSaver 12, "6.2¢") ranks #105 of 137 ⟲ and costs $530 ⟲ more a year.
+  ERCOT's North Central zone. A plan tied for the lowest advertised price there (AP Gas & Electric SimpleSaver 12, "6.2¢") ranks #105 of 137 ⟲ and costs $530 ⟲ more a year.
 - **En español.** Every page works in Spanish (tap Español, or add `?lang=es`): the results, the plan page, compare,
   the trap guide, reminders and the share card. Same math, only the words change; the label's own text stays as printed.
 - **Don't get rolled over.** Enter your contract's end date and get a calendar reminder 30 days before (no account,
@@ -70,7 +70,7 @@ for a number that was never real.
 - **Seasons:** ERCOT's 15-minute residential load profiles for the Coast weather zone (2023–2025), mixed by how many
   CenterPoint homes are in each profile type. That gives the monthly shape; your average sets the size.
 - **Deciding:** the bill math, yearly cost, ranking, price cliffs, filters, switching math and every "why" sentence
-  are plain code with 462 tests ⟲, including a test that every verified plan still rebuilds its own label.
+  are plain code with 475 tests ⟲, including a test that every verified plan still rebuilds its own label.
 - **Staying fresh:** `npm run refresh` downloads the state's list for free and shows what changed; `--apply`
   re-downloads every label and only sends the ones whose text changed to the AI. The Nov 16 Dallas read cost about $0.11 for 172
   labels, about 0.07¢ each. A free check (`scripts/delisted.ts`) marks plans that have left the state's list since
@@ -124,13 +124,13 @@ vercel · vitest · playwright · axe-core · power-to-choose · ercot-load-prof
 - **Anakin.io** — opens labels that need a real browser (scraping service, sponsor).
 
 ## Gallery (docs/gallery/, 1920×1080, upload in this order; captions ≤ 1 line)
-1. `1-home.png` — $372 ⟲ more a year on the plan Texas lists first (modeled for a home averaging 1,100 kWh a month).
-2. `2-reading-every-plan.png` — Every tile is a real plan's fine print being read and checked.
-3. `3-the-reveal.png` — The plan the state site lists first (Dec 22 read) costs $372 ⟲ more a year (modeled for a home averaging 1,100 kWh a month), and the bars show why.
+1. `1-home.png` — $372 ⟲ more a year on the Houston plan with the lowest advertised price (modeled for a home averaging 1,100 kWh a month).
+2. `2-reading-every-plan.png` — Every tile is a real plan's label: read and checked, or marked when Wattch couldn't open it.
+3. `3-the-reveal.png` — The Houston plan with the lowest advertised price (Dec 22 read) costs $372 ⟲ more a year (modeled for a home averaging 1,100 kWh a month), and the bars show why.
 4. `4-fine-print-proof.png` — Every number traced back to the label: hover the $125 credit and it lights up in the fine print.
-5. `5-side-by-side.png` — The best plan vs the state site's #1 (Dec 22 read), month by month.
+5. `5-side-by-side.png` — The best plan vs the one with the lowest advertised price (Dec 22 read), month by month.
 6. `6-trap-guide.png` — Every kind of catch Wattch found, each with a real plan.
-7. `7-dallas-fort-worth.png` — Dallas–Fort Worth too: the plan listed first there costs $530 ⟲ more a year.
+7. `7-dallas-fort-worth.png` — Dallas–Fort Worth too: a plan tied for the lowest advertised price there costs $530 ⟲ more a year.
 8. `8-en-espanol.png` — En español: every bill line explained in plain words, next to the label check.
 Retake picture 1 with `node docs/cards/raw-new-home.mjs` and pictures 2–8 with `node scripts/gallery.mjs` (or `node scripts/gallery.mjs 7,8` for just those two) against a local prod build on :3000 if the data changes.
 
@@ -144,7 +144,7 @@ Dec 22 (scripts/refresh-numbers.ts, data/plans.json): Houston 172 plans / 157 ve
 are labels the reader could not open (bot-blocked or timed-out provider pages, listed in docs/SOURCES.md); they are retried on the next refresh, so these counts are provisional. Nov 16 and Nov 20 lines below are history:
 172 plans / 171 verified / 143 ranked / #69 / $378 / 6 months / $125 / 1,000 kWh / 6.2¢: scripts/headline.ts.
 Dec 22: 153 direct / 6 Anakin of the 159 read, median 3,450 ms: data/plans.json (Nov 16: 158 / 14 / 3,707 ms). 7 trap kinds: src/lib/trapGuide.ts. 2.6× Aug/Feb: docs/SOURCES.md.
-462 tests: `npm test`. axe 0 on 27 pages: scripts/axe.mjs. Lighthouse a11y 100 on /, /wall, /plan (D2) and /remind, /how,
+475 tests: `npm test`. axe 0 on 27 pages: scripts/axe.mjs. Lighthouse a11y 100 on /, /wall, /plan (D2) and /remind, /how,
 Dallas wall, Dallas traps (H7): PROGRESS.md.
 Screen-reader links, heading levels and page language on 19 pages: scripts/link-names.mjs. All page checks: scripts/check-all.mjs.
 Dallas (added later Nov 16): 172 plans / 154 verified / 125 ranked / #82 / $530: scripts/headline.ts; about $0.11 read cost:

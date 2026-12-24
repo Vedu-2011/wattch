@@ -19,7 +19,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { SwitchButton } from "@/components/SwitchKit";
 import { SWITCH_WORDS } from "@/lib/switchWords";
 import { YearBars } from "@/components/YearBars";
-import { type ClientPlan, type Ranked, lockedCompare, passesFilters, ptcTopPick, rank, traps, whyLine, yearFor } from "@/lib/rank";
+import { type ClientPlan, type Ranked, lockedCompare, lowestAdvertised, passesFilters, rank, traps, whyLine, yearFor } from "@/lib/rank";
 import { providerTitle as title } from "@/lib/names";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
@@ -105,8 +105,8 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
   }, [kwh, mine, meter, seasons, f, withConditional]);
   const verifiedRead = plans.filter((p) => readIds.has(p.id) && p.status === "verified").length;
   const ranked = useMemo(() => rank(plans, kwh, { includeConditional: withConditional, seasons, months: mine, meter, area, ...filterOpts }), [plans, kwh, withConditional, seasons, mine, meter, filterOpts, area]);
-  // with the 12-month filter on, compare against the state site's #1 among those same plans
-  const pick = useMemo(() => ptcTopPick(plans.filter((p) => p.pricing && passesFilters(p, filterOpts))), [plans, filterOpts]);
+  // with the 12-month filter on, compare against the lowest advertised price among those same plans
+  const { pick, tied } = useMemo(() => lowestAdvertised(plans.filter((p) => p.pricing && passesFilters(p, filterOpts)), ranked[0]?.plan.id), [plans, filterOpts, ranked]);
   // your #1 is a short plan? then the same comparison among only 12+ month plans, so the gap isn't oversold
   const short = useMemo(() => lockedCompare(plans, kwh, { includeConditional: withConditional, seasons, months: mine, meter, area, ...filterOpts }), [plans, kwh, withConditional, seasons, mine, meter, filterOpts, area]);
   const notRanked = plans.filter((p) => p.status === "verified" && !p.prepaid && p.rateType.toLowerCase() === "variable").length;
@@ -126,7 +126,7 @@ export function Wall({ plans, signup = {}, kwh: initialKwh, builtAt, seasons: in
       {/* the answer first, straight away: the numbers are ready on the server, so nobody waits for the wall to replay */}
       <section id="answer" tabIndex={-1} className="pop mt-5 scroll-mt-4 outline-none">
         {ranked.length > 0 ? (
-          <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} locked={filtered} short={short} onLock={() => { setF({ ...f, locked: true }); requestAnimationFrame(() => document.getElementById("answer")?.focus()); }} mine={!!mine} qs={qs} lang={lang} area={area} signup={signup[ranked[0].plan.id]?.signup} efl={signup[ranked[0].plan.id]?.efl} />
+          <Reveal kwh={kwh} seasons={seasons} ranked={ranked} pick={pick} tied={tied} locked={filtered} short={short} onLock={() => { setF({ ...f, locked: true }); requestAnimationFrame(() => document.getElementById("answer")?.focus()); }} mine={!!mine} qs={qs} lang={lang} area={area} signup={signup[ranked[0].plan.id]?.signup} efl={signup[ranked[0].plan.id]?.efl} />
         ) : (
           <div className="flex items-center gap-4 rounded-3xl bg-loss-2 p-5 shadow-[var(--shadow-rule)]">
             <Kapi pose="thinking" className="h-16 w-16 shrink-0" />
@@ -299,13 +299,13 @@ function creditLine(r: Ranked): number | undefined {
 export function ShortTermNote({ short, save, onLock, w }: { short: NonNullable<ReturnType<typeof lockedCompare>>; save: number; onLock?: () => void; w: Words }) {
   return (
     <p role="note" data-testid="short-term" className="mt-3 max-w-3xl rounded-2xl bg-tint/10 px-4 py-3 text-base leading-snug text-paper">
-      {w.shortTerm(short.term, money(save), short.gap >= 1 ? money(short.gap) : null)}{" "}
+      {w.shortTerm(short.term, money(save), short.gap >= 1 ? money(short.gap) : null, short.tied)}{" "}
       {onLock && <button type="button" onClick={onLock} className="font-semibold text-marker underline underline-offset-4">{w.showLocked}</button>}
     </p>
   );
 }
 
-function Reveal({ kwh, seasons, ranked, pick, locked, short, onLock, mine, qs, lang, area, signup, efl }: { kwh: number; seasons: boolean; ranked: Ranked[]; pick: ClientPlan | null; locked: boolean; short: ReturnType<typeof lockedCompare>; onLock: () => void; mine: boolean; qs: string; lang: Lang; area: Area; signup?: string; efl?: string }) {
+function Reveal({ kwh, seasons, ranked, pick, tied, locked, short, onLock, mine, qs, lang, area, signup, efl }: { kwh: number; seasons: boolean; ranked: Ranked[]; pick: ClientPlan | null; tied: boolean; locked: boolean; short: ReturnType<typeof lockedCompare>; onLock: () => void; mine: boolean; qs: string; lang: Lang; area: Area; signup?: string; efl?: string }) {
   const w = words(lang, area);
   const best = ranked[0];
   const pickRow = pick ? ranked.find((r) => r.plan.id === pick.id) : undefined;
@@ -316,7 +316,7 @@ function Reveal({ kwh, seasons, ranked, pick, locked, short, onLock, mine, qs, l
   // the plan whose real yearly price is furthest above what its 1,000 kWh sticker price suggests
   const used = best.months.reduce((s, m) => s + m, 0);
   const surprise = [...ranked].map((r) => ({ r, over: r.annual - (r.plan.ptc.k1000 / 100) * used })).sort((a, b) => b.over - a.over)[0];
-  const shareText = pickRow && gap >= 1 ? w.shareGap(money(gap), gapBasis(lang, kwh, seasons, mine)) : w.shareBest;
+  const shareText = pickRow && gap >= 1 ? w.shareGap(money(gap), gapBasis(lang, kwh, seasons, mine), tied, locked) : w.shareBest;
   const surpriseWhy = surprise ? whyLine(surprise.r.plan.pricing!, surprise.r.months, lang) : null;
   const sb = surprise ? w.surpriseBody(cents(surprise.r.plan.ptc.k1000), cents(surprise.r.avgCents), money(surprise.over)) : null;
 
@@ -333,11 +333,11 @@ function Reveal({ kwh, seasons, ranked, pick, locked, short, onLock, mine, qs, l
               <span className="num tracking-tight"><GapNumber value={gap} /></span>
             </p>
             <h2 className="display mt-3 text-2xl font-extrabold leading-tight sm:text-4xl">
-              {w.moreAYear(locked)}
+              {w.moreAYear(locked, tied)}
             </h2>
             {short && <ShortTermNote short={short} save={gap} onLock={onLock} w={w} />}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <PlanCard tone="bad" eyebrow={w.stateFirst(pickRank)} r={pickRow} sticker={pickRow.plan.ptc.k1000} w={w} />
+              <PlanCard tone="bad" eyebrow={w.stateFirst(pickRank, tied)} r={pickRow} sticker={pickRow.plan.ptc.k1000} w={w} />
               <PlanCard tone="good" eyebrow={w.yourFirst} r={best} sticker={best.plan.ptc.k1000} w={w} />
             </div>
             {why && (
@@ -350,13 +350,13 @@ function Reveal({ kwh, seasons, ranked, pick, locked, short, onLock, mine, qs, l
         ) : (
           <>
             <h2 className="display mt-3 text-4xl font-extrabold leading-tight sm:text-6xl">{w.bestTitle}<span className="text-marker">{best.plan.planName}</span></h2>
-            <p className="mt-3 text-lg text-paper/80">{w.bestBody(title(best.plan.provider), money(best.annual))}</p>
+            <p className="mt-3 text-lg text-paper/80">{w.bestBody(title(best.plan.provider), money(best.annual), tied, locked, !pickRow || pickRow.plan.id === best.plan.id)}</p>
           </>
         )}
         <div className="mt-6 flex flex-wrap gap-2">
           {signup && <SwitchButton plan={{ id: best.plan.id, provider: title(best.plan.provider), planName: best.plan.planName }} pricing={best.plan.pricing!} signup={signup} eflUrl={efl} qs={qs} lang={lang} className="rounded-sm bg-marker px-5 py-2.5 font-bold text-ink" />}
           <Link href={`/plan/${best.plan.id}?${qs}`} className={`rounded-sm px-5 py-2.5 font-bold ${signup ? "bg-tint/15" : "bg-marker text-ink"}`}>{w.seeMath}</Link>
-          {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.openFirst}</Link>}
+          {pickRow && gap >= 1 && <Link href={`/plan/${pickRow.plan.id}?${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.openFirst(`${title(pickRow.plan.provider)} ${pickRow.plan.planName}`)}</Link>}
           {pickRow && gap >= 1 && <Link href={`/compare?a=${best.plan.id}&b=${pickRow.plan.id}&${qs}`} className="rounded-sm bg-tint/15 px-5 py-2.5 font-bold">{w.sideBySide}</Link>}
           <ShareButton text={shareText} lang={lang} area={area} />
         </div>

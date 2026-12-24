@@ -27,7 +27,7 @@ export function MyMonths({ start, active, onUse, onClear, lang = "en" }: { start
     return (
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => { setVals(start.map(String)); setOpen(true); }}
-          className="rounded-sm bg-tint px-4 py-2 text-sm font-semibold hover:bg-marker-2 focus-visible:outline-2 focus-visible:outline-marker">
+          className="rounded-sm bg-tint px-4 py-2 text-sm font-semibold hover:bg-marker-2 focus-visible:outline-2 focus-visible:outline-ink">
           {active ? t.edit : t.use}
         </button>
         {active && <button type="button" onClick={onClear} className="text-sm font-medium underline underline-offset-4">{t.back}</button>}
@@ -44,14 +44,14 @@ export function MyMonths({ start, active, onUse, onClear, lang = "en" }: { start
             {m}
             <input inputMode="numeric" value={vals[i]} aria-label={t.kwh(m)}
               onChange={(e) => setVals((v) => v.map((x, j) => (j === i ? e.target.value.replace(/[^\d]/g, "") : x)))}
-              className="num mt-1 block w-full rounded-lg bg-paper px-2 py-1.5 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-marker" />
+              className="num mt-1 block w-full rounded-lg bg-paper px-2 py-1.5 text-sm text-ink" />
           </label>
         ))}
       </div>
       <label className="mt-3 block text-xs font-medium text-ink-2">
         {t.paste}
         <textarea value={paste} onChange={(e) => setPaste(e.target.value)} rows={2} placeholder="820 700 760 880 1250 1560 1700 1850 1400 1100 780 760"
-          className="num mt-1 block w-full rounded-lg bg-paper px-2 py-1.5 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-marker" />
+          className="num mt-1 block w-full rounded-lg bg-paper px-2 py-1.5 text-sm text-ink" />
       </label>
       {err && <p role="alert" className="mt-2 rounded-xl bg-loss-2 px-3 py-2 text-sm text-loss">{err}</p>}
       <div className="mt-3 flex flex-wrap gap-2">

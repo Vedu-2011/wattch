@@ -1,10 +1,11 @@
 # Wattch — the real price of Houston and Dallas–Fort Worth power plans
 
-**A modeled Houston home that averages 1,100 kWh a month over the year pays $372 more a year on the plan Texas's
-Power to Choose site listed first than on the cheapest plan Wattch could check** (state's list and fine print read Dec 22, 2026).
+**A modeled Houston home that averages 1,100 kWh a month over the year pays $372 more a year on the Houston plan
+with the lowest advertised price on Texas's Power to Choose list than on the cheapest plan Wattch could check** (state's
+list and fine print read Dec 22, 2026).
 
 **The catch:** that cheapest plan is a 3-month deal, so its price can change after 3 months. Against the best plan locked
-for 12 months or more, the state's #1 costs $146 more a year.
+for 12 months or more, that lowest-price plan costs $146 more a year.
 
 **How often does a label pass the check?** A label passes when code can rebuild all three of its printed prices from what
 was read. I measured the AI alone and the whole pipeline (AI plus code). The pipeline scores higher mostly because code
@@ -22,7 +23,7 @@ Labels that don't pass are never ranked. The full AI-alone test is in [docs/ACCU
 
 | The number | The proof | Where you already shop |
 |---|---|---|
-| ![$372 more a year on the plan Texas lists first, modeled for a home averaging 1,100 kWh a month](docs/readme/hook.png) | ![Hover a bill line and the exact fine print lights up](docs/readme/proof.png) | ![The Wattch Chrome extension on Power to Choose](docs/readme/extension.png) |
+| ![$372 more a year on the Houston plan with the lowest advertised price, modeled for a home averaging 1,100 kWh a month](docs/readme/hook.png) | ![Hover a bill line and the exact fine print lights up](docs/readme/proof.png) | ![The Wattch Chrome extension on Power to Choose](docs/readme/extension.png) |
 
 Texas lets you pick your electricity plan, then hides the real price in each plan's fine print (the Electricity Facts
 Label, or EFL). The price a plan advertises is usually its average price at exactly 1,000 kWh. Real homes use much more in
@@ -52,9 +53,15 @@ If they don't match, the AI gets one more try with the gap spelled out; if it st
 and is never ranked. Bills, yearly cost, the ranking, price cliffs and every "why" sentence are computed by tested code,
 never written by AI. The app itself never calls the AI; it runs on the saved reads in `data/`.
 
+**Close work.** The three-price check isn't only mine. [RateKit](https://github.com/jacobsaenger/ratekit), the open code behind
+the Your Real Rate iPhone app (the repo was created on Oct 24, 2026), won't rank a plan whose three prices it can't rebuild, and
+[Kilowhiz](https://kilowhiz.com/methodology), a broker's website, won't price one. I found both on Dec 23, 2026, after building Wattch, and used no code
+from either. What Wattch adds: an AI reader with a published accuracy test ([docs/ACCURACY.md](docs/ACCURACY.md)), bill lines that
+light up their words in the label, and a Chrome extension on the state's own plan site.
+
 ## Run it locally
 
-Needs Node 20+ and npm. No keys needed: the app runs on the committed data.
+Needs Node 22.13+ or 24 (tested on Node 24) and npm. No keys needed: the app runs on the committed data.
 
 ```bash
 git clone https://github.com/Vedu-2011/wattch.git
@@ -66,7 +73,7 @@ npm run dev        # http://localhost:3000
 Checks:
 
 ```bash
-npm test           # vitest: 462 tests in 73 files (Dec 23, 2026 run)
+npm test           # vitest: 475 tests in 74 files (Dec 23, 2026 run)
 npm run lint
 npm run build
 ```
@@ -102,13 +109,13 @@ Every other script (page checks, screenshots, seasons, delisted plans) is in [do
 - **Not every read checks out.** On the Dec 22 read, 157 of 172 Houston labels were verified and 15 were not
   (13 couldn't be read, 2 didn't add up); in Dallas–Fort Worth, 152 of 170 were verified. Unverified plans are
   listed on the `/how` page and never ranked. In Houston, 142 plans are ranked.
-- **Prices are dated.** "The plan Texas lists first" means the lowest advertised price at 1,000 kWh on the state's
-  Dec 22, 2026 list. That list changes; the app always says which day it read.
+- **Prices are dated.** "Lowest advertised price" means at 1,000 kWh on the state's full Dec 22, 2026 list, bill-credit
+  plans included. The state's site hides those until you pick "Show All Plans". That list changes; the app always says which day it read.
 - Prices are before taxes. Always open the plan's own fine print before you switch.
 
 ## What's in it
 
-- **The reveal:** the state's first-listed plan vs. your best plan at your usage, and the reason in one sentence.
+- **The reveal:** the plan with the lowest advertised price in your area vs. your best plan at your usage, and the reason in one sentence.
 - **Plan pages:** the label check, your bill line by line, your year, and a fine-print highlighter (hover a bill line,
   the number it came from lights up in the label).
 - **Real seasons:** 12 months shaped by ERCOT grid data for each area, or type in your own 12 months.
@@ -133,3 +140,8 @@ features, and recorded the demo video in my own voice.
 | **Claude** (claude.ai chat) | Helped me plan, write the architecture doc and the task prompts. |
 | **Anakin.io** (sponsor, not AI) | Opens label pages that need a real browser (`src/lib/reader/fetchEfl.ts`). |
 | Playwright, axe-core, Lighthouse (not AI) | Screenshots, accessibility and speed checks. |
+
+## License
+
+The code is under the [MIT License](LICENSE). The dataset on [/research](https://getwattch.vercel.app/research) is under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use it for anything, with credit.

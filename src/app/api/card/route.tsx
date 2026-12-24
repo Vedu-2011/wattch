@@ -33,7 +33,7 @@ export async function GET(req: Request) {
     return compareCard(c, pa.meta.planName, pb.meta.planName, t, `${basis} · ${AREAS[ar].city}`);
   }
   if (st) return planCard(st, t, `${basis} · ${AREAS[area].city}${anyFilter(filters) ? t.filtered : ""}`);
-  // the general card: the state site's #1 vs your best (only computed when no plan/compare card was returned)
+  // the general card: the lowest advertised price vs your best (only computed when no plan/compare card was returned)
   const r = reveal(clientPlans(area), kwh, opts);
   const big = r.pick && r.gap >= 1;
   const why = r.pick ? whyLine(r.pick.plan.pricing!, r.pick.months, lang) : null;
@@ -47,7 +47,7 @@ export async function GET(req: Request) {
         {big ? (
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ display: "flex", fontSize: 148, fontWeight: 800, color: "#ffe500", lineHeight: 1 }}>{money(r.gap)}</div>
-            <div style={{ display: "flex", fontSize: 42, fontWeight: 700, lineHeight: 1.15, marginTop: 8 }}>{t.more}</div>
+            <div style={{ display: "flex", fontSize: 42, fontWeight: 700, lineHeight: 1.15, marginTop: 8 }}>{t.more(r.tied)}</div>
             {!months && <div style={{ display: "flex", fontSize: 32, fontWeight: 700, marginTop: 10, color: "#ffe500" }}>{modeledLine(lang, kwh, seasons)}</div>}
             {why && <div style={{ display: "flex", fontSize: 26, marginTop: 14, color: "#d4d5d0" }}>{why}</div>}
           </div>

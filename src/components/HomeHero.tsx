@@ -36,7 +36,7 @@ const readUrlArea = (): Area | null => (new URLSearchParams(window.location.sear
 type Props = { lang: Lang; heroes: Record<Area, AreaHero>; boxes: Record<Area, AreaBox>; initial?: Area };
 
 /**
- * Home. First screen: the headline (the plan Texas lists first vs the best plan, from the data) and ONE box that checks
+ * Home. First screen: the headline (the plan with the lowest advertised price vs the best plan, from the data) and ONE box that checks
  * your own plan. One scroll down: who does what (AI reads, code does the math), then a real label read in 3 steps,
  * the counts and more fine print, and the usage picker. The area choice is shared by all of it and kept in the URL.
  */
@@ -69,7 +69,7 @@ export function HomeHero({ lang, heroes, boxes, initial = "houston" }: Props) {
         <span className="hx-glow-2" aria-hidden="true" />
         <h1 id="home-title" className="hx-head display">
           <span className="hx-line hx-line-1" data-intro="line"><span className="hx-num" data-count-text key={area}>{t.headNumber(head.gap)}</span></span>{" "}
-          <span className="hx-line hx-line-2" data-intro="line">{t.headRest}</span>
+          <span className="hx-line hx-line-2" data-intro="line">{t.headRest(head.city, head.tied)}</span>
         </h1>
         <div className="hx-hero-row">
           <div className="min-w-0">
@@ -116,7 +116,7 @@ export function HomeHero({ lang, heroes, boxes, initial = "houston" }: Props) {
                   {w.advertised} <span className="num">{top.sticker.toFixed(1)}¢</span>, {w.really} <span className="num text-loss">~{top.real.toFixed(1)}¢</span>
                 </h2>
                 <p className="hx-step-body"><b className="num text-loss">{money(top.over)}</b> {w.heroMore("").trim()}</p>
-                <p className="hx-step-body" data-two-gaps>{t.twoGaps(top.over, head.gap)}</p>
+                <p className="hx-step-body" data-two-gaps>{t.twoGaps(top.over, head.gap, head.tied)}</p>
                 <p className="mt-4">
                   <Link href={planHref(top.id, area, lang)} className="font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">{w.seeFinePrint}</Link>
                 </p>

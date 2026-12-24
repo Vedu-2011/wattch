@@ -56,7 +56,7 @@ export function MeterImport({ meter, onUse, lang = "en" }: { meter: MeterProfile
     return (
       <>
         <button type="button" onClick={() => setOpen(true)}
-          className="rounded-sm bg-tint px-4 py-2 text-sm font-semibold hover:bg-marker-2 focus-visible:outline-2 focus-visible:outline-marker">
+          className="rounded-sm bg-tint px-4 py-2 text-sm font-semibold hover:bg-marker-2 focus-visible:outline-2 focus-visible:outline-ink">
           {meter ? t.change : t.use}
         </button>
         {summary}

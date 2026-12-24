@@ -16,7 +16,7 @@ Vedhanth M., Founder & CEO · Houston · getwattch.vercel.app
   that's only true at exactly 1,000 kWh a month.
 - Product: Wattch reads each plan's legally required fine-print label when it can open it, checks its own reading against the label's
   printed prices, and ranks plans by what they cost over a real Houston year.
-- Proof: 157 of 172 ⟲ Houston plans verified (Dec 22 re-read; 13 unread, 2 mismatched). For a modeled home averaging 1,100 kWh a month over the year, the plan the state site lists first (Dec 22) ranks #69 ⟲
+- Proof: 157 of 172 ⟲ Houston plans verified (Dec 22 re-read; 13 unread, 2 mismatched). For a modeled home averaging 1,100 kWh a month over the year, the Houston plan with the lowest advertised price on the state's full list (Dec 22) ranks #69 ⟲
   of 142 and costs $372 ⟲ a year more than the best.
 - Model: free for families; revenue from switch referrals, shown openly and never used to rank.
 - Ask: (see slide 14).
@@ -60,7 +60,7 @@ One line each: Read every plan · Your real year · Proof for every number · Sw
 Texas requires each label to print its average price at 500, 1,000 and 2,000 kWh (16 TAC §25.475(g)(2)(C):
 prices "expressed in cents per kilowatt hour, rounded to the nearest one-tenth of one cent" at "500, 1,000 and 2,000
 kilowatt hours per month" for residential customers — checked on Cornell LII, Nov 20). Claude Haiku reads the label; plain code rebuilds those three prices; all three must match to
-about a tenth of a cent (±0.11¢; labels round to 0.1¢) or the plan isn't ranked. Median read 3.5 s ⟲. 462 ⟲ automated tests.
+about a tenth of a cent (±0.11¢; labels round to 0.1¢) or the plan isn't ranked. Median read 3.5 s ⟲. 475 ⟲ automated tests.
 
 **9 · Business model**
 - Free for families, always. No account needed.
@@ -74,7 +74,7 @@ about a tenth of a cent (±0.11¢; labels round to 0.1¢) or the plan isn't rank
 - Cost to read every Houston label once: about $0.13 of AI calls (accuracy study: $0.76 for six full reads of one area, at list price). Running cost is tiny.
 
 **10 · Competitors**
-Each cell is what that company says on its own site (quotes + links in SOURCES.md, read Nov 20). "Not shown" = their
+Each cell is what that company says on its own site (quotes + links in SOURCES.md, read Nov 20; Kilowhiz and RateKit read Dec 23). "Not shown" = their
 own pages don't say it — not proof they don't do it.
 | | Prices plans at your usage | Reads each plan's fine print for you | Shows the proof behind a price | Paid by | Cost to families |
 |---|---|---|---|---|---|
@@ -82,17 +82,20 @@ own pages don't say it — not proof they don't do it.
 | EnergyBot | Yes — "forecasted cost against your actual usage" | Not shown (tells you to check the label) | Partly — "we calculate the full bill"; no label or bill lines on its Texas page | Provider referral fees | Free |
 | ComparePower | Yes — "total annual cost … based on your 12 months of usage history" | Not shown (puts the label on its site) | Partly — label on site; no bill-line math shown | Provider referral fees | Free |
 | ElectricityPlans | Yes (Texas) — "estimate your bills for every month of the year" | Says "we review all of the details to find the fine print" | Partly — "we show you all the details of how your bill is calculated" | Provider compensation | Free |
+| Kilowhiz | Yes — your meter's 15-minute, daily and monthly readings | Yes — "we work out the EFL's own prices … again. If they don't match, we don't price the plan" | Partly — "cites the exact document it priced"; label words lit up not seen | Unlock fee, plus some providers pay it | $5 + tax to unlock the full list |
+| Your Real Rate (code: RateKit) | Yes — "the household's own 12 months of usage" | Yes — "it reads each plan's Electricity Facts Label" | Partly — rebuilds the three prices, and the code is public; app screens not seen | Referral fees from some providers, shown in the app | Free iPhone app |
 | Rocket Money | Doesn't compare power plans — negotiates cable, internet, phone and security bills | — | — | Subscription | $15/month (Premium+) |
 | Wattch | Yes — Houston/Dallas seasons or your own 12 months | Yes — AI reads every label it can open; code checks it against the label's own 3 prices | Yes — every number traced to the label text | Later: referral fee, shown on the page | Free |
-**Say it honestly:** the good comparison sites already price plans at your usage. What Wattch adds is the part none of
-them show: every label it can open read for you, checked against its own printed prices, and every number traced back to the fine
-print — plus the trap guide and the switch-or-wait math.
+**Say it honestly:** comparison sites already price plans at your usage, and two (Kilowhiz, and RateKit, the open code behind the
+Your Real Rate app) already won't price or won't rank a plan whose three prices they can't rebuild. Wattch does that check too. What I add is an AI
+reader whose accuracy I measured and published, bill lines that light up their words in the fine print, and a free Chrome
+extension on the state's site.
 
 **11 · Traction / proof**
 - Houston: 172 ⟲ listed, 157 verified, 142 ranked (Dec 22; 13 labels unread). Dallas–Fort Worth: 170 ⟲ listed, 152 verified, 137 ranked
-  (the plan the state site lists first there, SimpleSaver 12 at "6.2¢", ranks #105 ⟲, $530 ⟲ more a year). All public and re-checkable live.
+  (SimpleSaver 12, tied for the lowest advertised price there at "6.2¢", ranks #105 ⟲, $530 ⟲ more a year). All public and re-checkable live.
 - Reading a whole area costs about $0.11 in AI (0.07¢ a label; Dallas, Nov 16); unchanged labels cost $0 to re-check.
-- English + Spanish on every page (same math, only the words change); contract-end calendar reminders; 462 ⟲ automated tests.
+- English + Spanish on every page (same math, only the words change); contract-end calendar reminders; 475 ⟲ automated tests.
 - Accessibility: 0 axe issues on 27 pages (English + Spanish); Lighthouse accessibility 100 on every page tested.
 - Stays honest as the list changes: a free check of the state's list (one command, run by hand; last run Nov 20) marks
   plans that have left it (12 in Houston between Nov 16 and Nov 20) so they're never ranked.

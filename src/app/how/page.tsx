@@ -4,6 +4,7 @@ import { ExpertNotes } from "@/components/ExpertNotes";
 import { AccuracyBox } from "@/components/AccuracyBox";
 import { Kapi } from "@/components/Kapi";
 import { EXPERTS } from "@/lib/experts";
+import { DefaultPageNote } from "./DefaultPageNote";
 import { FixedFeeNote } from "./FixedFeeNote";
 import { Pipeline } from "@/components/Pipeline";
 import { UnrankedList } from "@/components/UnrankedList";
@@ -60,6 +61,7 @@ export default async function How({ searchParams }: PageProps<"/how">) {
         </div>
       </div>
       <AccuracyBox lang={lang} />
+      <DefaultPageNote lang={lang} />
       <FixedFeeNote lang={lang} />
       <section id="not-verified" aria-labelledby="not-verified-h" className="mt-12 scroll-mt-6">
         <h2 id="not-verified-h" className="display text-3xl">{t.unrankedH}</h2>
