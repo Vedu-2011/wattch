@@ -126,7 +126,7 @@ export type Words = typeof en;
 const es: Words = {
   badge: (total, date) => `${total} planes de Houston · letra pequeña leída el ${date}`,
   award: "Mención honorífica, STEM2Connect AI Hackathon 2026",
-  awardNote: "Hecho después de que abrió GenHacks (primer commit: 15 de noviembre de 2026); desde entonces agregué el botón Cámbiame de plan, la extensión de Chrome, la carga del medidor inteligente, el estudio de precisión y los datos abiertos.",
+  awardNote: "Hecho después de que abrió GenHacks (primer commit: 15 de noviembre de 2026); desde entonces agregué el botón Cámbiame de plan, la extensión de Chrome, la opción de subir el archivo del medidor inteligente, el estudio de precisión y los datos abiertos.",
   heroTitle: "El precio real de tu plan de luz está en la letra pequeña.",
   heroBody: "Texas te deja escoger tu plan de electricidad, pero esconde el precio real en un PDF. Wattch lee la letra pequeña de cada plan de Houston que puede abrir, revisa su propio trabajo contra la etiqueta y hace las cuentas honestas con tu consumo.",
   methodStrip: "La IA lee cada etiqueta. Un código sencillo hace todas las cuentas de dinero y revisa a la IA contra los 3 precios que imprime la etiqueta. Si no coinciden, el plan no entra en la lista.",
