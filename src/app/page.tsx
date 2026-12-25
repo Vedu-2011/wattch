@@ -7,6 +7,7 @@ export const metadata: Metadata = pageMeta("/", {}, {
   ...homeMeta(),
   card: cardUrl({}),
   languages: { en: canonicalUrl("/"), es: canonicalUrl("/es") },
+  builtAhead: true,
 });
 
 export default function Home() {

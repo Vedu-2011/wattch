@@ -133,6 +133,9 @@ describe("/api/live — check one label again", () => {
   it("the same label when its site is slow or down → 'try again', since that isn't about browsers", async () => {
     siteDown = true; plan.read.via = "anakin";
     expect((await call("p1")).body.message).toMatch(/Try again in a minute/);
+    siteDown = false; labelChecks.clear();
+    readDirect.mockRejectedValue(new ReadError("busy", false, true));
+    expect((await call("p1")).body.message).toMatch(/Try again in a minute/);
   });
 
   it("the download itself answering 'not found' counts as gone", async () => {

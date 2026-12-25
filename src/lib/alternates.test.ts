@@ -1,5 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { metadata as homeEn } from "@/app/page";
+import { metadata as homeEs } from "@/app/es/page";
 import { canonicalUrl, cardUrl, langPair, pageMeta, sharedUrl } from "./alternates";
+
+vi.mock("server-only", () => ({}));
 
 const SITE = "https://getwattch.vercel.app";
 
@@ -36,6 +40,12 @@ describe("the address in the share tags", () => {
     expect(m.openGraph.url).toBe(`${SITE}/wall?kwh=900`);
     expect(m.alternates.canonical).toBe(`${SITE}/wall`);
   });
+  it("a home page built ahead of time names no address, so a shared ?area=dallas stays Dallas", () => {
+    for (const home of [homeEn, homeEs]) {
+      expect(home.openGraph).toMatchObject({ siteName: "Wattch" });
+      expect(home.openGraph).not.toHaveProperty("url");
+    }
+  });
   it("leaves out anything that isn't a setting, and is the plain address when there are none", () => {
     expect(sharedUrl("/wall", { utm: "x", area: "houston", lang: "en" })).toBe(`${SITE}/wall`);
     expect(sharedUrl("/")).toBe(SITE);
@@ -59,7 +69,7 @@ describe("share card per page", () => {
   it("fills in every share tag (a page's openGraph replaces the layout's)", () => {
     const m = pageMeta("/how", {}, { title: "T", description: "D", card: "/api/card?kwh=1100" });
     expect(m.openGraph).toMatchObject({ siteName: "Wattch", type: "website", title: "T", description: "D", url: `${SITE}/how` });
-    expect(m.alternates.canonical).toBe(m.openGraph.url);
+    expect(m.alternates.canonical).toBe(`${SITE}/how`);
     expect(m.twitter).toMatchObject({ title: "T", images: ["/api/card?kwh=1100"] });
   });
 });

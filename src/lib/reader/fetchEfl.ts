@@ -5,10 +5,11 @@ const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 
 export type FetchedEfl = { text: string; via: "direct" | "anakin"; sha256: string; ms: number; finalUrl: string };
 
-/** `gone`: the site answered "not found" (404 or 410), so trying again won't help. */
+/** `gone`: the site answered "not found" (404 or 410), so trying again won't help. `busy`: too many asks or trouble on its side (429, 5xx), so it might. */
 export class ReadError extends Error {
-  constructor(message: string, readonly gone = false) { super(message); }
+  constructor(message: string, readonly gone = false, readonly busy = false) { super(message); }
 }
+const isBusy = (status: number) => status === 429 || status >= 500;
 const isGone = (status: number) => status === 404 || status === 410;
 
 /** A label is 1 to 6 pages. */
@@ -66,7 +67,7 @@ export async function readDirect(rawUrl: string, opts: { timeoutMs?: number; kno
   const url = plainLabelUrl(safeUrl(rawUrl));
   const t0 = Date.now();
   const res = await fetchPublic(url, { timeoutMs: opts.timeoutMs ?? 25000, headers: { "user-agent": UA } });
-  if (res.status !== 200) throw new ReadError("The provider's site didn't give us the file.", isGone(res.status));
+  if (res.status !== 200) throw new ReadError("The provider's site didn't give us the file.", isGone(res.status), isBusy(res.status));
   const buf = res.bytes;
   if (!(buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46)) throw new ReadError("The page opened, but it isn't a PDF.");
   // hash first: the PDF reader takes over the buffer, and hashing it afterwards hashes nothing

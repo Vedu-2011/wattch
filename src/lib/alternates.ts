@@ -55,15 +55,19 @@ export const langPair = (path: string, sp: Sp) => ({
   es: canonicalUrl(path, { ...sp, lang: "es" }),
 });
 
-/** Everything a page's <head> needs: title, description, lasting address, language pair and share preview. */
-export function pageMeta(path: string, sp: Sp, o: { title: string; description: string; card: string; languages?: { en: string; es: string } }) {
+/**
+ * Everything a page's <head> needs: title, description, lasting address, language pair and share preview.
+ * `builtAhead`: the page can't see its own ?area= while its <head> is made, so it names no address in the share tags
+ * (naming the bare one would turn a shared Dallas home page into the Houston one).
+ */
+export function pageMeta(path: string, sp: Sp, o: { title: string; description: string; card: string; languages?: { en: string; es: string }; builtAhead?: boolean }) {
   const share = shareMeta(o.card);
   const canonical = canonicalUrl(path, sp);
   const words = { title: o.title, description: o.description };
   return {
     ...words,
     alternates: { canonical, languages: o.languages ?? langPair(path, sp) },
-    openGraph: { ...share.openGraph, ...words, url: sharedUrl(path, sp) },
+    openGraph: { ...share.openGraph, ...words, ...(o.builtAhead ? {} : { url: sharedUrl(path, sp) }) },
     twitter: { ...share.twitter, ...words },
   };
 }
