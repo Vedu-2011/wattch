@@ -43,9 +43,29 @@ for _ in range(4):  # the limiter takes a little loudness away, so measure and c
     chain = f"{TONE},volume={gain:.2f}dB,alimiter=limit={10 ** (-4.2 / 20):.4f}:attack=3:release=60:level=disabled"
     got = lufs(take, a, b - a, chain + ",")
     gain += goal - got
-fc = (f"[0:a]aresample=48000,aformat=channel_layouts=stereo,asplit[x][y];[x]atrim=end={at},asetpts=PTS-STARTPTS[p];[y]atrim=start={at},asetpts=PTS-STARTPTS[q];"
-      f"[1:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,{chain},afade=in:d=0.03,afade=out:st={b - a - 0.04:.3f}:d=0.04,"
-      f"adelay={round(lead * 1000)}:all=1,apad=whole_dur={length},atrim=duration={length},aformat=channel_layouts=stereo[m];"
-      f"[p][m][q]concat=n=3:v=0:a=1[o]")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", track, "-i", take, "-filter_complex", fc, "-map", "[o]", "-c:a", "pcm_s16le", str(OUT)], check=True)
+# The treated take is made first, on its own: in one long filter graph ffmpeg lost 87 ms of it, which moved every later line.
+n_in, n_ins, n_lead = round(at * 48000), round(length * 48000), round(lead * 48000)
+piece = OUT.with_name("insert.wav")
+span = b - a
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", take, "-af",
+                f"aresample=48000,atrim={a}:{b},asetpts=N/SR/TB,{chain},afade=in:d=0.03,afade=out:st={span - 0.04:.3f}:d=0.04",
+                "-ac", "2", "-ar", "48000", "-c:a", "pcm_s16le", str(piece)], check=True)
+
+
+def pcm(src: str) -> bytes:
+    return subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "s16le", "-ac", "2", "-ar", "48000", "-"], capture_output=True, check=True).stdout
+
+
+FRAME = 4  # bytes: 16 bit, 2 channels
+base, voice = pcm(track), pcm(str(piece))
+if abs(len(voice) / FRAME / 48000 - span) > 0.002:
+    raise SystemExit(f"the treated take is {len(voice) / FRAME / 48000:.3f} s, wanted {span:.3f} s")
+middle = (bytes(n_lead * FRAME) + voice).ljust(n_ins * FRAME, b"\0")
+if len(middle) != n_ins * FRAME:
+    raise SystemExit("the take does not fit in the space made for it")
+joined = base[:n_in * FRAME] + middle + base[n_in * FRAME:]
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "48000", "-ac", "2", "-i", "-", "-c:a", "pcm_s16le", str(OUT)], input=joined, check=True)
+secs = [float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f])) for f in (track, str(OUT))]
+if abs(secs[1] - secs[0] - length) > 0.002:
+    raise SystemExit(f"added {secs[1] - secs[0]:.3f} s, wanted {length} s: everything after the insert would be out of sync")
 print(f"wrote {OUT}: {length:.3f} s added at {at} s, take {got:.1f} LUFS, lines beside it {', '.join(f'{n:.1f}' for n in near)}")
