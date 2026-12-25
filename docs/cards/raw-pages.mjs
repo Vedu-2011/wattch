@@ -1,4 +1,4 @@
-// Retakes the /extension page raw from a local build of main. App on :3012. node docs/cards/raw-pages.mjs (cards 10 + 11 use raw-live.mjs now)
+// Retakes the /extension page raw from a local build of main. App on :3012. node docs/cards/raw-pages.mjs (cards 4 + 5 use raw-live.mjs now)
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
 import { chromePath } from "../../scripts/browser.mjs";
