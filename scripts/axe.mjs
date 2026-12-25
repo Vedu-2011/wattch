@@ -32,7 +32,7 @@ async function checkPage(w, path) {
 const contrast = (page) => page.evaluate(async () => {
   const r = await window.axe.run(document, { runOnly: ["color-contrast"], resultTypes: ["violations", "incomplete"] });
   const nodes = (k) => r[k].flatMap((v) => v.nodes.map((n) => ({ at: n.target.join(" "), ratio: n.any[0]?.data?.contrastRatio })));
-  return { fails: nodes("violations"), unsure: nodes("incomplete").map((n) => n.at).filter((s) => document.querySelector(s)?.matches("svg text")) };
+  return { fails: nodes("violations"), undecided: nodes("incomplete").map((n) => n.at), unsure: nodes("incomplete").map((n) => n.at).filter((s) => document.querySelector(s)?.matches("svg text")) };
 });
 
 /** Brightness (WCAG relative luminance) of every pixel in a picture, darkest first. */
@@ -80,17 +80,20 @@ async function checkHomeInMotion(w, path) {
   await page.addScriptTag({ content: axeSrc });
   if (w >= 1024) await page.waitForSelector("[data-steps].is-pinned"); // no pinned scene = this check would prove nothing
   const found = new Map();
+  const unjudged = new Set(); // text over gradients: axe can't decide, so say how much was not judged
   const stepsSeen = new Set();
   for (let last = -1, y = 0; y !== last;) {
     await page.waitForTimeout(900); // smooth scroll and the 240 ms step color change are over
-    for (const f of (await contrast(page)).fails) found.set(f.at, f.ratio);
+    const { fails, undecided } = await contrast(page);
+    for (const f of fails) found.set(f.at, f.ratio);
+    undecided.forEach((u) => unjudged.add(u));
     stepsSeen.add(await page.evaluate(() => document.querySelector("[data-step].is-on")?.getAttribute("data-step")));
     last = y;
     y = await page.evaluate(() => { window.scrollBy({ top: innerHeight * 0.7, behavior: "instant" }); return Math.round(scrollY); });
   }
   if (w >= 1024 && !["0", "1", "2"].every((s) => stepsSeen.has(s))) { bad++; console.log(w, path, `motion: only saw steps ${[...stepsSeen]}`); }
   bad += found.size;
-  console.log(w, path, "motion on, whole scroll", found.size ? [...found].map(([at, r]) => `color-contrast ${r} (${at})`).join(" | ") : "ok");
+  console.log(w, path, "motion on, whole scroll", found.size ? [...found].map(([at, r]) => `color-contrast ${r} (${at})`).join(" | ") : "ok", `(axe could not decide ${unjudged.size} texts over gradients or layers)`);
   await page.close();
 }
 
@@ -121,8 +124,12 @@ async function checkStepsUnderGlow(w, h) {
   const titles = await page.locator("[data-step]:not(.is-on) .hx-step-title").all();
   for (const t of titles) {
     const box = await t.boundingBox();
-    const px = await brightness(page, await page.screenshot({ clip: { x: box.x, y: box.y, width: 40, height: box.height } }));
-    const r = ratio(at(px, 0.03), at(px, 0.9)); // letter ink against the paper around it
+    // thin columns, each against its own paper: the glow fades fast, so one wide strip would hide the worst letter edge
+    let r = Infinity;
+    for (let x = 0; x < 40; x += 4) {
+      const px = await brightness(page, await page.screenshot({ clip: { x: Math.round(box.x) + x, y: box.y, width: 4, height: box.height } }));
+      r = Math.min(r, ratio(at(px, 0.02), at(px, 0.9)));
+    }
     if (r < 3) low.push(`${r.toFixed(2)} (${(await t.textContent()).slice(0, 30)})`);
   }
   if (titles.length !== 2) low.push(`expected 2 waiting titles, saw ${titles.length}`);
