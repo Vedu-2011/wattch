@@ -285,7 +285,7 @@ input[type="range"] { accent-color: var(--ink); }
   .hx-step-list { gap: 2.25rem; }
   .hx-steps.is-pinned .hx-step { color: var(--ink-2); transition: color 240ms; }
   .hx-steps.is-pinned .hx-step.is-on { color: var(--ink); }
-  .hx-steps.is-pinned .hx-step:not(.is-on) .hx-step-title { color: rgb(17 17 16 / 0.46); } /* waiting steps: 3.09:1 on the page color (large text needs 3) */
+  .hx-steps.is-pinned .hx-step:not(.is-on) .hx-step-title { color: rgb(17 17 16 / 0.5); } /* waiting steps: large text needs 3:1; this keeps 3.1 even under the .hx-page glow at the left edge (1024 px) */
   .hx-stage { display: block; position: relative; height: min(36rem, 72svh); }
   .hx-panel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--page); will-change: transform, clip-path; }
   .hx-panel > * { width: 100%; max-width: 32rem; filter: drop-shadow(0 30px 40px rgb(17 17 16 / 0.18)); }

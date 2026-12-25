@@ -35,33 +35,41 @@ const contrast = (page) => page.evaluate(async () => {
   return { fails: nodes("violations"), unsure: nodes("incomplete").map((n) => n.at).filter((s) => document.querySelector(s)?.matches("svg text")) };
 });
 
-/** Contrast of one flat-colored SVG word against the pixels really behind it (the word is hidden for one picture). */
-async function wordRatio(page, selector) {
-  const word = page.locator(selector).first();
-  const fill = await word.evaluate((e) => getComputedStyle(e).fill);
-  const hide = await page.addStyleTag({ content: "svg text { fill: transparent !important; }" });
-  const png = (await word.screenshot()).toString("base64");
-  await hide.evaluate((s) => s.remove());
-  return page.evaluate(async ([png, fill]) => {
-    const im = await createImageBitmap(new Blob([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))], { type: "image/png" }));
-    const g = new OffscreenCanvas(im.width, im.height + 1).getContext("2d", { willReadFrequently: true });
-    g.drawImage(im, 0, 0);
-    g.fillStyle = fill;
-    g.fillRect(0, im.height, 1, 1);
-    const lum = (d, i) => [0.2126, 0.7152, 0.0722].reduce((sum, w, c) => {
+/** Brightness (WCAG relative luminance) of every pixel in a picture, darkest first. */
+const brightness = (page, png) => page.evaluate(async (b64) => {
+  const im = await createImageBitmap(new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], { type: "image/png" }));
+  const g = new OffscreenCanvas(im.width, im.height).getContext("2d");
+  g.drawImage(im, 0, 0);
+  const d = g.getImageData(0, 0, im.width, im.height).data;
+  const out = [];
+  for (let i = 0; i < d.length; i += 4) {
+    out.push([0.2126, 0.7152, 0.0722].reduce((sum, w, c) => {
       const v = d[i + c] / 255;
       return sum + w * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    }, 0));
+  }
+  return out.sort((a, b) => a - b);
+}, png.toString("base64"));
+const ratio = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+const at = (sorted, share) => sorted[Math.floor(sorted.length * share)];
+
+/** Contrast of one flat-colored SVG word against the pixels really behind it: a picture with the
+ *  chart text hidden, compared with the word's own color. The worst tenth decides, so one grid line can't. */
+async function wordRatio(page, selector) {
+  const word = page.locator(selector).first();
+  const hide = await page.addStyleTag({ content: "svg text { fill: transparent !important; }" });
+  const back = await brightness(page, await word.screenshot());
+  await hide.evaluate((s) => s.remove());
+  const ink = await word.evaluate((e) => {
+    const g = new OffscreenCanvas(1, 1).getContext("2d");
+    g.fillStyle = getComputedStyle(e).fill;
+    g.fillRect(0, 0, 1, 1);
+    return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3).reduce((sum, c, i) => {
+      const v = c / 255;
+      return sum + [0.2126, 0.7152, 0.0722][i] * (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
     }, 0);
-    const ink = lum(g.getImageData(0, im.height, 1, 1).data, 0);
-    const back = g.getImageData(0, 0, im.width, im.height).data;
-    const ratios = [];
-    for (let i = 0; i < back.length; i += 4) {
-      const b = lum(back, i);
-      ratios.push((Math.max(ink, b) + 0.05) / (Math.min(ink, b) + 0.05));
-    }
-    ratios.sort((a, b) => a - b);
-    return ratios[Math.floor(ratios.length * 0.1)]; // the worst tenth, so one grid line crossing the word doesn't decide
-  }, [png, fill]);
+  });
+  return at(back.map((b) => ratio(ink, b)).sort((a, b) => a - b), 0.1);
 }
 
 const motionPage = (w) => browser.newPage({ viewport: { width: w, height: 900 }, reducedMotion: "no-preference" });
@@ -90,6 +98,7 @@ async function checkChartWords(w, path) {
   const page = await motionPage(w);
   await page.goto(base + path, { waitUntil: "networkidle" });
   await page.addScriptTag({ content: axeSrc });
+  await page.waitForSelector(".cliff-chart text"); // the plan page streams in after its loading screen
   const { unsure } = await contrast(page);
   const low = [];
   for (const at of unsure) { const r = await wordRatio(page, at); if (r < 4.5) low.push(`color-contrast ${r.toFixed(2)} (${at})`); }
@@ -99,11 +108,34 @@ async function checkChartWords(w, path) {
   await page.close();
 }
 
-const jobs = [375, 1440].flatMap((w) => [
+/** The peach glow at the screen edge is painted over the text and axe can't see it. It is strongest on narrow laptops,
+ *  so read the first 40 px of each waiting step title off the screen itself (large text: 3:1). */
+async function checkStepsUnderGlow(w, h) {
+  const page = await browser.newPage({ viewport: { width: w, height: h }, reducedMotion: "no-preference" });
+  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.waitForSelector("[data-steps].is-pinned");
+  const top = await page.evaluate(() => document.querySelector("[data-steps]").getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top + 40);
+  await page.waitForTimeout(1500);
+  const low = [];
+  const titles = await page.locator("[data-step]:not(.is-on) .hx-step-title").all();
+  for (const t of titles) {
+    const box = await t.boundingBox();
+    const px = await brightness(page, await page.screenshot({ clip: { x: box.x, y: box.y, width: 40, height: box.height } }));
+    const r = ratio(at(px, 0.03), at(px, 0.9)); // letter ink against the paper around it
+    if (r < 3) low.push(`${r.toFixed(2)} (${(await t.textContent()).slice(0, 30)})`);
+  }
+  if (titles.length !== 2) low.push(`expected 2 waiting titles, saw ${titles.length}`);
+  bad += low.length;
+  console.log(w, "/", "waiting steps under the edge glow", low.length ? low.join(" | ") : "ok");
+  await page.close();
+}
+
+const jobs = [() => checkStepsUnderGlow(1024, 768), ...[375, 1440].flatMap((w) => [
   ...["/", "/es"].map((p) => () => checkHomeInMotion(w, p)),
   ...["/plan/33633?kwh=1100", "/plan/33633?kwh=1100&lang=es"].map((p) => () => checkChartWords(w, p)),
   ...pages.map((p) => () => checkPage(w, p)),
-]);
+])];
 await Promise.all(Array.from({ length: TABS }, async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close();
 process.exit(bad ? 1 : 0);
