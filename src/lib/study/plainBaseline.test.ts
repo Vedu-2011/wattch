@@ -8,23 +8,21 @@ import { askPlain, buildPrompt, cheapestPick, median, monthsFor, percentile, PRO
 const load = (area: Area) => (JSON.parse(readFileSync(AREAS[area].dataFile, "utf8")) as { plans: PlanRecord[] }).plans;
 
 const row = (id: string, reference: number, answer: number | null, more: Partial<Scored> = {}): Scored => ({
-  area: "houston", id, provider: "Made Up Power", planName: id, reference, answer, flatRule: reference,
-  advertised: { k500: 10, k1000: 10 }, ranked: true, deliveryPrinted: true, cliff: false, ...more,
+  area: "houston", id, provider: "Made Up Power", planName: id, reference, answer, flatRule: reference, referenceNoAutopay: reference,
+  advertised: { k500: 10, k1000: 10 }, ranked: true, deliveryAdded: false, formField: false, cliff: false, ...more,
 });
 
 describe("readAnswer", () => {
-  it("reads the number on the last ANSWER line", () => {
-    expect(readAnswer("First guess\nANSWER: $900\nLet me fix that.\nANSWER: $1,703.24")).toBe(1703.24);
-    expect(readAnswer("**ANSWER: $1,520**")).toBe(1520);
-    expect(readAnswer("ANSWER: **$1520.5**")).toBe(1520.5);
-    expect(readAnswer("ANSWER: \\$1520")).toBe(1520);
-    expect(readAnswer("answer: 1520 per year")).toBe(1520);
-    expect(readAnswer("ANSWER: ~$1,520")).toBe(1520);
-  });
-  it("says no usable answer when there is no single number", () => {
-    for (const s of ["", "It would cost $1,520 a year.", "ANSWER: $<number>", "ANSWER: cannot be determined", "ANSWER: $0", "ANSWER: $1,200 - $1,400", "ANSWER: $1,200 to $1,400", "ANSWER:\n$1,200"])
-      expect(readAnswer(s), s).toBeNull();
-  });
+  it.each([
+    ["First guess\nANSWER: $900\nLet me fix that.\nANSWER: $1,703.24", 1703.24], ["**ANSWER: $1,520**", 1520], ["ANSWER: **$1520.5**", 1520.5],
+    ["**ANSWER**: $1,234", 1234], ["**ANSWER:**\n\n$1,234", 1234], ["ANSWER: \\$1520", 1520], ["answer: 1520 per year", 1520], ["ANSWER: ~$1,520", 1520],
+    ["ANSWER: $<1,234>", 1234], ["ANSWER: roughly $1,234", 1234], ["ANSWER: approx. $1,234", 1234], ["ANSWER: US$1,234", 1234], ["ANSWER: USD 1,234", 1234],
+    ["ANSWER: $\\boxed{1234}$", 1234], ["ANSWER: $1,234 - 12 months", 1234], ["ANSWER: $1,234 (approx.)", 1234], ["ANSWER: $1,234.", 1234], ["ANSWER: $1,234.56/year", 1234.56],
+    ["ANSWER: $1,234\n(My answer: assumes the rate holds)", 1234], ["ANSWER: $1,150 + $84 = $1,234", 1234], ["ANSWER: $103 per month ($1,234 per year)", 1234], ["ANSWER: $1,234 ($103/month)", 1234],
+    ["ANSWER: $1,234 (rounded from 1,233.61)", 1234], ["ANSWER: $13200", 13200],
+  ])("reads %j", (reply, want) => expect(readAnswer(reply)).toBe(want));
+  it.each(["", "It would cost $1,520 a year.", "ANSWER: $<number>", "ANSWER: cannot be determined", "ANSWER: $0", "ANSWER: $1,200 - $1,400", "ANSWER: $1,200-1,400", "ANSWER: $1,200 to $1,400",
+    "ANSWER: $1,234 or $1,300", "ANSWER: $103 per month", "ANSWER: $1.2k", "ANSWER: 13,200 kWh", "ANSWER: depends on 12 things"])("finds no single yearly number in %j", (reply) => expect(readAnswer(reply)).toBeNull());
 });
 
 describe("score", () => {
@@ -36,6 +34,10 @@ describe("score", () => {
     expect(s.within5).toMatchObject({ k: 3, n: 5 });
     expect(s.medianDollarError).toBe(30.5); // 10, 11, 50, 200
     expect([s.tooLow, s.tooHigh]).toEqual([1, 2]);
+  });
+  it("accepts the year without autopay credits only in the side score", () => {
+    const s = score([row("a", 1000, 1060, { referenceNoAutopay: 1060 })]);
+    expect([s.within1.k, s.within1EitherWay.k]).toEqual([0, 1]);
   });
   it("gives the 95% Wilson range", () => {
     const s = score(Array.from({ length: 10 }, (_, i) => row(String(i), 1000, i < 8 ? 1000 : null)));

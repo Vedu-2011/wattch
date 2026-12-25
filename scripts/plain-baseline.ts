@@ -20,7 +20,8 @@ const opt = (flag: string, d: string) => (args.includes(flag) ? args[args.indexO
 export const DIR = opt("--out", "data/study/plain");
 export const REPLIES = `${DIR}/replies.jsonl`;
 const SESSIONS = `${DIR}/sessions.json`;
-const FROZEN = "src/lib/study/plainBaseline.ts";
+/** nothing here may differ from the prompt commit when a call goes out: prompt, scoring, bill engine, live data, label text */
+const FROZEN = ["src/lib", "data/plans.json", "data/plans-dallas.json", "data/text", "data/text-dallas"];
 
 export type ReplyRow = PlainReply & {
   area: Area; id: string; provider: string; planName: string; model: string;
@@ -39,8 +40,8 @@ async function run() {
   if (!key) throw new Error("ANTHROPIC_API_KEY is not set");
   const promptCommit = opt("--prompt-commit", "");
   if (!promptCommit) throw new Error("--prompt-commit <sha> is needed: the prompt has to be committed first");
-  // throws when the prompt + scoring file differs from the committed one
-  execFileSync("git", ["diff", "--quiet", promptCommit, "--", FROZEN]);
+  // throws when any of it differs from the committed version
+  execFileSync("git", ["diff", "--quiet", promptCommit, "--", ...FROZEN]);
   const workers = Number(opt("--workers", "6")), cap = Number(opt("--cap", "2"));
   mkdirSync(DIR, { recursive: true });
 
@@ -58,6 +59,12 @@ async function run() {
     }
   }
   const total = queue.length;
+  // saved after every reply, so a killed run still has its record
+  const before: Session[] = existsSync(SESSIONS) ? JSON.parse(readFileSync(SESSIONS, "utf8")) : [];
+  const saveSession = () => {
+    session.endedAt = new Date().toISOString();
+    writeFileSync(SESSIONS, JSON.stringify([...before, { ...session, dollars: Number(session.dollars.toFixed(6)) }], null, 1) + "\n");
+  };
   let stopped = "";
   async function worker() {
     for (let p = queue.shift(); p; p = queue.shift()) {
@@ -69,6 +76,7 @@ async function run() {
         const row: ReplyRow = { area: p.area, id: p.id, provider: p.provider, planName: p.planName, model: REQUEST.model, startedAt, finishedAt: new Date().toISOString(), load: Number(loadavg()[0].toFixed(2)), ...reply };
         appendFileSync(REPLIES, JSON.stringify(row) + "\n");
         spent += reply.dollars; session.calls++; session.dollars += reply.dollars;
+        saveSession();
         console.log(`${session.calls}/${total} ${p.area} ${p.id} ${reply.ms} ms ${reply.outputTokens} out  $${spent.toFixed(4)}`);
       } catch (e) {
         const message = e instanceof Error ? e.message : "unknown";
@@ -80,10 +88,7 @@ async function run() {
     }
   }
   await Promise.all(Array.from({ length: workers }, worker));
-  session.endedAt = new Date().toISOString();
-  session.dollars = Number(session.dollars.toFixed(6));
-  const sessions: Session[] = existsSync(SESSIONS) ? JSON.parse(readFileSync(SESSIONS, "utf8")) : [];
-  writeFileSync(SESSIONS, JSON.stringify([...sessions, session], null, 1) + "\n");
+  saveSession();
   console.log(`${stopped || "DONE"} · ${session.calls} replies this session · ${session.failed.length} failed · $${spent.toFixed(4)} in total at $${PRICE.inputPerM}/$${PRICE.outputPerM} per M`);
 }
 
@@ -107,8 +112,8 @@ function summarize() {
     all: pick((r) => r),
     houston: pick((rs) => rs.filter((r) => r.area === "houston")),
     dallas: pick((rs) => rs.filter((r) => r.area === "dallas")),
-    deliveryPrinted: pick((rs) => rs.filter((r) => r.deliveryPrinted)),
-    deliveryNotPrinted: pick((rs) => rs.filter((r) => !r.deliveryPrinted)),
+    deliveryNotAdded: pick((rs) => rs.filter((r) => !r.deliveryAdded)),
+    deliveryAdded: pick((rs) => rs.filter((r) => r.deliveryAdded)),
     creditOrMinimumFee: pick((rs) => rs.filter((r) => r.cliff)),
     noCreditOrFee: pick((rs) => rs.filter((r) => !r.cliff)),
   };
@@ -128,10 +133,12 @@ function summarize() {
     verifiedWithoutText: [...new Set(sessions.flatMap((s) => s.withoutText))].length,
     stops, neededMoreTries: replies.filter((r) => r.tries > 1).length,
     groups, cheapest,
+    autopayCreditPlans: refs.filter((r) => r.referenceNoAutopay !== r.reference).length,
+    formField: score(rows.filter((r) => r.formField)),
     speed: { medianMs: percentile(ms, 50)!, p95Ms: percentile(ms, 95)!, load: range(replies.map((r) => r.load)), workers: [...new Set(sessions.map((s) => s.workers))] },
     cost: { dollars, perLabel: dollars / replies.length, medianOutputTokens: percentile(replies.map((r) => r.outputTokens), 50)! },
     savedStudy: { labels: study.length, seconds: (Math.max(...starts) - Math.min(...starts)) / 1000 },
-    rows: rows.map(({ area, id, provider, planName, reference, answer, flatRule, ranked, deliveryPrinted, cliff }) => ({ area, id, provider, planName, reference, answer, flatRule, ranked, deliveryPrinted, cliff })),
+    rows: rows.map(({ area, id, provider, planName, reference, answer, flatRule, ranked, deliveryAdded, formField, cliff, referenceNoAutopay }) => ({ area, id, provider, planName, reference, referenceNoAutopay, answer, flatRule, ranked, deliveryAdded, formField, cliff })),
   };
 }
 
@@ -160,6 +167,7 @@ Multiplying the label's own 1,000 kWh price by the kWh, with no AI, came within 
 ## Read this first
 - **The answer key is Wattch's own engine**, checked against the three prices printed on each label. It is not a real bill.
 - **Only plans Wattch could verify are in the test.** That favors Wattch, so this is not a score for Wattch. It only measures the plain prompt and the simple rules.
+- The answer key counts autopay and paperless-billing credits, like the site does. ${s.autopayCreditPlans} plans have one, and the prompt doesn't mention them. Taking the year with or without those credits as right, the plain prompt is within 1% on ${shareText(all.plainPrompt.within1EitherWay)}.
 - One model (\`${s.model}\`, the same one the app's reader uses), one prompt, one run. Another model, prompt or run could do better or worse.
 - The labels are public, and I saw them while building Wattch. This is not a held-out set.
 - I asked about all ${all.plainPrompt.labels} verified plans that have saved label text. Verified plans left out because no text was saved: ${s.verifiedWithoutText}.
@@ -171,7 +179,7 @@ Frozen in commit \`${s.promptCommit}\` with the scoring rules, before the first 
 ${PROMPT}
 \`\`\`
 
-\`{label}\` is the full saved label text. \`{months}\` is the site's default home, ${HEADLINE_KWH.toLocaleString("en-US")} kWh a month on average, shaped like that city's year. The other settings were the API's defaults, with room for ${REQUEST.max_tokens.toLocaleString("en-US")} output tokens. Every label got one reply; a call was only sent again if no reply came back (${s.neededMoreTries} needed that).
+\`{label}\` is the full saved label text. \`{months}\` is the site's default home, ${HEADLINE_KWH.toLocaleString("en-US")} kWh a month on average, shaped like that city's year. The other settings were the API's defaults, with room for ${REQUEST.max_tokens.toLocaleString("en-US")} output tokens. Every label got one reply; a call was only sent again if no reply came back (${s.neededMoreTries} needed that). Replies cut off at the token limit: ${s.stops.max_tokens ?? 0}.
 
 ## All labels
 A label with no usable number counts as a miss. The middle error is the median gap in dollars a year, over the labels that got a number.
@@ -184,8 +192,10 @@ The plain prompt was more than 1% too low on ${all.plainPrompt.tooLow} labels an
 ## Where it goes wrong
 Groups picked before the run.
 
-${two("Labels that print the delivery charge", s.groups.deliveryPrinted)}
-${two("Labels where the site had to add the utility's published delivery charge (the prompt was not told it)", s.groups.deliveryNotPrinted)}
+${two("Labels where the site did not have to add a delivery charge", s.groups.deliveryNotAdded)}
+${two("Labels where the site had to add the area's delivery charge, taken from other verified labels (the prompt was not told it)", s.groups.deliveryAdded)}
+${s.formField.labels} of those labels are filled-in forms whose numbers came out of the PDF as run-together text, so part of the trouble there is my text copy, not the model. On those ${s.formField.labels} alone, the plain prompt came within 1% on ${shareText(s.formField.within1)} and within 5% on ${shareText(s.formField.within5)}.
+
 ${two("Plans with a usage credit or a minimum-use fee", s.groups.creditOrMinimumFee)}
 ${two("Plans without either", s.groups.noCreditOrFee)}
 ## The plan each one would call cheapest
@@ -195,7 +205,7 @@ ${(["houston", "dallas"] as Area[]).map((a) => `**${city[a]}**\n\n| Who picks | 
 This is one pick per city, so read it as an example, not a rate.
 
 ## Speed and cost
-- One plain call took ${(s.speed.medianMs / 1000).toFixed(1)} s at the median and ${(s.speed.p95Ms / 1000).toFixed(1)} s at the 95th percentile, with ${s.speed.workers.join(" / ")} calls at a time. The Mac was busy: load average ${s.speed.load.min}–${s.speed.load.max} (middle ${s.speed.load.median.toFixed(1)}).
+- One plain call took ${(s.speed.medianMs / 1000).toFixed(1)} s at the median and ${(s.speed.p95Ms / 1000).toFixed(1)} s at the 95th percentile, with ${s.speed.workers.join(" / ")} calls at a time. The Mac was running other jobs too: load average ${s.speed.load.min}–${s.speed.load.max} (middle ${s.speed.load.median.toFixed(1)}).
 - ${replyCost(s)}
 - The saved accuracy study is a different job (the app's own reader): it started all ${s.savedStudy.labels} Houston labels within ${Math.round(s.savedStudy.seconds)} s with 6 at a time (first label start to last label start, run 1). The plain call's time is not the app reader's time.
 

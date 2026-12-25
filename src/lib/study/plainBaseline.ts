@@ -7,13 +7,15 @@
  * SCORING RULES
  * - Reference: annualCost() on the live pricing of each verified plan, for the site's default home (1,100 kWh a month on
  *   average, shaped like that city's year). It is Wattch's own engine, not a real bill.
- * - The answer is the number on the last "ANSWER:" line. No such number, zero, or a range = no usable answer.
+ * - The answer is the one clear yearly number on the last "ANSWER:" line (readAnswer). A range, zero or no number = no usable answer.
  * - "Within 1%" and "within 5%" count over ALL labels asked, so no usable answer counts as a miss.
  * - Median dollar error is over the labels with a usable answer.
  * - Cheapest pick: the lowest usable answer among the plans src/lib/rank.ts ranks in that city. Its extra cost is that
  *   plan's reference cost minus the lowest reference cost. Ties go to the lower advertised price at 1,000 kWh, then at 500, then id.
- * - Also reported apart, chosen before the run: labels that do or do not print the delivery charge, and plans with or
- *   without a usage credit or minimum-use fee.
+ * - The reference counts autopay / paperless credits, like the site does. The prompt doesn't say so, so "within 1% with or
+ *   without those credits" is reported next to the main score.
+ * - Also reported apart, chosen before the run: labels where the site did or did not have to add the delivery charge, labels whose
+ *   form fields came out as run-together text, and plans with or without a usage credit or minimum-use fee.
  */
 import { annualCost } from "@/lib/bill";
 import { HEADLINE_KWH, HEADLINE_OPTS, toClientPlan } from "@/lib/headline";
@@ -45,15 +47,28 @@ export const REQUEST = { model: READER_MODEL, max_tokens: 16000 } as const;
 /** Haiku 5.5 list price per million tokens, the same as scripts/study.ts. */
 export const PRICE = { inputPerM: 0.1, outputPerM: 0.5 } as const;
 
-/** The number on the last "ANSWER:" line, or null when there is no single positive number there. */
+const NUM = String.raw`(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?`;
+const LEAD = /^[\s:=~≈]*(?:(?:about|around|roughly|approx(?:imately|\.)?|US|USD)\b[\s.~]*)*(?=\$?\s*\d)/i;
+const MONTHLY = /^\s*(?:\/|per|a|each)\s*mo(?:nth)?\b/i;
+
+/**
+ * The yearly dollars on the last "ANSWER:" line that has a number (or on the line right under it), or null when that line
+ * doesn't give one clear yearly number: a range, two different amounts, a monthly amount only, "$1.2k", kWh, or zero.
+ * Bold marks, "about", "USD" and the prompt's own <brackets> are fine. A sum counts as what follows its last "=".
+ */
 export function readAnswer(reply: string): number | null {
-  const all = [...reply.matchAll(/ANSWER\s*:([^\n]*)/gi)];
-  if (!all.length) return null;
-  const line = all[all.length - 1][1].replace(/[*_`\\]/g, "").trim();
-  const m = line.match(/^(?:~|≈|about|approximately)?\s*\$?\s*(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(.*)$/i);
-  if (!m) return null;
-  if (/^\s*(?:-|–|—|to)\s*\$?\s*\d/i.test(m[2])) return null;
-  const v = Number(m[1].replace(/,/g, ""));
+  const clean = reply.replace(/\\boxed|[*_`\\<>{}]/g, "");
+  const lines = [...clean.matchAll(/ANSWER[ \t]*:([^\n]*)(?:\n\s*([^\n]*))?/gi)].map((m) => (m[1].trim() ? m[1] : m[2] ?? "")).filter((l) => /\d/.test(l));
+  if (!lines.length) return null;
+  const line = lines[lines.length - 1].split("=").at(-1)!.replace(LEAD, "");
+  if (!/^\$?\s*\d/.test(line)) return null;
+  const all = [...line.matchAll(new RegExp(String.raw`(\$?)\s*(${NUM})`, "g"))].map((m) => ({ dollar: m[1] === "$", v: Number(m[2].replace(/,/g, "")), rest: line.slice(m.index + m[0].length) }));
+  // every dollar amount on the line that isn't a monthly one; with no $ sign at all, the first number
+  const amounts = (all.some((x) => x.dollar) ? all.filter((x) => x.dollar) : all.slice(0, 1)).filter((x) => !MONTHLY.test(x.rest));
+  if (new Set(amounts.map((x) => x.v)).size !== 1) return null;
+  const { v, rest } = amounts[0];
+  if (/^\s*(?:k\b|kwh|¢|cents?\b|%)/i.test(rest)) return null;
+  if (new RegExp(String.raw`^\s*(?:-|–|—|to|or)\s*\$?\s*${NUM}(?![\d,.]*\s*-?\s*months?\b)`, "i").test(rest)) return null;
   return v > 0 ? v : null;
 }
 
@@ -108,10 +123,12 @@ export type RefRow = {
   area: Area; id: string; provider: string; planName: string;
   /** Wattch's yearly cost for the default home, dollars */
   reference: number;
+  /** the same year without the autopay / paperless credits */
+  referenceNoAutopay: number;
   /** 12 × 1,100 kWh × the label's own printed price at 1,000 kWh, dollars */
   flatRule: number;
   advertised: { k500: number; k1000: number };
-  ranked: boolean; deliveryPrinted: boolean; cliff: boolean;
+  ranked: boolean; deliveryAdded: boolean; formField: boolean; cliff: boolean;
 };
 
 export const monthsFor = (area: Area) => yearFor(HEADLINE_KWH, HEADLINE_OPTS.seasons, area);
@@ -122,9 +139,10 @@ export function references(plans: PlanRecord[], area: Area): RefRow[] {
   return plans.filter((p) => p.check.status === "verified" && p.pricing).map((p) => ({
     area, id: p.meta.id, provider: p.meta.provider, planName: p.meta.planName,
     reference: annualCost(p.pricing!, months, { includeConditional: HEADLINE_OPTS.includeConditional }),
+    referenceNoAutopay: annualCost(p.pricing!, months, { includeConditional: false }),
     flatRule: Math.round(12 * HEADLINE_KWH * p.pricing!.labelAvg.k1000) / 100,
     advertised: { k500: p.meta.ptc.k500, k1000: p.meta.ptc.k1000 },
-    ranked: ranked.has(p.meta.id), deliveryPrinted: !p.check.tduFilled, cliff: hasCliff(p.pricing!),
+    ranked: ranked.has(p.meta.id), deliveryAdded: !!p.check.tduFilled, formField: p.read.parsedBy.includes("form-field"), cliff: hasCliff(p.pricing!),
   }));
 }
 
@@ -144,8 +162,8 @@ export function percentile(values: readonly number[], p: number): number | null 
   return s[lo] + (s[hi] - s[lo]) * (at - lo);
 }
 
-export function within(row: Scored, fraction: number): boolean {
-  return row.answer !== null && Math.abs(row.answer - row.reference) <= fraction * row.reference + 1e-9;
+export function within(row: Scored, fraction: number, reference = row.reference): boolean {
+  return row.answer !== null && Math.abs(row.answer - reference) <= fraction * reference + 1e-9;
 }
 
 export function score(rows: readonly Scored[]) {
@@ -155,6 +173,7 @@ export function score(rows: readonly Scored[]) {
     answered: share(answered.length, rows.length),
     within1: share(rows.filter((r) => within(r, 0.01)).length, rows.length),
     within5: share(rows.filter((r) => within(r, 0.05)).length, rows.length),
+    within1EitherWay: share(rows.filter((r) => within(r, 0.01) || within(r, 0.01, r.referenceNoAutopay)).length, rows.length),
     medianDollarError: median(answered.map((r) => Math.abs(r.answer! - r.reference))),
     tooLow: answered.filter((r) => r.answer! < r.reference && !within(r, 0.01)).length,
     tooHigh: answered.filter((r) => r.answer! > r.reference && !within(r, 0.01)).length,
