@@ -27,7 +27,7 @@ export const EXT_WORDS = {
     honestTitle: "What it does and doesn't do",
     honest: [
       "Runs only on powertochoose.org. It asks for one permission: saving your kWh number.",
-      "Sends nothing anywhere. No tracking, no accounts, no code loaded from the internet. The plan data is inside the extension.",
+      "Sends nothing by itself. Your kWh goes to Wattch only when you click a plan's Wattch link. No tracking, no accounts, no code loaded from the internet. The plan data is inside the extension.",
       "Uses the same bill math as this site, checked by a test on every plan.",
     ],
     stale: (date: string, enDate: string) => `Prices move. Wattch read the labels on ${date}. When the price on the page isn't the one Wattch read, the box says "New price since ${enDate}" and shows no old number.`,
@@ -58,7 +58,7 @@ export const EXT_WORDS = {
     honestTitle: "Lo que hace y lo que no",
     honest: [
       "Solo funciona en powertochoose.org. Pide un solo permiso: guardar tu número de kWh.",
-      "No envía nada a ningún lado. Sin rastreo, sin cuentas, sin código cargado de internet. Los datos de los planes vienen dentro.",
+      "No envía nada por su cuenta. Tus kWh llegan a Wattch solo cuando haces clic en el enlace de un plan. Sin rastreo, sin cuentas, sin código cargado de internet. Los datos de los planes vienen dentro.",
       "Usa las mismas cuentas que este sitio, revisadas por una prueba en cada plan.",
     ],
     stale: (date: string, enDate: string) => `Los precios cambian. Wattch leyó las etiquetas el ${date}. Si el precio de la página no es el que Wattch leyó, el recuadro dice "New price since ${enDate}" y no muestra el número viejo.`,

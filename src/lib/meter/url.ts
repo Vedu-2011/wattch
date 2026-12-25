@@ -11,9 +11,12 @@ export function profileToParam(profile: MeterProfile | null | undefined): string
   return WINDOWS.map((w) => profile.shares![w.id].map((s) => Math.round(s * 1000)).join(".")).join("-");
 }
 
+/** 48 shares of up to 4 digits and the marks between them are 239 letters. */
+const PARAM_MAX = 240;
+
 /** The profile in ?t=, given the 12 months from ?m=. Anything malformed is ignored (null), never guessed. */
 export function profileFromParam(t: string | null | undefined, months: number[] | null): MeterProfile | null {
-  if (!t || !months || months.length !== 12) return null;
+  if (!t || t.length > PARAM_MAX || !months || months.length !== 12) return null;
   const groups = t.split("-");
   if (groups.length !== WINDOWS.length) return null;
   const shares = {} as Record<string, number[]>;

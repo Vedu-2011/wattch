@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { plainLabelUrl } from "./fetchEfl";
 
@@ -29,5 +31,13 @@ describe("plainLabelUrl: label links that hide the label", () => {
     expect(plainLabelUrl("https://shopping.myexpressenergy.com/PDFGenerator?formType=TermsOfService&comProdId=X")).toBe(
       "https://shopping.myexpressenergy.com/PDFGenerator?formType=TermsOfService&comProdId=X",
     );
+  });
+});
+
+describe("the website's reader never leaves the provider's own site", () => {
+  it("only scripts import the paid reader", () => {
+    const files = readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !/\.test\./.test(f) && !f.endsWith("fetchEfl.ts"));
+    expect(files.length).toBeGreaterThan(50);
+    expect(files.filter((f) => /\b(fetchEfl\(|anakinRead|api\.anakin\.io|ANAKIN_API_KEY)/.test(readFileSync(join("src", f), "utf8")))).toEqual([]);
   });
 });

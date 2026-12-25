@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CliffChart } from "@/components/CliffChart";
@@ -64,7 +64,7 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/pla
     : (es ? "la letra pequeña, revisada" : "the fine print, checked");
   // a plan that left Power to Choose says so first in its preview
   const gone = isListed(rec.meta.id) ? "" : es ? "Ya no está en Power to Choose. " : "No longer on Power to Choose. ";
-  return { title: `${rec.meta.planName} — ${tag} · Wattch`, description: gone + description, alternates: langPair(`/plan/${id}`, sp), ...shareMeta(`${cardUrl(sp, { area })}&plan=${encodeURIComponent(id)}`) };
+  return pageMeta(`/plan/${rec.meta.id}`, { ...sp, area }, { title: `${rec.meta.planName} — ${tag} · Wattch`, description: gone + description, card: `${cardUrl(sp, { area })}&plan=${encodeURIComponent(id)}` });
 }
 
 export default async function PlanPage({ params, searchParams }: PageProps<"/plan/[id]">) {

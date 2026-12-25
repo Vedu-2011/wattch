@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Demo, DemoFromUrl, type DemoData } from "@/components/Demo";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import { heroStats } from "@/lib/hero";
 import { clientPlans, snapshotInfo } from "@/lib/plans/data";
 import { HEADLINE_KWH as KWH, headline } from "@/lib/headline";
 
-export const metadata: Metadata = { title: "Wattch — demo", robots: { index: false } };
+export const metadata: Metadata = {
+  ...pageMeta("/demo", {}, { title: "Wattch — demo", description: "A scripted walk-through of Wattch, for the video and the live pitch.", card: cardUrl({}) }),
+  robots: { index: false },
+};
 
 /** A scripted walk-through for the video and the live pitch. Every number is computed here from data/plans.json. */
 export default function DemoPage() {

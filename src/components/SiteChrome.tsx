@@ -42,7 +42,15 @@ export const FOOT = {
   es: "Wattch muestra las cuentas. Siempre abre la letra pequeña del plan antes de cambiarte. Precios antes de impuestos. Lista de planes del sitio Power to Choose del estado.",
 } as const;
 
-export const FooterView = ({ lang }: { lang: L }) => <span lang={lang}>{FOOT[lang]}</span>;
+/** The small print at the bottom of every page, with the link to /privacy. */
+export const FooterView = ({ lang }: { lang: L }) => (
+  <span lang={lang}>
+    {FOOT[lang]}{" "}
+    <Link href={lang === "es" ? "/privacy?lang=es" : "/privacy"} className="font-semibold text-ink underline decoration-marker decoration-2 underline-offset-4">
+      {lang === "es" ? "Privacidad" : "Privacy"}
+    </Link>
+  </span>
+);
 const FooterByQuery = () => <FooterView lang={useUiLang()} />;
 export const Footer = () => (esPath(usePathname()) ? <FooterView lang="es" /> : <FooterByQuery />);
 

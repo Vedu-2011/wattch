@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./src/lib/securityHeaders";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  poweredByHeader: false,
+  headers: async () => [{ source: "/:path*", headers: securityHeaders(process.env.NODE_ENV === "development") }],
   cacheComponents: true,
   // plan pages show the label text the reader saw, read from disk at request time
   outputFileTracingIncludes: { "/plan/*": ["./data/text/**/*", "./data/text-dallas/**/*"] },
