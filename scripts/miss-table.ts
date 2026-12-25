@@ -41,9 +41,11 @@ function liveNow(p: PlanRecord): string {
 
 export function missTable() {
   const rows: { area: Area; id: string; provider: string; planName: string; cause: Cause; live: string; verified: boolean }[] = [];
-  let labels = 0;
+  let labels = 0, dataRead = "";
   for (const area of ["houston", "dallas"] as Area[]) {
-    const plans = (JSON.parse(readFileSync(AREAS[area].dataFile, "utf8")) as { plans: PlanRecord[] }).plans;
+    const { plans, builtAt } = JSON.parse(readFileSync(AREAS[area].dataFile, "utf8")) as { plans: PlanRecord[]; builtAt: string };
+    if (dataRead && dataRead !== builtAt.slice(0, 10)) throw new Error("the two cities were read on different days");
+    dataRead = builtAt.slice(0, 10);
     const runs = [1, 2, 3].map((n) => new Map((JSON.parse(readFileSync(`data/study/runs/${area}-run${n}.json`, "utf8")) as { rows: StudyRow[] }).rows.map((r) => [r.id, r])));
     for (const p of plans) {
       labels++;
@@ -65,7 +67,7 @@ export function missTable() {
   });
   const total = groups.reduce((s, g) => s + g.count, 0);
   if (total !== 87 || labels !== 342) throw new Error(`expected 87 misses of 342 labels, got ${total} of ${labels}`);
-  return { labels, misses: total, verifiedLive: rows.filter((r) => r.verified).length, groups, rows };
+  return { labels, dataRead, misses: total, verifiedLive: rows.filter((r) => r.verified).length, groups, rows };
 }
 
 if (process.argv[1]?.endsWith("miss-table.ts")) {

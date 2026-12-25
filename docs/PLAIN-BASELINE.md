@@ -5,7 +5,7 @@ Written by `npx tsx scripts/plain-baseline.ts report` from the saved files. Don'
 **Result: one plain prompt came within 1% of Wattch's yearly cost on 273 of 309 (88.3%; 84.3%–91.5%) of the labels, and within 5% on 278 of 309 (90.0%; 86.1%–92.8%).**
 Multiplying the label's own 1,000 kWh price by the kWh, with no AI, came within 1% on 281 of 309 (90.9%; 87.2%–93.7%) and within 5% on 286 of 309 (92.6%; 89.1%–95.0%).
 
-**So a plain prompt is good at one label that prints everything (within 1% on 242 of 248, 97.6%). It falls to 31 of 61 (50.8%) when the delivery charge isn't on the label, and that also breaks its pick for the cheapest plan.**
+**So a plain prompt does well when Wattch didn't have to add a delivery charge (within 1% on 242 of 248, 97.6%). It falls to 31 of 61 (50.8%) when it did, because the label doesn't print it; the label's own average price already includes delivery, so simple multiplying gets 56 of 61 there. Multiplying fails on plans with a usage credit or a minimum-use fee: 1 of 22, against 18 for the prompt.**
 
 ## Read this first
 - **The answer key is Wattch's own engine**, checked against the three prices printed on each label. It is not a real bill.
@@ -95,7 +95,7 @@ I read these replies by hand after the run. Sorting them changes no score.
 
 | What happened | Labels |
 |---|---|
-| It left out a delivery charge the label doesn't print, so the answer is far too low. Every one of these replies says so. | 28 |
+| It left out a delivery charge the label doesn't print, so the answer is far too low. Every one of these replies says so. (Three of them, dallas/29302, 29361 and 29295, also misread a base charge that was run together with the energy price in my text copy.) | 28 |
 | It treated a credit you have to sign up for or claim differently than Wattch: a $200 claim-it-yourself credit that Wattch leaves out (SmartEnergy), or an autopay credit it counted once instead of every month (Octopus). These answers are about as fair as mine. | 4 |
 | The label's numbers were run together in my text copy, and it guessed which was which. | 2 |
 | It read the right numbers and then added two of them wrong. | 2 |
@@ -120,7 +120,9 @@ Among the plans the site ranks in that city. "Extra" is Wattch's yearly cost for
 | Lowest advertised 1,000 kWh price | AP GAS & ELECTRIC (TX) LLC, SimpleSaver 12 (3 tied) | #105 of 137 | $529.93 |
 | Label price × kWh | AP GAS & ELECTRIC (TX) LLC, SimpleSaver 12 (3 tied) | #105 of 137 | $529.93 |
 
-This is one pick per city, so read it as an example, not a rate.
+This is one pick per city, so read it as an example, not a rate. The real #1 in both cities is a 3-month plan, priced as if its rate lasted all year.
+
+The prompt's picks come from replies that say delivery is left out. Someone who read those warnings and skipped those 28 answers would get: Houston, JUST ENERGY Sustainable Living Bundle - 3 (#1, $0.00 extra a year); Dallas–Fort Worth, Companion Energy Companion Pro + Perks 3 (#6, $25.25 extra a year).
 
 ## Speed and cost
 - One plain call took 4.6 s at the median and 10.5 s at the 95th percentile, with 6 calls at a time. The Mac was running other jobs too: load average 28.41–44.4 (middle 32.9).
@@ -128,7 +130,7 @@ This is one pick per city, so read it as an example, not a rate.
 - The saved accuracy study is a different job (the app's own reader): it started all 172 Houston labels within 66 s with 6 at a time (first label start to last label start, run 1). The plain call's time is not the app reader's time.
 
 ## The labels the app's AI reader missed on its own
-From the saved 3-run accuracy study: 87 of 342 labels were not verified in at least 2 of 3 runs. 70 of those 87 are verified on the site today. This table only describes them; nothing in the reader was changed.
+From the saved 3-run accuracy study: 87 of 342 labels were not verified in at least 2 of 3 runs. 70 of those 87 are verified in the site's data (read 2026-12-22). This table only describes them; nothing in the reader was changed.
 
 | Cause | Labels | One real plan (what the site does with it) | What the live app does with the group |
 |---|---|---|---|

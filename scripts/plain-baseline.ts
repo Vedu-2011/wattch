@@ -144,7 +144,7 @@ function summarize() {
   };
 }
 
-type Misses = { labels: number; misses: number; verifiedLive: number; groups: { cause: string; count: number; example: { area: Area; provider: string; planName: string; live: string }; live: Record<string, number> }[] };
+type Misses = { labels: number; misses: number; verifiedLive: number; dataRead: string; groups: { cause: string; count: number; example: { area: Area; provider: string; planName: string; live: string }; live: Record<string, number> }[] };
 
 function report() {
   const s = summarize();
@@ -154,6 +154,9 @@ function report() {
   const notes = JSON.parse(readFileSync(NOTES, "utf8")) as { groups: { why: string; ids: string[] }[] };
   const missed = s.rows.filter((r) => r.answer === null || Math.abs(r.answer - r.reference) > 0.01 * r.reference).map((r) => `${r.area}/${r.id}`).sort();
   if (JSON.stringify(notes.groups.flatMap((g) => g.ids).sort()) !== JSON.stringify(missed)) throw new Error(`${NOTES} doesn't list exactly the ${missed.length} misses`);
+  // the plain prompt's pick again, without the answers that say they left the delivery charge out
+  const left = new Set(notes.groups[0].ids);
+  const careful = Object.fromEntries((['houston', 'dallas'] as Area[]).map((area) => [area, cheapestPick(references(loadPlans(area), area).map((r) => ({ ...r, answer: s.rows.find((x) => x.area === area && x.id === r.id)!.answer })), (r) => (left.has(`${r.area}/${r.id}`) ? null : r.answer))]));
   const line = (name: string, x: ReturnType<typeof score>) =>
     `| ${name} | ${x.answered.k} of ${x.labels} | ${shareText(x.within1)} | ${shareText(x.within5)} | ${x.medianDollarError === null ? "–" : usd(x.medianDollarError)} |`;
   const head = "| Who answers | Gave a number | Within 1% (95% range) | Within 5% (95% range) | Middle error |\n|---|---|---|---|---|";
@@ -169,7 +172,7 @@ Written by \`npx tsx scripts/plain-baseline.ts report\` from the saved files. Do
 **Result: one plain prompt came within 1% of Wattch's yearly cost on ${shareText(all.plainPrompt.within1)} of the labels, and within 5% on ${shareText(all.plainPrompt.within5)}.**
 Multiplying the label's own 1,000 kWh price by the kWh, with no AI, came within 1% on ${shareText(all.flatRule.within1)} and within 5% on ${shareText(all.flatRule.within5)}.
 
-**So a plain prompt is good at one label that prints everything (within 1% on ${s.groups.deliveryNotAdded.plainPrompt.within1.k} of ${s.groups.deliveryNotAdded.plainPrompt.within1.n}, ${pct(s.groups.deliveryNotAdded.plainPrompt.within1.rate)}). It falls to ${s.groups.deliveryAdded.plainPrompt.within1.k} of ${s.groups.deliveryAdded.plainPrompt.within1.n} (${pct(s.groups.deliveryAdded.plainPrompt.within1.rate)}) when the delivery charge isn't on the label, and that also breaks its pick for the cheapest plan.**
+**So a plain prompt does well when Wattch didn't have to add a delivery charge (within 1% on ${s.groups.deliveryNotAdded.plainPrompt.within1.k} of ${s.groups.deliveryNotAdded.plainPrompt.within1.n}, ${pct(s.groups.deliveryNotAdded.plainPrompt.within1.rate)}). It falls to ${s.groups.deliveryAdded.plainPrompt.within1.k} of ${s.groups.deliveryAdded.plainPrompt.within1.n} (${pct(s.groups.deliveryAdded.plainPrompt.within1.rate)}) when it did, because the label doesn't print it; the label's own average price already includes delivery, so simple multiplying gets ${s.groups.deliveryAdded.flatRule.within1.k} of ${s.groups.deliveryAdded.flatRule.within1.n} there. Multiplying fails on plans with a usage credit or a minimum-use fee: ${s.groups.creditOrMinimumFee.flatRule.within1.k} of ${s.groups.creditOrMinimumFee.flatRule.within1.n}, against ${s.groups.creditOrMinimumFee.plainPrompt.within1.k} for the prompt.**
 
 ## Read this first
 - **The answer key is Wattch's own engine**, checked against the three prices printed on each label. It is not a real bill.
@@ -217,7 +220,9 @@ ${notes.groups.map((g) => `| ${g.why} | ${g.ids.length} |`).join("\n")}
 Among the plans the site ranks in that city. "Extra" is Wattch's yearly cost for that pick minus Wattch's lowest yearly cost, so Wattch's own extra is $0 by definition.
 
 ${(["houston", "dallas"] as Area[]).map((a) => `**${city[a]}**\n\n| Who picks | Plan it calls cheapest | Real place | Extra a year |\n|---|---|---|---|\n${pickLine("Plain prompt", s.cheapest[a].plainPrompt)}\n${pickLine("Lowest advertised 1,000 kWh price", s.cheapest[a].lowestAdvertised)}\n${pickLine("Label price × kWh", s.cheapest[a].flatRule)}\n`).join("\n")}
-This is one pick per city, so read it as an example, not a rate.
+This is one pick per city, so read it as an example, not a rate. The real #1 in both cities is a 3-month plan, priced as if its rate lasted all year.
+
+The prompt's picks come from replies that say delivery is left out. Someone who read those warnings and skipped those ${left.size} answers would get: ${(['houston', 'dallas'] as Area[]).map((a) => `${city[a]}, ${careful[a]!.pick.provider} ${careful[a]!.pick.planName} (#${careful[a]!.place}, ${usd(careful[a]!.extraPerYear)} extra a year)`).join('; ')}.
 
 ## Speed and cost
 - One plain call took ${(s.speed.medianMs / 1000).toFixed(1)} s at the median and ${(s.speed.p95Ms / 1000).toFixed(1)} s at the 95th percentile, with ${s.speed.workers.join(" / ")} calls at a time. The Mac was running other jobs too: load average ${s.speed.load.min}–${s.speed.load.max} (middle ${s.speed.load.median.toFixed(1)}).
@@ -225,7 +230,7 @@ This is one pick per city, so read it as an example, not a rate.
 - The saved accuracy study is a different job (the app's own reader): it started all ${s.savedStudy.labels} Houston labels within ${Math.round(s.savedStudy.seconds)} s with 6 at a time (first label start to last label start, run 1). The plain call's time is not the app reader's time.
 
 ## The labels the app's AI reader missed on its own
-From the saved 3-run accuracy study: ${misses.misses} of ${misses.labels} labels were not verified in at least 2 of 3 runs. ${misses.verifiedLive} of those ${misses.misses} are verified on the site today. This table only describes them; nothing in the reader was changed.
+From the saved 3-run accuracy study: ${misses.misses} of ${misses.labels} labels were not verified in at least 2 of 3 runs. ${misses.verifiedLive} of those ${misses.misses} are verified in the site's data (read ${misses.dataRead}). This table only describes them; nothing in the reader was changed.
 
 | Cause | Labels | One real plan (what the site does with it) | What the live app does with the group |
 |---|---|---|---|

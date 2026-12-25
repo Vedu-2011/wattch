@@ -55,12 +55,12 @@ They differ mostly because the pipeline gives code a second chance: of the label
 
 The study also verified 14 labels the Dec 22 read couldn't open (the pages were blocked or timed out), using label text I saved in November. Getting them to open is my next fix.
 
-**Why not just paste the label into an AI?** I tried it: one plain prompt, the same model, all 309 verified labels, scored against Wattch's own yearly cost (not a real bill).
-- When Wattch didn't have to add a delivery charge, the plain prompt landed within 1% on **242 of 248 (97.6%)**. For one complete label, it works.
-- On the 61 labels where Wattch had to add it, that fell to **31 of 61 (50.8%)**. 28 answers left delivery out, and they said so.
-- That breaks comparing plans: its "cheapest" plan costs **$273 a year** more than the real cheapest in Houston and **$264** more in Dallas, by Wattch's math.
+**Why not just paste the label into an AI?** I tried it: one plain prompt, the same model, on the 309 labels Wattch had verified, scored against Wattch's own yearly cost (not a real bill).
+- The prompt landed within 1% on **273 of 309 (88.3%)**. With no AI, just multiplying the label's 1,000 kWh price by the kWh got 281 (90.9%), but only 1 of 22 on plans with a usage credit or minimum-use fee, where the prompt got 18.
+- On the 61 labels that don't print the delivery charge Wattch adds, the prompt got **31 (50.8%)**. 28 answers left delivery out, and they said so.
+- Sort by its answers and the "cheapest" plan costs **$273 a year** more than Wattch's cheapest in Houston and **$264** more in Dallas (one pick per city). Sorting by advertised price costs $372 and $530 more.
 
-These are all the labels I could save, not a held-out set.
+These are the 309 labels Wattch had verified, not a held-out set.
 
 ## What experts told me, and what I changed
 I emailed 21 energy, economics and law experts at universities. **Prof. Ross Baldick** (Professor Emeritus, Electrical and Computer Engineering, UT Austin) wrote back, and said I could quote him:
