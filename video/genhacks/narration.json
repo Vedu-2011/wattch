@@ -1,0 +1,207 @@
+{
+ "voice": "Vedhanth (own voice, recorded Dec 22 and 23 2026). No AI voice.",
+ "note": "v3 (Dec 25). 'start'/'length' = where each scene sits in the finished video; 'at'/'end' = when he says the line, in seconds from the scene start; 'cap' = the burned-in caption. Times were measured on the v2 cut (silence edges + Whisper words). Numbers: Dec 22 2026 read.",
+ "voiceCut": {
+  "from": "v2",
+  "remove": [
+   97.95,
+   99.95
+  ],
+  "why": "drops 'It never leaves your browser.' Both ends sit in silence."
+ },
+ "scenes": [
+  {
+   "id": "s1-card",
+   "clip": "card-open",
+   "start": 0,
+   "length": 9.3,
+   "lines": [
+    {
+     "at": 0.5,
+     "end": 8.65,
+     "cap": "The Houston power plan with the lowest advertised price costs a home like this $372 more a year than the best one."
+    }
+   ]
+  },
+  {
+   "id": "s2-wall",
+   "clip": "wall",
+   "start": 9.3,
+   "length": 6.233,
+   "lines": [
+    {
+     "at": 1.2,
+     "end": 2.55,
+     "cap": "So I built Wattch.",
+     "pos": "topright"
+    },
+    {
+     "at": 2.85,
+     "end": 5.8,
+     "cap": "And AI reads the fine print on every Houston plan."
+    }
+   ]
+  },
+  {
+   "id": "s3-reveal",
+   "clip": "wall",
+   "start": 15.533,
+   "length": 27.667,
+   "lines": [
+    {
+     "at": 1.717,
+     "end": 6.417,
+     "cap": "Here's that plan. The state site hides it unless you pick Show All Plans."
+    },
+    {
+     "at": 6.767,
+     "end": 8.567,
+     "cap": "The sticker says 6.1¢,"
+    },
+    {
+     "at": 8.917,
+     "end": 14.967,
+     "cap": "but its $125 credit only kicks in at 999 kWh."
+    },
+    {
+     "at": 15.317,
+     "end": 20.567,
+     "cap": "A normal home misses that six months a year, so the real price is 12.9¢."
+    },
+    {
+     "at": 20.917,
+     "end": 26.817,
+     "cap": "For this home it's #69, and it costs $372 more a year."
+    }
+   ]
+  },
+  {
+   "id": "s4-proof",
+   "clip": "proof",
+   "start": 43.2,
+   "length": 21.833,
+   "lines": [
+    {
+     "at": 1.2,
+     "end": 2.75,
+     "cap": "But I don't just trust the AI."
+    },
+    {
+     "at": 3.05,
+     "end": 6.8,
+     "cap": "Every Texas label prints its price at three usage levels."
+    },
+    {
+     "at": 7.1,
+     "end": 12.2,
+     "cap": "My code rebuilds all three from what the AI read, to about a tenth of a cent."
+    },
+    {
+     "at": 12.5,
+     "end": 16.65,
+     "cap": "157 of 172 pass, and only those get ranked."
+    },
+    {
+     "at": 17.0,
+     "end": 20.95,
+     "cap": "Hover a line on the bill, and that number lights up in the real label."
+    }
+   ]
+  },
+  {
+   "id": "s5-switch",
+   "clip": "switch",
+   "start": 65.033,
+   "length": 11.867,
+   "lines": [
+    {
+     "at": 0.767,
+     "end": 3.467,
+     "cap": "If I want a better plan, hit Switch for me."
+    },
+    {
+     "at": 3.967,
+     "end": 8.617,
+     "cap": "It opens the sign-up page, copies the plan name and ID, and saves a reminder."
+    },
+    {
+     "at": 9.017,
+     "end": 10.617,
+     "cap": "You still press submit yourself."
+    }
+   ]
+  },
+  {
+   "id": "s6-extension",
+   "clip": "extension",
+   "start": 76.9,
+   "length": 15.2,
+   "lines": [
+    {
+     "at": 1.15,
+     "end": 6.2,
+     "cap": "Most people shop on the state site, Power to Choose, so I made a Chrome extension."
+    },
+    {
+     "at": 6.6,
+     "end": 10.15,
+     "cap": "Under every sticker price, it shows what you'd really pay at your usage,"
+    },
+    {
+     "at": 10.5,
+     "end": 13.15,
+     "cap": "and it flags plans with a usage trap."
+    }
+   ]
+  },
+  {
+   "id": "s7-meter",
+   "clip": "meter",
+   "start": 92.1,
+   "length": 10.733,
+   "lines": [
+    {
+     "at": 0.77,
+     "end": 5.65,
+     "cap": "Got a smart meter? Download your usage from Smart Meter Texas and drop the file in."
+    },
+    {
+     "at": 6.0,
+     "end": 9.85,
+     "cap": "This one's a made-up sample. Wattch reprices every plan with it."
+    }
+   ]
+  },
+  {
+   "id": "s8-spanish",
+   "clip": "spanish",
+   "start": 102.833,
+   "length": 6.967,
+   "lines": [
+    {
+     "at": 2.567,
+     "end": 5.467,
+     "cap": "And it all works in Spanish. Same math, same check."
+    }
+   ]
+  },
+  {
+   "id": "s9-end",
+   "clip": "card-end",
+   "start": 109.8,
+   "length": 8.0,
+   "lines": [
+    {
+     "at": 0.4,
+     "end": 2.17,
+     "cap": "AI reads. Code decides."
+    },
+    {
+     "at": 2.55,
+     "end": 5.8,
+     "cap": "Try it with your own bill at getwattch.vercel.app"
+    }
+   ]
+  }
+ ]
+}
