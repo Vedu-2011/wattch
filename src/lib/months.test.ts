@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { annualCost } from "@/lib/bill";
 import type { PlanPricing } from "@/lib/plans/schema";
 import { average, monthsFromParam, monthsToParam, parseMonths } from "./months";
+import { profileFromParam } from "@/lib/meter/url";
 import { rank, type ClientPlan } from "./rank";
 
 describe("your own 12 months", () => {
@@ -47,5 +48,16 @@ describe("your own 12 months", () => {
     const r = rank([plan], 1130, { months: m })[0];
     expect(r.months).toEqual(m);
     expect(r.annual).toBe(used * 0.2 - 6 * 125);
+  });
+});
+
+describe("?m= and ?t= length", () => {
+  it("a link far longer than Wattch makes is ignored, before any reading", () => {
+    const m = Array(12).fill(1000);
+    expect(monthsFromParam(`${m.join(".")}`)).toEqual(m);
+    expect(monthsFromParam(Array(12).fill(10000).join("."))).toEqual(Array(12).fill(10000));
+    expect(monthsFromParam(`${m.join(".")}${" ".repeat(500)}`)).toBeNull();
+    expect(profileFromParam(Array(4).fill(Array(12).fill(1000).join(".")).join("-"), m)).not.toBeNull();
+    expect(profileFromParam(`${Array(4).fill(Array(12).fill("0250").join(".")).join("-")}${"0".repeat(500)}`, m)).toBeNull();
   });
 });

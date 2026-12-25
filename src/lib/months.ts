@@ -35,10 +35,13 @@ export function parseMonths(input: string, lang: "en" | "es" = "en"): MonthsResu
 
 export const average = (months: number[]) => Math.round(months.reduce((s, v) => s + v, 0) / months.length);
 
+/** 12 numbers of up to 5 digits and their dots are 71 letters; a longer ?m= isn't one Wattch made. */
+const PARAM_MAX = 120;
+
 /** For the URL: ?m=820.700.…  (12 whole numbers, dot-separated — commas would read as thousands separators). */
 export const monthsToParam = (m: number[]) => m.join(".");
 export function monthsFromParam(s: string | null | undefined): number[] | null {
-  if (!s) return null;
+  if (!s || s.length > PARAM_MAX) return null;
   const r = parseMonths(s.replace(/\./g, " "));
   return "months" in r ? r.months : null;
 }

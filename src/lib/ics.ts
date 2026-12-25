@@ -1,3 +1,5 @@
+import { SITE_URL } from "@/lib/site";
+
 /**
  * A calendar reminder (.ics) to shop for a new power plan before your contract ends.
  * One all-day event 30 days before the end date (or tomorrow, if that's already past), with a pop-up at 9 AM that day.
@@ -8,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}`;
 const stamp = (d: Date) => `${ymd(d)}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}${pad(d.getUTCSeconds())}Z`;
 /** RFC 5545 text: escape backslash, semicolon, comma and newlines. */
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n?|\n/g, "\\n");
 /** RFC 5545 lines are at most 75 octets; continue with a leading space. */
 function fold(line: string): string {
   const out: string[] = [];
@@ -85,7 +87,7 @@ export function reminderIcs(o: { end: Date; now: Date; planName?: string; url?: 
   const day = reminderDay(o.end, o.now);
   const endText = dayText(o.end, lang);
   const plan = o.planName ? ` (${o.planName})` : "";
-  const url = o.url ?? "https://getwattch.vercel.app";
+  const url = o.url ?? SITE_URL;
   const desc = [o.desc ?? W.desc(plan, endText, url), ...(o.extra ?? [])].join("\n");
   const uid = `wattch-${ymd(o.end)}-${ymd(day)}@getwattch.vercel.app`;
   const lines = [

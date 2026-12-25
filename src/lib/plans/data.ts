@@ -90,6 +90,11 @@ export function labelText(id: string): string | null {
   }
 }
 
+/** A plan name from a link, but only if it's a real plan's name. Anything else is dropped, so a link can't put its own words on a page. */
+export function knownPlanName(name: string | null | undefined): string | undefined {
+  return name && (Object.keys(snaps) as Area[]).some((a) => snaps[a].plans.some((p) => p.meta.planName === name)) ? name : undefined;
+}
+
 export function planById(id: string): PlanRecord | undefined {
   for (const a of Object.keys(snaps) as Area[]) {
     const p = snaps[a].plans.find((x) => x.meta.id === id);

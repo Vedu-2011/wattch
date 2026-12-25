@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Kapi } from "@/components/Kapi";
 import { asLang } from "@/lib/i18n";
 import { dayText, endDateProblem, parseDay, reminderDay } from "@/lib/ics";
+import { knownPlanName } from "@/lib/plans/data";
 import { REMIND_WORDS } from "@/lib/remindWords";
 
 type SP = Record<string, string | string[] | undefined>;
@@ -24,11 +25,11 @@ export default async function Remind({ searchParams }: PageProps<"/remind">) {
   const lang = asLang(one(sp.lang));
   const t = T[lang];
   const raw = one(sp.end);
-  const plan = one(sp.plan) ?? "";
+  const plan = knownPlanName(one(sp.plan)) ?? "";
   const end = parseDay(raw);
   const problem = raw ? endDateProblem(end, new Date(), lang) : null;
   const ok = raw && end && !problem;
-  const file = `/api/remind?end=${raw ?? ""}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}${lang === "es" ? "&lang=es" : ""}`;
+  const file = `/api/remind?end=${end ? raw : ""}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}${lang === "es" ? "&lang=es" : ""}`;
   return (
     <div lang={lang} className="mx-auto max-w-2xl px-5 pt-8">
       <div className="flex items-end gap-3">
@@ -41,7 +42,7 @@ export default async function Remind({ searchParams }: PageProps<"/remind">) {
         <label htmlFor="end" className="block text-base font-semibold">{t.q}</label>
         <p className="mt-1 text-sm text-ink-2">{t.hint}</p>
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-          <input id="end" name="end" type="date" required defaultValue={raw ?? ""}
+          <input id="end" name="end" type="date" required defaultValue={end ? raw : ""}
             className="num min-w-0 flex-1 rounded-2xl bg-tint px-4 py-3 text-lg font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ink" />
           {plan && <input type="hidden" name="plan" value={plan} />}
           {lang === "es" && <input type="hidden" name="lang" value="es" />}

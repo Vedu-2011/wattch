@@ -40,6 +40,10 @@ describe("reminderIcs", () => {
     for (const line of ics.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
     expect(ics).not.toMatch(/[^\r]\n/);
   });
+  it("no kind of line break in the text can start a new calendar line", () => {
+    const text = reminderIcs({ end: parseDay("2027-03-14")!, now, summary: "a\rATTACH:x", extra: ["b\r\nATTACH:y", "c\nATTACH:z"] });
+    expect(text).not.toMatch(/[\r\n]ATTACH/);
+  });
   it("a contract ending in under 30 days gets a reminder tomorrow, not in the past", () => {
     const soon = reminderIcs({ end: parseDay("2026-11-30")!, now });
     expect(soon).toContain("DTSTART;VALUE=DATE:20261117");
