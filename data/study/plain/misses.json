@@ -1,0 +1,856 @@
+{
+ "labels": 342,
+ "misses": 87,
+ "verifiedLive": 70,
+ "groups": [
+  {
+   "cause": "No label text saved: nothing readable at the label link",
+   "count": 12,
+   "example": {
+    "area": "houston",
+    "id": "39488",
+    "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+    "planName": "Pollution Free e-Plus 13 Choice",
+    "live": "not verified: no label text to read"
+   },
+   "verifiedLive": 0,
+   "live": {
+    "not verified: no label text to read": 12
+   }
+  },
+  {
+   "cause": "The prices the AI gave are not in the label's text",
+   "count": 26,
+   "example": {
+    "area": "houston",
+    "id": "29288",
+    "provider": "Ranchero Power",
+    "planName": "No Contract Advantage",
+    "live": "verified: code reads it (form-field reader)"
+   },
+   "verifiedLive": 26,
+   "live": {
+    "verified: the live build's own AI read passed": 2,
+    "verified: code reads it (form-field reader)": 24
+   }
+  },
+  {
+   "cause": "The label does not print the delivery charge",
+   "count": 37,
+   "example": {
+    "area": "houston",
+    "id": "11680",
+    "provider": "CIRRO ENERGY",
+    "planName": "Smart Simple 12",
+    "live": "verified: code adds the utility's delivery charge"
+   },
+   "verifiedLive": 37,
+   "live": {
+    "verified: code adds the utility's delivery charge": 37
+   }
+  },
+  {
+   "cause": "Other price mismatch, cause not known from the saved rows",
+   "count": 12,
+   "example": {
+    "area": "houston",
+    "id": "33670",
+    "provider": "PRONTO POWER",
+    "planName": "Power To Choose",
+    "live": "not verified: the math still doesn't match"
+   },
+   "verifiedLive": 7,
+   "live": {
+    "verified: the live build's own AI read passed": 4,
+    "not verified: the math still doesn't match": 5,
+    "verified: code reads it (Pronto label reader)": 2,
+    "verified: AI read plus a code fix": 1
+   }
+  }
+ ],
+ "rows": [
+  {
+   "area": "houston",
+   "id": "17330",
+   "provider": "AMIGO ENERGY",
+   "planName": "Sustainable Simply Days - 3",
+   "cause": "other",
+   "live": "verified: the live build's own AI read passed",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "33362",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "SimpleSaver 12",
+   "cause": "pricesNotInText",
+   "live": "verified: the live build's own AI read passed",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "11680",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "39422",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 13",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "17379",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 18",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "18368",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 24",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "39663",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 7",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "24734",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "Simple Switch 11",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "26357",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "Simple Switch 7",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "16205",
+   "provider": "Discount Power",
+   "planName": "Saver 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "39468",
+   "provider": "Discount Power",
+   "planName": "Saver 13",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "26355",
+   "provider": "Discount Power",
+   "planName": "Saver 18",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "21784",
+   "provider": "Discount Power",
+   "planName": "Saver 24",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "39651",
+   "provider": "Discount Power",
+   "planName": "Saver 7",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "36619",
+   "provider": "Express Energy",
+   "planName": "Flash Value 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "39531",
+   "provider": "Express Energy",
+   "planName": "Flash Value 18",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "21212",
+   "provider": "Express Energy",
+   "planName": "Speedy 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "38979",
+   "provider": "Express Energy",
+   "planName": "Speedy 13",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "39488",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 13 Choice",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "houston",
+   "id": "28131",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 18 Choice",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "houston",
+   "id": "39675",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 7 Choice",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "houston",
+   "id": "24638",
+   "provider": "JUST ENERGY",
+   "planName": "Sustainable Days Bundle - 3",
+   "cause": "other",
+   "live": "verified: the live build's own AI read passed",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "33670",
+   "provider": "PRONTO POWER",
+   "planName": "Power To Choose",
+   "cause": "other",
+   "live": "not verified: the math still doesn't match",
+   "verified": false
+  },
+  {
+   "area": "houston",
+   "id": "36760",
+   "provider": "PRONTO POWER",
+   "planName": "Pronto Fall 2026",
+   "cause": "other",
+   "live": "verified: code reads it (Pronto label reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "36326",
+   "provider": "PRONTO POWER",
+   "planName": "Pronto Saver One",
+   "cause": "other",
+   "live": "not verified: the math still doesn't match",
+   "verified": false
+  },
+  {
+   "area": "houston",
+   "id": "29288",
+   "provider": "Ranchero Power",
+   "planName": "No Contract Advantage",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29273",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Cheapskate - 3",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29255",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Fixed Prime - 48",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29268",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero No Worries - 6",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29278",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Smart & Fixed - 12",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29283",
+   "provider": "Ranchero Power",
+   "planName": "Smart & Fixed - 36",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29306",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Better Rate - 18",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29342",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Better Rate - 36",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29296",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Digital Saver Plus - 12",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "36267",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Easy Out Fixed - 6",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29320",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Try Us Out - 3",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "29362",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "Variable Advantage",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "17267",
+   "provider": "TARA ENERGY",
+   "planName": "Balanced Days Bundle - 3",
+   "cause": "other",
+   "live": "verified: the live build's own AI read passed",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "36599",
+   "provider": "TXU ENERGY",
+   "planName": "Simple Value 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "38991",
+   "provider": "Veteran Energy",
+   "planName": "Basic 11",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "houston",
+   "id": "36630",
+   "provider": "Veteran Energy",
+   "planName": "Basic 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "31967",
+   "provider": "AMIGO ENERGY",
+   "planName": "Basics PTC - 24",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "24338",
+   "provider": "AMIGO ENERGY",
+   "planName": "Basics PTC - 36",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "22774",
+   "provider": "AMIGO ENERGY",
+   "planName": "Power Perks - 12",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "17326",
+   "provider": "AMIGO ENERGY",
+   "planName": "Sustainable Simply Days - 3",
+   "cause": "other",
+   "live": "not verified: the math still doesn't match",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "33364",
+   "provider": "AP GAS & ELECTRIC (TX) LLC",
+   "planName": "SimpleSaver 12",
+   "cause": "pricesNotInText",
+   "live": "verified: the live build's own AI read passed",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "18367",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "39418",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 13",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "17380",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 18",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "18366",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 24",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "39661",
+   "provider": "CIRRO ENERGY",
+   "planName": "Smart Simple 7",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "26358",
+   "provider": "CONSTELLATION NEWENERGY INC",
+   "planName": "Simple Switch 7",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "21516",
+   "provider": "Discount Power",
+   "planName": "Saver 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "39466",
+   "provider": "Discount Power",
+   "planName": "Saver 13",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "16206",
+   "provider": "Discount Power",
+   "planName": "Saver 18",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "21786",
+   "provider": "Discount Power",
+   "planName": "Saver 24",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "39649",
+   "provider": "Discount Power",
+   "planName": "Saver 7",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "36618",
+   "provider": "Express Energy",
+   "planName": "Flash Value 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "39519",
+   "provider": "Express Energy",
+   "planName": "Flash Value 18",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "21211",
+   "provider": "Express Energy",
+   "planName": "Speedy 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "38982",
+   "provider": "Express Energy",
+   "planName": "Speedy 13",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "39486",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 13 Choice",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "28133",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 18 Choice",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "39673",
+   "provider": "GREEN MOUNTAIN ENERGY COMPANY",
+   "planName": "Pollution Free e-Plus 7 Choice",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "31355",
+   "provider": "Octopus Energy",
+   "planName": "Octo Simple 12",
+   "cause": "other",
+   "live": "verified: the live build's own AI read passed",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "33671",
+   "provider": "PRONTO POWER",
+   "planName": "Power To Choose",
+   "cause": "other",
+   "live": "not verified: the math still doesn't match",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "36762",
+   "provider": "PRONTO POWER",
+   "planName": "Pronto Fall 2026",
+   "cause": "other",
+   "live": "not verified: the math still doesn't match",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "36329",
+   "provider": "PRONTO POWER",
+   "planName": "Pronto Saver One",
+   "cause": "other",
+   "live": "verified: code reads it (Pronto label reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29287",
+   "provider": "Ranchero Power",
+   "planName": "No Contract Advantage",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29272",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Cheapskate - 3",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29230",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Fixed Prime - 48",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29265",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero No Worries - 6",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29277",
+   "provider": "Ranchero Power",
+   "planName": "Ranchero Smart & Fixed -12",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29282",
+   "provider": "Ranchero Power",
+   "planName": "Smart & Fixed - 36",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29302",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Better Rate - 18",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29339",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Better Rate - 36",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29295",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Digital Saver Plus - 12",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29354",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Easy Out Fixed - 6",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29322",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "SoFed Try Us Out - 3",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "29361",
+   "provider": "SOUTHERN FEDERAL POWER LLC",
+   "planName": "Variable Advantage",
+   "cause": "pricesNotInText",
+   "live": "verified: code reads it (form-field reader)",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "17263",
+   "provider": "TARA ENERGY",
+   "planName": "Balanced Days Bundle - 3",
+   "cause": "other",
+   "live": "verified: AI read plus a code fix",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "31977",
+   "provider": "TARA ENERGY",
+   "planName": "Basics PTC - 24",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "24348",
+   "provider": "TARA ENERGY",
+   "planName": "Basics PTC - 36",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "22764",
+   "provider": "TARA ENERGY",
+   "planName": "Value Choice - 12",
+   "cause": "noText",
+   "live": "not verified: no label text to read",
+   "verified": false
+  },
+  {
+   "area": "dallas",
+   "id": "36601",
+   "provider": "TXU ENERGY",
+   "planName": "Simple Value 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "38993",
+   "provider": "Veteran Energy",
+   "planName": "Basic 11",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  },
+  {
+   "area": "dallas",
+   "id": "36629",
+   "provider": "Veteran Energy",
+   "planName": "Basic 12",
+   "cause": "noDelivery",
+   "live": "verified: code adds the utility's delivery charge",
+   "verified": true
+  }
+ ]
+}
