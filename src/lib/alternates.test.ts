@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canonicalUrl, cardUrl, langPair, pageMeta } from "./alternates";
+import { canonicalUrl, cardUrl, langPair, pageMeta, sharedUrl } from "./alternates";
 
 const SITE = "https://getwattch.vercel.app";
 
@@ -15,10 +15,32 @@ describe("a page's lasting address", () => {
     expect(canonicalUrl("/wall", { area: ["dallas", "x"], lang: "es" })).toBe(`${SITE}/wall?area=dallas&lang=es`);
     expect(canonicalUrl("/wall", { area: "\"><script>" })).toBe(`${SITE}/wall`);
   });
+  it("a comparison keeps its two plans: without them the page is the empty pick screen", () => {
+    expect(canonicalUrl("/compare", { a: "33633", b: "41011", kwh: "900" })).toBe(`${SITE}/compare?a=33633&b=41011`);
+    expect(canonicalUrl("/compare", { a: "33633" })).toBe(`${SITE}/compare`);
+    expect(langPair("/compare", { a: "1", b: "2" }).es).toBe(`${SITE}/compare?a=1&b=2&lang=es`);
+  });
   it("the language pair is the same whichever side you start on", () => {
     const want = { en: `${SITE}/wall?area=dallas`, es: `${SITE}/wall?area=dallas&lang=es` };
     expect(langPair("/wall", { kwh: "900", area: "dallas" })).toEqual(want);
     expect(langPair("/wall", { kwh: "900", lang: "es", area: "dallas" })).toEqual(want);
+  });
+});
+
+describe("the address in the share tags", () => {
+  it("keeps every number the visitor put in, so a shared result opens as the same result", () => {
+    const sp = { kwh: "900", m: "1,2,3,4,5,6,7,8,9,10,11,12", t: "0.1", flat: "1", noauto: "1", lock: "1", area: "dallas", lang: "es", a: "1", b: "2" };
+    const q = new URL(sharedUrl("/compare", sp)).searchParams;
+    for (const [k, v] of Object.entries(sp)) expect(q.get(k), k).toBe(v);
+    const m = pageMeta("/wall", { kwh: "900" }, { title: "T", description: "D", card: "/c" });
+    expect(m.openGraph.url).toBe(`${SITE}/wall?kwh=900`);
+    expect(m.alternates.canonical).toBe(`${SITE}/wall`);
+  });
+  it("leaves out anything that isn't a setting, and is the plain address when there are none", () => {
+    expect(sharedUrl("/wall", { utm: "x", area: "houston", lang: "en" })).toBe(`${SITE}/wall`);
+    expect(sharedUrl("/")).toBe(SITE);
+    expect(sharedUrl("/wall", { end: "2027-01-02" })).toBe(`${SITE}/wall`);
+    expect(sharedUrl("/remind", { end: "2027-01-02", plan: "A plan" })).toBe(`${SITE}/remind?plan=A+plan&end=2027-01-02`);
   });
 });
 

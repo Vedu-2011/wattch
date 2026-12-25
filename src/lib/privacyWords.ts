@@ -33,7 +33,7 @@ export const PRIVACY_WORDS = {
       ] },
       { id: "meter", title: "When you load a Smart Meter Texas file", points: [
         "Your browser reads the file. The file is never sent to Wattch.",
-        "12 monthly totals and a few percentages (like how much power you use at night) are worked out from it. Those go into the page's address, like the months you type.",
+        "12 monthly totals are worked out from it, plus what share of each month's power you used in four parts of the day and week (like nights). That is 48 percentages. All of it goes into the page's address, like the months you type.",
         "How a home uses power by time of day can hint at when people are home. Share that link only with people you trust.",
       ] },
       { id: "remind", title: "When you make a reminder", points: [
@@ -91,7 +91,7 @@ export const PRIVACY_WORDS = {
       ] },
       { id: "meter", title: "Cuando cargas un archivo de Smart Meter Texas", points: [
         "Tu navegador lee el archivo. El archivo nunca se envía a Wattch.",
-        "De él salen 12 totales mensuales y unos porcentajes (como cuánta luz usas de noche). Esos van en la dirección de la página, igual que los meses que escribes.",
+        "De él salen 12 totales mensuales y qué parte de la luz de cada mes usaste en cuatro momentos del día y de la semana (como las noches). Son 48 porcentajes. Todo eso va en la dirección de la página, igual que los meses que escribes.",
         "La hora a la que una casa usa luz puede dar una idea de cuándo hay gente. Comparte ese enlace solo con personas de confianza.",
       ] },
       { id: "remind", title: "Cuando creas un recordatorio", points: [
@@ -100,7 +100,7 @@ export const PRIVACY_WORDS = {
       ] },
       { id: "check", title: "Cuando revisas una etiqueta otra vez", points: [
         "El servidor de Wattch abre por ti la etiqueta de la compañía de luz. La compañía ve al servidor, no a ti.",
-        "La respuesta se guarda más o menos un minuto para que también le sirva a otras personas que pregunten por el mismo plan. No dice nada de quién preguntó.",
+        "La respuesta se guarda más o menos un minuto para que también les sirva a otras personas que pregunten por el mismo plan. No dice nada de quién preguntó.",
       ] },
       { id: "ai", title: "Dónde se usa la IA", points: [
         "Uso la IA de Anthropic para leer las etiquetas de los planes antes de ponerlas en el sitio, y una herramienta llamada Anakin para abrir algunas de esas páginas. Las dos reciben solo etiquetas de planes. No les llega nada de los visitantes.",

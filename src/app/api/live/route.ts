@@ -36,7 +36,8 @@ async function check(rec: PlanRecord): Promise<Check> {
   } catch (e) {
     // a file that's gone (404/410) isn't "try again later". Look at the link people click too: the download can use another address.
     if ((e instanceof ReadError && e.gone) || (await linkGone(rec.meta.eflUrl))) return { ok: false, why: "gone" };
-    return { ok: false, why: rec.read.via === "anakin" ? "browser" : "down" };
+    // the site answered, but not with a label we can read. A site that is slow or down gets "try again" instead.
+    return { ok: false, why: e instanceof ReadError && rec.read.via === "anakin" ? "browser" : "down" };
   }
 }
 

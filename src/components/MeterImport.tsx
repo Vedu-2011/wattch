@@ -14,8 +14,8 @@ function monthLabel(key: string | undefined, names: readonly string[]): string {
 
 /**
  * "Use my real meter data": read a Smart Meter Texas usage file here in the browser and price plans with it.
- * The file is never sent anywhere: it's read with the File API, turned into 12 monthly totals plus a few time-of-day
- * percentages, and the text is dropped.
+ * The file is never sent anywhere: it's read with the File API, turned into 12 monthly totals plus each month's
+ * time-of-day percentages, and the text is dropped.
  */
 export function MeterImport({ meter, onUse, lang = "en" }: { meter: MeterProfile | null; onUse: (p: MeterProfile) => void; lang?: "en" | "es" }) {
   const t = METER_WORDS[lang];

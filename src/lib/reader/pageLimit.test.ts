@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { readDirect } from "./fetchEfl";
 
-const file = vi.hoisted(() => ({ bytes: new Uint8Array() }));
+const file = vi.hoisted((): { bytes: Uint8Array } => ({ bytes: new Uint8Array() }));
 vi.mock("./safeFetch", () => ({ fetchPublic: async (url: string) => ({ status: 200, bytes: file.bytes, finalUrl: url }) }));
 
 /** A made-up label with this many pages, each saying the same thing. */

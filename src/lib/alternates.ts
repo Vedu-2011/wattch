@@ -23,13 +23,30 @@ const isAreaPage = (path: string) => path === "/wall" || path === "/traps" || pa
 
 /**
  * The page's one lasting address: usage, months and filters are left out. ?lang=es stays, because it is the Spanish
- * page's only address (pointing it at the English page would take it out of Spanish search results).
+ * page's only address (pointing it at the English page would take it out of Spanish search results). So do the two
+ * plans on /compare: without them it is the empty pick screen.
  */
 export function canonicalUrl(path: string, sp: Sp = {}): string {
   const q = new URLSearchParams();
   if (isAreaPage(path) && first(sp.area) === "dallas") q.set("area", "dallas");
+  if (path === "/compare" && first(sp.a) && first(sp.b)) { q.set("a", first(sp.a)!); q.set("b", first(sp.b)!); }
   if (first(sp.lang) === "es") q.set("lang", "es");
   return `${SITE_URL}${path === "/" ? "" : path}${q.size ? `?${q}` : ""}`;
+}
+
+/**
+ * The address in the share tags: the lasting one plus every setting that changes the result. Apps may open this address
+ * instead of the one that was posted, so the visitor's own numbers have to be in it.
+ */
+export function sharedUrl(path: string, sp: Sp = {}): string {
+  const u = new URL(canonicalUrl(path, sp));
+  for (const k of RESULT_KEYS) {
+    const v = first(sp[k]);
+    if (v === undefined || k === "lang" || (k === "area" && v !== "dallas")) continue; // canonicalUrl already has the language
+    u.searchParams.set(k, v);
+  }
+  if (path === "/remind") for (const k of ["plan", "end"]) { const v = first(sp[k]); if (v) u.searchParams.set(k, v); }
+  return u.search ? u.href : canonicalUrl(path, sp);
 }
 
 /** hreflang pair: the same page's lasting address in English and in Spanish, so search engines know they belong together. */
@@ -46,7 +63,7 @@ export function pageMeta(path: string, sp: Sp, o: { title: string; description: 
   return {
     ...words,
     alternates: { canonical, languages: o.languages ?? langPair(path, sp) },
-    openGraph: { ...share.openGraph, ...words, url: canonical },
+    openGraph: { ...share.openGraph, ...words, url: sharedUrl(path, sp) },
     twitter: { ...share.twitter, ...words },
   };
 }

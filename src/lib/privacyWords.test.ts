@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { WINDOWS } from "./meter/windows";
 import { PRIVACY_WORDS, STORAGE_KEYS } from "./privacyWords";
 
 /** Every source file that ships, without the tests. */
@@ -24,6 +25,10 @@ describe("/privacy says what the code does (change both together)", () => {
     for (const name of STORAGE_KEYS) for (const l of ["en", "es"] as const) {
       expect(PRIVACY_WORDS[l].sections.find((s) => s.id === "device")!.points.join(" ")).toContain(name);
     }
+  });
+  it("says how many numbers from a meter file go into the link", () => {
+    expect(WINDOWS.length).toBe(4); // "four parts of the day and week"
+    for (const l of ["en", "es"] as const) expect(PRIVACY_WORDS[l].sections.find((s) => s.id === "meter")!.points.join(" ")).toContain(`${WINDOWS.length * 12} p`);
   });
   it("no cookies, no log lines, no visitor tracking", () => {
     expect(using(/document\.cookie|next\/headers|set-cookie|sendBeacon|console\.(log|info|warn|error)/i)).toEqual([]);

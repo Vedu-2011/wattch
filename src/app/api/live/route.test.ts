@@ -123,10 +123,16 @@ describe("/api/live — check one label again", () => {
   });
 
   it("a label that only opens in a real browser says so, instead of 'try again in a minute'", async () => {
-    siteDown = true; plan.read.via = "anakin";
+    plan.read.via = "anakin";
+    readDirect.mockRejectedValue(new ReadError("The page opened, but it isn't a PDF."));
     const r = await call("p1");
     expect(r.body).toMatchObject({ ok: false, gone: false });
     expect(r.body.message).toMatch(/only opens in a real browser/);
+  });
+
+  it("the same label when its site is slow or down → 'try again', since that isn't about browsers", async () => {
+    siteDown = true; plan.read.via = "anakin";
+    expect((await call("p1")).body.message).toMatch(/Try again in a minute/);
   });
 
   it("the download itself answering 'not found' counts as gone", async () => {
