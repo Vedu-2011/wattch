@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KitActions } from "@/components/SwitchKit";
@@ -57,6 +58,7 @@ export default async function SwitchSheet({ params, searchParams }: PageProps<"/
   const who = providerTitle(rec.meta.provider);
   const plan = { id, provider: who, planName: rec.meta.planName };
   const signup = signupUrl(rec.meta);
+  await connection(); // today's date is read per visit, never saved into the page
   const end = endText(contractEnd(new Date(), p.termMonths), lang);
   const kit = one(sp.kit) === "1";
   const copied = one(sp.copied) === "1";

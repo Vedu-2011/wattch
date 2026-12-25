@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { cardUrl, pageMeta } from "@/lib/alternates";
 import Link from "next/link";
 import { Kapi } from "@/components/Kapi";
@@ -27,6 +28,7 @@ export default async function Remind({ searchParams }: PageProps<"/remind">) {
   const raw = one(sp.end);
   const plan = knownPlanName(one(sp.plan)) ?? "";
   const end = parseDay(raw);
+  await connection(); // today's date is read per visit, never saved into the page
   const problem = raw ? endDateProblem(end, new Date(), lang) : null;
   const ok = raw && end && !problem;
   const file = `/api/remind?end=${end ? raw : ""}${plan ? `&plan=${encodeURIComponent(plan)}` : ""}${lang === "es" ? "&lang=es" : ""}`;

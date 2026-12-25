@@ -41,7 +41,7 @@ export async function GET(req: Request) {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111110", color: "#ffffff", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>⚡ Wattch</div>
+          <Brand />
           <div style={{ display: "flex", fontSize: 26, color: "#ffe500" }}>{months ? `${t.mine} · ` : big ? "" : `${t.perMonth(kwh.toLocaleString("en-US"))} · `}{AREAS[area].city}{anyFilter(filters) ? t.filtered : ""}</div>
         </div>
         {big ? (
@@ -70,6 +70,19 @@ export async function GET(req: Request) {
   );
 }
 
+/**
+ * The bolt and the name. The bolt is drawn here on purpose: a "⚡" character makes the picture maker download the drawing
+ * from another company's server for every card, and a card would fail whenever that server did.
+ */
+function Brand() {
+  return (
+    <div style={{ display: "flex", alignItems: "center", fontSize: 40, fontWeight: 800 }}>
+      <svg width="40" height="40" viewBox="0 0 40 40" style={{ marginRight: 10 }}><path d="M27 1 4 21.5h13L11 39 36 17.5H22.5z" fill="#ffac33" stroke="#ffac33" strokeWidth="2" strokeLinejoin="round" /></svg>
+      Wattch
+    </div>
+  );
+}
+
 const SIZE = { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=3600" } };
 
 /** One plan's card: what it's advertised at, what it really costs this home, and where it ranks. */
@@ -79,7 +92,7 @@ function planCard(st: NonNullable<ReturnType<typeof standing>>, t: (typeof W)["e
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111110", color: "#ffffff", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>⚡ Wattch</div>
+          <Brand />
           <div style={{ display: "flex", fontSize: 24, color: "#ffe500" }}>{top}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -115,7 +128,7 @@ function compareCard(c: ReturnType<typeof compareYear>, nameA: string, nameB: st
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#111110", color: "#ffffff", padding: "56px 64px", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 800 }}>⚡ Wattch</div>
+          <Brand />
           <div style={{ display: "flex", fontSize: 24, color: "#ffe500" }}>{top}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
