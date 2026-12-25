@@ -43,7 +43,7 @@ async function wordRatio(page, selector) {
   const png = (await word.screenshot()).toString("base64");
   await hide.evaluate((s) => s.remove());
   return page.evaluate(async ([png, fill]) => {
-    const im = await createImageBitmap(await (await fetch(`data:image/png;base64,${png}`)).blob());
+    const im = await createImageBitmap(new Blob([Uint8Array.from(atob(png), (c) => c.charCodeAt(0))], { type: "image/png" }));
     const g = new OffscreenCanvas(im.width, im.height + 1).getContext("2d", { willReadFrequently: true });
     g.drawImage(im, 0, 0);
     g.fillStyle = fill;
