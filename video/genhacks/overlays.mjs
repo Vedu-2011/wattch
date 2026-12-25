@@ -2,6 +2,7 @@
  * GenHacks cut: renders every still the edit needs as 1920×1080 PNGs into video/work/overlays/
  *   card-open.png, card-end.png        full-frame title cards (opaque)
  *   cap-<scene>-<n>.png                one burned-in caption per narration line (transparent)
+ *   mark-<scene>.png                   yellow outline shown while a frame is held (transparent)
  *   sample.png                         the "made-up sample file" badge shown over the meter upload (transparent)
  * Uses the running app (BASE, default the live site) only for its fonts and colors, so the cards match the site.
  *   run: node video/genhacks/overlays.mjs
@@ -36,6 +37,7 @@ const STYLE = `
          box-shadow: 0 10px 30px rgba(0,0,0,.25); }
   .cap.topright { left: auto; right: 390px; top: 62px; bottom: auto; transform: none; }  /* clear of the page's own heading and the month chart */
   .cap.low { bottom: 24px; }                                                            /* wall + Spanish: one line under the month chart */
+  .outline { position: absolute; box-sizing: border-box; border: 6px solid #ffe500; border-radius: 10px; box-shadow: 0 0 0 3px #111110, 0 12px 30px rgba(0,0,0,.25); }
   .badge { position: absolute; right: 64px; top: 120px; background: #ffe500; color: #111110; font-family: var(--font-franklin), system-ui, sans-serif;
            font-weight: 900; font-size: 46px; padding: 18px 28px; border-radius: 10px; box-shadow: 0 12px 34px rgba(0,0,0,.3); line-height: 1.1; }
   .badge small { display: block; font-weight: 600; font-size: 28px; margin-top: 6px; }
@@ -78,6 +80,10 @@ await shot("card-open.png", OPEN, false);
 await shot("card-end.png", END, false);
 await shot("sample.png", SAMPLE, true);
 let n = 0;
+for (const s of NARR.scenes) if (s.hold?.mark) {
+  const [x, y, w, h] = s.hold.mark;
+  await shot(`mark-${s.id}.png`, `<div class="outline" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`, true);
+}
 for (const s of NARR.scenes) {
   if (s.clip.startsWith("card")) continue; // the cards carry their own words
   for (const [i, l] of s.lines.entries()) { await shot(`cap-${s.id}-${i}.png`, `<div class="cap ${l.pos ?? (s.clip === "wall" || s.clip === "spanish" ? "low" : "")}">${esc(l.cap)}</div>`, true); n++; }

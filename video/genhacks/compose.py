@@ -3,7 +3,7 @@
 Inputs (all made by the other scripts in this folder):
   video/work/clips/<clip>.mp4 + markers.json   record.mjs
   video/work/overlays/*.png                     overlays.mjs
-  video/work/voice/voice.wav                    voice-cut.py (his own recording, already at the final loudness)
+  video/work/voice/voice.wav                    voice-cut.py + voice-splice.py (his own recording, already at the final loudness)
 Run from the repo root: python3 video/genhacks/compose.py      (prints the timeline it used)
 """
 import json
@@ -16,7 +16,7 @@ OUT = ROOT / "video/out/wattch-genhacks.mp4"
 NARR = json.loads((ROOT / "video/genhacks/narration.json").read_text())
 MARK = json.loads((WORK / "clips/markers.json").read_text())
 FPS = 30
-MAX_SECONDS = 125  # this cut must stay under 2:05
+MAX_SECONDS = 130  # this cut must stay under 2:10
 
 inputs: list[str] = []
 
@@ -44,7 +44,12 @@ def build() -> tuple[list[str], float, list[str]]:
             parts.append(f"[{i}:v]scale=1920:1080,format=yuv420p,setsar=1,{fade},trim=end_frame={frames},setpts=PTS-STARTPTS[v{n}]")
         else:
             i = add_input("-i", str(WORK / f"clips/{clip}.mp4"))
-            parts.append(f"[{i}:v]trim=start={MARK[clip][sid]:.3f},setpts=PTS-STARTPTS,fps={FPS},tpad=stop_mode=clone:stop_duration=1,"
+            # "hold": keep one frame on screen for longer while an added line plays (the clip was filmed without that line)
+            hold = ""
+            if h := s.get("hold"):
+                hold = f"loop=loop={round(h['length'] * FPS)}:size=1:start={round(h['at'] * FPS)},setpts=N/{FPS}/TB,"
+                captions.append((WORK / f"overlays/mark-{sid}.png", t + h["at"] + 0.2, t + h["at"] + h["length"]))
+            parts.append(f"[{i}:v]trim=start={MARK[clip][sid]:.3f},setpts=PTS-STARTPTS,fps={FPS},{hold}tpad=stop_mode=clone:stop_duration=1,"
                          f"trim=end_frame={frames},setpts=PTS-STARTPTS,scale=1920:1080,format=yuv420p,setsar=1[v{n}]")
         for k, line in enumerate(s["lines"]):
             a = t + line["at"]
