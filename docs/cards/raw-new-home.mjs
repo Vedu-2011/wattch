@@ -1,5 +1,6 @@
-// The new home page (hero + "Check my plan" box) for the gallery: docs/gallery/1-home.png (1920x1080), raw/check-box.png (card 2),
-// raw/phone-result.png (card 9). Needs a production build running:  BASE=http://localhost:3000 node docs/cards/raw-new-home.mjs
+// The new home page (hero + "Check my plan" box) for the gallery: docs/gallery/1-home.png (1920x1080), raw/check-box.png (card 5),
+// raw/phone-result.png (card 2). Needs a production build running:  BASE=http://localhost:3000 node docs/cards/raw-new-home.mjs
+// Gallery cards 2 + 5, from the live site:  BASE=https://getwattch.vercel.app ONLY=box,phone node docs/cards/raw-new-home.mjs
 // Before a picture is saved, its numbers are compared with scripts/first-screen-data.ts (the site's own code) and data/plans.json: the headline gap,
 // the checked/listed count, the 3D label's three prices and credit, the picked plan, and the phone answer (price, sticker, gap, 12-month note, exit fee).
 import { execFileSync } from "node:child_process";
@@ -75,4 +76,5 @@ const phone = async () => {
   await pg.screenshot({ path: at("raw/phone-result.png") });
   console.log("phone:", JSON.stringify(await res.boundingBox()), flat(text));
 };
-await Promise.all([hero(), checkBox(), phone()]).finally(() => b.close());
+const only = process.env.ONLY?.split(","); // ONLY=box,phone leaves docs/gallery/1-home.png alone
+await Promise.all(Object.entries({ hero, box: checkBox, phone }).filter(([n]) => !only || only.includes(n)).map(([, f]) => f())).finally(() => b.close());

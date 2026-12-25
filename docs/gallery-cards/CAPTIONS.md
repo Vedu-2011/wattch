@@ -1,17 +1,18 @@
-# Wattch gallery cards — upload order (Dec 22 2026 re-read)
+# Wattch gallery cards: upload order (Dec 25 2026)
 
-All 1600x1000 PNG (3:2), each under 400 KB. Built by `node docs/cards/build-cards.mjs` from a local build of main (ea370bc; cards 2 and 9: release-genhacks, new home) and the live powertochoose.org with the extension loaded. Card 4: live getwattch.vercel.app, retaken Dec 25 (`docs/cards/raw-credit.mjs`). Upload cards 2 and 9 only after the new home is live: the old live home does not look like them.
+12 cards, all 1600x1000 PNG (3:2), each under 400 KB. Built by `node docs/cards/build-cards.mjs`. Every screenshot is from the live getwattch.vercel.app (card 11: live powertochoose.org with the extension loaded), taken Dec 25. Prices are from the Dec 22 read.
 
-| Upload # | File | Caption (≤12 words) |
+| Upload # | File | Caption |
 |---|---|---|
-| 1 | card-01-hook.png | $372 more a year on the Houston plan with the lowest advertised price. |
-| 2 | card-02-usage.png | Pick your usage. Wattch checked 157 of 172 Houston plans. |
-| 3 | card-03-wall.png | Every tile is a real plan's fine print being checked. |
-| 4 | card-04-proof.png | Hover a bill line. Its number lights up on the label. |
-| 5 | card-05-check.png | The AI reads. My code must rebuild the label's prices. |
-| 6 | card-06-how.png | AI reads. Code decides. Nothing ranks unless it checks out. |
-| 7 | card-07-switch-kit.png | Wattch ends with a switch, not just a number. |
-| 8 | card-08-extension.png | Wattch lives on the state's site too. |
-| 9 | card-09-phone.png | Your plan's real price, on your phone. |
-| 10 | card-10-action.png | Already on a plan? Wattch says switch or wait. |
-| bonus | card-extra-bars.png | Six months a year this home misses the credit. |
+| 1 | card-01-hook.png | The Houston plan with the lowest advertised price costs a modeled 1,100 kWh home $372 more a year. |
+| 2 | card-02-phone.png | Wattch on a phone: Prime 12 is advertised at 6.1¢ but really costs 12.9¢ per kWh. |
+| 3 | card-03-months.png | Month by month: Prime 12's $125 credit shows up in 6 months and is missed in the other 6. |
+| 4 | card-04-proof.png | Hover the credit on the bill and the same $125 lights up in the plan's own label. |
+| 5 | card-05-usage.png | Pick your plan, usage and city. Wattch checked 157 of the 172 Houston plans listed. |
+| 6 | card-06-accuracy.png | AI alone passed 74.6% of 342 labels. With my code added, 90.4% passed. |
+| 7 | card-07-wall.png | 18 of the 172 Houston plan tiles. Green ones passed the check; the tan one could not be opened. |
+| 8 | card-08-check.png | My code rebuilt all three prices on Prime 12's label: 19.1¢, 6.1¢ and 12.1¢. |
+| 9 | card-09-how.png | How it works in 5 steps: the AI reads each label, and my code checks it before ranking. |
+| 10 | card-10-switch-kit.png | The switch page for the best plan here: what it should cost and what to check before signing up. |
+| 11 | card-11-extension.png | The Chrome extension on Power to Choose, showing true monthly costs of $111 and $112. |
+| 12 | card-12-action.png | Already on Prime 12 with 6 months left? Wattch says switch now: the $75 exit fee pays back in 3 months. |

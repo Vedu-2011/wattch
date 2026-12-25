@@ -122,7 +122,7 @@ Wattch lee la letra pequeña de los planes de luz de Houston que puede abrir y c
 - Live: https://getwattch.vercel.app · Code: https://github.com/Vedu-2011/wattch · Video: (add the YouTube link)
 
 ## Pictures inside this write-up (P4)
-After the opener: docs/gallery-cards/card-01-hook.png (the hook; the card image still shows the older number until retaken). After "What it does": card-04-proof.png (hover the $125). After "How I built it": card-06-how.png (how it works). Before "Try it": card-09-phone.png. After "Try it": card-07-switch-kit.png (Switch for me) and card-08-extension.png (the Chrome extension), built Dec 20 from the live site. Details: docs/gallery-cards/README.md.
+After the opener: docs/gallery-cards/card-01-hook.png (the hook). After "What it does": card-04-proof.png (hover the $125). After "How I built it": card-09-how.png (how it works). Before "Try it": card-02-phone.png. After "Try it": card-10-switch-kit.png (Switch for me) and card-11-extension.png (the Chrome extension), built Dec 25 from the live site. Details: docs/gallery-cards/README.md.
 
 ## Sources for the opener
 - FOX 7 Austin, Feb 22, 2021: https://www.fox7austin.com/news/i-need-help-texans-grapple-with-thousand-dollar-electric-bills ("Her daily statements started as $1.64 on February 10 and jumped to $1,089.72 by February 19, according to screenshots provided by Scott-Amos.") The story says nothing about Wattch; she has not endorsed it.

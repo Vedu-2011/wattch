@@ -1,5 +1,5 @@
 // Builds the GenHacks gallery cards (1600x1000 PNG) from docs/cards/raw/*.png. node docs/cards/build-cards.mjs [only,numbers]
-// Numbers are from scripts/headline.ts + refresh-numbers.ts (Dec 22 re-read). Palette + fonts = the live site (globals.css, layout.tsx).
+// Pictures: raw-live.mjs, raw-new-home.mjs, raw-credit.mjs (all from the live site, Dec 25). Numbers: scripts/headline.ts, docs/ACCURACY.md, raw/live-boxes.json (Dec 22 read). Palette + fonts = the live site (globals.css, layout.tsx).
 import { fileURLToPath } from "node:url";
 import { readFileSync, mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
@@ -20,42 +20,75 @@ const CSS = `*{box-sizing:border-box;margin:0}body{width:1600px;height:1000px;ov
 .shot{position:absolute;overflow:hidden;border-radius:28px;box-shadow:0 2px 4px rgba(27,22,17,.08),0 28px 60px -16px rgba(27,22,17,.34);background:#fffaf0}
 .shot img{position:absolute;display:block}
 .volt{color:#ffcf2e}.over{color:#b3301d}`;
-function shot(name, [cx, cy, cw, ch], w, left, top) {
-  const s = w / cw, h = Math.round(ch * s);
-  if (top == null) top = Math.round((1000 - h) / 2) - 20;
-  return `<div class="shot" style="left:${left}px;top:${top}px;width:${w}px;height:${h}px"><img src="${raw(name)}" style="width:${1440 * s}px;left:${-cx * s}px;top:${-cy * s}px"></div>`;
+const live = JSON.parse(readFileSync(`${here}raw/live-boxes.json`, "utf8"));
+/** A window onto a raw picture. imgW = the raw's width and [x, y, w, h] = the crop, in the same unit. width = the size on the card. */
+function crop(name, imgW, [x, y, w, h], width, left, top, style = "") {
+  const s = width / w;
+  return `<div class="shot" style="left:${left}px;top:${top}px;width:${width}px;height:${Math.round(h * s)}px;${style}"><img src="${raw(name)}" style="width:${imgW * s}px;left:${-x * s}px;top:${-y * s}px"></div>`;
 }
-const foot = (n) => `<div class="foot"><span class="dot"></span>Wattch<i>${n ? String(n).padStart(2, "0") + " / 10" : "extra"}</i></div>`;
+const shot = (name, box, w, left, top) => crop(name, 1440, box, w, left, top);
+const foot = (n) => `<div class="foot"><span class="dot"></span>Wattch<i>${n ? String(n).padStart(2, "0") + " / 12" : "extra"}</i></div>`;
 const std = (n, cap, sub, body, subTop = 500) => `<div class="card"><div class="cap">${cap}</div>${sub ? `<div class="sub" style="top:${subTop}px">${sub}</div>` : ""}${body}${foot(n)}</div>`;
 const wide = (n, cap, body) => `<div class="card"><div class="cap" style="width:1280px;font-size:62px;top:98px">${cap}</div>${body}${foot(n)}</div>`;
+/** Card 3: usage per month as the live /plan/36372?kwh=1100 page draws it. Yellow gets Prime 12's credit, red misses it. */
+function monthChart() {
+  const H = 380, base = 760, y = (k) => base - (k / 1788) * H;
+  if (live.months.filter((m) => m.miss).length !== 6) throw new Error("the months changed: rewrite card 3");
+  const bars = live.months.map(({ m, kwh, miss }, i) => {
+    const x = 160 + i * 107.6, top = y(kwh), fg = miss ? "#fff" : "#1b1611";
+    return `<div style="position:absolute;left:${x}px;top:${top}px;width:96px;height:${base - top}px;border-radius:12px 12px 0 0;background:${miss ? "#b3301d" : "#ffcf2e"};color:${fg};display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;box-sizing:border-box;font-family:'Bricolage Grotesque';font-weight:800;font-size:31px">${miss ? "$0" : "$125"}</div>
+      <div style="position:absolute;left:${x}px;top:${base + 8}px;width:96px;text-align:center;font-weight:600;font-size:25px">${m}</div><div style="position:absolute;left:${x}px;top:${base + 40}px;width:96px;text-align:center;font-family:'JetBrains Mono';font-size:20px;color:#5b5247">${kwh.toLocaleString("en-US")}</div>`;
+  }).join("");
+  const ly = y(1000);
+  return `<div class="sub" style="top:250px;width:1280px;font-size:26px">Prime 12, modeled Houston home that averages 1,100 kWh a month. 6 misses × $125 = $750 a year.</div>${bars}
+    <div style="position:absolute;left:160px;top:${ly}px;width:1280px;border-top:4px dashed #1b1611"></div><div style="position:absolute;left:160px;top:${ly - 44}px;font-weight:600;font-size:25px">Credit starts at 1,000 kWh</div>
+    <div style="position:absolute;right:160px;bottom:92px;font-size:22px;color:#5b5247">Bar height and small numbers = kWh used that month</div>`;
+}
+/** Card 6: docs/ACCURACY.md. 255 of 342 = AI reader alone (2 of 3 runs). 309 = live site: Houston 157 of 172 + Dallas 152 of 170. */
+function accuracy() {
+  const row = (top, name, n, bg, fg) => { const w = Math.round((n / 342) * 1280); return `<div style="position:absolute;left:160px;top:${top}px;font-weight:600;font-size:30px">${name}</div>
+    <div style="position:absolute;left:160px;top:${top + 46}px;width:1280px;height:120px;border-radius:18px;background:#e6dcc8"></div>
+    <div style="position:absolute;left:160px;top:${top + 46}px;width:${w}px;height:120px;border-radius:18px;background:${bg};color:${fg};display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-family:'Bricolage Grotesque';font-weight:800;font-size:72px;letter-spacing:-0.02em">${((n / 342) * 100).toFixed(1)}%<span style="font-size:36px;letter-spacing:0">${n} of 342 labels</span></div>`; };
+  return row(270, "AI alone", 255, "#1b1611", "#f5efe3") + row(490, "Whole pipeline: AI, then my code", 157 + 152, "#ffcf2e", "#1b1611") +
+    `<div class="sub" style="top:706px;width:1280px;font-size:26px">Passing means code rebuilds all 3 prices printed on the label, to about a tenth of a cent. 342 Houston and Dallas-Fort Worth labels, read Dec 22. It proves the price math, not every word.</div>`;
+}
+/** Card 7: 6 x 3 whole tiles out of the live wall's 12-column grid. */
+function wallCrop() {
+  const t = (r, c) => live.wallTiles[r * 12 + c], [x, y] = t(0, 2), z = t(2, 7);
+  return crop("wall-tiles", live.wallGrid[2], [x - 4, y - 3, z[0] + z[2] - x + 8, z[1] + z[3] - y + 6], 1280, 160, 262, "border-radius:0;box-shadow:none;background:none");
+}
 const cards = {
   "card-01-hook": `<div class="card dark"><div class="sub" style="left:160px;top:90px;font-size:30px;color:#ffcf2e;width:1000px">A modeled Houston home that averages 1,100 kWh a month</div>
     <div style="position:absolute;left:160px;top:139px;font-family:'Bricolage Grotesque';font-weight:800;font-size:476px;line-height:1;letter-spacing:-0.04em" class="volt">$372</div>
     <div class="cap" style="left:160px;top:630px;width:1280px;font-size:56px;color:#f5efe3">more a year on the Houston plan<br>with the lowest advertised price.</div>
-    <div class="sub" style="left:160px;top:770px;width:1280px;font-size:24px">Budget Power Prime 12 ranks #69 of 142 plans I could check. Fine print read Dec 22.</div>
+    <div class="sub" style="left:160px;top:770px;width:1280px;font-size:24px">Budget Power Prime 12 ranks #69 of the 142 plans I ranked (157 checked). Fine print read Dec 22.</div>
     <!-- honesty line: the best plan at 1,100 kWh is a 3-month plan. $146 = lockedCompare() in src/lib/rank.ts on the Dec 22 read
          (lowest advertised price, Prime 12, $1,703 vs True Value 12 $1,557, only plans locked 12+ months); pinned in src/lib/lockedCompare.test.ts -->
     <div class="sub" style="left:160px;top:814px;width:1280px;font-size:24px;color:#ffcf2e">Best plan here is a 3-month deal. 12-month plans only: $146 more.</div>
-    <div class="foot" style="color:#f5efe3"><span class="dot"></span>Wattch<i>01 / 10</i></div></div>`,
-  // Cards 2 + 9: new home (redesign), shot by raw-new-home.mjs. Card 2's box is a 1504x666 element shot; 3px trimmed top and bottom, border redrawn like the app's.
-  "card-02-usage": wide(2, "Pick your usage. Wattch checked 157 of 172 Houston plans.", `<div class="sub" style="top:240px;width:1280px;font-size:26px">172 plans listed. One button: Check my plan.</div>
-    <div class="shot" style="left:160px;top:304px;width:1220px;height:544px;border-radius:0;border:5px solid #11110f;background:#fff;box-shadow:12px 12px 0 #11110f"><img src="${raw("check-box")}" style="width:1210px;left:0;top:-2px"></div>`),
-  "card-03-wall": std(3, "Every tile is a real plan's fine print being checked.", "A ✓ means my code rebuilt the label's own three prices.", shot("wall-done", [164, 70, 760, 700], 700, 740)),
+    <div class="foot" style="color:#f5efe3"><span class="dot"></span>Wattch<i>01 / 12</i></div></div>`,
+  "card-02-phone": std(2, "Advertised at 6.1¢. Really 12.9¢.", "Prime 12 from Budget Power, per kWh, for a modeled Houston home that averages 1,100 kWh a month. This is Wattch's answer on a phone.",
+    crop("phone-result", 750, [64, 34, 622, 1316], 370, 900, 97, "border-radius:44px;border:12px solid #1b1611;box-sizing:content-box;background:#fff"), 330).replace("font-size:24px", "font-size:26px"),
+  "card-03-months": wide(3, "The $125 credit shows up in 6 months.<br>The other 6, you pay full price.", monthChart()),
   // Both pictures are one live screenshot (raw-credit.mjs): Prime 12 at 1,100 kWh with the bill credit line hovered.
   "card-04-proof": std(4, "Hover a bill line. Its number lights up on the label.", "The $125 credit on Prime 12, found in the plan's own fine print.", shot("proof-credit", [772, 572, 370, 121], 700, 740, 210) + `<div class="shot" style="left:160px;top:530px;width:1280px;height:226px;background:#fff"></div><div class="shot" style="left:180px;top:550px;width:1240px;height:186px;border-radius:14px;background:#f5eedb;box-shadow:none"><img src="${raw("proof-credit")}" style="width:2390px;left:-519px;top:-1710px;clip-path:inset(1729px 0 482px 0)"></div>`, 400),
-  "card-05-check": std(5, "The AI reads. My code must rebuild the label's prices.", "Three prices per label: 500, 1,000 and 2,000 kWh.", shot("proof", [292, 221, 458, 390], 640, 780)),
-  "card-06-how": `<div class="card"><div class="cap" style="width:1280px;font-size:62px;top:98px">AI reads. Code decides. Nothing ranks unless it checks out.</div>
+  // Cards 2 + 5: new home (redesign), shot by raw-new-home.mjs. Card 5's box is a 1504x666 element shot; 3px trimmed top and bottom, border redrawn like the app's.
+  "card-05-usage": wide(5, "Pick your usage. Wattch checked 157 of 172 Houston plans.", `<div class="sub" style="top:240px;width:1280px;font-size:26px">172 plans listed. One button: Check my plan.</div>
+    <div class="shot" style="left:160px;top:304px;width:1220px;height:544px;border-radius:0;border:5px solid #11110f;background:#fff;box-shadow:12px 12px 0 #11110f"><img src="${raw("check-box")}" style="width:1210px;left:0;top:-2px"></div>`),
+  "card-06-accuracy": wide(6, "AI alone passed 74.6% of labels.<br>With my code added, 90.4%.", accuracy()),
+  // Whole tiles only: columns 3-8 of rows 1-3 of the live wall.
+  "card-07-wall": wide(7, "Every plan gets a tile. Green = passed.", `<div class="sub" style="top:180px;width:1280px;font-size:24px">18 of the 172 Houston tiles; 157 passed: my code rebuilt the label's 3 printed prices. "Cliff" is a price jump at a set usage. "Couldn't open" is not ranked. Cents are the energy charge only.</div>` + wallCrop()),
+  "card-08-check": std(8, "The AI reads. My code must rebuild the label's prices.", "Prime 12's label prints three prices: at 500, 1,000 and 2,000 kWh. My code got the same three.", crop("check-live", 918, [0, 0, 914, 530], 740, 700, 260), 450),
+  "card-09-how": `<div class="card"><div class="cap" style="width:1280px;font-size:62px;top:98px">AI reads. Code decides. Nothing ranks unless it checks out.</div>
     <div style="position:absolute;left:160px;top:330px;width:1280px;display:flex;gap:20px;align-items:stretch">
     ${[["1", "Power to Choose list", "172 Houston plans"], ["2", "Label PDF", "each plan's fine print"], ["3", "Claude reads it", "pulls out every price and fee"], ["4", "Code checks it", "rebuilds the 3 printed prices to 0.1¢"], ["5", "Rank", "only plans that check out"]].map(([n, t, d], i) =>
       `<div style="flex:1;background:${i === 3 ? "#1b1611" : "#fffaf0"};color:${i === 3 ? "#f5efe3" : "#1b1611"};border-radius:28px;padding:28px 20px;box-shadow:0 2px 4px rgba(27,22,17,.08),0 18px 40px -14px rgba(27,22,17,.28);min-height:330px"><div style="font-family:'JetBrains Mono';font-size:26px;color:${i === 3 ? "#ffcf2e" : "#8a7f70"}">${n}</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:32px;line-height:1.05;margin-top:40px;letter-spacing:-0.02em">${t}</div><div style="font-size:22px;line-height:1.35;margin-top:16px;color:${i === 3 ? "#cfc6b6" : "#5b5247"}">${d}</div></div>`).join("")}</div>
-    <div class="sub" style="left:160px;top:720px;width:1280px;font-size:26px">157 of 172 Houston labels passed on the Dec 22 read. 2 did not add up. 13 would not open, so they are not ranked.</div>${foot(6)}</div>`,
-  "card-extra-bars": std(0, "Six months a year this home misses the credit.", "The credit needs 999 kWh. Red months fall short. $750 gone.", shot("reveal", [196, 625, 1048, 265], 740, 700)),
-  "card-09-phone": std(9, "Your plan's real price, on your phone.", "Prime 12, modeled for a home averaging 1,100 kWh a month. Every page also works in Spanish.", `<div class="shot" style="left:1000px;top:90px;width:392px;height:820px;border-radius:44px;border:12px solid #1b1611"><img src="${raw("phone-result")}" style="width:368px;left:0;top:0"></div>`, 310),
-  "card-10-action": wide(10, "Already on a plan? Wattch says switch or wait.", shot("current", [184, 505, 1072, 322], 1280, 160, 330)),
+    <div class="sub" style="left:160px;top:720px;width:1280px;font-size:26px">157 of 172 Houston labels passed on the Dec 22 read. 2 did not add up. 13 could not be read. Those 15 are not ranked.</div>${foot(9)}</div>`,
+  "card-12-action": wide(12, "Already on a plan?<br>Wattch says switch or wait.", `<div class="sub" style="top:240px;width:1280px;font-size:26px">This one says switch now: leaving Prime 12 costs $75, and the savings pay it back in 3 months.</div>` + crop("current", 1060, [2, 2, 1056, 372], 1280, 160, 340)),
 };
-// Cards 07 + 08: raw-pages.mjs (switch page) + scripts/ext-live.mjs (extension on live powertochoose.org), both retaken Dec 22.
-cards["card-07-switch-kit"] = std(7, "Wattch ends with a switch, not just a number.", "Opens the sign-up page and gives you a checklist.", shot("switch-live", [354, 120, 734, 780], 600, 820, 150));
-cards["card-08-extension"] = std(8, "Wattch lives on the state's site too.", "A free Chrome extension adds true monthly cost to Power to Choose.", shot("ext-results-dec22", [437, 140, 760, 640], 640, 800));
+// Same plan the site calls best for this home, Sustainable Living Bundle - 3 (plan 17287): live /switch/17287?kwh=1100, cut at box edges.
+cards["card-10-switch-kit"] = wide(10, "It ends with a switch, not just a number.", crop("switch-live", 1120, [16, 352, 1088, 1131], 610, 160, 205) + crop("switch-live", 1120, [36, 1490, 1048, 1014], 640, 800, 205, "border-radius:0"));
+// The shipped extension on the live powertochoose.org, Dec 25: two whole plan rows (phone numbers cropped out).
+cards["card-11-extension"] = std(11, "Wattch lives on the state's site too.", "A free Chrome extension adds each plan's true monthly cost to Power to Choose. Lowest here: $111 a month.", crop("ext-live-now", 1440, [438, 160, 628, 539], 760, 680, 170), 330);
 const only = process.argv[2]?.split(",");
 const b = await chromium.launch({ executablePath: chromePath() });
 const pg = await b.newPage({ viewport: { width: 1600, height: 1000 } });
