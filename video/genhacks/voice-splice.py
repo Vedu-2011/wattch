@@ -14,8 +14,10 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "video/work/voice/voice.wav"
 ins = json.loads((ROOT / "video/genhacks/narration.json").read_text())["voiceInsert"]
 track, take = sys.argv[1], str(Path(sys.argv[2]) / ins["take"])
+if Path(track).resolve() == OUT:
+    raise SystemExit(f"{OUT} is where the result goes: copy the v3 track to voice-v3.wav first and pass that")
 at, (a, b), length, lead = ins["at"], ins["use"], ins["length"], ins["lead"]
-TONE = "highpass=f=70,highshelf=f=1800:g=7,afftdn=nr=10:nf=-58"
+TONE = "aformat=channel_layouts=stereo,highpass=f=70,highshelf=f=1800:g=7,afftdn=nr=10:nf=-58"
 
 
 def info(src: str, start: float, dur: float, af: str) -> str:
@@ -56,6 +58,9 @@ def pcm(src: str) -> bytes:
     return subprocess.run(["ffmpeg", "-v", "error", "-i", src, "-f", "s16le", "-ac", "2", "-ar", "48000", "-"], capture_output=True, check=True).stdout
 
 
+got = lufs(str(piece), 0, span)
+if abs(got - goal) > 0.6:
+    raise SystemExit(f"the treated take is {got:.1f} LUFS, wanted {goal:.1f}")
 FRAME = 4  # bytes: 16 bit, 2 channels
 base, voice = pcm(track), pcm(str(piece))
 if abs(len(voice) / FRAME / 48000 - span) > 0.002:
