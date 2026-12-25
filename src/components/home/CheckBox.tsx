@@ -207,7 +207,7 @@ export function CheckBox({ boxes, area, onArea, lang }: Props) {
               {t.check} <span aria-hidden="true">→</span>
             </button>
             {sample && (
-              <button type="button" onClick={trySample} data-sample className="hx-sample font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">{t.sample}</button>
+              <button type="button" onClick={trySample} data-sample className="hx-sample">{t.sample}</button>
             )}
           </div>
         </div>
