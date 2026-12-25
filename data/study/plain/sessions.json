@@ -1,0 +1,12 @@
+[
+ {
+  "promptCommit": "3b53ba3f02606cbbd61bfb7bae42c636b893e608",
+  "startedAt": "2026-12-25T08:09:03.685Z",
+  "endedAt": "2026-12-25T08:14:00.965Z",
+  "workers": 6,
+  "calls": 309,
+  "dollars": 0.243798,
+  "failed": [],
+  "withoutText": []
+ }
+]
