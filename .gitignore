@@ -53,6 +53,10 @@ docs/screenshots/overnight-2/
 # raw demo-video captures (scripts/video-shots.mjs); the GenHacks video scripts + narration are committed, renders stay local
 video/*
 !video/genhacks/
+video/genhacks/**/*.mp4
+video/genhacks/**/*.webm
+video/genhacks/**/*.wav
+video/genhacks/**/__pycache__/
 
 # SYNTHETIC meter files, made by scripts/make-synthetic-meter.ts
 /test-data/meter/

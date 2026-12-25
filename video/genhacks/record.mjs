@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright-core";
 import { chromeForTesting, headlessShell } from "./chrome.mjs";
+import { film } from "./screencast.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const BASE = process.env.BASE ?? "https://getwattch.vercel.app";
@@ -40,6 +41,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (t) => { const ms = t - Date.now(); if (ms > 0) await sleep(ms); };
 const markers = existsSync(join(OUT, "markers.json")) ? JSON.parse(readFileSync(join(OUT, "markers.json"), "utf8")) : {};
 const drift = [];
+const MAX_LATE = 700;
 
 /** Plays one scene: runs acts.pre at its start and acts[i] when line i starts, then holds until the scene's planned end. */
 async function scene(clip, id, t0, acts = {}) {
@@ -50,12 +52,12 @@ async function scene(clip, id, t0, acts = {}) {
   if (acts.pre) await run("pre");
   for (let i = 0; i < s.lines.length; i++) {
     const late = Date.now() - (start + s.lines[i].at * 1000);
-    if (late > 150) drift.push(`${id} line ${i}: action ran ${late} ms late`);
+    if (late > 150) drift.push({ ms: late, text: `${id} line ${i}: action ran ${late} ms late` });
     await until(start + s.lines[i].at * 1000);
     if (acts[i]) await run(i);
   }
   const late = Date.now() - (start + s.length * 1000);
-  if (late > 150) drift.push(`${id} end: ${late} ms late`);
+  if (late > 150) drift.push({ ms: late, text: `${id} end: ${late} ms late` });
   await until(start + s.length * 1000);
 }
 
@@ -206,11 +208,10 @@ const CLIPS = {
       pre: async () => {
         await point(pg, pg.getByRole("link", { name: /^Español$/ }).first(), { click: true, steps: 18 });
         await pg.waitForURL(/lang=es/);
-        await pg.waitForLoadState("networkidle");
+        await waitText(pg, /¿Por qué\?/); // not networkidle: that alone cost half a second of a 2.5 s window
         await skipReplay(pg);
-        await waitText(pg, /\$372/);
         await zoom(pg, 0.9);
-        await frameChart(pg, pg.getByText(/^¿Por qué\?/).first());
+        await frameChart(pg, pg.getByText(/^¿Por qué\?/).first(), 800);
       },
       0: async () => { await point(pg, answerBlock(pg), { steps: 25 }); },
     });
@@ -222,14 +223,14 @@ const PRIME = "36372"; // Budget Power Prime 12, the plan the video opens on
 async function recordExtension() {
   const EXT = join(ROOT, "extension");
   const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), "wattch-vid-ext-")), {
-    executablePath: chromeForTesting(), headless: true, viewport: SIZE, recordVideo: { dir: join(OUT, ".tmp"), size: SIZE },
+    executablePath: chromeForTesting(), headless: true, viewport: SIZE,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, `--window-size=${SIZE.width},${SIZE.height}`, "--mute-audio"],
   });
   await ctx.addInitScript(CURSOR);
   for (const p of ctx.pages()) await p.close().catch(() => {});
   const pg = await ctx.newPage();
   const t0 = Date.now();
-  const video = pg.video();
+  const cut = await film(pg, t0, mkdtempSync(join(tmpdir(), "wattch-vid-frames-")), SIZE);
   const errs = [];
   try {
     pg.setDefaultTimeout(30000);
@@ -268,8 +269,10 @@ async function recordExtension() {
     });
     await sleep(500);
   } catch (e) { errs.push(String(e).split("\n")[0]); }
+  const src = join(OUT, "extension.new.mp4");
+  await cut(src);
   await ctx.close();
-  return { src: await video.path(), errs };
+  return { src, errs };
 }
 
 // ---------- run ----------
@@ -279,16 +282,19 @@ const ids = pick.length ? pick : [...Object.keys(CLIPS), "extension"];
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ executablePath: headlessShell(), args: ["--mute-audio"] });
 let bad = 0;
+const good = [];
 for (const id of ids) {
   let src, errs = [];
   if (id === "extension") {
     try { ({ src, errs } = await recordExtension()); } catch (e) { errs.push(String(e).split("\n")[0]); }
   } else {
-    const ctx = await browser.newContext({ viewport: SIZE, deviceScaleFactor: 1, recordVideo: { dir: join(OUT, ".tmp"), size: SIZE }, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"] });
+    const ctx = await browser.newContext({ viewport: SIZE, deviceScaleFactor: 1, acceptDownloads: true, permissions: ["clipboard-read", "clipboard-write"] });
     await ctx.route((u) => !u.href.startsWith(BASE), (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<p>outside site not loaded</p>" }));
     await ctx.addInitScript(CURSOR);
+    if (id === "spanish") { const warm = await ctx.newPage(); await warm.goto(`${BASE}${START.spanish}&lang=es`, { waitUntil: "networkidle" }); await warm.close(); } // cached, so the switch is quick on film
     const pg = await ctx.newPage();
     const t0 = Date.now();
+    const cut = await film(pg, t0, mkdtempSync(join(tmpdir(), "wattch-vid-frames-")), SIZE);
     pg.on("pageerror", (e) => errs.push(e.message));
     pg.on("response", (r) => r.status() >= 400 && r.url().startsWith(BASE) && errs.push(`HTTP ${r.status()} ${r.url()}`));
     try {
@@ -296,18 +302,19 @@ for (const id of ids) {
       await CLIPS[id](pg, t0);
       await sleep(500);
     } catch (e) { errs.push(e instanceof Error ? e.message.split("\n")[0] : String(e)); }
-    const video = pg.video();
+    src = join(OUT, `${id}.new.mp4`);
+    await cut(src);
     await ctx.close();
-    src = await video?.path();
   }
-  if (src) renameSync(src, join(OUT, `${id}.webm`));
+  // an action this late no longer matches the words, so the take is not used
+  errs.push(...drift.splice(0).filter((d) => { console.log("drift", d.text); return d.ms > MAX_LATE; }).map((d) => d.text));
+  if (src && !errs.length) { renameSync(src, join(OUT, `${id}.mp4`)); good.push(id); } // a failed take stays as <id>.new.mp4, never replaces a good one
   console.log(errs.length ? "FAIL" : "ok  ", id, errs.slice(0, 3).join(" | "));
   bad += errs.length ? 1 : 0;
 }
 await browser.close();
 // merge, so clips can be recorded in separate runs at the same time
 const saved = existsSync(join(OUT, "markers.json")) ? JSON.parse(readFileSync(join(OUT, "markers.json"), "utf8")) : {};
-for (const id of ids) if (markers[id]) saved[id] = markers[id];
+for (const id of good) if (markers[id]) saved[id] = markers[id];
 writeFileSync(join(OUT, "markers.json"), JSON.stringify(saved, null, 1));
-if (drift.length) console.log("DRIFT:\n  " + drift.join("\n  "));
 process.exit(bad ? 1 : 0);

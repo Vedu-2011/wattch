@@ -1,7 +1,7 @@
 """GenHacks cut: one ffmpeg pass from clips + cards + captions + his voice -> video/out/wattch-genhacks.mp4 (H.264 + AAC, 1080p30).
 
 Inputs (all made by the other scripts in this folder):
-  video/work/clips/<clip>.webm + markers.json   record.mjs
+  video/work/clips/<clip>.mp4 + markers.json   record.mjs
   video/work/overlays/*.png                     overlays.mjs
   video/work/voice/voice.wav                    voice-cut.py (his own recording, already at the final loudness)
 Run from the repo root: python3 video/genhacks/compose.py      (prints the timeline it used)
@@ -43,7 +43,7 @@ def build() -> tuple[list[str], float, list[str]]:
                 fade += f",fade=out:st={frames / FPS - 0.6:.3f}:d=0.6"
             parts.append(f"[{i}:v]scale=1920:1080,format=yuv420p,setsar=1,{fade},trim=end_frame={frames},setpts=PTS-STARTPTS[v{n}]")
         else:
-            i = add_input("-i", str(WORK / f"clips/{clip}.webm"))
+            i = add_input("-i", str(WORK / f"clips/{clip}.mp4"))
             parts.append(f"[{i}:v]trim=start={MARK[clip][sid]:.3f},setpts=PTS-STARTPTS,fps={FPS},tpad=stop_mode=clone:stop_duration=1,"
                          f"trim=end_frame={frames},setpts=PTS-STARTPTS,scale=1920:1080,format=yuv420p,setsar=1[v{n}]")
         for k, line in enumerate(s["lines"]):
