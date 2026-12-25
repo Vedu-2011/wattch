@@ -49,7 +49,7 @@ export function CliffChart({ pricing, kwh, lang = "en" }: { pricing: PlanPricing
         {cliffs.map((c) => (
           <g key={c.kwh}>
             <rect x={x(c.kwh) - 14} y={pad.t} width={28} height={H - pad.t - pad.b} fill="#d6402b" opacity={0.08} rx={6} />
-            <text x={x(c.kwh)} y={pad.t + 12} textAnchor="middle" fontSize="11" fontWeight="700" fill="#d6402b">{es ? "salto" : "cliff"}</text>
+            <text x={x(c.kwh)} y={pad.t + 12} textAnchor="middle" fontSize="11" fontWeight="700" fill="#cd331f">{es ? "salto" : "cliff"}</text>
           </g>
         ))}
         <path d={d} fill="none" stroke="#111110" strokeWidth={2.5} strokeLinejoin="round" />
