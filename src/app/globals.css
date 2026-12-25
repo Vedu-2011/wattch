@@ -197,6 +197,7 @@ input[type="range"] { accent-color: var(--ink); }
 .hx-sample { min-height: 3.25rem; padding-inline: 1rem; background: var(--paper); color: var(--ink); font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em;
   box-shadow: 0 0 0 3px var(--ink), 5px 5px 0 0 var(--ink); transition: transform 140ms cubic-bezier(.23,1,.32,1), box-shadow 140ms cubic-bezier(.23,1,.32,1), background-color 160ms; }
 @media (hover: hover) { .hx-sample:hover { background: var(--marker-2); transform: translate(-2px, -2px); box-shadow: 0 0 0 3px var(--ink), 7px 7px 0 0 var(--ink); } }
+.hx-sample:focus-visible { box-shadow: 0 0 0 3px var(--ink), 0 0 0 9px var(--marker); } /* keeps the yellow focus halo */
 .hx-sample:active { transform: translate(4px, 4px); box-shadow: 0 0 0 3px var(--ink), 1px 1px 0 0 var(--ink); }
 @media (min-width: 640px) {
   .hx-actions { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; }
