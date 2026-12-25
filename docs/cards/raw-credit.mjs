@@ -1,4 +1,4 @@
-// Retakes the raw for card 4 from the LIVE site: Budget Power Prime 12, hovering the bill credit line. node docs/cards/raw-credit.mjs
+// Retakes the raw for card 6 from the LIVE site: Budget Power Prime 12, hovering the bill credit line. node docs/cards/raw-credit.mjs
 // Stops without saving unless the only lit number in the label is the $125 credit.
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";

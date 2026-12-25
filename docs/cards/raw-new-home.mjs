@@ -1,6 +1,6 @@
-// The new home page (hero + "Check my plan" box) for the gallery: docs/gallery/1-home.png (1920x1080), raw/check-box.png (card 5),
+// The new home page (hero + "Check my plan" box) for the gallery: docs/gallery/1-home.png (1920x1080), raw/check-box.png (card 7),
 // raw/phone-result.png (card 2). Needs a production build running:  BASE=http://localhost:3000 node docs/cards/raw-new-home.mjs
-// Gallery cards 2 + 5, from the live site:  BASE=https://getwattch.vercel.app ONLY=box,phone node docs/cards/raw-new-home.mjs
+// Gallery cards 2 + 7, from the live site:  BASE=https://getwattch.vercel.app ONLY=box,phone node docs/cards/raw-new-home.mjs
 // Before a picture is saved, its numbers are compared with scripts/first-screen-data.ts (the site's own code) and data/plans.json: the headline gap,
 // the checked/listed count, the 3D label's three prices and credit, the picked plan, and the phone answer (price, sticker, gap, 12-month note, exit fee).
 import { execFileSync } from "node:child_process";

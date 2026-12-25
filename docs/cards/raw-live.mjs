@@ -1,6 +1,6 @@
 // Retakes the raws for the wall, three-price check, switch, switch-or-wait, month chart and extension cards from the LIVE site.
 // node docs/cards/raw-live.mjs [wall,check,switch,current,months,ext]   Jobs run side by side; a picture is saved only when its numbers are on screen.
-// Element boxes go to raw/live-boxes.json so build-cards.mjs crops whole tiles and whole rows. Cards 2 + 5: raw-new-home.mjs. Card 4: raw-credit.mjs.
+// Element boxes go to raw/live-boxes.json so build-cards.mjs crops whole tiles and whole rows. Cards 2 + 7: raw-new-home.mjs. Card 6: raw-credit.mjs.
 import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
