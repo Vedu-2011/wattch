@@ -158,6 +158,7 @@ export function HomeHero({ lang, heroes, boxes, initial = "houston" }: Props) {
             <p className="mt-6 text-sm font-semibold">
               <a href="https://stem2connect-online-hackathon.devpost.com/project-gallery" className="underline decoration-2 underline-offset-4 hover:bg-marker-2">{w.award}</a>
             </p>
+            <p className="mt-2 max-w-xl text-sm text-ink-2">{w.awardNote}</p>
           </div>
           {more.length > 0 && (
             <div>

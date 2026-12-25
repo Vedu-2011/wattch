@@ -31,6 +31,7 @@ const en = {
   // home
   badge: (total: number, date: string) => `${total} Houston plans · fine print read ${date}`,
   award: "Honorable Mention, STEM2Connect AI Hackathon 2026",
+  awardNote: "Built after GenHacks opened (first commit Nov 15, 2026); since then I added Switch for me, the Chrome extension, the smart meter upload, the accuracy study and the open data.",
   heroTitle: "Your power plan's real price is in the fine print.",
   heroBody: "Texas lets you pick your electricity plan, then hides the real price in a PDF. Wattch reads the fine print of every Houston plan it can open, checks its own work against the label, and does the honest math at your usage.",
   methodStrip: "AI reads each label. Plain code does all the money math, and checks the AI against the 3 prices the label prints. If they don't match, the plan isn't ranked.",
@@ -125,6 +126,7 @@ export type Words = typeof en;
 const es: Words = {
   badge: (total, date) => `${total} planes de Houston · letra pequeña leída el ${date}`,
   award: "Mención honorífica, STEM2Connect AI Hackathon 2026",
+  awardNote: "Hecho después de que abrió GenHacks (primer commit: 15 de noviembre de 2026); desde entonces agregué el botón Cámbiame de plan, la extensión de Chrome, la opción de subir el archivo del medidor inteligente, el estudio de precisión y los datos abiertos.",
   heroTitle: "El precio real de tu plan de luz está en la letra pequeña.",
   heroBody: "Texas te deja escoger tu plan de electricidad, pero esconde el precio real en un PDF. Wattch lee la letra pequeña de cada plan de Houston que puede abrir, revisa su propio trabajo contra la etiqueta y hace las cuentas honestas con tu consumo.",
   methodStrip: "La IA lee cada etiqueta. Un código sencillo hace todas las cuentas de dinero y revisa a la IA contra los 3 precios que imprime la etiqueta. Si no coinciden, el plan no entra en la lista.",

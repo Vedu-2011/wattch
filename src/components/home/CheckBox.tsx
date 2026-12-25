@@ -106,7 +106,14 @@ export function CheckBox({ boxes, area, onArea, lang }: Props) {
     if (!ready && matches.length > 0) { pick(matches[0]); ready = true; }
     setNeedPlan(!ready);
     setChecked(ready);
-    if (!ready) return;
+    if (ready) showResult();
+  };
+
+  // a visitor with no Texas plan: fill in a real one from the list and run the same check
+  const sample = box.plans.find((p) => p.id === box.sampleId) ?? null;
+  const trySample = () => { if (!sample) return; pick(sample); setChecked(true); showResult(); };
+
+  const showResult = () => {
     // keep the result in view on short screens (the card opens under the box)
     requestAnimationFrame(() => {
       const el = resultRef.current;
@@ -195,9 +202,14 @@ export function CheckBox({ boxes, area, onArea, lang }: Props) {
             </div>
           </fieldset>
 
-          <button type="submit" className="hx-go bg-marker px-5 text-ink">
-            {t.check} <span aria-hidden="true">→</span>
-          </button>
+          <div className="hx-actions">
+            <button type="submit" className="hx-go bg-marker px-5 text-ink">
+              {t.check} <span aria-hidden="true">→</span>
+            </button>
+            {sample && (
+              <button type="button" onClick={trySample} data-sample className="hx-sample font-semibold underline decoration-2 underline-offset-4 hover:bg-marker-2">{t.sample}</button>
+            )}
+          </div>
         </div>
         {needPlan && <p id={`${ids}-need`} role="alert" className="mt-2 text-sm font-semibold text-loss">{t.needPlan}</p>}
       </form>

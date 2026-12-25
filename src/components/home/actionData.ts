@@ -36,7 +36,11 @@ export type BoxBest = BoxCost & { id: string; name: string; provider: string; st
 /** The headline: the plan with the lowest advertised price costs `gap` more a year than the best plan at 1,100 kWh. tied = other plans share that price. */
 export type BoxHeadline = { gap: number; kwh: number; city: string; tied: boolean; pickId: string | null };
 
-export type AreaBox = { plans: BoxPlan[]; best: BoxBest[]; headline: BoxHeadline };
+/** sampleId = the plan "Try it with a sample plan" fills in, for visitors with no Texas plan of their own. */
+export type AreaBox = { plans: BoxPlan[]; best: BoxBest[]; headline: BoxHeadline; sampleId: string | null };
+
+/** A common fixed 12-month plan, listed in both areas. If it leaves the list, the first other ranked one with a trap stands in. */
+const SAMPLE_NAME = "GridPlus 12";
 
 /**
  * Everything the first-screen check needs for one area, worked out on the server with the same engine and options
@@ -61,6 +65,9 @@ export function actionBox(area: Area): AreaBox {
         at: ranked ? at : at.map(() => null),
       };
     });
+  const steady = new Set(plans.filter((p) => p.rateType.toLowerCase() === "fixed" && p.pricing?.termMonths === 12).map((p) => p.id));
+  const samples = boxPlans.filter((p) => steady.has(p.id) && !p.unranked);
+  const sample = samples.find((p) => p.planName === SAMPLE_NAME) ?? samples.find((p) => p.trap) ?? samples[0];
   const best: BoxBest[] = ranks.map((r, i) => {
     const b = r[0];
     const short = lockedCompare(plans, BOX_KWH[i], { ...HEADLINE_OPTS, area });
@@ -72,5 +79,5 @@ export function actionBox(area: Area): AreaBox {
     };
   });
   const h = headline(plans, area);
-  return { plans: boxPlans, best, headline: { gap: Math.round(h.gap), kwh: h.kwh, city: AREAS[area].city, tied: h.tied, pickId: h.pick?.plan.id ?? null } };
+  return { plans: boxPlans, best, headline: { gap: Math.round(h.gap), kwh: h.kwh, city: AREAS[area].city, tied: h.tied, pickId: h.pick?.plan.id ?? null }, sampleId: sample?.id ?? null };
 }

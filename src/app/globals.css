@@ -175,7 +175,7 @@ input[type="range"] { accent-color: var(--ink); }
 .hx-box-grid { display: grid; gap: 0.8rem; }
 @media (min-width: 1024px) {
   .hx-box-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 1.1rem 1.25rem; }
-  .hx-box-grid > .hx-plan, .hx-box-grid > .hx-go { grid-column: 1 / -1; }
+  .hx-box-grid > .hx-plan, .hx-box-grid > .hx-actions { grid-column: 1 / -1; }
 }
 .hx-q { display: block; font-size: 0.95rem; font-weight: 800; letter-spacing: -0.01em; }
 @media (min-width: 640px) { .hx-q { font-size: 1.05rem; } }
@@ -192,6 +192,15 @@ input[type="range"] { accent-color: var(--ink); }
 @media (min-width: 640px) { .hx-go { min-height: 4.25rem; font-size: 1.6rem; } }
 @media (hover: hover) { .hx-go:hover { transform: translate(-2px, -2px); box-shadow: 0 0 0 3px var(--ink), 7px 7px 0 0 var(--ink); } }
 .hx-go:active { transform: translate(4px, 4px); box-shadow: 0 0 0 3px var(--ink), 1px 1px 0 0 var(--ink); }
+.hx-actions { display: grid; gap: 0.35rem; }
+.hx-sample { min-height: 2.75rem; padding-inline: 0.5rem; }
+@media (min-width: 640px) { .hx-actions { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; } }
+/* short laptop windows (1280x760): a little less air above the box, so "Check my plan" isn't cut off */
+@media (min-width: 1024px) and (max-height: 800px) {
+  .hx-hero { padding-top: 1.25rem; }
+  .hx-sub, .hx-box { margin-top: 0.75rem; }
+  .hx-box-grid { row-gap: 0.85rem; }
+}
 .hx-result { box-shadow: 0 0 0 3px var(--ink); }
 .hx-big { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 0.25rem 1.25rem; }
 .hx-big-real { font-size: clamp(3.4rem, 15vw, 6.5rem); line-height: 0.85; color: var(--loss); letter-spacing: -0.06em; }
