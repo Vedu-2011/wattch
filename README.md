@@ -23,7 +23,7 @@ Labels that don't pass are never ranked. The full AI-alone test is in [docs/ACCU
 
 | The number | The proof | Where you already shop |
 |---|---|---|
-| ![$372 more a year on the Houston plan with the lowest advertised price, modeled for a home averaging 1,100 kWh a month](docs/readme/hook.png) | ![Hover a bill line and the exact fine print lights up](docs/readme/proof.png) | ![The Wattch Chrome extension on Power to Choose](docs/readme/extension.png) |
+| ![$372 more a year on the Houston plan with the lowest advertised price, modeled for a home averaging 1,100 kWh a month](docs/readme/hook.png) | ![Hover a bill line and its number lights up on the label](docs/readme/proof.png) | ![The Wattch Chrome extension on Power to Choose](docs/readme/extension.png) |
 
 Texas lets you pick your electricity plan, then hides the real price in each plan's fine print (the Electricity Facts
 Label, or EFL). The price a plan advertises is usually its average price at exactly 1,000 kWh. Real homes use much more in

@@ -12,7 +12,7 @@ Existing raw shots (docs/gallery/, docs/gallery-final/) are only the source, not
 | 1 | HOOK: huge "$372 ⟲ more a year" with the #69 plan name (Budget Power Prime 12) under it | The Houston plan with the lowest advertised price costs $372 more a year. (Small line: modeled for a home averaging 1,100 kWh a month) | /results (the reveal) |
 | 2 | The first screen: pick your plan and usage, "Check my plan" | Pick your usage. Wattch checked 157 of 172 Houston plans. | / |
 | 3 | The wall: tiles stamped ✓ one by one | Every tile is a real plan's fine print being checked. | /wall |
-| 4 | Proof: hover the $125 credit, number lights up in the label text | Hover a bill line. The exact fine print lights up. | /plan/33633 |
+| 4 | Proof: hover the $125 credit, number lights up in the label text | Hover a bill line. Its number lights up on the label. | /plan/36372?kwh=1100 |
 | 5 | The three-price check table (label vs rebuilt) | The AI reads. My code must rebuild the label's prices. | /plan/33633 |
 | 6 | HOW IT WORKS diagram: list → label PDF → Claude reads → code checks → rank | AI reads. Code decides. Nothing ranks unless it checks out. | new diagram (docs, drawn for the card) |
 | 7 | The year bars: months that miss the 1,000 kWh credit | Six months a year this home misses the credit. | /results |
