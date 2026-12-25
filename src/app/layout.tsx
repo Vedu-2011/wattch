@@ -8,8 +8,9 @@ import { Footer, FooterView, HtmlLang, Nav, NavView, SkipLink, SkipView } from "
 import { Suspense } from "react";
 import { areaInfo, labelCounts } from "@/lib/plans/data";
 import { AREAS } from "@/lib/plans/ptc";
-import { countBoth } from "@/lib/countWords";
+import { homeMeta } from "@/lib/homeMeta";
 import { INTRO_WAIT_SCRIPT } from "@/lib/motion/introScript";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // The facts-label type: Libre Franklin for label heads + UI, Source Serif 4 for fine print, DM Mono for every ¢ and kWh.
@@ -18,9 +19,8 @@ const serif = Source_Serif_4({ variable: "--font-source-serif", subsets: ["latin
 const mono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://getwattch.vercel.app"),
-  title: "Wattch — your power plan, read for real",
-  description: `Wattch reads the fine print on every electricity plan in Houston and Dallas–Fort Worth and shows what each one really costs at your usage. ${countBoth(labelCounts("houston"), labelCounts("dallas"), "en")}`,
+  metadataBase: new URL(SITE_URL),
+  ...homeMeta(),
   openGraph: { siteName: "Wattch", type: "website", images: [{ url: "/api/card?kwh=1100", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", images: ["/api/card?kwh=1100"] },
 };

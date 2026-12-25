@@ -1,19 +1,5 @@
 import { RESULT_KEYS } from "@/lib/params";
-
-/**
- * hreflang pair for a page: the same URL with and without ?lang=es, every other setting kept, so search engines
- * know the English and Spanish versions belong together. Relative URLs resolve against metadataBase (layout.tsx).
- */
-export function langPair(path: string, sp: Record<string, string | string[] | undefined>): { languages: { en: string; es: string } } {
-  const q = new URLSearchParams();
-  for (const [k, v] of Object.entries(sp)) {
-    const one = Array.isArray(v) ? v[0] : v;
-    if (k !== "lang" && one !== undefined) q.set(k, one);
-  }
-  const en = q.size ? `${path}?${q}` : path;
-  q.set("lang", "es");
-  return { languages: { en, es: `${path}?${q}` } };
-}
+import { SITE_URL } from "@/lib/site";
 
 type Sp = Record<string, string | string[] | undefined>;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -32,11 +18,44 @@ export function cardUrl(sp: Sp, over: { area?: "houston" | "dallas"; lang?: "en"
   return `/api/card?${q}`;
 }
 
+/** Pages where ?area=dallas is its own page: the two lists, and Dallas–Fort Worth plans (a bare link to one adds it). */
+const isAreaPage = (path: string) => path === "/wall" || path === "/traps" || path.startsWith("/plan/");
+
+/**
+ * The page's one lasting address: usage, months and filters are left out. ?lang=es stays, because it is the Spanish
+ * page's only address (pointing it at the English page would take it out of Spanish search results).
+ */
+export function canonicalUrl(path: string, sp: Sp = {}): string {
+  const q = new URLSearchParams();
+  if (isAreaPage(path) && first(sp.area) === "dallas") q.set("area", "dallas");
+  if (first(sp.lang) === "es") q.set("lang", "es");
+  return `${SITE_URL}${path === "/" ? "" : path}${q.size ? `?${q}` : ""}`;
+}
+
+/** hreflang pair: the same page's lasting address in English and in Spanish, so search engines know they belong together. */
+export const langPair = (path: string, sp: Sp) => ({
+  en: canonicalUrl(path, { ...sp, lang: undefined }),
+  es: canonicalUrl(path, { ...sp, lang: "es" }),
+});
+
+/** Everything a page's <head> needs: title, description, lasting address, language pair and share preview. */
+export function pageMeta(path: string, sp: Sp, o: { title: string; description: string; card: string; languages?: { en: string; es: string } }) {
+  const share = shareMeta(o.card);
+  const canonical = canonicalUrl(path, sp);
+  const words = { title: o.title, description: o.description };
+  return {
+    ...words,
+    alternates: { canonical, languages: o.languages ?? langPair(path, sp) },
+    openGraph: { ...share.openGraph, ...words, url: canonical },
+    twitter: { ...share.twitter, ...words },
+  };
+}
+
 /**
  * openGraph + twitter image fields for a page's metadata. A page that sets openGraph replaces the layout's whole
  * openGraph object, so siteName and type are repeated here.
  */
-export function shareMeta(card: string) {
+function shareMeta(card: string) {
   return {
     openGraph: { siteName: "Wattch", type: "website" as const, images: [{ url: card, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image" as const, images: [card] },

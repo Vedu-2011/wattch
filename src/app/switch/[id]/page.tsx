@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KitActions } from "@/components/SwitchKit";
 import { PrintButton } from "@/components/PrintButton";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import { annualCost } from "@/lib/bill";
 import { notFirm } from "@/lib/compare";
 import { asLang } from "@/lib/i18n";
@@ -22,11 +23,16 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export async function generateMetadata({ params, searchParams }: PageProps<"/switch/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const lang = asLang(one((await searchParams).lang));
+  const sp = await searchParams;
+  const lang = asLang(one(sp.lang));
   const rec = planById(id);
   const t = SWITCH_WORDS[lang];
   // a personal checklist, not a page for search engines
-  return { title: rec ? t.title(rec.meta.planName) : "Wattch", description: t.desc, robots: { index: false } };
+  if (!rec) return { title: "Wattch", description: t.desc, robots: { index: false } };
+  return {
+    ...pageMeta(`/switch/${rec.meta.id}`, sp, { title: t.title(rec.meta.planName), description: t.desc, card: cardUrl(sp, { area: areaOf(rec.meta.id) ?? "houston" }) }),
+    robots: { index: false },
+  };
 }
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });

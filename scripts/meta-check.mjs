@@ -12,7 +12,7 @@ const dallas = [
 ];
 const spanish = [
   "/es", "/wall?kwh=1100&lang=es", "/plan/33633?kwh=1100&lang=es", "/plan/17283?kwh=1100&area=dallas&lang=es",
-  "/compare?a=37797&b=33633&kwh=1100&lang=es", "/traps?lang=es", "/traps?area=dallas&lang=es", "/how?lang=es", "/remind?lang=es", "/sources?lang=es", "/es/research",
+  "/compare?a=37797&b=33633&kwh=1100&lang=es", "/traps?lang=es", "/traps?area=dallas&lang=es", "/how?lang=es", "/remind?lang=es", "/sources?lang=es", "/privacy?lang=es", "/es/research",
 ];
 // common English words that never appear in our Spanish copy (plan names like "Simple Saver" are allowed)
 const ENGLISH = /\b(the|every|your|works|reads|checks|plans? at|really costs|compare two|remind me|fine print|traps in)\b/i;
@@ -82,10 +82,10 @@ for (const u of gone ? [`/plan/${gone}`, `/plan/${gone}?lang=es`] : []) {
   console.log(ok ? "ok     " : "DELISTED", u, ok ? "" : "\n   " + d);
   bad += ok ? 0 : 1;
 }
-// robots keeps the scripted walk-through and the APIs out; the sitemap must be valid XML (a raw "&" breaks the whole file)
+// robots names the sitemap and lists no private paths; the sitemap must be valid XML (a raw "&" breaks the whole file)
 {
   const robots = await page("/robots.txt");
-  const ok = /Disallow: \/demo\b/.test(robots) && /Disallow: \/api\//.test(robots) && /Sitemap: https:\/\//.test(robots);
+  const ok = !/Disallow: \S/.test(robots) && /Sitemap: https:\/\//.test(robots);
   console.log(ok ? "ok     " : "ROBOTS ", "/robots.txt");
   bad += ok ? 0 : 1;
   const xml = await page("/sitemap.xml");

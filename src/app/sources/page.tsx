@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import { asLang } from "@/lib/i18n";
 import { SOURCE_LINKS, SOURCES_WORDS } from "@/lib/sourcesWords";
 
@@ -8,7 +8,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 export async function generateMetadata({ searchParams }: PageProps<"/sources">): Promise<Metadata> {
   const sp = await searchParams;
   const t = SOURCES_WORDS[asLang(one(sp.lang))];
-  return { title: t.title, description: t.desc, alternates: langPair("/sources", sp), ...shareMeta(cardUrl(sp)) };
+  return pageMeta("/sources", sp, { title: t.title, description: t.desc, card: cardUrl(sp) });
 }
 /** Reads ?lang= from the URL, so it renders per request. */
 export const instant = false;

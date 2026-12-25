@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import Link from "next/link";
 import { compareYear, notFirm } from "@/lib/compare";
 import { isListed } from "@/lib/plans/delisted";
@@ -21,7 +21,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 export async function generateMetadata({ searchParams }: PageProps<"/compare">): Promise<Metadata> {
   const sp = await searchParams;
   const t = COMPARE_WORDS[asLang(one(sp.lang))];
-  return { title: t.title, description: t.desc, alternates: langPair("/compare", sp), ...shareMeta(`${cardUrl(sp)}&a=${encodeURIComponent(one(sp.a) ?? "")}&b=${encodeURIComponent(one(sp.b) ?? "")}`) };
+  return pageMeta("/compare", sp, { title: t.title, description: t.desc, card: `${cardUrl(sp)}&a=${encodeURIComponent(one(sp.a) ?? "")}&b=${encodeURIComponent(one(sp.b) ?? "")}` });
 }
 /** Reads ?a= &b= &kwh= from the URL, so it renders per request. */
 export const instant = false;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import { EXT_WORDS, EXT_ZIP_KB } from "@/lib/extWords";
 import { asLang } from "@/lib/i18n";
 import { LIST_DATE } from "@/lib/listDate";
@@ -11,7 +11,7 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 export async function generateMetadata({ searchParams }: PageProps<"/extension">): Promise<Metadata> {
   const sp = await searchParams;
   const t = EXT_WORDS[asLang(one(sp.lang))];
-  return { title: t.title, description: t.desc, alternates: langPair("/extension", sp), ...shareMeta(cardUrl(sp)) };
+  return pageMeta("/extension", sp, { title: t.title, description: t.desc, card: cardUrl(sp) });
 }
 /** Reads ?lang= from the URL, so it renders per request. */
 export const instant = false;

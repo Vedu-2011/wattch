@@ -1,7 +1,6 @@
 import { QRCodeSVG } from "qrcode.react";
 import { Kapi } from "@/components/Kapi";
-
-export const SITE_URL = "https://getwattch.vercel.app";
+import { SITE_URL } from "@/lib/site";
 
 /** For the live demo: judges scan this and try Wattch on their own phone. */
 export function JudgeQr() {

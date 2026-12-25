@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { cardUrl, langPair, shareMeta } from "@/lib/alternates";
+import { cardUrl, pageMeta } from "@/lib/alternates";
 import { ExpertNotes } from "@/components/ExpertNotes";
 import { AccuracyBox } from "@/components/AccuracyBox";
 import { Kapi } from "@/components/Kapi";
@@ -23,7 +23,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/how">): Pro
   const sp = await searchParams;
   const t = HOW_WORDS[asLang(one(sp.lang))];
   const lang = asLang(one(sp.lang));
-  return { title: t.title, description: `${t.desc} ${countBoth(labelCounts("houston"), labelCounts("dallas"), lang)}`, alternates: langPair("/how", sp), ...shareMeta(cardUrl(sp)) };
+  return pageMeta("/how", sp, { title: t.title, description: `${t.desc} ${countBoth(labelCounts("houston"), labelCounts("dallas"), lang)}`, card: cardUrl(sp) });
 }
 /** Reads ?lang= from the URL, so it renders per request. */
 export const instant = false;

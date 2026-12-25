@@ -17,7 +17,7 @@ export function LangSwitch() {
   return <PageByQuery path={path} />;
 }
 
-const PAGES = ["/wall", "/remind", "/compare", "/traps", "/how", "/sources", "/extension"];
+const PAGES = ["/wall", "/remind", "/compare", "/traps", "/how", "/sources", "/extension", "/privacy"];
 
 function HomeKeepsQuery({ es }: { es: boolean }) {
   const q = useSearchParams().toString();

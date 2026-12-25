@@ -1,7 +1,8 @@
 /*
  * Wattch on Power to Choose: next to each plan's sticker price, the true monthly cost at your usage (set in the
  * popup, 1,100 kWh to start) and a "usage trap" badge when a bill credit or minimum-use fee can bite.
- * Reads only the page it runs on and the plan data shipped inside the extension (plans.js). Sends nothing anywhere.
+ * Reads only the page it runs on and the plan data shipped inside the extension (plans.js). Sends nothing by itself:
+ * your kWh goes to Wattch only in a plan link you click.
  */
 (function () {
   "use strict";

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { langPair, shareMeta } from "@/lib/alternates";
+import { pageMeta } from "@/lib/alternates";
 import { Wall } from "@/components/Wall";
 import { RESULT_KEYS, parseWallParams } from "@/lib/params";
 import { areaInfo, clientPlans, signupLinks } from "@/lib/plans/data";
@@ -19,14 +19,13 @@ export async function generateMetadata({ searchParams }: PageProps<"/wall">): Pr
   const q = new URLSearchParams();
   for (const k of RESULT_KEYS) { const v = sp[k]; if (typeof v === "string") q.set(k, v); }
   const card = `/api/card?${q.toString()}`;
-  return {
+  return pageMeta("/wall", sp, {
     title: lang === "es" ? `Wattch — todos los planes de ${city} con ${k} kWh` : `Wattch — every ${city} plan at ${k} kWh`,
     description: lang === "es"
       ? `Cada plan de luz de ${city}, con el precio de ${k} kWh al mes durante un año real en ${city}, con la letra pequeña revisada.`
       : `Every ${city} electricity plan, priced at ${k} kWh a month through a real ${city} year, with the fine print checked.`,
-    ...shareMeta(card),
-    alternates: langPair("/wall", sp),
-  };
+    card,
+  });
 }
 
 export default async function WallPage({ searchParams }: PageProps<"/wall">) {
