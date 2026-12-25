@@ -50,7 +50,7 @@ function accuracy() {
     <div style="position:absolute;left:160px;top:${top + 46}px;width:1280px;height:120px;border-radius:18px;background:#e6dcc8"></div>
     <div style="position:absolute;left:160px;top:${top + 46}px;width:${w}px;height:120px;border-radius:18px;background:${bg};color:${fg};display:flex;align-items:center;justify-content:space-between;padding:0 32px;font-family:'Bricolage Grotesque';font-weight:800;font-size:72px;letter-spacing:-0.02em">${((n / 342) * 100).toFixed(1)}%<span style="font-size:36px;letter-spacing:0">${n} of 342 labels</span></div>`; };
   return row(270, "AI alone", 255, "#1b1611", "#f5efe3") + row(490, "Whole pipeline: AI, then my code", 157 + 152, "#ffcf2e", "#1b1611") +
-    `<div class="sub" style="top:706px;width:1280px;font-size:26px">Passing means code rebuilds all 3 prices printed on the label, to about a tenth of a cent. 342 Houston and Dallas-Fort Worth labels, read Dec 22. It proves the price math, not every word.</div>`;
+    `<div class="sub" style="top:706px;width:1280px;font-size:26px">Passing means code rebuilds all 3 prices printed on the label, to about a tenth of a cent. Same 342 Houston and Dallas-Fort Worth plans, two separate runs: the AI-only test (passed in at least 2 of 3 reads) and the live site. It proves the price math, not every word.</div>`;
 }
 /** Card 7: 6 x 3 whole tiles out of the live wall's 12-column grid. */
 function wallCrop() {
@@ -64,7 +64,7 @@ const cards = {
     <div class="sub" style="left:160px;top:770px;width:1280px;font-size:24px">Budget Power Prime 12 ranks #69 of the 142 plans I ranked (157 checked). Fine print read Dec 22.</div>
     <!-- honesty line: the best plan at 1,100 kWh is a 3-month plan. $146 = lockedCompare() in src/lib/rank.ts on the Dec 22 read
          (lowest advertised price, Prime 12, $1,703 vs True Value 12 $1,557, only plans locked 12+ months); pinned in src/lib/lockedCompare.test.ts -->
-    <div class="sub" style="left:160px;top:814px;width:1280px;font-size:24px;color:#ffcf2e">Best plan here is a 3-month deal. 12-month plans only: $146 more.</div>
+    <div class="sub" style="left:160px;top:814px;width:1280px;font-size:24px;color:#ffcf2e">Best plan here is a 3-month deal. Only plans locked 12+ months: $146 more.</div>
     <div class="foot" style="color:#f5efe3"><span class="dot"></span>Wattch<i>01 / 12</i></div></div>`,
   "card-02-phone": std(2, "Advertised at 6.1¢. Really 12.9¢.", "Prime 12 from Budget Power, per kWh, for a modeled Houston home that averages 1,100 kWh a month. This is Wattch's answer on a phone.",
     crop("phone-result", 750, [64, 34, 622, 1316], 370, 900, 97, "border-radius:44px;border:12px solid #1b1611;box-sizing:content-box;background:#fff"), 330).replace("font-size:24px", "font-size:26px"),
@@ -83,12 +83,12 @@ const cards = {
     ${[["1", "Power to Choose list", "172 Houston plans"], ["2", "Label PDF", "each plan's fine print"], ["3", "Claude reads it", "pulls out every price and fee"], ["4", "Code checks it", "rebuilds the 3 printed prices to 0.1¢"], ["5", "Rank", "only plans that check out"]].map(([n, t, d], i) =>
       `<div style="flex:1;background:${i === 3 ? "#1b1611" : "#fffaf0"};color:${i === 3 ? "#f5efe3" : "#1b1611"};border-radius:28px;padding:28px 20px;box-shadow:0 2px 4px rgba(27,22,17,.08),0 18px 40px -14px rgba(27,22,17,.28);min-height:330px"><div style="font-family:'JetBrains Mono';font-size:26px;color:${i === 3 ? "#ffcf2e" : "#8a7f70"}">${n}</div><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:32px;line-height:1.05;margin-top:40px;letter-spacing:-0.02em">${t}</div><div style="font-size:22px;line-height:1.35;margin-top:16px;color:${i === 3 ? "#cfc6b6" : "#5b5247"}">${d}</div></div>`).join("")}</div>
     <div class="sub" style="left:160px;top:720px;width:1280px;font-size:26px">157 of 172 Houston labels passed on the Dec 22 read. 2 did not add up. 13 could not be read. Those 15 are not ranked.</div>${foot(9)}</div>`,
-  "card-12-action": wide(12, "Already on a plan?<br>Wattch says switch or wait.", `<div class="sub" style="top:240px;width:1280px;font-size:26px">This one says switch now: leaving Prime 12 costs $75, and the savings pay it back in 3 months.</div>` + crop("current", 1060, [2, 2, 1056, 372], 1280, 160, 340)),
+  "card-12-action": wide(12, "Already on a plan?<br>Wattch says switch or wait.", `<div class="sub" style="top:240px;width:1280px;font-size:26px">At 1,100 kWh a month: leaving Prime 12 costs $75, and the savings pay it back in 3 months.</div>` + crop("current", 1060, [2, 2, 1056, 372], 1280, 160, 340)),
 };
 // Same plan the site calls best for this home, Sustainable Living Bundle - 3 (plan 17287): live /switch/17287?kwh=1100, cut at box edges.
-cards["card-10-switch-kit"] = wide(10, "It ends with a switch, not just a number.", crop("switch-live", 1120, [16, 352, 1088, 1131], 610, 160, 205) + crop("switch-live", 1120, [36, 1490, 1048, 1014], 640, 800, 205, "border-radius:0"));
+cards["card-10-switch-kit"] = wide(10, "It ends with a checklist, not just a number.", crop("switch-live", 1120, [16, 352, 1088, 1131], 610, 160, 205) + crop("switch-live", 1120, [36, 1490, 1048, 1014], 640, 800, 205, "border-radius:0"));
 // The shipped extension on the live powertochoose.org, Dec 25: two whole plan rows (phone numbers cropped out).
-cards["card-11-extension"] = std(11, "Wattch lives on the state's site too.", "A free Chrome extension adds each plan's true monthly cost to Power to Choose. Lowest here: $111 a month.", crop("ext-live-now", 1440, [438, 160, 628, 539], 760, 680, 170), 330);
+cards["card-11-extension"] = std(11, "Wattch lives on the state's site too.", "A free Chrome extension adds the true monthly cost of plans it has checked to Power to Choose. Lowest here: $111 a month.", crop("ext-live-now", 1440, [438, 160, 628, 539], 760, 680, 170), 330);
 const only = process.argv[2]?.split(",");
 const b = await chromium.launch({ executablePath: chromePath() });
 const pg = await b.newPage({ viewport: { width: 1600, height: 1000 } });

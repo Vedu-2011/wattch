@@ -4,12 +4,12 @@
 
 | Upload # | File | Caption |
 |---|---|---|
-| 1 | card-01-hook.png | The Houston plan with the lowest advertised price costs a modeled 1,100 kWh home $372 more a year. |
-| 2 | card-02-phone.png | Wattch on a phone: Prime 12 is advertised at 6.1¢ but really costs 12.9¢ per kWh. |
+| 1 | card-01-hook.png | The Houston plan with the lowest advertised price costs a modeled 1,100 kWh home $372 more a year than the best plan. |
+| 2 | card-02-phone.png | Wattch on a phone: Prime 12 is advertised at 6.1¢ but really costs 12.9¢ per kWh at 1,100 kWh a month. |
 | 3 | card-03-months.png | Month by month: Prime 12's $125 credit shows up in 6 months and is missed in the other 6. |
 | 4 | card-04-proof.png | Hover the credit on the bill and the same $125 lights up in the plan's own label. |
 | 5 | card-05-usage.png | Pick your plan, usage and city. Wattch checked 157 of the 172 Houston plans listed. |
-| 6 | card-06-accuracy.png | AI alone passed 74.6% of 342 labels. With my code added, 90.4% passed. |
+| 6 | card-06-accuracy.png | AI alone passed 74.6% of 342 labels in my test. On the live site, with my code added, 90.4% passed. |
 | 7 | card-07-wall.png | 18 of the 172 Houston plan tiles. Green ones passed the check; the tan one could not be opened. |
 | 8 | card-08-check.png | My code rebuilt all three prices on Prime 12's label: 19.1¢, 6.1¢ and 12.1¢. |
 | 9 | card-09-how.png | How it works in 5 steps: the AI reads each label, and my code checks it before ranking. |
