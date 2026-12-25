@@ -20,6 +20,8 @@ const opt = (flag: string, d: string) => (args.includes(flag) ? args[args.indexO
 export const DIR = opt("--out", "data/study/plain");
 export const REPLIES = `${DIR}/replies.jsonl`;
 const SESSIONS = `${DIR}/sessions.json`;
+/** misses sorted by hand after reading the replies; changes no score */
+const NOTES = `${DIR}/miss-notes.json`;
 /** nothing here may differ from the prompt commit when a call goes out: prompt, scoring, bill engine, live data, label text */
 const FROZEN = ["src/lib", "data/plans.json", "data/plans-dallas.json", "data/text", "data/text-dallas"];
 
@@ -149,6 +151,9 @@ function report() {
   writeFileSync(`${DIR}/summary.json`, JSON.stringify(s, null, 1) + "\n");
   const misses = JSON.parse(readFileSync(`${DIR}/misses.json`, "utf8")) as Misses;
   const all = s.groups.all;
+  const notes = JSON.parse(readFileSync(NOTES, "utf8")) as { groups: { why: string; ids: string[] }[] };
+  const missed = s.rows.filter((r) => r.answer === null || Math.abs(r.answer - r.reference) > 0.01 * r.reference).map((r) => `${r.area}/${r.id}`).sort();
+  if (JSON.stringify(notes.groups.flatMap((g) => g.ids).sort()) !== JSON.stringify(missed)) throw new Error(`${NOTES} doesn't list exactly the ${missed.length} misses`);
   const line = (name: string, x: ReturnType<typeof score>) =>
     `| ${name} | ${x.answered.k} of ${x.labels} | ${shareText(x.within1)} | ${shareText(x.within5)} | ${x.medianDollarError === null ? "–" : usd(x.medianDollarError)} |`;
   const head = "| Who answers | Gave a number | Within 1% (95% range) | Within 5% (95% range) | Middle error |\n|---|---|---|---|---|";
@@ -163,6 +168,8 @@ Written by \`npx tsx scripts/plain-baseline.ts report\` from the saved files. Do
 
 **Result: one plain prompt came within 1% of Wattch's yearly cost on ${shareText(all.plainPrompt.within1)} of the labels, and within 5% on ${shareText(all.plainPrompt.within5)}.**
 Multiplying the label's own 1,000 kWh price by the kWh, with no AI, came within 1% on ${shareText(all.flatRule.within1)} and within 5% on ${shareText(all.flatRule.within5)}.
+
+**So a plain prompt is good at one label that prints everything (within 1% on ${s.groups.deliveryNotAdded.plainPrompt.within1.k} of ${s.groups.deliveryNotAdded.plainPrompt.within1.n}, ${pct(s.groups.deliveryNotAdded.plainPrompt.within1.rate)}). It falls to ${s.groups.deliveryAdded.plainPrompt.within1.k} of ${s.groups.deliveryAdded.plainPrompt.within1.n} (${pct(s.groups.deliveryAdded.plainPrompt.within1.rate)}) when the delivery charge isn't on the label, and that also breaks its pick for the cheapest plan.**
 
 ## Read this first
 - **The answer key is Wattch's own engine**, checked against the three prices printed on each label. It is not a real bill.
@@ -198,6 +205,14 @@ ${s.formField.labels} of those labels are filled-in forms whose numbers came out
 
 ${two("Plans with a usage credit or a minimum-use fee", s.groups.creditOrMinimumFee)}
 ${two("Plans without either", s.groups.noCreditOrFee)}
+## Why the ${missed.length} misses missed
+I read these replies by hand after the run. Sorting them changes no score.
+
+| What happened | Labels |
+|---|---|
+${notes.groups.map((g) => `| ${g.why} | ${g.ids.length} |`).join("\n")}
+| **Total** | **${missed.length}** |
+
 ## The plan each one would call cheapest
 Among the plans the site ranks in that city. "Extra" is Wattch's yearly cost for that pick minus Wattch's lowest yearly cost, so Wattch's own extra is $0 by definition.
 
@@ -221,6 +236,8 @@ ${misses.groups.map((g) => `| ${g.cause} | ${g.count} | ${g.example.provider}, $
 - \`${REPLIES}\`: every raw reply with tokens, dollars and milliseconds
 - \`${DIR}/summary.json\`: every number above, plus one row per plan
 - \`${DIR}/misses.json\`: the ${misses.misses} missed labels, one row each
+- \`${NOTES}\`: the misses of the plain prompt, sorted by hand
+- \`${DIR}/run.log\` and \`sessions.json\`: what the run printed, with the commit it checked against
 - \`src/lib/study/plainBaseline.ts\`: the prompt and the scoring rules
 `;
   // a trial run in another folder never writes the real doc

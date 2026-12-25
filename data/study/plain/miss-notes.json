@@ -1,0 +1,61 @@
+{
+ "how": "I read all of these replies by hand after the run. This sorts the misses; it does not change any score.",
+ "groups": [
+  {
+   "why": "It left out a delivery charge the label doesn't print, so the answer is far too low. Every one of these replies says so.",
+   "ids": [
+    "houston/11680",
+    "houston/18368",
+    "houston/39663",
+    "houston/16205",
+    "houston/39468",
+    "houston/39651",
+    "houston/36619",
+    "houston/39531",
+    "houston/29306",
+    "dallas/18367",
+    "dallas/39418",
+    "dallas/17380",
+    "dallas/18366",
+    "dallas/39661",
+    "dallas/39466",
+    "dallas/21786",
+    "dallas/39649",
+    "dallas/36618",
+    "dallas/39519",
+    "dallas/21211",
+    "dallas/29230",
+    "dallas/29277",
+    "dallas/29302",
+    "dallas/29339",
+    "dallas/29295",
+    "dallas/29322",
+    "dallas/29361",
+    "dallas/36601"
+   ]
+  },
+  {
+   "why": "It treated a credit you have to sign up for or claim differently than Wattch: a $200 claim-it-yourself credit that Wattch leaves out (SmartEnergy), or an autopay credit it counted once instead of every month (Octopus). These answers are about as fair as mine.",
+   "ids": [
+    "houston/36341",
+    "houston/36340",
+    "houston/26302",
+    "dallas/31355"
+   ]
+  },
+  {
+   "why": "The label's numbers were run together in my text copy, and it guessed which was which.",
+   "ids": [
+    "houston/29288",
+    "houston/29362"
+   ]
+  },
+  {
+   "why": "It read the right numbers and then added two of them wrong.",
+   "ids": [
+    "dallas/37960",
+    "dallas/20186"
+   ]
+  }
+ ]
+}
