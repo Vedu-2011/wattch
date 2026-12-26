@@ -69,7 +69,7 @@ def build() -> tuple[list[str], float, list[str]]:
             if h := s.get("hold"):
                 hold = f"loop=loop={round(h['length'] * FPS)}:size=1:start={round(h['at'] * FPS)},setpts=N/{FPS}/TB,"
                 if h.get("mark"):
-                    captions.append((OVER / f"mark-{sid}.png", t + h["at"] + h.get("markAfter", 0.2), t + h["at"] + h["length"]))
+                    captions.append((OVER / f"mark-{sid}.png", t + h["at"] + h.get("markAfter", 0.2), t + h.get("markUntil", h["at"] + h["length"])))
             parts.append(f"[{i}:v]trim=start={MARK[clip][sid]:.3f},setpts=PTS-STARTPTS,fps={FPS},{hold}tpad=stop_mode=clone:stop_duration=1,"
                          f"trim=end_frame={frames},setpts=PTS-STARTPTS,scale=1920:1080,{camera(s['zoom']) if 'zoom' in s else ''}format=yuv420p,setsar=1[v{n}]")
         for k, line in enumerate(s["lines"]):
