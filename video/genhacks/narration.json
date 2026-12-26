@@ -1,6 +1,6 @@
 {
  "voice": "Vedhanth (own voice, recorded Dec 22, 23 and 25 2026). No AI voice.",
- "note": "v4 (Dec 25). 'start'/'length' = where each scene sits in the finished video; 'at'/'end' = when he says the line, in seconds from the scene start; 'cap' = the burned-in caption. Times were measured on the v2 cut (silence edges + Whisper words). Numbers: Dec 22 2026 read.",
+ "note": "v5 (Dec 25). 'start'/'length' = where each scene sits in the finished video; 'at'/'end' = when he says the line, in seconds from the scene start; 'cap' = the burned-in caption. Times were measured on the v2 cut (silence edges + Whisper words). Numbers: Dec 22 2026 read.",
  "voiceCut": {
   "from": "v2",
   "remove": [
@@ -9,27 +9,60 @@
   ],
   "why": "drops 'It never leaves your browser.' Both ends sit in silence."
  },
- "voiceInsert": {
-  "take": "wattch-137.m4a",
-  "at": 97.95,
-  "length": 5.0667,
-  "lead": 0.13,
-  "use": [
-   0.9,
-   5.7
-  ],
-  "matchTo": [
-   [
-    92.85,
-    97.75
+ "voiceInsert": [
+  {
+   "take": "wattch-137.m4a",
+   "at": 97.95,
+   "length": 5.0667,
+   "lead": 0.13,
+   "use": [
+    0.9,
+    5.7
    ],
-   [
-    98.13,
-    101.95
+   "matchTo": [
+    [
+     92.85,
+     97.75
+    ],
+    [
+     98.13,
+     101.95
+    ]
+   ],
+   "why": "says what really happens to the meter file. 'at' is in the v3 track (after voiceCut).",
+   "shelf": [
+    1800,
+    7
    ]
-  ],
-  "why": "says what really happens to the meter file. 'at' is in the v3 track (after voiceCut)."
- },
+  }
+ ],
+ "voiceEdits": [
+  {
+   "take": "wattch-202.m4a",
+   "at": 42.7667,
+   "length": 5.8,
+   "lead": 0.03,
+   "use": [
+    0.17,
+    5.75
+   ],
+   "shelf": [
+    3500,
+    5
+   ],
+   "matchTo": [
+    [
+     36.4,
+     42.4
+    ],
+    [
+     46.2,
+     50.0
+    ]
+   ],
+   "why": "the same comparison for 12-month plans only. 'at' is in the v4 track."
+  }
+ ],
  "scenes": [
   {
    "id": "s1-card",
@@ -67,7 +100,7 @@
    "id": "s3-reveal",
    "clip": "wall",
    "start": 15.533,
-   "length": 27.667,
+   "length": 33.467,
    "lines": [
     {
      "at": 1.717,
@@ -93,13 +126,115 @@
      "at": 20.917,
      "end": 26.817,
      "cap": "For this home it's #69, and it costs $372 more a year."
+    },
+    {
+     "at": 27.32,
+     "end": 32.8,
+     "cap": "Even if you only count plans locked for a year, it still costs $146 more."
     }
+   ],
+   "hold": {
+    "at": 27.2333,
+    "length": 5.8,
+    "mark": [
+     1004,
+     243,
+     324,
+     14
+    ],
+    "markAfter": 1.5
+   },
+   "zoom": [
+    [
+     1.9,
+     0,
+     0,
+     1920
+    ],
+    [
+     4.2,
+     360,
+     352,
+     1200
+    ],
+    [
+     6.5,
+     360,
+     352,
+     1200
+    ],
+    [
+     7.6,
+     415,
+     436,
+     914
+    ],
+    [
+     8.9,
+     415,
+     436,
+     914
+    ],
+    [
+     10.2,
+     360,
+     352,
+     1200
+    ],
+    [
+     15.2,
+     360,
+     352,
+     1200
+    ],
+    [
+     17.8,
+     395,
+     390,
+     1130
+    ],
+    [
+     18.4,
+     395,
+     390,
+     1130
+    ],
+    [
+     19.4,
+     415,
+     436,
+     914
+    ],
+    [
+     21.0,
+     415,
+     436,
+     914
+    ],
+    [
+     22.6,
+     380,
+     95,
+     1200
+    ],
+    [
+     27.0,
+     380,
+     95,
+     1200
+    ],
+    [
+     28.6,
+     408,
+     352,
+     820
+    ]
    ]
   },
   {
    "id": "s4-proof",
    "clip": "proof",
-   "start": 43.2,
+   "start": 49.0,
    "length": 21.833,
    "lines": [
     {
@@ -132,7 +267,7 @@
   {
    "id": "s5-switch",
    "clip": "switch",
-   "start": 65.033,
+   "start": 70.833,
    "length": 11.867,
    "lines": [
     {
@@ -155,7 +290,7 @@
   {
    "id": "s6-extension",
    "clip": "extension",
-   "start": 76.9,
+   "start": 82.7,
    "length": 15.2,
    "lines": [
     {
@@ -178,7 +313,7 @@
   {
    "id": "s7-meter",
    "clip": "meter",
-   "start": 92.1,
+   "start": 97.9,
    "length": 15.8,
    "lines": [
     {
@@ -216,7 +351,7 @@
   {
    "id": "s8-spanish",
    "clip": "spanish",
-   "start": 107.9,
+   "start": 113.7,
    "length": 6.967,
    "lines": [
     {
@@ -229,7 +364,7 @@
   {
    "id": "s9-end",
    "clip": "card-end",
-   "start": 114.867,
+   "start": 120.667,
    "length": 8.0,
    "lines": [
     {

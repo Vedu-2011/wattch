@@ -14,8 +14,9 @@ import { headlessShell } from "./chrome.mjs";
 
 const ROOT = new URL("../..", import.meta.url).pathname.replace(/\/$/, "");
 const BASE = process.env.BASE ?? "https://getwattch.vercel.app";
-const OUT = join(ROOT, "video/work/overlays");
-const NARR = JSON.parse(readFileSync(join(ROOT, "video/genhacks/narration.json"), "utf8"));
+const OUT = process.env.OVERLAYS ?? join(ROOT, "video/work/overlays");
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null; // redraw only the stills whose file name matches
+const NARR = JSON.parse(readFileSync(process.env.NARR ?? join(ROOT, "video/genhacks/narration.json"), "utf8"));
 const CHROME = headlessShell();
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -67,6 +68,7 @@ await pg.goto(BASE + "/how", { waitUntil: "networkidle" }).catch(() => pg.goto(B
 await pg.evaluate(() => document.fonts.ready);
 
 async function shot(name, html, clear) {
+  if (ONLY && !ONLY.test(name)) return;
   await pg.evaluate(([h, css, c]) => {
     document.body.className = c ? "clear" : "";
     document.documentElement.style.background = c ? "transparent" : "";
