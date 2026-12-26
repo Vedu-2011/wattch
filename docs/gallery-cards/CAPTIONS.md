@@ -5,7 +5,7 @@
 | Upload # | File | Caption |
 |---|---|---|
 | 1 | card-01-hook.png | The Houston plan with the lowest advertised price costs a modeled 1,100 kWh home $372 more a year than the best plan. |
-| 2 | card-02-phone.png | Wattch on a phone: Prime 12 is advertised at 6.1¢ but really costs 12.9¢ per kWh at 1,100 kWh a month. |
+| 2 | card-02-phone.png | Wattch on a phone: Prime 12 is advertised at 6.1¢ but really costs 12.9¢ per kWh for a modeled Houston home averaging 1,100 kWh a month. |
 | 3 | card-03-months.png | Month by month: Prime 12's $125 credit shows up in 6 months and is missed in the other 6. |
 | 4 | card-04-extension.png | The Chrome extension on Power to Choose, showing true monthly costs of $111 and $112. |
 | 5 | card-05-switch-kit.png | The switch page for the best plan here: what it should cost and what to check before signing up. |
