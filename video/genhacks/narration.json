@@ -1,6 +1,6 @@
 {
  "voice": "Vedhanth (own voice, recorded Dec 22, 23 and 25 2026). No AI voice.",
- "note": "v5 (Dec 25). 'start'/'length' = where each scene sits in the finished video; 'at'/'end' = when he says the line, in seconds from the scene start; 'cap' = the burned-in caption. Times were measured on the v2 cut (silence edges + Whisper words). Numbers: Dec 22 2026 read.",
+ "note": "v6 (Dec 25): v5 plus small on-screen notes and one end-card word fix; voice and timing are v5's. 'start'/'length' = where each scene sits in the finished video; 'at'/'end' = when he says the line, in seconds from the scene start; 'cap' = the burned-in caption; 'note' = a small extra line shown only while that line is spoken ('from' = later start, scene seconds). Times were measured on the v2 cut (silence edges + Whisper words). Numbers: Dec 22 2026 read.",
  "voiceCut": {
   "from": "v2",
   "remove": [
@@ -115,12 +115,20 @@
     {
      "at": 8.917,
      "end": 14.967,
-     "cap": "but its $125 credit only kicks in at 999 kWh."
+     "cap": "but its $125 credit only kicks in at 999 kWh.",
+     "note": {
+      "text": "label: usage must\nexceed 999 kWh",
+      "pos": "top"
+     }
     },
     {
      "at": 15.317,
      "end": 20.567,
-     "cap": "A normal home misses that six months a year, so the real price is 12.9¢."
+     "cap": "A normal home misses that six months a year, so the real price is 12.9¢.",
+     "note": {
+      "text": "modeled home,\n1,100 kWh a month",
+      "pos": "top"
+     }
     },
     {
      "at": 20.917,
@@ -256,7 +264,11 @@
     {
      "at": 12.5,
      "end": 16.65,
-     "cap": "157 of 172 pass, and only those get ranked."
+     "cap": "157 of 172 pass, and only those get ranked.",
+     "note": {
+      "text": "142 ranked:\nthe fixed-rate plans\nthat are not prepaid",
+      "pos": "side"
+     }
     },
     {
      "at": 17.0,
@@ -335,7 +347,12 @@
     {
      "at": 11.067,
      "end": 14.917,
-     "cap": "This one's a made-up sample. Wattch reprices every plan with it."
+     "cap": "This one's a made-up sample. Wattch reprices every plan with it.",
+     "note": {
+      "text": "fixed-rate\nplans that\npassed the check",
+      "pos": "above",
+      "from": 12.8
+     }
     }
    ],
    "hold": {

@@ -77,6 +77,8 @@ def build() -> tuple[list[str], float, list[str]]:
             if not clip.startswith("card"):
                 nxt = s["lines"][k + 1]["at"] - 0.05 if k + 1 < len(s["lines"]) else s["length"]
                 captions.append((OVER / f"cap-{sid}-{k}.png", a - 0.05, t + min(line["end"] + 0.4, nxt)))
+            if note := line.get("note"):  # only while he says the line
+                captions.append((OVER / f"note-{sid}-{k}.png", t + note.get("from", line["at"]), t + line["end"]))
             if line["cap"].startswith("This one's a made-up sample"):
                 sample = (a - 0.3, t + s["length"])
             timeline.append(f"{a:7.2f}s  {sid:13} {line['cap']}")

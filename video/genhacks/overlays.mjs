@@ -2,6 +2,7 @@
  * GenHacks cut: renders every still the edit needs as 1920×1080 PNGs into video/work/overlays/
  *   card-open.png, card-end.png        full-frame title cards (opaque)
  *   cap-<scene>-<n>.png                one burned-in caption per narration line (transparent)
+ *   note-<scene>-<n>.png               small extra line beside the caption (transparent)
  *   mark-<scene>.png                   yellow outline shown while a frame is held (transparent)
  *   sample.png                         the "made-up sample file" badge shown over the meter upload (transparent)
  * Uses the running app (BASE, default the live site) only for its fonts and colors, so the cards match the site.
@@ -22,7 +23,7 @@ const CHROME = headlessShell();
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 const STYLE = `
-  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; -webkit-font-smoothing: antialiased; }
   body.clear { background: transparent !important; }
   .card { position: absolute; inset: 0; background: #111110; color: #f4f4ef; font-family: var(--font-franklin), system-ui, sans-serif;
           display: flex; flex-direction: column; justify-content: center; padding: 0 160px; }
@@ -38,6 +39,11 @@ const STYLE = `
          box-shadow: 0 10px 30px rgba(0,0,0,.25); }
   .cap.topright { left: auto; right: 390px; top: 62px; bottom: auto; transform: none; }  /* clear of the page's own heading and the month chart */
   .cap.low { bottom: 24px; }                                                            /* wall + Spanish: one line under the month chart */
+  .note { position: absolute; right: 32px; background: rgba(17,17,16,.92); color: #fff; font-family: var(--font-franklin), system-ui, sans-serif;
+          font-weight: 600; font-size: 34px; line-height: 1.2; padding: 12px 22px 14px; border-radius: 10px; white-space: pre; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .note.top { top: 28px; background: #f4f4ef; color: #111110; }  /* dark page: light box, in the empty corner */
+  .note.side { bottom: 56px; }                                  /* light page: in the margin right of the caption */
+  .note.above { bottom: 172px; }                                /* same margin, higher: the caption there is too wide to sit beside */
   .outline { position: absolute; box-sizing: border-box; border: 6px solid #ffe500; border-radius: 10px; box-shadow: 0 0 0 3px #111110, 0 12px 30px rgba(0,0,0,.25); }
   .badge { position: absolute; right: 64px; top: 120px; background: #ffe500; color: #111110; font-family: var(--font-franklin), system-ui, sans-serif;
            font-weight: 900; font-size: 46px; padding: 18px 28px; border-radius: 10px; box-shadow: 0 12px 34px rgba(0,0,0,.3); line-height: 1.1; }
@@ -56,7 +62,7 @@ const END = `<div class="card">
   <div class="line" style="font-size:110px;margin-top:0">AI reads. <span class="mark">Code decides.</span></div>
   <div class="sub" style="font-family:var(--font-dm-mono),monospace;color:#f4f4ef;font-size:64px;margin-top:60px">getwattch.vercel.app</div>
   <div class="sub">Chrome extension at /extension · English and Español · free</div>
-  <div class="foot">Prices from the Dec 22, 2026 read of every Houston plan label. Made by me, Vedhanth.</div>
+  <div class="foot">Prices from the Dec 22, 2026 read of every Houston plan label I could open. Made by me, Vedhanth.</div>
 </div>`;
 
 const SAMPLE = `<div class="badge">SAMPLE FILE<small>made up for this demo, not a real home</small></div>`;
@@ -88,7 +94,8 @@ for (const s of NARR.scenes) if (s.hold?.mark) {
 }
 for (const s of NARR.scenes) {
   if (s.clip.startsWith("card")) continue; // the cards carry their own words
-  for (const [i, l] of s.lines.entries()) { await shot(`cap-${s.id}-${i}.png`, `<div class="cap ${l.pos ?? (s.clip === "wall" || s.clip === "spanish" ? "low" : "")}">${esc(l.cap)}</div>`, true); n++; }
+  for (const [i, l] of s.lines.entries()) { await shot(`cap-${s.id}-${i}.png`, `<div class="cap ${l.pos ?? (s.clip === "wall" || s.clip === "spanish" ? "low" : "")}">${esc(l.cap)}</div>`, true); n++;
+    if (l.note) await shot(`note-${s.id}-${i}.png`, `<div class="note ${l.note.pos}">${esc(l.note.text)}</div>`, true); }
 }
 await browser.close();
 console.log(`overlays: 2 cards, 1 badge, ${n} captions -> ${OUT}`);
